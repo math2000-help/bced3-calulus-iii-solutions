@@ -1,9 +1,0 @@
-\begin{tikzpicture}[>=Stealth, scale=1.6]
-  \draw[gray] (0,0) circle[radius=1];
-  \foreach \k in {1,...,12} {
-    \pgfmathsetmacro{\a}{90-30*\k}
-    \draw[->, thick, blue!70] (0,0) -- (\a:1);
-    \node at (\a:1.15) {\small \k};
-  }
-  \fill (0,0) circle[radius=1.2pt];
-\end{tikzpicture}
