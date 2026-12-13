@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth, scale=0.006]
+  % 1 unit = 1 lb
+  \draw[->, gray] (-450,0) -- (450,0) node[right] {$x$};
+  \draw[->, gray] (0,-560) -- (0,330) node[above] {$y$};
+  \draw[->, very thick, blue] (0,0) -- (250,250) node[above right] {$\vb{F}_1$};
+  \draw[->, very thick, blue] (0,0) -- (-250,250) node[above left] {$\vb{F}_2$};
+  \draw[->, very thick, red] (0,0) -- (0,-500) node[below] {$\vb{F}_3 = \ang{0,-500}$};
+  \draw (80,0) arc[start angle=0, end angle=45, radius=80];
+  \node at (140,45) {\small $45^\circ$};
+  \draw (-80,0) arc[start angle=180, end angle=135, radius=80];
+  \node at (-140,45) {\small $45^\circ$};
+\end{tikzpicture}

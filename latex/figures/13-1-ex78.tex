@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0.5);
+  \coordinate (C) at (4,2.5); \coordinate (D) at (2.5,4);
+  \draw[->, very thick, blue] (A) -- (B) node[midway, below] {$\vb{u}$};
+  \draw[->, very thick, red] (B) -- (C) node[midway, right] {$\vb{v}$};
+  \draw[->, very thick, black!60!green] (C) -- (D) node[midway, above right] {$\vb{w}$};
+  \draw[->, thick, dashed] (A) -- (C) node[pos=0.6, below right] {\small $\vb{u}+\vb{v}$};
+  \draw[->, thick, dotted] (B) -- (D) node[pos=0.35, left] {\small $\vb{v}+\vb{w}$};
+  \draw[->, very thick] (A) -- (D) node[midway, above left] {\small sum};
+\end{tikzpicture}
