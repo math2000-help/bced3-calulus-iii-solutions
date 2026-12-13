@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=0.75]
+  \draw[->, gray] (-2.8,0,0) -- (3,0,0) node[below left] {$x$};
+  \draw[->, gray] (0,-2.8,0) -- (0,3,0) node[right] {$y$};
+  \draw[->, gray] (0,0,-4.6) -- (0,0,1.5) node[above] {$z$};
+  \draw[blue!70!black, thick] (0,0,-4) -- (2,0,0);
+  \fill[black] (2,0,0) circle[radius=1.8pt] node[left, font=\small] {$(2,0,0)$};
+  \draw[->, very thick, red] (0,0,-4) -- (0.626,0,-2.748);
+  \draw[blue!70!black, thick] (0,0,-4) -- (-2,0,0);
+  \fill[black] (-2,0,0) circle[radius=1.8pt] node[above right, font=\small] {$(-2,0,0)$};
+  \draw[->, very thick, red] (0,0,-4) -- (-0.626,0,-2.748);
+  \draw[blue!70!black, thick] (0,0,-4) -- (0,2,0);
+  \fill[black] (0,2,0) circle[radius=1.8pt] node[above right, font=\small] {$(0,2,0)$};
+  \draw[->, very thick, red] (0,0,-4) -- (0,0.626,-2.748);
+  \draw[blue!70!black, thick] (0,0,-4) -- (0,-2,0);
+  \fill[black] (0,-2,0) circle[radius=1.8pt] node[above left, font=\small] {$(0,-2,0)$};
+  \draw[->, very thick, red] (0,0,-4) -- (0,-0.626,-2.748);
+  \fill[gray!60] (0,0,-4) ++(-0.25cm,-0.5cm) rectangle ++(0.5cm,0.45cm);
+  \fill[black] (0,0,-4) circle[radius=1.8pt] node[left, font=\small] {$(0,0,-4)$};
+  \node[red, font=\footnotesize, align=left, right] at (0,2.6,-2.8) {red: tensions on\\ the load (along cables)};
+\end{tikzpicture}

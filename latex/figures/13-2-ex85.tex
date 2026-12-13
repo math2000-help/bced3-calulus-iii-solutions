@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  \coordinate (P) at (0,1.2); \coordinate (Q) at (2.6,-0.6); \coordinate (R) at (6.4,1.4); \coordinate (S) at (4.6,4.2);
+  \draw[->, very thick, blue] (P) -- (Q) node[pos=0.3, below left] {$\vb{u}$};
+  \draw[->, very thick, blue] (Q) -- (R) node[pos=0.7, below right] {$\vb{v}$};
+  \draw[->, very thick, blue] (S) -- (R) node[pos=0.3, above right] {$\vb{w}$};
+  \draw[->, very thick, blue] (P) -- (S) node[pos=0.7, above left] {$\vb{x}$};
+  \coordinate (K) at ($(P)!0.5!(Q)$); \coordinate (L) at ($(Q)!0.5!(R)$); \coordinate (M) at ($(R)!0.5!(S)$); \coordinate (N) at ($(S)!0.5!(P)$);
+  \draw[->, thick, red] (K) -- (L) node[midway, above] {$\vb{m}$};
+  \draw[->, thick, red] (N) -- (M) node[midway, above] {$\vb{n}$};
+  \draw[dashed, red] (K) -- (N); \draw[dashed, red] (L) -- (M);
+  \foreach \pt/\pos in {K/above right, L/above left, M/left, N/below right} \fill (\pt) circle[radius=1.6pt] node[\pos] {$\pt$};
+  \node[left] at (P) {$P$}; \node[below] at (Q) {$Q$}; \node[right] at (R) {$R$}; \node[above] at (S) {$S$};
+\end{tikzpicture}

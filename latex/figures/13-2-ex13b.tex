@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=0.75]
+  \draw[->, gray] (-1,0,0) -- (2.5,0,0) node[below left] {$x$};
+  \draw[->, gray] (0,-1,0) -- (0,3.5,0) node[right] {$y$};
+  \draw[->, gray] (0,0,-1) -- (0,0,6.5) node[above] {$z$};
+  \draw[blue!60, dashed] (0,0,0) -- (0,0,5);
+  \draw[blue!60, dashed] (0,0,0) -- (0,2,0);
+  \draw[blue!60, dashed] (0,0,0) -- (1,0,0);
+  \draw[blue!60, dashed] (0,0,5) -- (0,2,5);
+  \draw[blue!60, dashed] (0,0,5) -- (1,0,5);
+  \draw[blue!60, dashed] (0,2,0) -- (0,2,5);
+  \draw[blue!60, dashed] (0,2,0) -- (1,2,0);
+  \draw[blue!60, dashed] (0,2,5) -- (1,2,5);
+  \draw[blue!60, dashed] (1,0,0) -- (1,0,5);
+  \draw[blue!60, dashed] (1,0,0) -- (1,2,0);
+  \draw[blue!60, dashed] (1,0,5) -- (1,2,5);
+  \draw[blue!60, dashed] (1,2,0) -- (1,2,5);
+  \fill[red!80!black] (1,2,0) circle[radius=1.8pt] node[below right, font=\small] {$A(1,2,0)$};
+  \fill[red!80!black] (1,0,5) circle[radius=1.8pt] node[left, font=\small] {$B(1,0,5)$};
+  \fill[black] (1,2,5) circle[radius=1.8pt] node[below right, font=\small] {$P(1,2,5)$};
+  \fill[red!80!black] (0,2,5) circle[radius=1.8pt] node[above right, font=\small] {$C(0,2,5)$};
+\end{tikzpicture}

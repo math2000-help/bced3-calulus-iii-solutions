@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth, x={(1cm,0cm)}, y={(0.5cm,0.4cm)}, z={(0cm,1cm)}, scale=1.5]
+  \draw[->, gray] (0,0,0) -- (6,0,0) node[right] {$x$ (east)};
+  \draw[->, gray] (0,-2,0) -- (0,2,0) node[above right] {$y$ (north)};
+  \draw[->, gray] (0,0,0) -- (0,0,1.8) node[above] {$z$ (up)};
+  \draw[->, very thick, blue] (0,0,0) -- (5,0,0) node[pos=0.55, below] {$\ang{250,0,0}$};
+  \draw[->, thick, orange!80!black] (5,0,0) -- (4.293,-0.707,0) node[pos=0.9, below] {wind};
+  \draw[->, thick, green!50!black] (4.293,-0.707,0) -- (4.293,-0.707,0.6) node[pos=1, above] {updraft};
+  \draw[->, very thick, red] (0,0,0) -- (4.293,-0.707,0.6) node[pos=0.45, above left] {$\vb{v} \approx \ang{214.6,\,-35.4,\,30}$};
+  \draw[dashed, gray] (4.293,-0.707,0) -- (0,0,0);
+  \node[font=\footnotesize, align=center] at (2.5,-3,0) {scale: 1 unit = 50 mi/hr};
+\end{tikzpicture}

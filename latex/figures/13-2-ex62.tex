@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth, x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=0.85]
+  \draw[gray!50, fill=gray!8] (-2,0,0) -- (2,0,0) -- (2,0,4.2) -- (-2,0,4.2) -- cycle;
+  \draw[->, gray] (-2.4,0,0) -- (2.6,0,0) node[below left] {$x$};
+  \draw[->, gray] (0,-1,0) -- (0,2,0) node[right] {$y$};
+  \draw[->, gray] (0,0,0) -- (0,0,4.8) node[above] {$z$};
+  \draw[very thick, blue!70!black] plot[domain=-2:2, samples=41, smooth] ({\x},0,{\x*\x});
+  \fill[black] (1,0,1) circle[radius=1.8pt] node[left, font=\small] {$(1,0,1)$};
+  \fill[black] (-1,0,1) circle[radius=1.8pt] node[right, font=\small] {$(-1,0,1)$};
+  \node[gray, font=\footnotesize] at (-2,0,4.4) {$xz$-plane ($y=0$)};
+\end{tikzpicture}
