@@ -1,0 +1,26 @@
+% Compile from inside latex/sections:  pdflatex sample.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{Style sample}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+\begin{formula}{Magnitude of a vector}
+For $\vb{v} = \ang{v_1, v_2}$,
+\[ \norm{\vb{v}} = \sqrt{v_1^2 + v_2^2}. \]
+\end{formula}
+
+\section*{Solutions}
+\begin{exercise}{S1}
+For $\vb{u} = \ang{3,1}$ and $\vb{v} = \ang{1,2}$, find $\norm{\vb{u}+\vb{v}}$.
+\end{exercise}
+\begin{solution}
+Add componentwise: $\vb{u}+\vb{v} = \ang{4,3}$, so
+\[ \norm{\vb{u}+\vb{v}} = \sqrt{16+9} = 5. \]
+\begin{center}
+  \input{../figures/sample-fig1}
+\end{center}
+\end{solution}
+\end{document}

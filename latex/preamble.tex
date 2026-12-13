@@ -1,0 +1,8 @@
+\input{../macros}
+\usepackage[margin=1in]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\newtcolorbox{formula}[1]{breakable,title={#1},colback=blue!3,colframe=blue!50!black}
+\newtcolorbox{theorem}[1]{breakable,title={#1},colback=green!3,colframe=green!40!black}
+\newenvironment{exercise}[1]{\subsection*{Exercise #1}\textbf{Task.} }{\par}
+\newenvironment{solution}{\par\smallskip\noindent\textbf{Solution.} }{\hfill$\square$\par}
