@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth, scale=0.7]
+  \draw[help lines, gray!30] (-0.5,-0.5) grid (6.5,6.5);
+  \draw[->, gray] (-0.5,0) -- (6.8,0) node[right] {$x$};
+  \draw[->, gray] (0,-0.5) -- (0,6.8) node[above] {$y$};
+  \draw[dashed] (3,1) -- (5,5) -- (2,4);
+  \draw[->, very thick, blue] (0,0) -- (3,1) node[below right] {$\ang{3,1}$};
+  \draw[->, very thick, red] (0,0) -- (2,4) node[above left] {$\ang{2,4}$};
+  \draw[->, very thick] (0,0) -- (5,5) node[above right] {$\ang{5,5}$};
+\end{tikzpicture}

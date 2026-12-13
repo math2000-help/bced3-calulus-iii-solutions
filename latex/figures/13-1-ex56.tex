@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth, scale=0.2]
+  \draw[->, gray] (-2,0) -- (24,0) node[right] {east};
+  \draw[->, gray] (0,-12) -- (0,12) node[above] {north};
+  \draw[->, very thick] (0,0) -- (20,0) node[below right] {$\vb{v}_g = \ang{20,0}$};
+  \draw[->, very thick, red] (0,0) -- (0,-10) node[left] {$\vb{w} = \ang{0,-10}$};
+  \draw[->, very thick, blue] (0,0) -- (20,10) node[above] {$\vb{v}_a = \ang{20,10}$};
+  \draw[dashed, red] (20,10) -- (20,0);
+  \draw (5,0) arc[start angle=0, end angle=26.57, radius=5];
+  \node at (8,1.6) {\small $26.6^\circ$};
+\end{tikzpicture}
