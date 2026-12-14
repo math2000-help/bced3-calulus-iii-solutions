@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth, x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=0.9]
+  \draw[->, gray] (-0.3,0,0) -- (2.2,0,0) node[below left] {$x$};
+  \draw[->, gray] (0,-0.3,0) -- (0,2.6,0) node[right] {$y$};
+  \draw[->, gray] (0,0,-0.3) -- (0,0,4.4) node[above] {$z$};
+  \draw[very thick, blue!75!black, ->] (0.000,1.050,1.050) -- (1.800,1.950,3.750) node[above, font=\small] {$\vb{r}(t)$};
+  \draw[very thick, red!80!black, ->] (0.450,2.400,2.850) -- (1.500,0.300,1.800) node[below, font=\small] {$\vb{R}(s)$};
+  \fill (0.900,1.500,2.400) circle[radius=1.8pt] node[above left, font=\small] {$(6,10,16)$};
+  \node[font=\scriptsize, right] at (0.900,1.600,2.350) {$t=2,\ s=0$};
+  \fill[blue!75!black] (0.300,1.200,1.500) circle[radius=1.4pt] node[below right, font=\scriptsize] {$t=0$};
+\end{tikzpicture}

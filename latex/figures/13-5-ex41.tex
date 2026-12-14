@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, x=0.08cm, y=0.08cm]
+  \fill[green!12] (0,0) rectangle (100,50);
+  \draw[thick] (0,0) rectangle (100,50);
+  \draw[->, gray] (0,0) -- (106,0) node[right] {$x$};
+  \draw[->, gray] (0,0) -- (0,56) node[above] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$(0,0)$};
+  \node[above right, font=\scriptsize] at (100,50) {$(100,50)$};
+  \draw[blue!75!black, thick, ->] (25,16) -- (5.39,47.38);
+  \node[blue!75!black, font=\scriptsize, left] at (13,30) {(a)};
+  \draw[red!80!black, thick, ->] (25,16) -- (90.86,39.71) node[right, font=\scriptsize] {(b)};
+  \fill[orange, opacity=0.35] (25,16) -- (79.53,28.75) -- (78.22,33.43) -- cycle;
+  \node[orange!70!black, font=\scriptsize, below] at (62,23.5) {(c) $13.2^\circ<\theta<18.1^\circ$};
+  \draw[fill=white, draw=black] (25,16) circle[radius=1.125]; \node[below=2pt, font=\scriptsize] at (25,16) {$P$};
+  \draw[fill=white, draw=black] (5,45) circle[radius=1.125]; \node[right=4pt, font=\scriptsize] at (5,45) {$A(5,45)$};
+  \draw[fill=white, draw=black] (76,40) circle[radius=1.125]; \node[above=2pt, font=\scriptsize] at (76,40) {$B(76,40)$};
+  \draw[fill=white, draw=black] (75,30) circle[radius=1.125]; \node[right=2pt, font=\scriptsize] at (75,30) {$C(75,30)$};
+  \draw[fill=white, draw=black] (59,17) circle[radius=1.125]; \node[below=2pt, font=\scriptsize] at (59,17) {$D(59,17)$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth, scale=1]
+  \filldraw[fill=blue!12, draw=blue!75!black] (0,0) -- (5,0) -- (6.2,1.4) -- (1.2,1.4) -- cycle;
+  \fill (1.6,0.6) circle[radius=1.5pt] node[below, font=\small] {$P$};
+  \fill (4.2,0.8) circle[radius=1.5pt] node[below right, font=\small] {$F$};
+  \fill (4.2,3.2) circle[radius=1.5pt] node[above, font=\small] {$Q$};
+  \draw[->, thick, red!80!black] (1.6,0.6) -- (4.15,3.15) node[midway, above left, font=\small] {$\overrightarrow{PQ}$};
+  \draw[thick, green!50!black] (4.2,0.8) -- (4.2,3.2) node[midway, right, font=\small] {$d$};
+  \draw[dashed] (1.6,0.6) -- (4.2,0.8);
+  \draw (4.2,1.05) -- (3.95,1.03) -- (3.95,0.78);
+  \draw[->, very thick, blue!75!black] (5.3,0.7) -- (5.3,2.2) node[right, font=\small] {$\vb{n}$};
+\end{tikzpicture}
