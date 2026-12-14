@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth, x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=0.9]
+  \draw[->, gray] (-1,0,0) -- (2.5,0,0) node[below left] {$x$};
+  \draw[->, gray] (0,-3,0) -- (0,2.8,0) node[right] {$y$};
+  \draw[->, gray] (0,0,-1) -- (0,0,2.5) node[above] {$z$};
+  \fill[green!50!black] (0,0,0) circle[radius=2.2pt];
+  \draw[green!50!black, ->] (0,0.6,1.3) node[above right, font=\small] {$\vb{u}\times\vb{v}=\vb{0}$ (a point)} -- (0,0.07,0.12);
+  \draw[->, very thick, blue!75!black] (0,0,0) -- (0,-2,0) node[below left, font=\small] {$\vb{u}=\ang{0,-2,0}$};
+  \draw[->, very thick, red!80!black] (0,0,0) -- (0,1,0) node[below right, font=\small] {$\vb{v}=\ang{0,1,0}$};
+\end{tikzpicture}

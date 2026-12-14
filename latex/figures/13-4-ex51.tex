@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=1]
+  \draw[thick] (0,0) circle[radius=2];
+  \draw[gray] (0,0) circle[radius=1.8];
+  \foreach \a in {0,30,...,330} \draw[gray!60] (0,0) -- (\a:1.8);
+  \fill (0,0) circle[radius=2pt] node[below right, font=\small] {axle};
+  \draw[->, very thick, blue!75!black] (0,0) -- (0,2) node[midway, left, font=\small] {$\vb{r}$, $0.33$ m};
+  \fill[gray!70] (-0.18,1.85) rectangle (0.18,2.25);
+  \node[font=\small, above] at (0,2.25) {brake};
+  \draw[->, very thick, red!80!black] (0,2) -- (1.6,2) node[right, font=\small] {$\vb{F}$, $40$ N};
+  \draw[->, thick] (-60:1.2) arc[start angle=-60, end angle=20, radius=1.2];
+  \node[font=\small, align=center] at (0.2,-1.0) {spin};
+  \draw[->, line width=3pt, blue!40] (-2.4,0) -- (-3.6,0) node[left, black, font=\small] {motion};
+  \draw (2.9,0.5) circle[radius=0.17]; \draw (2.78,0.38) -- (3.02,0.62); \draw (2.78,0.62) -- (3.02,0.38);
+  \node[font=\small, right, align=left] at (3.1,0.5) {$\vb{T}$ into page};
+  \draw[->, gray] (2.8,-1.6) -- (3.5,-1.6) node[right, font=\scriptsize] {$x$};
+  \draw[->, gray] (2.8,-1.6) -- (2.8,-0.9) node[above, font=\scriptsize] {$y$};
+  \draw[gray] (2.8,-1.6) circle[radius=0.07]; \fill[gray] (2.8,-1.6) circle[radius=0.025];
+  \node[font=\scriptsize, gray, below] at (2.8,-1.65) {$z$ out};
+\end{tikzpicture}

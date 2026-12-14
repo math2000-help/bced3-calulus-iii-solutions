@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth, x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=0.8]
+  \draw[->, gray] (0,0,0) -- (4.2,0,0) node[below left] {$x$};
+  \draw[->, gray] (0,0,0) -- (0,4.8,0) node[right] {$y$};
+  \draw[->, gray] (0,0,0) -- (0,0,3.6) node[above] {$z$};
+  \filldraw[fill=blue!20, fill opacity=0.7, draw=blue!70!black, thick] (3,0,0) -- (0,4,0) -- (0,0,2.5) -- cycle;
+  \draw[->, very thick, red!80!black] (3,0,0) -- (0,4,0);
+  \draw[->, very thick, red!80!black] (3,0,0) -- (0,0,2.5);
+  \node[red!80!black, font=\small, below right] at (1.5,2,0) {$\overrightarrow{AB}$};
+  \node[red!80!black, font=\small, left] at (1.5,0,1.25) {$\overrightarrow{AC}$};
+  \fill (3,0,0) circle[radius=1.6pt] node[below left, font=\small] {$A(a,0,0)$};
+  \fill (0,4,0) circle[radius=1.6pt] node[below right, font=\small] {$B(0,b,0)$};
+  \fill (0,0,2.5) circle[radius=1.6pt] node[above left, font=\small] {$C(0,0,c)$};
+\end{tikzpicture}

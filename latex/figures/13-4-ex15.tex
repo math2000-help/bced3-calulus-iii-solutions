@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth, x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=0.6]
+  \draw[->, gray] (-1,0,0) -- (4.5,0,0) node[below left] {$x$};
+  \draw[->, gray] (0,-3.5,0) -- (0,4.5,0) node[right] {$y$};
+  \draw[->, gray] (0,0,-1) -- (0,0,5.2) node[above] {$z$};
+  \draw[dashed, gray] (3,3,0) -- (3,3,4.243);
+  \draw[->, very thick, blue!75!black] (0,0,0) -- (3,3,0) node[below, font=\small] {$\vb{u}=\ang{3,3,0}$};
+  \draw[->, very thick, red!80!black] (0,0,0) -- (3,3,4.243) node[above, font=\small] {$\vb{v}=\ang{3,3,3\sqrt2}$};
+  \draw[->, very thick, green!50!black] (0,0,0) -- (3,-3,0) node[left, font=\small] {$\vb{u}\times\vb{v}=\ang{9\sqrt2,-9\sqrt2,0}$ (shortened)};
+\end{tikzpicture}

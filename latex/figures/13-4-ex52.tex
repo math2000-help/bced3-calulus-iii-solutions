@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth, scale=1.6]
+  \draw[line width=5pt, orange!40] (0,0) -- (2,0);
+  \fill (0,0) circle[radius=1.5pt] node[above, font=\small] {shoulder $S$};
+  \fill (1,0) circle[radius=1.5pt] node[above, font=\small] {elbow $E$};
+  \fill (2,0) circle[radius=1.5pt] node[above, font=\small] {hand $H$};
+  \draw[<->] (0,-0.25) -- (1,-0.25) node[midway, below, font=\small] {$1$ ft};
+  \draw[<->] (1,-0.25) -- (2,-0.25) node[midway, below, font=\small] {$1$ ft};
+  \draw[->, very thick, red!80!black] (2,0) -- (2,-1.1) node[below, font=\small] {$\vb{F} = -20\vb{j}$ lb};
+  \draw[->, very thick, blue!75!black] (0,0.55) -- (2,0.55) node[right, font=\small] {$\vb{r} = 2\vb{i}$ (about $S$)};
+  \draw[->, gray] (-0.6,-1.0) -- (-0.2,-1.0) node[right, font=\scriptsize] {$x$};
+  \draw[->, gray] (-0.6,-1.0) -- (-0.6,-0.6) node[above, font=\scriptsize] {$y$};
+\end{tikzpicture}
