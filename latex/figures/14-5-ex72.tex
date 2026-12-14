@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.6cm, y=0.6cm, xmin=-0.3, xmax=6.6, ymin=-5.2, ymax=2.3, xtick={3,6}, ytick={2}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[blue!80!black, thick, dashed, domain=0:6.2832, samples=120, variable=\t] ({3+2.828*cos(\t)}, {-2+2.828*sin(\t)});
+  \draw[black!50] (axis cs:3,-2) -- (axis cs:1,0);
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0.15:6.3, samples=150] ({\t}, {ln(\t)});
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,0)};
+  \node[font=\scriptsize, anchor=north west, inner sep=1.5pt] at (axis cs:1,0) {$(1,0)$};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(3,-2)};
+  \node[font=\scriptsize, anchor=west, inner sep=1.5pt] at (axis cs:3,-2) {$(3,-2)$};
+\end{axis}
+\end{tikzpicture}

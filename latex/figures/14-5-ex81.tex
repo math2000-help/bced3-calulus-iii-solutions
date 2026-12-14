@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.6cm, height=3.4cm, scale only axis, xmin=-1.4, xmax=1.5, ymin=0, ymax=3.1, xtick={-1,1}, ytick={1,2,3}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=-1.2:1.2, samples=100] ({\t}, {\t^2});
+  \addplot[blue!80!black, thick, smooth, samples y=1, variable=\t, domain=-1.2:1.2, samples=100] ({\t}, {\t^4});
+  \addplot[green!50!black, thick, smooth, samples y=1, variable=\t, domain=-1.2:1.2, samples=100] ({\t}, {\t^6});
+\end{axis}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.6cm, height=3.4cm, scale only axis, xmin=-1.6, xmax=1.7, ymin=0, ymax=3.2, xtick={-1,-0.632,-0.511,0.511,0.632,1}, ytick={1,2,3}, xticklabels={$-1$,,,,,$1$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$\kappa$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, xshift=7.6cm]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=-1.5:1.5, samples=200] ({\t}, {2/(1+4*\t^2)^1.5});
+  \addplot[blue!80!black, thick, smooth, samples y=1, variable=\t, domain=-1.5:1.5, samples=300] ({\t}, {12*\t^2/(1+16*\t^6)^1.5});
+  \addplot[green!50!black, thick, smooth, samples y=1, variable=\t, domain=-1.5:1.5, samples=400] ({\t}, {30*\t^4/(1+36*\t^10)^1.5});
+\end{axis}
+\end{tikzpicture}

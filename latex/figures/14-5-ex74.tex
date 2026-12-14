@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=1.6cm, y=1.6cm, xmin=-1.3, xmax=2.4, ymin=-0.3, ymax=2.3, xtick={1,2}, ytick={1,2}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \draw[black!55, very thick] (axis cs:-1.2,0) -- (axis cs:0,0);
+  \addplot[blue!80!black, thick, dashed, domain=0:6.2832, samples=120, variable=\t] ({0.59+0.833*cos(\t)}, {0.904+0.833*sin(\t)});
+  \addplot[red!80!black, very thick] coordinates {(0.0000,0.0000) (0.0300,0.0000) (0.0600,0.0000) (0.0900,0.0001) (0.1200,0.0003) (0.1500,0.0006) (0.1800,0.0010) (0.2100,0.0015) (0.2400,0.0023) (0.2700,0.0033) (0.2999,0.0045) (0.3299,0.0060) (0.3598,0.0078) (0.3898,0.0099) (0.4197,0.0123) (0.4495,0.0152) (0.4794,0.0184) (0.5091,0.0221) (0.5389,0.0262) (0.5685,0.0308) (0.5981,0.0359) (0.6275,0.0416) (0.6569,0.0478) (0.6861,0.0545) (0.7152,0.0619) (0.7441,0.0699) (0.7728,0.0786) (0.8013,0.0879) (0.8296,0.0979) (0.8576,0.1086) (0.8853,0.1201) (0.9128,0.1323) (0.9398,0.1452) (0.9665,0.1590) (0.9927,0.1735) (1.0185,0.1888) (1.0438,0.2049) (1.0686,0.2218) (1.0928,0.2396) (1.1164,0.2581) (1.1393,0.2775)};
+  \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(0,0) (1.1393,0.2775)};
+  \addplot[only marks, mark=+, mark size=2pt, blue!80!black] coordinates {(0.5898,0.9040)};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1.139,0.278) {$A$};
+  \node[font=\scriptsize, text=black, anchor=north, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:0,0) {$O$};
+\end{axis}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.6cm, height=3.0cm, scale only axis, xmin=-1.3, xmax=2.4, ymin=0, ymax=1.5, xtick={1.2}, ytick={1.2}, xticklabels={$1.2$}, yticklabels={$1.2$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$s$}, ylabel={$\kappa$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, xshift=7.6cm]
+  \draw[black!55, very thick] (axis cs:-1.2,0) -- (axis cs:0,0);
+  \draw[red!80!black, very thick] (axis cs:0,0) -- (axis cs:1.2,1.2);
+  \draw[blue!80!black, very thick] (axis cs:1.2,1.2) -- (axis cs:2.3,1.2);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.289cm,-0.237cm)}, y={(0.526cm,0cm)}, z={(0cm,0.526cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-1, xmax=3, ymin=-1, ymax=6, zmin=-1, zmax=8.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:3,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,6,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,8.5)}, anchor=south}]
+  \addplot3[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(0.5,1,1.5) (1,2,3) (1.5,3,4.5)};
+  \addplot3[only marks, mark=o, mark size=2.4pt, blue!80!black, thick] coordinates {(0.25,0.5,0.75) (1,2,3) (2.25,4.5,6.75)};
+  \node[font=\scriptsize, text=red!80!black, anchor=east, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1.5,3,4.5) {$A$: $t=\frac12,1,\frac32$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:2.25,4.5,6.75) {$B$: $t=\frac12,1,\frac32$};
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2.6, samples=20] ({\t}, {2*\t}, {3*\t});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1.9,3.8,5.7) -- (axis cs:1.91040,3.82080,5.73120);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,0,0)};
+\end{axis}
+\end{tikzpicture}

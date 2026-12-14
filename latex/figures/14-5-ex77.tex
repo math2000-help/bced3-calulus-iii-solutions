@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.6cm, height=3.2cm, scale only axis, xmin=0, xmax=4, ymin=0, ymax=22, xtick={1,2,3,3.535}, ytick={10,20}, xticklabels={$1$,$2$,$3$,$T$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={speed (m/s)}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:3.535, samples=120] ({\t}, {sqrt(100+(17.3205-9.8*\t)^2)});
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1.767,10)};
+\end{axis}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.6cm, height=3.2cm, scale only axis, xmin=0, xmax=4, ymin=0, ymax=0.11, xtick={1,2,3,3.535}, ytick={0.012,0.05,0.098}, xticklabels={$1$,$2$,$3$,$T$}, yticklabels={$0.012$,$0.05$,$0.098$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={$\kappa$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, xshift=7.6cm]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:3.535, samples=160] ({\t}, {98/(100+(17.3205-9.8*\t)^2)^1.5});
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1.767,0.098)};
+\end{axis}
+\end{tikzpicture}

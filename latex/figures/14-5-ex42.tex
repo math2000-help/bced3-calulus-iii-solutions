@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.094cm,-0.077cm)}, y={(0.171cm,0cm)}, z={(0cm,0.171cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-7, xmax=7, ymin=-7, ymax=7, zmin=-28, zmax=10, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:7,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,7,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,10)}, anchor=south}]
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-2.828,2.828,-7.854) -- (axis cs:-1.515,4.141,-3.212);
+  \node[font=\scriptsize, text=green!50!black, anchor=south, inner sep=1.5pt] at (axis cs:-1.515,4.141,-3.212) {$\mathbf{T}$};
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-2.828,2.828,-7.854) -- (axis cs:0.707,-0.707,-7.854);
+  \node[font=\scriptsize, text=red!80!black, anchor=north east, inner sep=1.5pt] at (axis cs:0.707,-0.707,-7.854) {$\mathbf{N}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-2.828,2.828,-7.854) -- (axis cs:0.454,6.111,-9.711);
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1.5pt] at (axis cs:0.454,6.111,-9.711) {$\mathbf{B}$};
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=-2.5:0.9, samples=200] ({4*sin(\t)}, {4*cos(\t)}, {10*\t});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1.182,3.821,3) -- (axis cs:1.23394,3.80492,3.13600);
+  \addplot3[black!30, thin, smooth, samples y=1, variable=\t, domain=0:6.283, samples=100, dashed] ({4*cos(\t)}, {4*sin(\t)}, {0});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(-2.828,2.828,-7.854)};
+\end{axis}
+\end{tikzpicture}

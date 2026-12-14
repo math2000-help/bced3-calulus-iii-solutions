@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=1.2cm, y=1.2cm, xmin=0, xmax=2.4, ymin=0, ymax=3, xtick={1,2}, ytick={1,2}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2, samples=120] ({\t^2/2}, {\t^3/3});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.98,0.915) -- (axis cs:0.99123,0.93044);
+\end{axis}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.5cm, height=3.2cm, scale only axis, xmin=0, xmax=2.3, ymin=0, ymax=3.3, xtick={1,2}, ytick={1,2,3}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={$\kappa$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, xshift=7.6cm]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0.31:2, samples=160] ({\t}, {1/(\t*(1+\t^2)^1.5)});
+\end{axis}
+\end{tikzpicture}

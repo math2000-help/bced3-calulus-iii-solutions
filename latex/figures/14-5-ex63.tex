@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=2.0cm, y=2.0cm, xmin=-1.4, xmax=1.5, ymin=-1.4, ymax=1.5, xtick={-1,1}, ytick={-1,1}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(0.878,0.479)};
+  \addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(0.54,0.841)};
+  \addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(0.071,0.997)};
+  \addplot[only marks, mark=o, mark size=2.6pt, blue!80!black, thick] coordinates {(0.969,0.247)};
+  \addplot[only marks, mark=o, mark size=2.6pt, blue!80!black, thick] coordinates {(0.54,0.841)};
+  \addplot[only marks, mark=o, mark size=2.6pt, blue!80!black, thick] coordinates {(-0.628,0.778)};
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=120] ({cos(\t)}, {sin(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.697,0.717) -- (axis cs:0.67846,0.73464);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-0.726,-0.688) -- (axis cs:-0.70842,-0.70579);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(1,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,0)};
+  \node[font=\scriptsize, anchor=north west, inner sep=1.5pt] at (axis cs:1,0) {$(1,0)$};
+\end{axis}
+\end{tikzpicture}

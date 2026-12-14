@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.8cm, y=0.8cm, xmin=-0.3, xmax=7, ymin=0, ymax=2.6, xtick={1.571,3.142,4.712,6.283}, ytick={1,2}, xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=150] ({\t-sin(\t)}, {1-cos(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.6,1.029) -- (axis cs:0.62661,1.05431);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:5.7,1.012) -- (axis cs:5.72505,0.98726);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(3.142,2)};
+  \node[font=\scriptsize, anchor=south, inner sep=1.5pt] at (axis cs:3.142,2) {$(\pi,2)$};
+\end{axis}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=5.0cm, height=3.2cm, scale only axis, xmin=0, xmax=7, ymin=0, ymax=2.2, xtick={1.571,3.142,4.712,6.283}, ytick={0.25,1,2}, xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$}, yticklabels={$\frac14$,$1$,$2$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={$\kappa$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, xshift=7.6cm]
+  \draw[black!35, dashed] (axis cs:6.2832,0) -- (axis cs:6.2832,2.2);
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0.251:6.032, samples=160] ({\t}, {1/(4*sin(\t/2))});
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(3.142,0.25)};
+\end{axis}
+\end{tikzpicture}

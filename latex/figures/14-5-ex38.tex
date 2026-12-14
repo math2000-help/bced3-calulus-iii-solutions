@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=1.0cm, y=1.0cm, xmin=-2.3, xmax=2.6, ymin=0, ymax=5.4, xtick={-2,-1,1,2}, ytick={1,2,3,4,5}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \draw[black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,2) -- (axis cs:1,4);
+  \node[font=\scriptsize, text=black, anchor=south, inner sep=1.5pt] at (axis cs:1,4) {$\mathbf{a}$};
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,2) -- (axis cs:1.8,3.6);
+  \node[font=\scriptsize, text=green!50!black, anchor=west, inner sep=1.5pt] at (axis cs:1.8,3.6) {$a_T\mathbf{T}$};
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,2) -- (axis cs:0.2,2.4);
+  \node[font=\scriptsize, text=red!80!black, anchor=east, inner sep=1.5pt] at (axis cs:0.2,2.4) {$a_N\mathbf{N}$};
+  \draw[black!40, dashed] (axis cs:1.8,3.6) -- (axis cs:1,4) -- (axis cs:0.2,2.4);
+  \addplot[black!55, thick, smooth, samples y=1, variable=\t, domain=-2:2, samples=150] ({\t}, {\t^2+1});
+  \draw[black!55, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-1.3,2.69) -- (axis cs:-1.28400,2.64866);
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,2)};
+  \node[font=\scriptsize, anchor=north west, inner sep=1.5pt] at (axis cs:1,2) {$(1,2)$};
+\end{axis}
+\end{tikzpicture}

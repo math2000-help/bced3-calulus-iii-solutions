@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=1.3cm, y=1.3cm, xmin=-0.2, xmax=3.6, ymin=0, ymax=1.4, xtick={1.571,3.142}, ytick={1}, xticklabels={$\frac{\pi}{2}$,$\pi$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:3.142, samples=120] ({\t}, {sin(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,0.841) -- (axis cs:1.01257,0.84819);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2.4,0.675) -- (axis cs:2.41257,0.66614);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,0)};
+\end{axis}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.5cm, height=3.2cm, scale only axis, xmin=0, xmax=3.6, ymin=0, ymax=1.25, xtick={1.571,3.142}, ytick={0.5,1}, xticklabels={$\frac{\pi}{2}$,$\pi$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={$\kappa$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, xshift=7.6cm]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:3.142, samples=160] ({\t}, {sin(\t)/(1+cos(\t)^2)^1.5});
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1.571,1)};
+  \node[font=\scriptsize, anchor=south, inner sep=1.5pt] at (axis cs:1.571,1) {$(\frac{\pi}{2},1)$};
+\end{axis}
+\end{tikzpicture}
