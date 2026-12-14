@@ -1,0 +1,2073 @@
+% Compile from inside latex/sections:  pdflatex 14-1.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{14.1 Vector-Valued Functions}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Vector-valued functions}
+A \emph{vector-valued function} (or vector function) of one variable has the form
+
+\[
+\vb{r}(t) = \ang{f(t), g(t), h(t)} = f(t)\,\vb{i} + g(t)\,\vb{j} + h(t)\,\vb{k},
+\]
+
+where \(f\), \(g\), \(h\) are ordinary real-valued functions called the \emph{component functions}. There is one independent variable, \(t\) (often time), and three dependent scalar variables \(x = f(t)\), \(y = g(t)\), \(z = h(t)\). The output \(\vb{r}(t)\) is a vector, which is why the function is called vector-valued. A function with two components, \(\vb{r}(t) = \ang{f(t), g(t)}\), describes a curve in the plane.
+
+Two ways to read the same function:
+
+\begin{itemize}
+\item as the parametric equations \(x = f(t)\), \(y = g(t)\), \(z = h(t)\) of a curve;
+\item as a position vector whose head traces that curve as \(t\) changes.
+\end{itemize}
+
+\emph{When to use:} Exercises 1--3.
+\end{formula}
+
+\begin{formula}{Domain of a vector-valued function}
+Unless an interval is given, the domain of \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) is the set of all \(t\) for which \emph{every} component is defined:
+
+\[
+\text{domain of } \vb{r} = (\text{domain of } f) \cap (\text{domain of } g) \cap (\text{domain of } h).
+\]
+
+The usual restrictions apply to each component: no division by zero, no square root (or even root) of a negative number, no logarithm of a number \(\le 0\).
+
+\emph{When to use:} Exercises 38--41.
+\end{formula}
+
+\begin{formula}{Lines and line segments}
+The line through the point \(P_0(x_0, y_0, z_0)\) in the direction of the nonzero vector \(\vb{v} = \ang{a, b, c}\) is
+
+\[
+\vb{r}(t) = \ang{x_0, y_0, z_0} + t\ang{a, b, c} = \ang{x_0 + at,\ y_0 + bt,\ z_0 + ct}, \qquad -\infty < t < \infty .
+\]
+
+The line through two points \(P\) and \(Q\) uses \(P_0 = P\) and \(\vb{v} = \overrightarrow{PQ}\). Restricting the same formula to \(0 \le t \le 1\) gives the \emph{line segment} from \(P\) (at \(t = 0\)) to \(Q\) (at \(t = 1\)):
+
+\[
+\vb{r}(t) = \ang{x_P, y_P, z_P} + t\ang{x_Q - x_P,\ y_Q - y_P,\ z_Q - z_P}, \qquad 0 \le t \le 1 .
+\]
+
+Parallel lines have parallel direction vectors. A line orthogonal to a plane \(ax + by + cz = d\) has the plane's normal \(\ang{a, b, c}\) as a direction vector. The line where two planes meet has the cross product of their normals as a direction vector.
+
+\emph{When to use:} Exercises 7, 9--14.
+\end{formula}
+
+\begin{formula}{Circles, ellipses and helices}
+For \(a, b > 0\):
+
+\begin{itemize}
+\item \(\vb{r}(t) = \ang{x_0 + a\cos t,\ y_0 + a\sin t}\), \(0 \le t \le 2\pi\): the circle of radius \(a\) centered at \((x_0, y_0)\), traced once counterclockwise starting at \((x_0 + a, y_0)\).
+\item \(\vb{r}(t) = \ang{a\cos t,\ b\sin t}\), \(0 \le t \le 2\pi\): the ellipse \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\), traced once counterclockwise starting at \((a, 0)\).
+\item \(\vb{r}(t) = \ang{a\cos t,\ a\sin t,\ c}\): a circle of radius \(a\) in the horizontal plane \(z = c\), centered at \((0, 0, c)\). The same pattern with a fixed \(x\) or \(y\) gives circles in planes parallel to the other coordinate planes.
+\item \(\vb{r}(t) = \ang{a\cos t,\ a\sin t,\ ct}\) with \(c \ne 0\): a \emph{helix} winding around the cylinder \(x^2 + y^2 = a^2\), rising \(2\pi c\) per turn.
+\end{itemize}
+
+The check in each case is \(\cos^2 t + \sin^2 t = 1\).
+
+\emph{When to use:} Exercises 8, 15--22, 47--49.
+\end{formula}
+
+\begin{formula}{Graphing a curve and its orientation}
+The \emph{positive orientation} of a curve \(\vb{r}(t)\) is the direction in which the curve is traced as \(t\) increases. To graph a curve:
+
+\begin{itemize}
+\item plot a few points, including the start and end points, and note which way the curve moves;
+\item look for a relation between the components that does not involve \(t\) (\emph{eliminate the parameter}), such as \(x^2 + y^2 = 4\) or \(y = x^2\); this names a curve in a coordinate plane or a surface in space that contains the curve;
+\item look at the projections onto the coordinate planes (drop one component);
+\item for \(t \to \infty\), find what each component approaches.
+\end{itemize}
+
+\emph{When to use:} Exercises 15--30, 46.
+\end{formula}
+
+\begin{formula}{Curves on surfaces}
+A curve \(\vb{r}(t) = \ang{x(t), y(t), z(t)}\) lies on the surface \(F(x, y, z) = 0\) when substituting \(x = x(t)\), \(y = y(t)\), \(z = z(t)\) makes the equation true for \emph{every} \(t\) in the domain. The identity \(\cos^2 t + \sin^2 t = 1\) is the usual tool.
+
+\emph{When to use:} Exercises 23--30, 37(b), 46(c), 52--56, 59, 60.
+\end{formula}
+
+\begin{formula}{Curve of intersection of two surfaces}
+To describe the curve where two surfaces meet:
+
+\begin{itemize}
+\item combine the two equations (for example, set two expressions for \(z\) equal) to get an equation in fewer variables;
+\item parametrize that simpler curve: a circle \(x^2 + y^2 = a^2\) by \(x = a\cos t\), \(y = a\sin t\); a graph \(y = p(x)\) by \(x = t\), \(y = p(t)\);
+\item substitute into either original equation to get the last component.
+\end{itemize}
+
+Different parametrizations of the same curve are all correct.
+
+\emph{When to use:} Exercises 47--50.
+\end{formula}
+
+\begin{formula}{Limit of a vector-valued function}
+\(\lim_{t \to a} \vb{r}(t) = \vb{L}\) means that the distance from \(\vb{r}(t)\) to \(\vb{L}\) goes to zero:
+
+\[
+\lim_{t \to a} \norm{\vb{r}(t) - \vb{L}} = 0 .
+\]
+
+The same definition is used for \(t \to \infty\) and \(t \to -\infty\).
+\end{formula}
+
+\begin{theorem}{Limits are computed componentwise}
+Let \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) and \(\vb{L} = \ang{L_1, L_2, L_3}\). Then
+
+\[
+\lim_{t \to a} \vb{r}(t) = \vb{L} \quad\text{if and only if}\quad \lim_{t \to a} f(t) = L_1,\ \ \lim_{t \to a} g(t) = L_2,\ \ \lim_{t \to a} h(t) = L_3 .
+\]
+
+\emph{Hypotheses:} all three component limits must exist (as finite numbers). If even one of them does not exist, the limit of \(\vb{r}\) does not exist. The same holds for \(t \to \pm\infty\).
+
+Tools for the component limits: substitution where the component is continuous; the standard limit \(\lim_{t\to 0}\frac{\sin t}{t} = 1\); l'Hôpital's rule for the forms \(\frac00\) and \(\frac{\infty}{\infty}\); the squeeze theorem.
+
+\emph{When to use:} Exercises 5, 31--37, 46(b), 66.
+\end{theorem}
+
+\begin{theorem}{Continuity}
+\(\vb{r}\) is \emph{continuous at} \(t = a\) when \(\lim_{t \to a} \vb{r}(t) = \vb{r}(a)\) (so \(a\) is in the domain and the limit exists). By the componentwise theorem, \(\vb{r} = \ang{f, g, h}\) is continuous at \(a\) if and only if each of \(f\), \(g\), \(h\) is continuous at \(a\). \(\vb{r}\) is continuous on an interval when it is continuous at every point of the interval; its curve then has no breaks.
+
+\emph{When to use:} Exercises 6, 31--36 (substitution is allowed for continuous components).
+\end{theorem}
+
+\begin{formula}{Closest point on a curve}
+To find the point of \(\vb{r}(t)\) closest to a point \(P_0\), minimize the \emph{squared} distance
+
+\[
+D(t) = \norm{\vb{r}(t) - \overrightarrow{OP_0}}^2,
+\]
+
+which has its minimum at the same \(t\) as the distance itself and has no square root. Solve \(D'(t) = 0\) and check (with the sign of \(D'\), or \(D''\), and the behavior for large \(\lvert t\rvert\)) that the critical point gives the smallest value. The distance is \(\sqrt{D}\) at that \(t\).
+
+\emph{When to use:} Exercises 57, 58.
+\end{formula}
+
+\begin{theorem}{Curves of the form cos t u + sin t v}
+Every curve \(\vb{r}(t) = \ang{a\cos t + b\sin t,\ c\cos t + d\sin t,\ e\cos t + f\sin t}\) can be written as
+
+\[
+\vb{r}(t) = \cos t\,\vb{u} + \sin t\,\vb{v}, \qquad \vb{u} = \ang{a, c, e}, \quad \vb{v} = \ang{b, d, f}.
+\]
+
+\emph{Hypothesis:} \(\vb{u}\) and \(\vb{v}\) are not parallel, that is \(\vb{u} \times \vb{v} \ne \vb{0}\). Then every \(\vb{r}(t)\) is a combination of \(\vb{u}\) and \(\vb{v}\), so the curve lies in the plane through the origin spanned by \(\vb{u}\) and \(\vb{v}\), with normal vector \(\vb{u} \times \vb{v}\). Expanding,
+
+\[
+\norm{\vb{r}(t)}^2 = \cos^2 t\,\norm{\vb{u}}^2 + 2\sin t\cos t\,(\vb{u}\cdot\vb{v}) + \sin^2 t\,\norm{\vb{v}}^2 .
+\]
+
+So if \(\norm{\vb{u}} = \norm{\vb{v}} = R\) and \(\vb{u}\cdot\vb{v} = 0\), the curve is the circle of radius \(R\) centered at the origin in that plane. If \(\vb{u}\cdot\vb{v} = 0\) but \(\norm{\vb{u}} \ne \norm{\vb{v}}\), it is an ellipse centered at the origin with semi-axes \(\norm{\vb{u}}\) and \(\norm{\vb{v}}\) along \(\vb{u}\) and \(\vb{v}\).
+
+\emph{When to use:} Exercises 62--65.
+\end{theorem}
+
+\section*{Solutions}
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+How many independent variables does \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) have?
+\end{exercise}
+\begin{solution}
+The only input of \(\vb{r}\) is the single real number \(t\); the functions \(f\), \(g\), \(h\) all take that same \(t\). So there is one independent variable.
+
+\[
+\boxed{\text{One independent variable, } t.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+How many dependent scalar variables does \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) have?
+\end{exercise}
+\begin{solution}
+Each value of \(t\) produces three numbers, the components \(x = f(t)\), \(y = g(t)\) and \(z = h(t)\). Each of these depends on \(t\), so there are three dependent scalar variables.
+
+\[
+\boxed{\text{Three: } x = f(t),\ y = g(t),\ z = h(t).}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Explain why \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) is called a vector-valued function.
+\end{exercise}
+\begin{solution}
+A function is named after the kind of output it produces. For each input \(t\) in its domain, \(\vb{r}\) gives back the vector \(\ang{f(t), g(t), h(t)}\), not a single number. Its values are vectors, so it is called vector-valued (in contrast with a real-valued, or scalar-valued, function such as \(f\), whose values are numbers).
+
+\[
+\boxed{\text{Its output } \vb{r}(t) \text{ is a vector (three components) for each input } t.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+In what plane does the curve \(\vb{r}(t) = t\,\vb{i} + t^2\,\vb{k}\) lie?
+\end{exercise}
+\begin{solution}
+Write the function with all three components:
+
+\[
+\vb{r}(t) = \ang{t,\ 0,\ t^2}.
+\]
+
+The \(y\)-component is \(0\) for every \(t\), so every point \((t, 0, t^2)\) of the curve satisfies \(y = 0\). The plane \(y = 0\) is the \(xz\)-plane. (In that plane, \(x = t\) and \(z = t^2\) give \(z = x^2\), a parabola.)
+
+\[
+\boxed{\text{The } xz\text{-plane } (y = 0).}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+How do you evaluate \(\lim_{t\to a} \vb{r}(t)\) for \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\)?
+\end{exercise}
+\begin{solution}
+By the theorem that limits are computed componentwise, find the limit of each component function separately. If all three exist,
+
+\[
+\boxed{\lim_{t \to a} \vb{r}(t) = \ang{\lim_{t \to a} f(t),\ \lim_{t \to a} g(t),\ \lim_{t \to a} h(t)}.}
+\]
+
+If any one of the three component limits does not exist, then \(\lim_{t \to a}\vb{r}(t)\) does not exist.
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+How do you decide whether \(\vb{r}(t) = f(t)\,\vb{i} + g(t)\,\vb{j} + h(t)\,\vb{k}\) is continuous at \(t = a\)?
+\end{exercise}
+\begin{solution}
+By definition, \(\vb{r}\) is continuous at \(a\) when \(\vb{r}(a)\) is defined, \(\lim_{t\to a}\vb{r}(t)\) exists, and the two are equal. Because limits are taken componentwise, this happens exactly when each component is continuous at \(a\):
+
+\[
+\boxed{\begin{gathered}\vb{r} \text{ is continuous at } a \iff f,\ g,\ h \text{ are all continuous at } a \\ \iff \lim_{t\to a}\vb{r}(t) = \vb{r}(a)\end{gathered}}
+\]
+
+So check each of \(f\), \(g\), \(h\) in turn; if one of them fails to be continuous at \(a\), so does \(\vb{r}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Find \(\vb{r}(t)\) for the line through \(P(0, 0, 0)\) and \(Q(1, 2, 3)\), written with \(\vb{i}\), \(\vb{j}\), \(\vb{k}\).
+\end{exercise}
+\begin{solution}
+Use the line formula with the point \(P_0 = P(0,0,0)\) and the direction vector
+
+\[
+\overrightarrow{PQ} = \ang{1 - 0,\ 2 - 0,\ 3 - 0} = \ang{1, 2, 3}.
+\]
+
+Then
+
+\[
+\vb{r}(t) = \ang{0, 0, 0} + t\ang{1, 2, 3} = \ang{t,\ 2t,\ 3t}.
+\]
+
+Check: \(\vb{r}(0) = \ang{0,0,0}\) is \(P\) and \(\vb{r}(1) = \ang{1,2,3}\) is \(Q\).
+
+\[
+\boxed{\vb{r}(t) = t\,\vb{i} + 2t\,\vb{j} + 3t\,\vb{k}, \quad -\infty < t < \infty}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Find \(\vb{r}(t)\) whose graph is the circle of radius \(1\), parallel to the \(xy\)-plane, centered at \((0, 0, 10)\).
+\end{exercise}
+\begin{solution}
+A circle parallel to the \(xy\)-plane lies in a horizontal plane \(z = \text{constant}\); since the center is \((0,0,10)\), that plane is \(z = 10\). In this plane use the circle formula with radius \(a = 1\) and center \((0, 0)\) for the \(x\)- and \(y\)-components:
+
+\[
+x = \cos t, \qquad y = \sin t, \qquad z = 10 .
+\]
+
+Check: \((x - 0)^2 + (y - 0)^2 = \cos^2 t + \sin^2 t = 1\), so every point is at distance \(1\) from \((0,0,10)\) and lies in the plane \(z = 10\).
+
+\[
+\boxed{\vb{r}(t) = \cos t\,\vb{i} + \sin t\,\vb{j} + 10\,\vb{k}, \quad 0 \le t \le 2\pi}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 9--14}
+Each line is written as \(\vb{r}(t) = \ang{x_0, y_0, z_0} + t\vb{v}\): first find a point \(P_0\) on the line, then a direction vector \(\vb{v}\). For a line, \(t\) runs over all real numbers; for the segment from \(P\) to \(Q\), \(\vb{v} = \overrightarrow{PQ}\) and \(0 \le t \le 1\). Answers are not unique: any point on the line and any nonzero multiple of \(\vb{v}\) give another correct description.
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Find \(\vb{r}(t)\) for the line through \(P(2, 3, 7)\) and \(Q(4, 6, 3)\).
+\end{exercise}
+\begin{solution}
+Point: \(P_0 = P(2, 3, 7)\). Direction:
+
+\[
+\vb{v} = \overrightarrow{PQ} = \ang{4 - 2,\ 6 - 3,\ 3 - 7} = \ang{2,\ 3,\ -4}.
+\]
+
+Line:
+
+\[
+\vb{r}(t) = \ang{2, 3, 7} + t\ang{2, 3, -4} = \ang{2 + 2t,\ 3 + 3t,\ 7 - 4t}.
+\]
+
+Check: \(\vb{r}(1) = \ang{4, 6, 3}\), which is \(Q\).
+
+\[
+\boxed{\vb{r}(t) = \ang{2 + 2t,\ 3 + 3t,\ 7 - 4t}, \quad -\infty < t < \infty}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Find \(\vb{r}(t)\) for the line through \(P(0, -3, 2)\) parallel to the line \(\ang{4,\ 6 - t,\ 1 + t}\).
+\end{exercise}
+\begin{solution}
+Write the given line as a point plus \(t\) times a direction:
+
+\[
+\ang{4,\ 6 - t,\ 1 + t} = \ang{4, 6, 1} + t\ang{0, -1, 1}.
+\]
+
+Its direction vector is \(\ang{0, -1, 1}\). A parallel line has the same direction, so use \(\vb{v} = \ang{0, -1, 1}\) and the point \(P_0 = P(0, -3, 2)\):
+
+\[
+\vb{r}(t) = \ang{0, -3, 2} + t\ang{0, -1, 1} = \ang{0,\ -3 - t,\ 2 + t}.
+\]
+
+\[
+\boxed{\vb{r}(t) = \ang{0,\ -3 - t,\ 2 + t}, \quad -\infty < t < \infty}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Find \(\vb{r}(t)\) for the line through \(P(3, 4, 5)\) orthogonal to the plane \(2x - z = 4\).
+\end{exercise}
+\begin{solution}
+Write the plane as \(2x + 0y - 1z = 4\). Its normal vector is \(\vb{n} = \ang{2, 0, -1}\). A line orthogonal to the plane is parallel to the normal, so take \(\vb{v} = \ang{2, 0, -1}\) and \(P_0 = P(3, 4, 5)\):
+
+\[
+\vb{r}(t) = \ang{3, 4, 5} + t\ang{2, 0, -1} = \ang{3 + 2t,\ 4,\ 5 - t}.
+\]
+
+\[
+\boxed{\vb{r}(t) = \ang{3 + 2t,\ 4,\ 5 - t}, \quad -\infty < t < \infty}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Find \(\vb{r}(t)\) for the line of intersection of the planes \(2x + 3y + 4z = 7\) and \(2x + 3y + 5z = 8\).
+\end{exercise}
+\begin{solution}
+\textbf{Direction.} The line lies in both planes, so it is orthogonal to both normals \(\vb{n}_1 = \ang{2, 3, 4}\) and \(\vb{n}_2 = \ang{2, 3, 5}\). Their cross product is such a direction:
+
+\[
+\begin{gathered}
+\vb{n}_1 \times \vb{n}_2 = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 2 & 3 & 4 \\ 2 & 3 & 5 \end{vmatrix}
+= \begin{vmatrix} 3 & 4 \\ 3 & 5 \end{vmatrix}\vb{i} - \begin{vmatrix} 2 & 4 \\ 2 & 5 \end{vmatrix}\vb{j} + \begin{vmatrix} 2 & 3 \\ 2 & 3 \end{vmatrix}\vb{k} \\
+= (15 - 12)\,\vb{i} - (10 - 8)\,\vb{j} + (6 - 6)\,\vb{k} = 3\,\vb{i} - 2\,\vb{j} + 0\,\vb{k} = \ang{3, -2, 0}.
+\end{gathered}
+\]
+
+\textbf{A point.} Subtract the first equation from the second:
+
+\[
+(2x + 3y + 5z) - (2x + 3y + 4z) = 8 - 7 \;\Longrightarrow\; z = 1 .
+\]
+
+Put \(z = 1\) into the first equation: \(2x + 3y + 4 = 7\), so \(2x + 3y = 3\). Choosing \(x = 0\) gives \(3y = 3\), \(y = 1\). So \(P_0 = (0, 1, 1)\) is on both planes.
+
+\textbf{Line.}
+
+\[
+\vb{r}(t) = \ang{0, 1, 1} + t\ang{3, -2, 0} = \ang{3t,\ 1 - 2t,\ 1}.
+\]
+
+Check in both planes for every \(t\):
+
+\[
+\begin{gathered}
+2(3t) + 3(1 - 2t) + 4(1) = 6t + 3 - 6t + 4 = 7, \\
+2(3t) + 3(1 - 2t) + 5(1) = 6t + 3 - 6t + 5 = 8 .
+\end{gathered}
+\]
+
+\[
+\boxed{\vb{r}(t) = \ang{3t,\ 1 - 2t,\ 1}, \quad -\infty < t < \infty}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Find \(\vb{r}(t)\) for the line segment from \(P(1, 2, 1)\) to \(Q(0, 2, 3)\).
+\end{exercise}
+\begin{solution}
+Direction from \(P\) to \(Q\):
+
+\[
+\overrightarrow{PQ} = \ang{0 - 1,\ 2 - 2,\ 3 - 1} = \ang{-1,\ 0,\ 2}.
+\]
+
+Segment:
+
+\[
+\vb{r}(t) = \ang{1, 2, 1} + t\ang{-1, 0, 2} = \ang{1 - t,\ 2,\ 1 + 2t}, \qquad 0 \le t \le 1 .
+\]
+
+Check: \(\vb{r}(0) = \ang{1, 2, 1} = P\) and \(\vb{r}(1) = \ang{0, 2, 3} = Q\).
+
+\[
+\boxed{\vb{r}(t) = \ang{1 - t,\ 2,\ 1 + 2t}, \quad 0 \le t \le 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Find \(\vb{r}(t)\) for the line segment from \(P(-4, -2, 1)\) to \(Q(-2, -2, 3)\).
+\end{exercise}
+\begin{solution}
+Direction from \(P\) to \(Q\):
+
+\[
+\overrightarrow{PQ} = \ang{-2 - (-4),\ -2 - (-2),\ 3 - 1} = \ang{2,\ 0,\ 2}.
+\]
+
+Segment:
+
+\[
+\vb{r}(t) = \ang{-4, -2, 1} + t\ang{2, 0, 2} = \ang{-4 + 2t,\ -2,\ 1 + 2t}, \qquad 0 \le t \le 1 .
+\]
+
+Check: \(\vb{r}(0) = \ang{-4, -2, 1} = P\) and \(\vb{r}(1) = \ang{-2, -2, 3} = Q\).
+
+\[
+\boxed{\vb{r}(t) = \ang{-4 + 2t,\ -2,\ 1 + 2t}, \quad 0 \le t \le 1}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 15--30}
+For each curve: (1) look for a relation between the components that does not contain \(t\) (this names the curve, or a surface that contains it); (2) compute a few points, including the first one; (3) read the orientation (the direction of increasing \(t\)) from the order of those points. In the figures the arrowheads show the positive orientation and the dot marks the starting point.
+
+"Counterclockwise as seen from the positive \(z\)-axis" means as seen by someone looking down from high on the \(z\)-axis, with \(x\) to the right and \(y\) up in their view; the same wording is used for the other axes.
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Graph \(\vb{r}(t) = \ang{2\cos t,\ 2\sin t}\), \(0 \le t \le 2\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} With \(x = 2\cos t\) and \(y = 2\sin t\),
+
+\[
+x^2 + y^2 = 4\cos^2 t + 4\sin^2 t = 4(\cos^2 t + \sin^2 t) = 4 .
+\]
+
+So the points lie on the circle of radius \(2\) centered at the origin.
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((2\cos 0, 2\sin 0) = (2, 0)\)
+\item \(t = \frac{\pi}{2}\): \((0, 2)\)
+\item \(t = \pi\): \((-2, 0)\)
+\item \(t = \frac{3\pi}{2}\): \((0, -2)\)
+\item \(t = 2\pi\): \((2, 0)\) again
+\end{itemize}
+
+\textbf{Orientation.} The points go from the positive \(x\)-axis to the positive \(y\)-axis and onward, so the circle is traced once counterclockwise.
+
+\[
+\boxed{\text{The circle } x^2 + y^2 = 4, \text{ traced once counterclockwise from } (2, 0).}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex15}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Graph \(\vb{r}(t) = \ang{1 + \cos t,\ 2 + \sin t}\), \(0 \le t \le 2\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} From \(x = 1 + \cos t\) and \(y = 2 + \sin t\) we get \(x - 1 = \cos t\) and \(y - 2 = \sin t\), so
+
+\[
+(x - 1)^2 + (y - 2)^2 = \cos^2 t + \sin^2 t = 1 .
+\]
+
+This is the circle of radius \(1\) centered at \((1, 2)\).
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((1 + 1, 2 + 0) = (2, 2)\)
+\item \(t = \frac{\pi}{2}\): \((1 + 0, 2 + 1) = (1, 3)\)
+\item \(t = \pi\): \((1 - 1, 2 + 0) = (0, 2)\)
+\item \(t = \frac{3\pi}{2}\): \((1 + 0, 2 - 1) = (1, 1)\)
+\item \(t = 2\pi\): \((2, 2)\) again
+\end{itemize}
+
+\textbf{Orientation.} Right of the center, then above, then left, then below: counterclockwise, once around.
+
+\[
+\boxed{\text{The circle } (x-1)^2 + (y-2)^2 = 1, \text{ traced once counterclockwise from } (2, 2).}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex16}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Graph \(\vb{r}(t) = \ang{t,\ 2t}\), \(0 \le t \le 1\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} \(x = t\), so \(y = 2t = 2x\). The points lie on the line \(y = 2x\). Since \(0 \le t \le 1\), also \(0 \le x \le 1\).
+
+\textbf{End points.} \(t = 0\) gives \((0, 0)\); \(t = 1\) gives \((1, 2)\).
+
+\textbf{Orientation.} As \(t\) increases, \(x\) increases, so the segment is traced from \((0,0)\) to \((1,2)\).
+
+\[
+\boxed{\text{The line segment on } y = 2x \text{ from } (0, 0) \text{ to } (1, 2).}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex17}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Graph \(\vb{r}(t) = \ang{3\cos t,\ 2\sin t}\), \(0 \le t \le 2\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} \(\frac{x}{3} = \cos t\) and \(\frac{y}{2} = \sin t\), so
+
+\[
+\frac{x^2}{9} + \frac{y^2}{4} = \cos^2 t + \sin^2 t = 1 .
+\]
+
+This is an ellipse centered at the origin with semi-axis \(3\) along the \(x\)-axis and \(2\) along the \(y\)-axis.
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((3, 0)\)
+\item \(t = \frac{\pi}{2}\): \((0, 2)\)
+\item \(t = \pi\): \((-3, 0)\)
+\item \(t = \frac{3\pi}{2}\): \((0, -2)\)
+\item \(t = 2\pi\): \((3, 0)\) again
+\end{itemize}
+
+\textbf{Orientation.} Counterclockwise, once around.
+
+\[
+\boxed{\text{The ellipse } \frac{x^2}{9} + \frac{y^2}{4} = 1, \text{ traced once counterclockwise from } (3, 0).}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex18}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Graph \(\vb{r}(t) = \ang{\cos t,\ 0,\ \sin t}\), \(0 \le t \le 2\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} The \(y\)-component is always \(0\), so the curve lies in the \(xz\)-plane. There,
+
+\[
+x^2 + z^2 = \cos^2 t + \sin^2 t = 1,
+\]
+
+so the curve is the circle of radius \(1\) centered at the origin in the \(xz\)-plane.
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((1, 0, 0)\)
+\item \(t = \frac{\pi}{2}\): \((0, 0, 1)\)
+\item \(t = \pi\): \((-1, 0, 0)\)
+\item \(t = \frac{3\pi}{2}\): \((0, 0, -1)\)
+\item \(t = 2\pi\): \((1, 0, 0)\) again
+\end{itemize}
+
+\textbf{Orientation.} From the positive \(x\)-axis up to the positive \(z\)-axis, then to the negative \(x\)-axis and the negative \(z\)-axis. In a drawing of the \(xz\)-plane with \(x\) to the right and \(z\) up (the view from the negative \(y\)-axis), this is counterclockwise.
+
+\[
+\boxed{\begin{gathered}\text{Unit circle } x^2 + z^2 = 1 \text{ in the } xz\text{-plane, traced once:} \\ (1,0,0) \to (0,0,1) \to (-1,0,0) \to (0,0,-1) \to (1,0,0)\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex19}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Graph \(\vb{r}(t) = \ang{0,\ 4\cos t,\ 16\sin t}\), \(0 \le t \le 2\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} The \(x\)-component is always \(0\), so the curve lies in the \(yz\)-plane. With \(\frac{y}{4} = \cos t\) and \(\frac{z}{16} = \sin t\),
+
+\[
+\frac{y^2}{16} + \frac{z^2}{256} = \cos^2 t + \sin^2 t = 1 .
+\]
+
+This is an ellipse centered at the origin with semi-axis \(4\) along the \(y\)-axis and \(16\) along the \(z\)-axis.
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((0, 4, 0)\)
+\item \(t = \frac{\pi}{2}\): \((0, 0, 16)\)
+\item \(t = \pi\): \((0, -4, 0)\)
+\item \(t = \frac{3\pi}{2}\): \((0, 0, -16)\)
+\item \(t = 2\pi\): \((0, 4, 0)\) again
+\end{itemize}
+
+\textbf{Orientation.} From the positive \(y\)-axis to the positive \(z\)-axis and on around: counterclockwise as seen from the positive \(x\)-axis (where \(y\) points right and \(z\) up).
+
+\[
+\boxed{\begin{gathered}\text{Ellipse } \frac{y^2}{16} + \frac{z^2}{256} = 1 \text{ in the } yz\text{-plane, traced once from } (0,4,0), \\ \text{counterclockwise as seen from the positive } x\text{-axis}\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex20}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Graph \(\vb{r}(t) = \cos t\,\vb{i} + \vb{j} + \sin t\,\vb{k}\), \(0 \le t \le 2\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} In components, \(\vb{r}(t) = \ang{\cos t,\ 1,\ \sin t}\). The \(y\)-component is always \(1\), so the curve lies in the plane \(y = 1\), which is parallel to the \(xz\)-plane. Also
+
+\[
+x^2 + z^2 = \cos^2 t + \sin^2 t = 1,
+\]
+
+so every point is at distance \(1\) from the point \((0, 1, 0)\) of that plane: the curve is the circle of radius \(1\) centered at \((0, 1, 0)\) in the plane \(y = 1\).
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((1, 1, 0)\)
+\item \(t = \frac{\pi}{2}\): \((0, 1, 1)\)
+\item \(t = \pi\): \((-1, 1, 0)\)
+\item \(t = \frac{3\pi}{2}\): \((0, 1, -1)\)
+\item \(t = 2\pi\): \((1, 1, 0)\) again
+\end{itemize}
+
+\textbf{Orientation.} The same turning as in Exercise 19 (from the \(+x\) side up to the \(+z\) side), one unit to the right along the \(y\)-axis.
+
+\[
+\boxed{\begin{gathered}\text{Circle of radius 1 centered at } (0,1,0) \text{ in the plane } y = 1, \text{ traced once:} \\ (1,1,0) \to (0,1,1) \to (-1,1,0) \to (0,1,-1) \to (1,1,0)\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex21}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Graph \(\vb{r}(t) = 2\cos t\,\vb{i} + 2\sin t\,\vb{j} + 2\,\vb{k}\), \(0 \le t \le 2\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} In components, \(\vb{r}(t) = \ang{2\cos t,\ 2\sin t,\ 2}\). Every point has \(z = 2\), and
+
+\[
+x^2 + y^2 = 4\cos^2 t + 4\sin^2 t = 4 .
+\]
+
+So the curve is the circle of radius \(2\) centered at \((0, 0, 2)\) in the horizontal plane \(z = 2\).
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((2, 0, 2)\)
+\item \(t = \frac{\pi}{2}\): \((0, 2, 2)\)
+\item \(t = \pi\): \((-2, 0, 2)\)
+\item \(t = \frac{3\pi}{2}\): \((0, -2, 2)\)
+\item \(t = 2\pi\): \((2, 0, 2)\) again
+\end{itemize}
+
+\textbf{Orientation.} From the \(+x\) side to the \(+y\) side: counterclockwise as seen from the positive \(z\)-axis (from above).
+
+\[
+\boxed{\begin{gathered}\text{Circle } x^2 + y^2 = 4 \text{ in the plane } z = 2, \\ \text{traced once counterclockwise (seen from above) from } (2,0,2)\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex22}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Graph \(\vb{r}(t) = t\cos t\,\vb{i} + t\sin t\,\vb{j} + t\,\vb{k}\), \(0 \le t \le 6\pi\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} With \(x = t\cos t\), \(y = t\sin t\), \(z = t\):
+
+\[
+x^2 + y^2 = t^2\cos^2 t + t^2\sin^2 t = t^2 = z^2 .
+\]
+
+Since \(z = t \ge 0\), the curve lies on the upper half of the cone \(z^2 = x^2 + y^2\), that is, on \(z = \sqrt{x^2 + y^2}\). The distance from the \(z\)-axis is \(\sqrt{x^2+y^2} = t\), the same as the height.
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((0, 0, 0)\)
+\item \(t = \frac{\pi}{2}\): \(\left(0, \frac{\pi}{2}, \frac{\pi}{2}\right)\)
+\item \(t = \pi\): \((-\pi, 0, \pi)\)
+\item \(t = \frac{3\pi}{2}\): \(\left(0, -\frac{3\pi}{2}, \frac{3\pi}{2}\right)\)
+\item \(t = 2\pi\): \((2\pi, 0, 2\pi)\)
+\item \(t = 6\pi\): \((6\pi, 0, 6\pi)\)
+\end{itemize}
+
+\textbf{Orientation.} The point \((x, y)\) has polar angle \(t\), which increases, so the curve turns counterclockwise as seen from above. As \(t\) goes from \(0\) to \(6\pi\) the angle makes three full turns while the height and the distance from the \(z\)-axis both grow from \(0\) to \(6\pi\).
+
+\[
+\boxed{\begin{gathered}\text{A spiral on the cone } z = \sqrt{x^2+y^2}\text{: three turns counterclockwise (seen from above),} \\ \text{rising from } (0,0,0) \text{ to } (6\pi, 0, 6\pi)\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex23}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Graph \(\vb{r}(t) = 4\sin t\,\vb{i} + 4\cos t\,\vb{j} + e^{-t/10}\,\vb{k}\), \(0 \le t < \infty\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} With \(x = 4\sin t\), \(y = 4\cos t\):
+
+\[
+x^2 + y^2 = 16\sin^2 t + 16\cos^2 t = 16 .
+\]
+
+So the curve lies on the circular cylinder of radius \(4\) about the \(z\)-axis.
+
+\textbf{Height.} \(z = e^{-t/10}\) starts at \(e^0 = 1\), decreases as \(t\) increases, stays positive, and \(\lim_{t\to\infty} e^{-t/10} = 0\). Each full turn (\(t\) increasing by \(2\pi\)) multiplies the height by \(e^{-2\pi/10} = e^{-\pi/5} \approx 0.53\).
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((0, 4, 1)\)
+\item \(t = \frac{\pi}{2}\): \((4, 0, e^{-\pi/20}) \approx (4, 0, 0.85)\)
+\item \(t = \pi\): \((0, -4, e^{-\pi/10}) \approx (0, -4, 0.73)\)
+\item \(t = \frac{3\pi}{2}\): \((-4, 0, e^{-3\pi/20}) \approx (-4, 0, 0.62)\)
+\end{itemize}
+
+\textbf{Orientation.} From the \(+y\) side to the \(+x\) side: clockwise as seen from above.
+
+\[
+\boxed{\begin{gathered}\text{A coil on the cylinder } x^2 + y^2 = 16, \text{ turning clockwise (seen from above),} \\ \text{dropping from } (0,4,1) \text{ toward the circle } x^2 + y^2 = 16,\ z = 0\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex24}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Graph \(\vb{r}(t) = e^{-t/20}\sin t\,\vb{i} + e^{-t/20}\cos t\,\vb{j} + t\,\vb{k}\), \(0 \le t < \infty\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} With \(x = e^{-t/20}\sin t\), \(y = e^{-t/20}\cos t\):
+
+\[
+x^2 + y^2 = e^{-t/10}\sin^2 t + e^{-t/10}\cos^2 t = e^{-t/10} .
+\]
+
+So the distance from the \(z\)-axis is \(\sqrt{x^2 + y^2} = e^{-t/20}\). It starts at \(1\) and decreases toward \(0\) as \(t \to \infty\). Since \(z = t\), the curve lies on the surface \(x^2 + y^2 = e^{-z/10}\), which narrows around the \(z\)-axis as \(z\) grows.
+
+\textbf{Height.} \(z = t\) increases without bound.
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((0, 1, 0)\)
+\item \(t = \frac{\pi}{2}\): \((e^{-\pi/40}, 0, \frac{\pi}{2}) \approx (0.92, 0, 1.57)\)
+\item \(t = \pi\): \((0, -e^{-\pi/20}, \pi) \approx (0, -0.85, 3.14)\)
+\item \(t = \frac{3\pi}{2}\): \((-e^{-3\pi/40}, 0, \frac{3\pi}{2}) \approx (-0.79, 0, 4.71)\)
+\end{itemize}
+
+\textbf{Orientation.} From the \(+y\) side to the \(+x\) side: clockwise as seen from above, while rising.
+
+\[
+\boxed{\begin{gathered}\text{A rising spiral, clockwise (seen from above), starting at } (0,1,0), \\ \text{whose radius } e^{-t/20} \text{ shrinks, so the curve approaches the } z\text{-axis}\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex25}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Graph \(\vb{r}(t) = e^{-t/10}\,\vb{i} + 3\cos t\,\vb{j} + 3\sin t\,\vb{k}\), \(0 \le t < \infty\), with its positive orientation.
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\).} With \(y = 3\cos t\), \(z = 3\sin t\):
+
+\[
+y^2 + z^2 = 9\cos^2 t + 9\sin^2 t = 9 .
+\]
+
+So the curve lies on the circular cylinder of radius \(3\) about the \(x\)-axis.
+
+\textbf{The \(x\)-component.} \(x = e^{-t/10}\) starts at \(1\), decreases, stays positive and approaches \(0\) as \(t \to \infty\).
+
+\textbf{Points.}
+
+\begin{itemize}
+\item \(t = 0\): \((1, 3, 0)\)
+\item \(t = \frac{\pi}{2}\): \((e^{-\pi/20}, 0, 3) \approx (0.85, 0, 3)\)
+\item \(t = \pi\): \((e^{-\pi/10}, -3, 0) \approx (0.73, -3, 0)\)
+\item \(t = \frac{3\pi}{2}\): \((e^{-3\pi/20}, 0, -3) \approx (0.62, 0, -3)\)
+\end{itemize}
+
+\textbf{Orientation.} From the \(+y\) side to the \(+z\) side: counterclockwise as seen from the positive \(x\)-axis.
+
+\[
+\boxed{\begin{gathered}\text{A coil on the cylinder } y^2 + z^2 = 9, \text{ counterclockwise seen from the positive } x\text{-axis,} \\ \text{moving from } (1,3,0) \text{ toward the circle } y^2 + z^2 = 9 \text{ in the } yz\text{-plane}\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex26}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Analyze, then graph, \(\vb{r}(t) = \cos 15t\,\vb{i} + (4 + \sin 15t)\cos t\,\vb{j} + (4 + \sin 15t)\sin t\,\vb{k}\), \(0 \le t \le 2\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Distance from the \(x\)-axis.} Let \(\rho(t) = 4 + \sin 15t\). Since \(-1 \le \sin 15t \le 1\), we have \(3 \le \rho \le 5\), so \(\rho > 0\). With \(y = \rho\cos t\) and \(z = \rho\sin t\),
+
+\[
+y^2 + z^2 = \rho^2\cos^2 t + \rho^2\sin^2 t = \rho^2, \qquad\text{so}\qquad \sqrt{y^2 + z^2} = \rho = 4 + \sin 15t .
+\]
+
+\textbf{A surface that contains the curve.} Using \(x = \cos 15t\) and \(\sqrt{y^2+z^2} - 4 = \sin 15t\),
+
+\[
+\left(\sqrt{y^2 + z^2} - 4\right)^2 + x^2 = \sin^2 15t + \cos^2 15t = 1 .
+\]
+
+This is a torus (doughnut) whose axis is the \(x\)-axis: the circle of radius \(1\) centered at \((0, 4, 0)\) in the \(xy\)-plane, revolved about the \(x\)-axis. Its central circle is \(y^2 + z^2 = 16\) in the \(yz\)-plane, and the tube has radius \(1\).
+
+\textbf{How the curve moves on the torus.} The angle around the \(x\)-axis is \(t\) (from \(y = \rho\cos t\), \(z = \rho\sin t\)), so the curve goes around the \(x\)-axis exactly once, counterclockwise as seen from the positive \(x\)-axis. At the same time the angle \(15t\) goes around the tube \(15\) times: \(x = \cos 15t\) swings between \(-1\) and \(1\) fifteen times. The curve is a coil wrapped \(15\) times around the tube.
+
+\textbf{Closed.} \(\vb{r}(0) = \ang{1, 4, 0}\) and \(\vb{r}(2\pi) = \ang{\cos 30\pi,\ (4 + \sin 30\pi)\cos 2\pi,\ (4 + \sin 30\pi)\sin 2\pi} = \ang{1, 4, 0}\), so the curve closes up.
+
+\[
+\boxed{\begin{gathered}\text{A closed coil on the torus } \left(\sqrt{y^2+z^2} - 4\right)^2 + x^2 = 1\text{:} \\ \text{once around the } x\text{-axis, 15 times around the tube}\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex27}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Analyze, then graph, \(\vb{r}(t) = 2\cos t\,\vb{i} + 4\sin t\,\vb{j} + \cos 10t\,\vb{k}\), \(0 \le t \le 2\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Projection on the \(xy\)-plane.} With \(\frac{x}{2} = \cos t\) and \(\frac{y}{4} = \sin t\),
+
+\[
+\frac{x^2}{4} + \frac{y^2}{16} = \cos^2 t + \sin^2 t = 1 .
+\]
+
+So the curve lies on the elliptic cylinder \(\frac{x^2}{4} + \frac{y^2}{16} = 1\) (axis the \(z\)-axis), and its shadow in the \(xy\)-plane is that ellipse, traced once counterclockwise (seen from above) from \((2, 0)\).
+
+\textbf{Height.} \(z = \cos 10t\) has period \(\frac{2\pi}{10}\), so over \(0 \le t \le 2\pi\) it goes up and down \(10\) times between \(-1\) and \(1\).
+
+\textbf{Points.} \(t = 0\): \((2, 0, 1)\); \(t = \frac{\pi}{10}\): \((2\cos\frac{\pi}{10}, 4\sin\frac{\pi}{10}, -1) \approx (1.90, 1.24, -1)\); \(t = \frac{\pi}{2}\): \((0, 4, \cos 5\pi) = (0, 4, -1)\); \(t = 2\pi\): \((2, 0, 1)\), so the curve is closed.
+
+\[
+\boxed{\begin{gathered}\text{A closed wave on the cylinder } \frac{x^2}{4} + \frac{y^2}{16} = 1 \\ \text{with 10 up-and-down cycles between } z = -1 \text{ and } z = 1\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex28}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Analyze, then graph, \(\vb{r}(t) = \sin t\,\vb{i} + \sin^2 t\,\vb{j} + \frac{t}{5\pi}\,\vb{k}\), \(0 \le t \le 10\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate \(t\) from \(x\) and \(y\).} \(x = \sin t\) and \(y = \sin^2 t = x^2\). So the curve lies on the parabolic cylinder \(y = x^2\) (lines parallel to the \(z\)-axis through the parabola \(y = x^2\)). Since \(-1 \le \sin t \le 1\), only the part with \(-1 \le x \le 1\), \(0 \le y \le 1\) is used.
+
+\textbf{Height.} \(z = \frac{t}{5\pi}\) increases steadily from \(0\) (at \(t = 0\)) to \(\frac{10\pi}{5\pi} = 2\) (at \(t = 10\pi\)).
+
+\textbf{Points} (every quarter period, \(z\) goes up by \(\frac{\pi/2}{5\pi} = 0.1\)):
+
+\begin{itemize}
+\item \(t = 0\): \((0, 0, 0)\)
+\item \(t = \frac{\pi}{2}\): \((1, 1, 0.1)\)
+\item \(t = \pi\): \((0, 0, 0.2)\)
+\item \(t = \frac{3\pi}{2}\): \((-1, 1, 0.3)\)
+\item \(t = 2\pi\): \((0, 0, 0.4)\)
+\item \(t = 10\pi\): \((0, 0, 2)\)
+\end{itemize}
+
+\textbf{Shape.} \(\sin t\) has period \(2\pi\), so in \(0 \le t \le 10\pi\) it runs through \(5\) periods. In each period the point swings from the bottom of the parabola out to \(x = 1\), back, out to \(x = -1\), and back, while rising \(0.4\). So the curve zigzags back and forth across the parabolic cylinder, \(10\) swings in all, from \((0,0,0)\) up to \((0,0,2)\).
+
+\[
+\boxed{\begin{gathered}\text{A curve on the parabolic cylinder } y = x^2,\ -1 \le x \le 1, \\ \text{swinging back and forth 10 times while rising from } (0,0,0) \text{ to } (0,0,2)\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex29}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Analyze, then graph, \(\vb{r}(t) = \cos t\sin 3t\,\vb{i} + \sin t\sin 3t\,\vb{j} + \sqrt{t}\,\vb{k}\), \(0 \le t \le 9\).
+\end{exercise}
+\begin{solution}
+\textbf{Projection on the \(xy\)-plane.} Write the first two components as
+
+\[
+(x, y) = \sin 3t\,(\cos t, \sin t).
+\]
+
+This is the point with polar angle \(\theta = t\) and (signed) polar radius \(r = \sin 3t\). So the shadow of the curve in the \(xy\)-plane is the polar curve \(r = \sin 3\theta\), a rose with three petals, each of length \(1\). The polar curve \(r = \sin 3\theta\) is traced completely once for \(0 \le \theta \le \pi\). Also \(x^2 + y^2 = \sin^2 3t \le 1\), so the curve stays inside the cylinder \(x^2 + y^2 = 1\).
+
+\textbf{Height.} \(z = \sqrt{t}\) increases from \(0\) to \(\sqrt9 = 3\). It rises quickly at first and then more slowly.
+
+\textbf{How many times the rose is traced.} Since \(t\) runs over an interval of length \(9\) and \(\frac{9}{\pi} \approx 2.86\), the shadow runs around the three-petal rose almost three times.
+
+\textbf{Points.} \(t = 0\): \((0, 0, 0)\); \(t = \frac{\pi}{6}\): \(\left(\cos\frac{\pi}{6}, \sin\frac{\pi}{6}, \sqrt{\pi/6}\right) \approx (0.87, 0.5, 0.72)\), the tip of the first petal; \(t = \frac{\pi}{3}\): \(\left(0, 0, \sqrt{\pi/3}\right) \approx (0, 0, 1.02)\), back on the \(z\)-axis; \(t = 9\): \((\cos 9\sin 27,\ \sin 9\sin 27,\ 3) \approx (-0.87, 0.39, 3)\).
+
+\[
+\boxed{\begin{gathered}\text{A curve whose shadow is the three-petal rose } r = \sin 3\theta, \\ \text{traced about 2.86 times while rising from } (0,0,0) \text{ to height } 3\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex30}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 31--36}
+By the componentwise limit theorem, each limit is found one component at a time. When a component is continuous at the limit point, its limit is its value there (substitution). The forms \(\frac00\) need \(\lim_{t\to0}\frac{\sin t}{t} = 1\) or l'Hôpital's rule.
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Evaluate \(\displaystyle\lim_{t\to\pi/2}\left(\cos 2t\,\vb{i} - 4\sin t\,\vb{j} + \frac{2t}{\pi}\,\vb{k}\right)\).
+\end{exercise}
+\begin{solution}
+All three components are continuous for every \(t\), so substitute \(t = \frac{\pi}{2}\) in each.
+
+\begin{itemize}
+\item \(\vb{i}\): \(\displaystyle\lim_{t\to\pi/2}\cos 2t = \cos\left(2\cdot\frac{\pi}{2}\right) = \cos\pi = -1\)
+\item \(\vb{j}\): \(\displaystyle\lim_{t\to\pi/2}(-4\sin t) = -4\sin\frac{\pi}{2} = -4(1) = -4\)
+\item \(\vb{k}\): \(\displaystyle\lim_{t\to\pi/2}\frac{2t}{\pi} = \frac{2}{\pi}\cdot\frac{\pi}{2} = 1\)
+\end{itemize}
+
+\[
+\boxed{\lim_{t\to\pi/2}\vb{r}(t) = -\vb{i} - 4\,\vb{j} + \vb{k} = \ang{-1, -4, 1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Evaluate \(\displaystyle\lim_{t\to\ln 2}\left(2e^{t}\,\vb{i} + 6e^{-t}\,\vb{j} - 4e^{-2t}\,\vb{k}\right)\).
+\end{exercise}
+\begin{solution}
+Exponentials are continuous, so substitute \(t = \ln 2\), using \(e^{\ln 2} = 2\):
+
+\begin{itemize}
+\item \(\vb{i}\): \(2e^{\ln 2} = 2(2) = 4\)
+\item \(\vb{j}\): \(6e^{-\ln 2} = \dfrac{6}{e^{\ln 2}} = \dfrac{6}{2} = 3\)
+\item \(\vb{k}\): \(-4e^{-2\ln 2} = \dfrac{-4}{\left(e^{\ln 2}\right)^2} = \dfrac{-4}{4} = -1\)
+\end{itemize}
+
+\[
+\boxed{\lim_{t\to\ln 2}\vb{r}(t) = 4\,\vb{i} + 3\,\vb{j} - \vb{k} = \ang{4, 3, -1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Evaluate \(\displaystyle\lim_{t\to\infty}\left(e^{-t}\,\vb{i} - \frac{2t}{t + 1}\,\vb{j} + \tan^{-1} t\,\vb{k}\right)\).
+\end{exercise}
+\begin{solution}
+\begin{itemize}
+\item \(\vb{i}\): \(e^{-t} = \dfrac{1}{e^{t}}\) and \(e^t \to \infty\), so \(\displaystyle\lim_{t\to\infty}e^{-t} = 0\).
+\item \(\vb{j}\): divide the numerator and the denominator by \(t\):
+\end{itemize}
+
+\[
+\lim_{t\to\infty}\left(-\frac{2t}{t + 1}\right) = -\lim_{t\to\infty}\frac{2}{1 + \frac1t} = -\frac{2}{1 + 0} = -2 .
+\]
+
+\begin{itemize}
+\item \(\vb{k}\): the inverse tangent approaches its horizontal asymptote: \(\displaystyle\lim_{t\to\infty}\tan^{-1} t = \frac{\pi}{2}\).
+\end{itemize}
+
+All three limits exist, so
+
+\[
+\boxed{\lim_{t\to\infty}\vb{r}(t) = -2\,\vb{j} + \frac{\pi}{2}\,\vb{k} = \ang{0,\ -2,\ \frac{\pi}{2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Evaluate \(\displaystyle\lim_{t\to 2}\left(\frac{t}{t^2 + 1}\,\vb{i} - 4e^{-t}\sin\pi t\,\vb{j} + \frac{1}{\sqrt{4t + 1}}\,\vb{k}\right)\).
+\end{exercise}
+\begin{solution}
+Each component is continuous at \(t = 2\) (the denominators \(t^2 + 1 = 5\) and \(\sqrt{4t+1} = 3\) are not zero there), so substitute \(t = 2\):
+
+\begin{itemize}
+\item \(\vb{i}\): \(\dfrac{2}{2^2 + 1} = \dfrac{2}{5}\)
+\item \(\vb{j}\): \(-4e^{-2}\sin 2\pi = -4e^{-2}(0) = 0\)
+\item \(\vb{k}\): \(\dfrac{1}{\sqrt{4(2) + 1}} = \dfrac{1}{\sqrt9} = \dfrac13\)
+\end{itemize}
+
+\[
+\boxed{\lim_{t\to 2}\vb{r}(t) = \frac25\,\vb{i} + \frac13\,\vb{k} = \ang{\frac25,\ 0,\ \frac13}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Evaluate \(\displaystyle\lim_{t\to 0}\left(\frac{\sin t}{t}\,\vb{i} - \frac{e^{t} - t - 1}{t}\,\vb{j} + \frac{\cos t + t^2/2 - 1}{t^2}\,\vb{k}\right)\).
+\end{exercise}
+\begin{solution}
+All three components have the form \(\frac00\) at \(t = 0\), so substitution does not work.
+
+\textbf{\(\vb{i}\)-component.} This is the standard limit:
+
+\[
+\lim_{t\to 0}\frac{\sin t}{t} = 1 .
+\]
+
+\textbf{\(\vb{j}\)-component.} At \(t = 0\): numerator \(e^0 - 0 - 1 = 0\), denominator \(0\). L'Hôpital's rule (differentiate the numerator and the denominator):
+
+\[
+\lim_{t\to 0}\frac{e^{t} - t - 1}{t} = \lim_{t\to 0}\frac{e^{t} - 1}{1} = e^0 - 1 = 0 .
+\]
+
+So the \(\vb{j}\)-component \(-\frac{e^t - t - 1}{t}\) has limit \(-0 = 0\).
+
+\textbf{\(\vb{k}\)-component.} At \(t = 0\): numerator \(\cos 0 + 0 - 1 = 0\), denominator \(0\). L'Hôpital's rule:
+
+\[
+\lim_{t\to 0}\frac{\cos t + \frac{t^2}{2} - 1}{t^2} = \lim_{t\to 0}\frac{-\sin t + t}{2t}.
+\]
+
+This is again \(\frac{0}{0}\) (numerator \(-\sin 0 + 0 = 0\)), so apply the rule once more:
+
+\[
+\lim_{t\to 0}\frac{-\sin t + t}{2t} = \lim_{t\to 0}\frac{-\cos t + 1}{2} = \frac{-1 + 1}{2} = 0 .
+\]
+
+All three limits exist, so
+
+\[
+\boxed{\lim_{t\to 0}\vb{r}(t) = \vb{i} = \ang{1, 0, 0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Evaluate \(\displaystyle\lim_{t\to 0}\left(\frac{\tan t}{t}\,\vb{i} - \frac{3t}{\sin t}\,\vb{j} + \sqrt{t + 1}\,\vb{k}\right)\).
+\end{exercise}
+\begin{solution}
+\textbf{\(\vb{i}\)-component.} Write \(\tan t = \frac{\sin t}{\cos t}\):
+
+\[
+\lim_{t\to 0}\frac{\tan t}{t} = \lim_{t\to 0}\left(\frac{\sin t}{t}\cdot\frac{1}{\cos t}\right) = 1\cdot\frac{1}{\cos 0} = 1 .
+\]
+
+\textbf{\(\vb{j}\)-component.} Since \(\frac{t}{\sin t}\) is the reciprocal of \(\frac{\sin t}{t}\), whose limit is \(1 \ne 0\),
+
+\[
+\lim_{t\to 0}\left(-\frac{3t}{\sin t}\right) = -3\cdot\frac{1}{\lim_{t\to 0}\frac{\sin t}{t}} = -3\cdot\frac11 = -3 .
+\]
+
+\textbf{\(\vb{k}\)-component.} \(\sqrt{t+1}\) is continuous at \(0\): \(\lim_{t\to 0}\sqrt{t + 1} = \sqrt{1} = 1\).
+
+\[
+\boxed{\lim_{t\to 0}\vb{r}(t) = \vb{i} - 3\,\vb{j} + \vb{k} = \ang{1, -3, 1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+True or false, with a reason or counterexample. (a) The projection of \(\vb{r}(t) = \ang{t, \cos t, t^2}\) on the \(xz\)-plane is a parabola. (b) The curve \(\vb{r}(t) = \ang{\sin t, \cos t, \sin t}\) lies on a unit sphere. (c) The curve \(\vb{r}(t) = \ang{e^{-t}, \sin t, -\cos t}\) approaches a circle as \(t \to \infty\). (d) If \(\vb{r}(t) = e^{-t^2}\ang{1, 1, 1}\), then \(\lim_{t\to\infty}\vb{r}(t) = \lim_{t\to-\infty}\vb{r}(t)\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) True.} Projecting on the \(xz\)-plane means dropping the \(y\)-component: the projection is \(\ang{t, 0, t^2}\). There \(x = t\) and \(z = t^2\), so \(z = x^2\), a parabola in the \(xz\)-plane.
+
+\textbf{(b) False.} If the curve were on the unit sphere \(x^2 + y^2 + z^2 = 1\), then \(\norm{\vb{r}(t)}^2\) would equal \(1\) for every \(t\). But
+
+\[
+\norm{\vb{r}(t)}^2 = \sin^2 t + \cos^2 t + \sin^2 t = 1 + \sin^2 t,
+\]
+
+which is \(2\) at \(t = \frac{\pi}{2}\): the point \(\vb{r}(\frac{\pi}{2}) = \ang{1, 0, 1}\) is at distance \(\sqrt2\) from the origin. (The value is not constant at all, so the curve is not on any sphere centered at the origin.)
+
+\textbf{(c) True.} The \(y\)- and \(z\)-components satisfy \(y^2 + z^2 = \sin^2 t + (-\cos t)^2 = 1\) for every \(t\), and the \(x\)-component \(e^{-t} \to 0\). So the curve is on the cylinder \(y^2 + z^2 = 1\) and its distance from the \(yz\)-plane, \(e^{-t}\), goes to \(0\): it spirals in toward the unit circle \(y^2 + z^2 = 1\), \(x = 0\). (It does not have a limit point, because \(\sin t\) and \(\cos t\) keep oscillating; it approaches the whole circle.)
+
+\textbf{(d) True.} In both directions \(t^2 \to \infty\), so \(e^{-t^2} \to 0\). Componentwise,
+
+\[
+\lim_{t\to\infty}\vb{r}(t) = \ang{0, 0, 0} = \lim_{t\to-\infty}\vb{r}(t).
+\]
+
+\[
+\boxed{\text{(a) True \quad (b) False \quad (c) True \quad (d) True}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 38--41}
+The domain is the set of \(t\) where every component is defined. Find the allowed \(t\) for each component, then take the values allowed by all of them (the intersection).
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Find the domain of \(\vb{r}(t) = \dfrac{2}{t - 1}\,\vb{i} + \dfrac{3}{t + 2}\,\vb{j}\).
+\end{exercise}
+\begin{solution}
+\begin{itemize}
+\item \(\frac{2}{t - 1}\) is defined when \(t - 1 \ne 0\), that is \(t \ne 1\).
+\item \(\frac{3}{t + 2}\) is defined when \(t + 2 \ne 0\), that is \(t \ne -2\).
+\end{itemize}
+
+Both conditions must hold:
+
+\[
+\boxed{\{t : t \ne -2 \text{ and } t \ne 1\} = (-\infty, -2) \cup (-2, 1) \cup (1, \infty)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Find the domain of \(\vb{r}(t) = \sqrt{t + 2}\,\vb{i} + \sqrt{2 - t}\,\vb{j}\).
+\end{exercise}
+\begin{solution}
+\begin{itemize}
+\item \(\sqrt{t + 2}\) needs \(t + 2 \ge 0\), that is \(t \ge -2\).
+\item \(\sqrt{2 - t}\) needs \(2 - t \ge 0\), that is \(t \le 2\).
+\end{itemize}
+
+Both together: \(-2 \le t \le 2\).
+
+\[
+\boxed{[-2,\ 2]}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Find the domain of \(\vb{r}(t) = \cos 2t\,\vb{i} + e^{\sqrt{t}}\,\vb{j} + \dfrac{12}{t}\,\vb{k}\).
+\end{exercise}
+\begin{solution}
+\begin{itemize}
+\item \(\cos 2t\) is defined for every real \(t\).
+\item \(e^{\sqrt t}\) needs \(\sqrt t\) to be defined: \(t \ge 0\). (The exponential itself accepts any input.)
+\item \(\frac{12}{t}\) needs \(t \ne 0\).
+\end{itemize}
+
+All three: \(t \ge 0\) and \(t \ne 0\), that is \(t > 0\).
+
+\[
+\boxed{(0,\ \infty)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Find the domain of \(\vb{r}(t) = \sqrt{4 - t^2}\,\vb{i} + \sqrt{t}\,\vb{j} - \dfrac{2}{\sqrt{1 + t}}\,\vb{k}\).
+\end{exercise}
+\begin{solution}
+\begin{itemize}
+\item \(\sqrt{4 - t^2}\) needs \(4 - t^2 \ge 0\), that is \(t^2 \le 4\), so \(-2 \le t \le 2\).
+\item \(\sqrt t\) needs \(t \ge 0\).
+\item \(\frac{2}{\sqrt{1 + t}}\) needs \(1 + t \ge 0\) for the root and \(\sqrt{1+t} \ne 0\) for the division, so \(1 + t > 0\), that is \(t > -1\).
+\end{itemize}
+
+The intersection of \([-2, 2]\), \([0, \infty)\) and \((-1, \infty)\) is \([0, 2]\).
+
+\[
+\boxed{[0,\ 2]}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 42--44}
+A point of the curve is on the plane when its components satisfy the plane's equation. Substitute the components of \(\vb{r}(t)\) into the equation, solve for \(t\) in the given interval, and evaluate \(\vb{r}\) at each solution.
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Find the points (if any) where the plane \(y = 1\) meets \(\vb{r}(t) = \ang{10\cos t,\ 2\sin t,\ 1}\), \(0 \le t \le 2\pi\).
+\end{exercise}
+\begin{solution}
+Substitute \(y = 2\sin t\):
+
+\[
+2\sin t = 1 \;\Longrightarrow\; \sin t = \frac12 .
+\]
+
+In \(0 \le t \le 2\pi\) the solutions are \(t = \frac{\pi}{6}\) and \(t = \frac{5\pi}{6}\).
+
+\begin{itemize}
+\item \(t = \frac{\pi}{6}\): \(\vb{r} = \ang{10\cos\frac{\pi}{6},\ 2\cdot\frac12,\ 1} = \ang{10\cdot\frac{\sqrt3}{2},\ 1,\ 1} = \ang{5\sqrt3,\ 1,\ 1}\)
+\item \(t = \frac{5\pi}{6}\): \(\vb{r} = \ang{10\cos\frac{5\pi}{6},\ 1,\ 1} = \ang{10\cdot\left(-\frac{\sqrt3}{2}\right),\ 1,\ 1} = \ang{-5\sqrt3,\ 1,\ 1}\)
+\end{itemize}
+
+\[
+\boxed{(5\sqrt3,\ 1,\ 1) \approx (8.66, 1, 1) \quad\text{and}\quad (-5\sqrt3,\ 1,\ 1) \approx (-8.66, 1, 1)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Find the points (if any) where the plane \(z = 16\) meets \(\vb{r}(t) = \ang{t,\ 2t,\ 4 + 3t}\), \(-\infty < t < \infty\).
+\end{exercise}
+\begin{solution}
+Substitute \(z = 4 + 3t\):
+
+\[
+4 + 3t = 16 \;\Longrightarrow\; 3t = 12 \;\Longrightarrow\; t = 4 .
+\]
+
+Then \(\vb{r}(4) = \ang{4,\ 2(4),\ 4 + 3(4)} = \ang{4, 8, 16}\).
+
+\[
+\boxed{(4,\ 8,\ 16)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Find the points (if any) where the plane \(y + x = 0\) meets \(\vb{r}(t) = \ang{\cos t,\ \sin t,\ t}\), \(0 \le t \le 4\pi\).
+\end{exercise}
+\begin{solution}
+Substitute \(x = \cos t\), \(y = \sin t\):
+
+\[
+\sin t + \cos t = 0 .
+\]
+
+If \(\cos t = 0\) then \(\sin t = \pm 1\) and the sum is \(\pm 1 \ne 0\); so at a solution \(\cos t \ne 0\), and we may divide by \(\cos t\):
+
+\[
+\frac{\sin t}{\cos t} + 1 = 0 \;\Longrightarrow\; \tan t = -1 .
+\]
+
+\(\tan t = -1\) when \(t = \frac{3\pi}{4} + k\pi\). In \(0 \le t \le 4\pi\) these are
+
+\[
+t = \frac{3\pi}{4},\quad \frac{7\pi}{4},\quad \frac{11\pi}{4},\quad \frac{15\pi}{4}
+\]
+
+(the next one, \(\frac{19\pi}{4}\), is larger than \(4\pi = \frac{16\pi}{4}\)). Evaluate:
+
+\begin{itemize}
+\item \(t = \frac{3\pi}{4}\): \(\left(\cos\frac{3\pi}{4}, \sin\frac{3\pi}{4}, \frac{3\pi}{4}\right) = \left(-\frac{\sqrt2}{2}, \frac{\sqrt2}{2}, \frac{3\pi}{4}\right)\)
+\item \(t = \frac{7\pi}{4}\): \(\left(\frac{\sqrt2}{2}, -\frac{\sqrt2}{2}, \frac{7\pi}{4}\right)\)
+\item \(t = \frac{11\pi}{4}\): since \(\frac{11\pi}{4} = \frac{3\pi}{4} + 2\pi\), \(\left(-\frac{\sqrt2}{2}, \frac{\sqrt2}{2}, \frac{11\pi}{4}\right)\)
+\item \(t = \frac{15\pi}{4}\): since \(\frac{15\pi}{4} = \frac{7\pi}{4} + 2\pi\), \(\left(\frac{\sqrt2}{2}, -\frac{\sqrt2}{2}, \frac{15\pi}{4}\right)\)
+\end{itemize}
+
+Each satisfies \(x + y = 0\).
+
+\[
+\boxed{\begin{gathered}\left(-\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2}, \tfrac{3\pi}{4}\right),\quad \left(\tfrac{\sqrt2}{2}, -\tfrac{\sqrt2}{2}, \tfrac{7\pi}{4}\right), \\ \left(-\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2}, \tfrac{11\pi}{4}\right),\quad \left(\tfrac{\sqrt2}{2}, -\tfrac{\sqrt2}{2}, \tfrac{15\pi}{4}\right)\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Match the curves (a) \(\ang{t, -t, t}\), (b) \(\ang{t^2, t, t}\), (c) \(\ang{4\cos t, 4\sin t, 2}\), (d) \(\ang{2t, \sin t, \cos t}\), (e) \(\ang{\sin t, \cos t, \sin 2t}\), (f) \(\ang{\sin t, 2t, \cos t}\) with the book's six graphs, read as: A, a closed curve that rises and falls twice around the \(z\)-axis; B, a wave of small height running along the \(y\)-axis; C, a coil wound around the \(x\)-axis; D, a parabola-shaped curve opening in the \(+x\) direction through the origin; E, a straight line through the origin; F, a horizontal circle above the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+Identify each curve by eliminating \(t\).
+
+\begin{itemize}
+\item \textbf{(a)} \(\ang{t, -t, t}\) \(= t\ang{1, -1, 1}\): the line through the origin with direction \(\ang{1, -1, 1}\). Graph \textbf{E}.
+\item \textbf{(b)} \(\ang{t^2, t, t}\): \(y = z = t\) and \(x = t^2 = y^2\). The curve lies in the plane \(y = z\), is the parabola \(x = y^2\) there, opens toward \(+x\) and passes through the origin. Graph \textbf{D}.
+\item \textbf{(c)} \(\ang{4\cos t, 4\sin t, 2}\): \(x^2 + y^2 = 16\) with \(z = 2\), a horizontal circle of radius \(4\) above the \(xy\)-plane. Graph \textbf{F}.
+\item \textbf{(d)} \(\ang{2t, \sin t, \cos t}\): \(y^2 + z^2 = 1\), so the curve winds around the \(x\)-axis on a cylinder of radius \(1\), moving along the \(x\)-axis as \(x = 2t\) grows: a helix around the \(x\)-axis. Graph \textbf{C}.
+\item \textbf{(e)} \(\ang{\sin t, \cos t, \sin 2t}\): \(x^2 + y^2 = 1\), so it goes around the \(z\)-axis on the unit cylinder; it is \(2\pi\)-periodic, so closed; \(z = \sin 2t\) goes up and down twice per trip around. Graph \textbf{A}.
+\item \textbf{(f)} \(\ang{\sin t, 2t, \cos t}\): \(x^2 + z^2 = 1\), a helix of radius \(1\) around the \(y\)-axis, advancing along \(y\). Seen nearly side-on it looks like a low wave along the \(y\)-axis, starting at \((0, 0, 1)\). Graph \textbf{B}.
+\end{itemize}
+
+\[
+\boxed{\text{a--E, \quad b--D, \quad c--F, \quad d--C, \quad e--A, \quad f--B}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+For \(\vb{r}(t) = \ang{50e^{-t}\cos t,\ 50e^{-t}\sin t,\ 5 - 5e^{-t}}\), \(t \ge 0\): (a) find the initial point \(\vb{r}(0)\); (b) find \(\lim_{t\to\infty}\vb{r}(t)\); (c) eliminate \(t\) to show the curve lies on the surface \(z = 5 - \frac{r}{10}\), where \(r^2 = x^2 + y^2\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Substitute \(t = 0\), using \(e^0 = 1\), \(\cos 0 = 1\), \(\sin 0 = 0\):
+
+\[
+\vb{r}(0) = \ang{50(1)(1),\ 50(1)(0),\ 5 - 5(1)} = \ang{50, 0, 0}.
+\]
+
+\[
+\boxed{\text{Initial point } (50, 0, 0)}
+\]
+
+\textbf{(b)} Take each component's limit.
+
+\begin{itemize}
+\item \(x\): \(-1 \le \cos t \le 1\) gives \(-50e^{-t} \le 50e^{-t}\cos t \le 50e^{-t}\). Both bounds go to \(0\) as \(t \to \infty\), so by the squeeze theorem \(\lim_{t\to\infty}50e^{-t}\cos t = 0\).
+\item \(y\): in the same way, \(-50e^{-t} \le 50e^{-t}\sin t \le 50e^{-t}\), and both bounds go to \(0\), so the limit is \(0\).
+\item \(z\): \(\lim_{t\to\infty}(5 - 5e^{-t}) = 5 - 5(0) = 5\).
+\end{itemize}
+
+\[
+\boxed{\lim_{t\to\infty}\vb{r}(t) = \ang{0, 0, 5}}
+\]
+
+\textbf{(c)} Compute \(r^2 = x^2 + y^2\):
+
+\[
+r^2 = 2500e^{-2t}\cos^2 t + 2500e^{-2t}\sin^2 t = 2500e^{-2t}(\cos^2 t + \sin^2 t) = 2500e^{-2t}.
+\]
+
+Since \(r \ge 0\) and \(50e^{-t} > 0\), taking square roots gives \(r = 50e^{-t}\), so \(e^{-t} = \frac{r}{50}\). Substitute into the \(z\)-component:
+
+\[
+z = 5 - 5e^{-t} = 5 - 5\cdot\frac{r}{50} = 5 - \frac{r}{10}.
+\]
+
+This holds for every \(t \ge 0\), so the curve lies on the surface \(z = 5 - \frac{r}{10}\). That surface is a cone with vertex \((0, 0, 5)\) opening downward. The curve spirals counterclockwise (seen from above) up this cone from \((50, 0, 0)\) toward the vertex.
+
+\[
+\boxed{z = 5 - \frac{r}{10} \text{ for every point of the curve}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex46}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 47--50}
+Combine the two equations to get one equation in two variables, parametrize that curve, and get the third component from either surface. Other parametrizations of the same curve are also correct.
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Find \(\vb{r}(t)\) for the curve where \(z = 4\) and \(z = x^2 + y^2\) intersect.
+\end{exercise}
+\begin{solution}
+On both surfaces, \(z = 4\) and \(z = x^2 + y^2\), so
+
+\[
+x^2 + y^2 = 4 .
+\]
+
+This is a circle of radius \(2\) about the \(z\)-axis. Parametrize it by \(x = 2\cos t\), \(y = 2\sin t\), and take \(z = 4\).
+
+Check on the paraboloid: \(x^2 + y^2 = 4\cos^2 t + 4\sin^2 t = 4 = z\).
+
+\[
+\boxed{\vb{r}(t) = \ang{2\cos t,\ 2\sin t,\ 4}, \quad 0 \le t \le 2\pi}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex47}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Find \(\vb{r}(t)\) for the curve where \(z = 3x^2 + y^2 + 1\) and \(z = 5 - x^2 - 3y^2\) intersect.
+\end{exercise}
+\begin{solution}
+Set the two expressions for \(z\) equal:
+
+\[
+\begin{gathered}
+3x^2 + y^2 + 1 = 5 - x^2 - 3y^2 \\
+3x^2 + x^2 + y^2 + 3y^2 = 5 - 1 \\
+4x^2 + 4y^2 = 4 \\
+x^2 + y^2 = 1 .
+\end{gathered}
+\]
+
+So the curve lies above the unit circle. Take \(x = \cos t\), \(y = \sin t\) and use the first surface for \(z\):
+
+\[
+z = 3\cos^2 t + \sin^2 t + 1 = 2\cos^2 t + (\cos^2 t + \sin^2 t) + 1 = 2\cos^2 t + 2 .
+\]
+
+Check with the second surface:
+
+\[
+5 - \cos^2 t - 3\sin^2 t = 5 - (\cos^2 t + \sin^2 t) - 2\sin^2 t = 4 - 2\sin^2 t = 4 - 2(1 - \cos^2 t) = 2 + 2\cos^2 t .
+\]
+
+The two agree. (Using \(2\cos^2 t = 1 + \cos 2t\), the height can also be written \(z = 3 + \cos 2t\).)
+
+\[
+\boxed{\vb{r}(t) = \ang{\cos t,\ \sin t,\ 2 + 2\cos^2 t}, \quad 0 \le t \le 2\pi}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex48}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Find \(\vb{r}(t)\) for the curve where \(x^2 + y^2 = 25\) and \(z = 2x + 2y\) intersect.
+\end{exercise}
+\begin{solution}
+The cylinder \(x^2 + y^2 = 25\) is parametrized by \(x = 5\cos t\), \(y = 5\sin t\) (check: \(25\cos^2 t + 25\sin^2 t = 25\)). The plane then gives
+
+\[
+z = 2x + 2y = 2(5\cos t) + 2(5\sin t) = 10\cos t + 10\sin t .
+\]
+
+\[
+\boxed{\vb{r}(t) = \ang{5\cos t,\ 5\sin t,\ 10\cos t + 10\sin t}, \quad 0 \le t \le 2\pi}
+\]
+
+This curve is an ellipse (a plane cuts the cylinder at a slant), highest at \(t = \frac{\pi}{4}\), where \(z = 10\sqrt2\).
+
+\begin{center}
+  \input{../figures/14-1-ex49}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Find \(\vb{r}(t)\) for the curve where \(z = y + 1\) and \(z = x^2 + 1\) intersect.
+\end{exercise}
+\begin{solution}
+Set the two expressions for \(z\) equal:
+
+\[
+y + 1 = x^2 + 1 \;\Longrightarrow\; y = x^2 .
+\]
+
+Parametrize the parabola \(y = x^2\) by \(x = t\), \(y = t^2\). Then \(z = y + 1 = t^2 + 1\).
+
+Check with the second surface: \(x^2 + 1 = t^2 + 1 = z\).
+
+\[
+\boxed{\vb{r}(t) = \ang{t,\ t^2,\ t^2 + 1}, \quad -\infty < t < \infty}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex50}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+A golf ball follows \(\vb{r}(t) = \ang{at,\ (75 - 0.1a)t,\ -5t^2 + 80t}\) (feet, \(t \ge 0\) in seconds), with \(y\) down the fairway, \(z\) up, and slice factor \(a\). Find how far the ball travels horizontally before it lands for (a) \(a = 0\) (also describe the shot), (b) \(a = 0.2\), (c) \(a = 2.5\).
+\end{exercise}
+\begin{solution}
+\textbf{When the ball lands.} The ball is on the ground when \(z = 0\):
+
+\[
+-5t^2 + 80t = 0 \;\Longrightarrow\; -5t(t - 16) = 0 \;\Longrightarrow\; t = 0 \text{ or } t = 16 .
+\]
+
+\(t = 0\) is the launch, so the ball lands at \(t = 16\) s, whatever \(a\) is.
+
+\textbf{Horizontal distance.} The ball leaves the ground at \((0, 0, 0)\). At \(t = 16\) it is at \(x = 16a\), \(y = 16(75 - 0.1a)\), \(z = 0\). The horizontal distance between these points is
+
+\[
+d = \sqrt{(16a)^2 + \left(16(75 - 0.1a)\right)^2} = 16\sqrt{a^2 + (75 - 0.1a)^2}.
+\]
+
+\textbf{(a) \(a = 0\).} Then \(\vb{r}(t) = \ang{0,\ 75t,\ -5t^2 + 80t}\). The \(x\)-component is always \(0\), so the ball stays in the \(yz\)-plane: it flies straight down the fairway with no sideways drift. With \(y = 75t\), so \(t = \frac{y}{75}\), the height is \(z = -5\frac{y^2}{5625} + 80\frac{y}{75}\), a parabola in the vertical plane. Its highest point is at \(t = 8\), \(z = -320 + 640 = 320\) ft.
+
+\[
+d = 16\sqrt{0 + 75^2} = 16(75) = 1200 .
+\]
+
+\[
+\boxed{\text{(a) Straight down the fairway along a parabola; it lands } 1200 \text{ ft away.}}
+\]
+
+\textbf{(b) \(a = 0.2\).} \(x = 16(0.2) = 3.2\) and \(y = 16(75 - 0.02) = 16(74.98) = 1199.68\).
+
+\[
+d = \sqrt{3.2^2 + 1199.68^2} = \sqrt{10.24 + 1439232.1024} = \sqrt{1439242.3424} \approx 1199.68 .
+\]
+
+\[
+\boxed{\text{(b) } d \approx 1199.68 \text{ ft (it lands } 3.2 \text{ ft to the side)}}
+\]
+
+\textbf{(c) \(a = 2.5\).} \(x = 16(2.5) = 40\) and \(y = 16(75 - 0.25) = 16(74.75) = 1196\).
+
+\[
+d = \sqrt{40^2 + 1196^2} = \sqrt{1600 + 1430416} = \sqrt{1432016} \approx 1196.67 .
+\]
+
+\[
+\boxed{\text{(c) } d \approx 1196.67 \text{ ft (it lands } 40 \text{ ft to the side)}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex51}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 52--56}
+Substitute the components of \(\vb{r}(t)\) into the equation of the surface and simplify with \(\cos^2 + \sin^2 = 1\). If the result is true for every \(t\), the curve lies on the surface. The figures show the surface (light) and the curve (dark).
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Verify that \(\vb{r}(t) = (t\cos t)\,\vb{i} + (t\sin t)\,\vb{j} + t\,\vb{k}\) lies on \(x^2 + y^2 = z^2\), and name the surface.
+\end{exercise}
+\begin{solution}
+Substitute \(x = t\cos t\), \(y = t\sin t\), \(z = t\):
+
+\[
+\begin{gathered}
+x^2 + y^2 = t^2\cos^2 t + t^2\sin^2 t = t^2(\cos^2 t + \sin^2 t) = t^2, \\
+z^2 = t^2 .
+\end{gathered}
+\]
+
+The two sides agree for every \(t\), so the curve lies on the surface. The equation \(x^2 + y^2 = z^2\) is a circular cone with vertex at the origin and axis the \(z\)-axis (an elliptic cone with equal coefficients).
+
+\[
+\boxed{\text{The curve lies on the (circular) cone } x^2 + y^2 = z^2 .}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex52}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Verify that \(\vb{r}(t) = \left(\sqrt{t^2 + 1}\cos t\right)\vb{i} + \left(\sqrt{t^2 + 1}\sin t\right)\vb{j} + t\,\vb{k}\) lies on \(x^2 + y^2 - z^2 = 1\), and name the surface.
+\end{exercise}
+\begin{solution}
+Substitute the components (note \(\left(\sqrt{t^2+1}\right)^2 = t^2 + 1\)):
+
+\[
+\begin{gathered}
+x^2 + y^2 - z^2 = (t^2 + 1)\cos^2 t + (t^2 + 1)\sin^2 t - t^2 \\
+= (t^2 + 1)(\cos^2 t + \sin^2 t) - t^2 = t^2 + 1 - t^2 = 1 .
+\end{gathered}
+\]
+
+This is true for every \(t\), so the curve lies on the surface. With two plus signs and one minus sign and right side \(1\), the surface is a hyperboloid of one sheet with axis the \(z\)-axis.
+
+\[
+\boxed{\text{The curve lies on the hyperboloid of one sheet } x^2 + y^2 - z^2 = 1 .}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex53}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Verify that \(\vb{r}(t) = \ang{\sqrt t\cos t,\ \sqrt t\sin t,\ t}\) lies on \(z = x^2 + y^2\), and name the surface.
+\end{exercise}
+\begin{solution}
+The curve is defined for \(t \ge 0\). Substitute (with \(\left(\sqrt t\right)^2 = t\)):
+
+\[
+x^2 + y^2 = t\cos^2 t + t\sin^2 t = t(\cos^2 t + \sin^2 t) = t = z .
+\]
+
+This is true for every \(t \ge 0\), so the curve lies on the surface. \(z = x^2 + y^2\) is a circular paraboloid (an elliptic paraboloid) opening upward with vertex at the origin.
+
+\[
+\boxed{\text{The curve lies on the paraboloid } z = x^2 + y^2 .}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex54}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Verify that \(\vb{r}(t) = \ang{0,\ 2\cos t,\ 3\sin t}\) lies on \(x^2 + \frac{y^2}{4} + \frac{z^2}{9} = 1\), and name the surface.
+\end{exercise}
+\begin{solution}
+Substitute \(x = 0\), \(y = 2\cos t\), \(z = 3\sin t\):
+
+\[
+x^2 + \frac{y^2}{4} + \frac{z^2}{9} = 0 + \frac{4\cos^2 t}{4} + \frac{9\sin^2 t}{9} = \cos^2 t + \sin^2 t = 1 .
+\]
+
+This is true for every \(t\), so the curve lies on the surface. The surface is an ellipsoid with semi-axes \(1\), \(2\), \(3\) along the \(x\)-, \(y\)- and \(z\)-axes. (The curve is its trace in the \(yz\)-plane, the ellipse \(\frac{y^2}{4} + \frac{z^2}{9} = 1\).)
+
+\[
+\boxed{\text{The curve lies on the ellipsoid } x^2 + \frac{y^2}{4} + \frac{z^2}{9} = 1 .}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex55}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Verify that \(\vb{r}(t) = \ang{(3 + \cos 15t)\cos t,\ (3 + \cos 15t)\sin t,\ \sin 15t}\) lies on \(\left(3 - \sqrt{x^2 + y^2}\right)^2 + z^2 = 1\), and name the surface.
+\end{exercise}
+\begin{solution}
+Let \(\rho = 3 + \cos 15t\). Since \(\cos 15t \ge -1\), \(\rho \ge 2 > 0\). Then
+
+\[
+x^2 + y^2 = \rho^2\cos^2 t + \rho^2\sin^2 t = \rho^2, \qquad\text{so}\qquad \sqrt{x^2 + y^2} = \lvert\rho\rvert = \rho = 3 + \cos 15t .
+\]
+
+(Here \(\rho > 0\) is what allows \(\sqrt{\rho^2} = \rho\).) Substitute into the left side of the equation:
+
+\[
+\left(3 - \sqrt{x^2 + y^2}\right)^2 + z^2 = \left(3 - (3 + \cos 15t)\right)^2 + \sin^2 15t = \cos^2 15t + \sin^2 15t = 1 .
+\]
+
+This is true for every \(t\), so the curve lies on the surface. The surface is a torus: the points whose distance from the circle of radius \(3\) in the \(xy\)-plane (centered at the origin) is \(1\). Its axis is the \(z\)-axis. The curve goes once around the \(z\)-axis and \(15\) times around the tube (the ``slinky'' curve).
+
+\[
+\boxed{\text{The curve lies on the torus } \left(3 - \sqrt{x^2 + y^2}\right)^2 + z^2 = 1 .}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex56}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 57--58}
+Minimize the squared distance \(D(t) = \norm{\vb{r}(t) - \overrightarrow{OP_0}}^2\), as in the key formula ``Closest point on a curve''.
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Find the point \(P\) on \(\vb{r}(t) = t^2\,\vb{i} + t\,\vb{j} + t\,\vb{k}\) closest to \(P_0(1, 1, 15)\), and the distance from \(P_0\) to \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Squared distance.}
+
+\[
+D(t) = (t^2 - 1)^2 + (t - 1)^2 + (t - 15)^2 .
+\]
+
+\textbf{Derivative} (chain rule on each square):
+
+\[
+\begin{gathered}
+D'(t) = 2(t^2 - 1)(2t) + 2(t - 1) + 2(t - 15) \\
+= 4t^3 - 4t + 2t - 2 + 2t - 30 \\
+= 4t^3 - 32 = 4(t^3 - 8).
+\end{gathered}
+\]
+
+\textbf{Critical point.} \(D'(t) = 0\) gives \(t^3 = 8\), so \(t = 2\), the only real solution.
+
+\textbf{It is the minimum.} For \(t < 2\), \(t^3 < 8\) and \(D'(t) < 0\); for \(t > 2\), \(D'(t) > 0\). So \(D\) decreases and then increases, and \(t = 2\) gives the smallest value of \(D\) over all \(t\).
+
+\textbf{The point and the distance.} \(\vb{r}(2) = \ang{4, 2, 2}\), so \(P = (4, 2, 2)\), and
+
+\[
+D(2) = (4 - 1)^2 + (2 - 1)^2 + (2 - 15)^2 = 9 + 1 + 169 = 179 .
+\]
+
+\[
+\boxed{P = (4, 2, 2), \qquad \text{distance} = \sqrt{179} \approx 13.38}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Find the point \(P\) on \(\vb{r}(t) = \cos t\,\vb{i} + \sin t\,\vb{j} + t\,\vb{k}\) closest to \(P_0(1, 1, 3)\), and the distance from \(P_0\) to \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Squared distance.}
+
+\[
+\begin{gathered}
+D(t) = (\cos t - 1)^2 + (\sin t - 1)^2 + (t - 3)^2 \\
+= \cos^2 t - 2\cos t + 1 + \sin^2 t - 2\sin t + 1 + (t - 3)^2 \\
+= 3 - 2\cos t - 2\sin t + (t - 3)^2 .
+\end{gathered}
+\]
+
+\textbf{Derivative.}
+
+\[
+D'(t) = 2\sin t - 2\cos t + 2(t - 3) = 2g(t), \qquad g(t) = t - 3 + \sin t - \cos t .
+\]
+
+\textbf{Where the root can be.} Since \(\sin t - \cos t = \sqrt2\sin\left(t - \frac{\pi}{4}\right)\) lies between \(-\sqrt2\) and \(\sqrt2\), \(g(t) = 0\) forces \(\lvert t - 3\rvert \le \sqrt2\), that is \(1.586 \le t \le 4.414\). Outside this interval \(g < 0\) on the left and \(g > 0\) on the right.
+
+\textbf{Only one root.} \(g'(t) = 1 + \cos t + \sin t = 1 + \sqrt2\sin\left(t + \frac{\pi}{4}\right)\). This is negative exactly when \(\sin\left(t + \frac{\pi}{4}\right) < -\frac{1}{\sqrt2}\); in the interval above that means \(\pi < t < \frac{3\pi}{2}\).
+
+\begin{itemize}
+\item On \(\left[\pi, \frac{3\pi}{2}\right]\), \(g\) decreases, so \(g(t) \ge g\left(\frac{3\pi}{2}\right) = \frac{3\pi}{2} - 3 + (-1) - 0 \approx 0.712 > 0\): no root there.
+\item On \(\left[\frac{3\pi}{2}, 4.414\right]\), \(g\) increases from \(0.712\): no root.
+\item On \([1.586, \pi]\), \(g\) increases, from \(g(1.586) < 0\) to \(g(\pi) = \pi - 3 + 0 + 1 \approx 1.14 > 0\): exactly one root.
+\end{itemize}
+
+\textbf{Solving numerically.} \(g(1.8) = 1.8 - 3 + \sin 1.8 - \cos 1.8 \approx -1.2 + 0.9738 + 0.2272 = 0.0010\) and \(g(1.79) \approx -0.0165\), so the root is between \(1.79\) and \(1.8\). Newton's method gives \(t_0 \approx 1.7994\). Since \(D' = 2g\) is negative before \(t_0\) and positive after it, \(t_0\) gives the smallest distance.
+
+\textbf{The point and the distance.}
+
+\[
+P = \vb{r}(t_0) = (\cos t_0,\ \sin t_0,\ t_0) \approx (-0.2266,\ 0.9740,\ 1.7994),
+\]
+
+\[
+D(t_0) = 3 - 2\cos t_0 - 2\sin t_0 + (t_0 - 3)^2 \approx 3 + 0.4532 - 1.9480 + 1.4414 = 2.9467,
+\]
+
+so the distance is \(\sqrt{2.9467} \approx 1.7166\).
+
+\[
+\boxed{P \approx (-0.227,\ 0.974,\ 1.799), \qquad \text{distance} \approx 1.717}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+Graph \(\vb{r}(t) = \ang{\frac12\sin 2t,\ \frac12(1 - \cos 2t),\ \cos t}\) and prove that it lies on a sphere centered at the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Proof.} Compute \(\norm{\vb{r}(t)}^2\):
+
+\[
+\begin{gathered}
+x^2 + y^2 = \frac14\sin^2 2t + \frac14(1 - \cos 2t)^2 = \frac14\left(\sin^2 2t + 1 - 2\cos 2t + \cos^2 2t\right) \\
+= \frac14(2 - 2\cos 2t) = \frac12(1 - \cos 2t) = \sin^2 t ,
+\end{gathered}
+\]
+
+using \(\sin^2 2t + \cos^2 2t = 1\) and the half-angle identity \(1 - \cos 2t = 2\sin^2 t\). Then
+
+\[
+x^2 + y^2 + z^2 = \sin^2 t + \cos^2 t = 1 .
+\]
+
+Every point of the curve is at distance \(1\) from the origin, so the curve lies on the unit sphere \(x^2 + y^2 + z^2 = 1\).
+
+\textbf{Shape.} By the same half-angle identities, \(x = \frac12\sin 2t = \sin t\cos t\) and \(y = \sin^2 t\). Then \(x^2 + \left(y - \frac12\right)^2 = \sin^2 t\cos^2 t + \left(\sin^2 t - \frac12\right)^2 = \sin^2 t\cos^2 t + \sin^4 t - \sin^2 t + \frac14 = \sin^2 t(\cos^2 t + \sin^2 t) - \sin^2 t + \frac14 = \frac14\). So the curve also lies on the cylinder of radius \(\frac12\) through the origin and \((0, 1, 0)\): it is where this narrow cylinder meets the unit sphere, a figure-eight-shaped closed curve that passes through the north pole \((0,0,1)\) at \(t = 0\), the point \((0, 1, 0)\) at \(t = \frac{\pi}{2}\), and the south pole \((0,0,-1)\) at \(t = \pi\). It has period \(2\pi\).
+
+\[
+\boxed{x^2 + y^2 + z^2 = 1: \text{ the curve lies on the unit sphere.}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex59}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Prove that for integers \(m\) and \(n\), \(\vb{r}(t) = \ang{a\sin mt\cos nt,\ b\sin mt\sin nt,\ c\cos mt}\) lies on a sphere when \(a^2 = b^2 = c^2\).
+\end{exercise}
+\begin{solution}
+Assume \(a^2 = b^2 = c^2\). Compute \(x^2 + y^2 + z^2\), replacing \(b^2\) and \(c^2\) by \(a^2\):
+
+\[
+\begin{gathered}
+x^2 + y^2 + z^2 = a^2\sin^2 mt\cos^2 nt + a^2\sin^2 mt\sin^2 nt + a^2\cos^2 mt \\
+= a^2\sin^2 mt\left(\cos^2 nt + \sin^2 nt\right) + a^2\cos^2 mt \\
+= a^2\sin^2 mt + a^2\cos^2 mt = a^2 .
+\end{gathered}
+\]
+
+So every point of the curve satisfies \(x^2 + y^2 + z^2 = a^2\): the curve lies on the sphere of radius \(\lvert a\rvert\) centered at the origin. (The argument uses only \(\cos^2 + \sin^2 = 1\); it holds for any real \(m\), \(n\), integers or not. If \(a = 0\) the ``sphere'' is just the origin.)
+
+\[
+\boxed{x^2 + y^2 + z^2 = a^2 \text{ for all } t}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+For the curve of Exercise 60, find the smallest \(T > 0\) with \(\vb{r}(t + T) = \vb{r}(t)\) for all \(t\), in terms of \(m\) and \(n\).
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} As in Exercise 60, \(a^2 = b^2 = c^2\) with \(a \ne 0\), so \(a\), \(b\), \(c\) are all nonzero. Take \(m \ne 0\) (if \(m = 0\) the curve is the single point \((0, 0, c)\) and every \(T\) works). We write \(\gcd(m, n)\) for the greatest common divisor of \(\lvert m\rvert\) and \(\lvert n\rvert\), with \(\gcd(m, 0) = \lvert m\rvert\).
+
+\textbf{Condition from the \(z\)-component.} \(c\cos m(t + T) = c\cos mt\) for all \(t\), with \(c \ne 0\). The function \(\cos mt\) has smallest period \(\frac{2\pi}{\lvert m\rvert}\), so this holds exactly when \(mT\) is a multiple of \(2\pi\):
+
+\[
+mT = 2\pi k \quad\text{for some integer } k .
+\]
+
+Then also \(\sin m(t + T) = \sin(mt + 2\pi k) = \sin mt\).
+
+\textbf{Condition from the \(x\)- and \(y\)-components.} Now the \(x\)- and \(y\)-conditions read (after dividing by \(a\) and \(b\))
+
+\[
+\sin mt\,\cos n(t + T) = \sin mt\,\cos nt, \qquad \sin mt\,\sin n(t + T) = \sin mt\,\sin nt .
+\]
+
+Take any \(t\) with \(\sin mt \ne 0\) and divide: \(\cos(nt + nT) = \cos nt\) and \(\sin(nt + nT) = \sin nt\). Equal cosine and sine mean the angles differ by a multiple of \(2\pi\), so
+
+\[
+nT = 2\pi j \quad\text{for some integer } j .
+\]
+
+Conversely, if both \(mT\) and \(nT\) are multiples of \(2\pi\), every component repeats, so \(\vb{r}(t + T) = \vb{r}(t)\).
+
+\textbf{Smallest such \(T\).} Write \(T = 2\pi s\) with \(s > 0\). We need \(ms\) and \(ns\) to be integers. If \(g = \gcd(m, n)\), there are integers \(p\), \(q\) with \(pm + qn = g\) (Bézout), so \(gs = p(ms) + q(ns)\) is an integer, and \(s \ge \frac1g\). And \(s = \frac{1}{g}\) works: \(\frac{m}{g}\) and \(\frac{n}{g}\) are integers. Hence
+
+\[
+\boxed{T = \frac{2\pi}{\gcd(m, n)}}
+\]
+
+For example, \(m = 2\), \(n = 3\) gives \(T = 2\pi\), and \(m = 4\), \(n = 6\) gives \(T = \pi\). In particular, when \(m\) and \(n\) have no common factor (other than \(1\)), \(T = 2\pi\).
+\end{solution}
+
+\subsection*{Setting for Exercises 62--65}
+These exercises use the curve \(\vb{r}(t)\) whose components are \(a\cos t + b\sin t\), \(c\cos t + d\sin t\) and \(e\cos t + f\sin t\), with real numbers \(a, \ldots, f\). As in the last key theorem above, write
+
+\[
+\vb{r}(t) = \cos t\,\vb{u} + \sin t\,\vb{v}, \qquad \vb{u} = \ang{a, c, e}, \quad \vb{v} = \ang{b, d, f}.
+\]
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+For \(\vb{r}(t) = \ang{a\cos t + b\sin t,\ c\cos t + d\sin t,\ e\cos t + f\sin t}\), assume the curve lies in a plane and show it is a circle centered at the origin with radius \(R\) if \(a^2 + c^2 + e^2 = b^2 + d^2 + f^2 = R^2\) and \(ab + cd + ef = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{The conditions in vector form.} With \(\vb{u} = \ang{a, c, e}\) and \(\vb{v} = \ang{b, d, f}\),
+
+\[
+\norm{\vb{u}}^2 = a^2 + c^2 + e^2 = R^2, \qquad \norm{\vb{v}}^2 = b^2 + d^2 + f^2 = R^2, \qquad \vb{u}\cdot\vb{v} = ab + cd + ef = 0 .
+\]
+
+Take \(R > 0\) (if \(R = 0\), then \(\vb{u} = \vb{v} = \vb{0}\) and the curve is just the origin).
+
+\textbf{Every point is at distance \(R\) from the origin.}
+
+\[
+\begin{gathered}
+\norm{\vb{r}(t)}^2 = (\cos t\,\vb{u} + \sin t\,\vb{v})\cdot(\cos t\,\vb{u} + \sin t\,\vb{v}) \\
+= \cos^2 t\,\norm{\vb{u}}^2 + 2\sin t\cos t\,(\vb{u}\cdot\vb{v}) + \sin^2 t\,\norm{\vb{v}}^2 \\
+= R^2\cos^2 t + 0 + R^2\sin^2 t = R^2 .
+\end{gathered}
+\]
+
+So the curve lies on the sphere of radius \(R\) centered at the origin.
+
+\textbf{The plane.} \(\vb{u}\) and \(\vb{v}\) are nonzero and orthogonal, so they are not parallel. Every \(\vb{r}(t)\) is a combination of \(\vb{u}\) and \(\vb{v}\), so the curve lies in the plane through the origin spanned by \(\vb{u}\) and \(\vb{v}\) (this is the plane in the assumption, since \(\vb{r}(0) = \vb{u}\), \(\vb{r}(\frac{\pi}{2}) = \vb{v}\) and, by the same combination, \(\vb{r}(\pi) = -\vb{u}\) are three points of it that are not on one line).
+
+\textbf{Circle.} A plane through the center of a sphere meets the sphere in a circle with the same center and radius. So the curve lies on the circle of radius \(R\) centered at the origin in that plane. It is the whole circle: with the unit vectors \(\hat{\vb{u}} = \vb{u}/R\) and \(\hat{\vb{v}} = \vb{v}/R\), every point of that circle is \(R\cos\theta\,\hat{\vb{u}} + R\sin\theta\,\hat{\vb{v}} = \cos\theta\,\vb{u} + \sin\theta\,\vb{v} = \vb{r}(\theta)\) for some angle \(\theta\).
+
+\[
+\boxed{\begin{gathered}\text{The curve is the circle of radius } R \text{ centered at the origin} \\ \text{in the plane spanned by } \ang{a,c,e} \text{ and } \ang{b,d,f}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Graph and describe \(\vb{r}(t) = \left(\frac{1}{\sqrt2}\cos t + \frac{1}{\sqrt3}\sin t\right)\vb{i} + \left(-\frac{1}{\sqrt2}\cos t + \frac{1}{\sqrt3}\sin t\right)\vb{j} + \left(\frac{1}{\sqrt3}\sin t\right)\vb{k}\).
+\end{exercise}
+\begin{solution}
+\textbf{Read off \(\vb{u}\) and \(\vb{v}\).} In the form of Exercise 62, \(a = \frac{1}{\sqrt2}\), \(b = \frac{1}{\sqrt3}\), \(c = -\frac{1}{\sqrt2}\), \(d = \frac{1}{\sqrt3}\), \(e = 0\), \(f = \frac{1}{\sqrt3}\):
+
+\[
+\vb{u} = \ang{\frac{1}{\sqrt2},\ -\frac{1}{\sqrt2},\ 0}, \qquad \vb{v} = \ang{\frac{1}{\sqrt3},\ \frac{1}{\sqrt3},\ \frac{1}{\sqrt3}}.
+\]
+
+\textbf{Check the conditions of Exercise 62.}
+
+\[
+\begin{gathered}
+a^2 + c^2 + e^2 = \frac12 + \frac12 + 0 = 1, \qquad b^2 + d^2 + f^2 = \frac13 + \frac13 + \frac13 = 1, \\
+ab + cd + ef = \frac{1}{\sqrt6} - \frac{1}{\sqrt6} + 0 = 0 .
+\end{gathered}
+\]
+
+So the curve is a circle of radius \(R = 1\) centered at the origin.
+
+\textbf{Its plane.} A normal vector is \(\vb{u}\times\vb{v}\). Using the multiples \(\sqrt2\,\vb{u} = \ang{1, -1, 0}\) and \(\sqrt3\,\vb{v} = \ang{1, 1, 1}\),
+
+\[
+\begin{gathered}
+\ang{1, -1, 0}\times\ang{1, 1, 1} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & -1 & 0 \\ 1 & 1 & 1 \end{vmatrix}
+= \begin{vmatrix} -1 & 0 \\ 1 & 1 \end{vmatrix}\vb{i} - \begin{vmatrix} 1 & 0 \\ 1 & 1 \end{vmatrix}\vb{j} + \begin{vmatrix} 1 & -1 \\ 1 & 1 \end{vmatrix}\vb{k} \\
+= (-1 - 0)\,\vb{i} - (1 - 0)\,\vb{j} + (1 + 1)\,\vb{k} = -\vb{i} - \vb{j} + 2\,\vb{k} = \ang{-1, -1, 2}.
+\end{gathered}
+\]
+
+The plane through the origin with this normal is \(-x - y + 2z = 0\), or \(x + y - 2z = 0\). Check: \(x + y = \frac{2}{\sqrt3}\sin t\) and \(2z = \frac{2}{\sqrt3}\sin t\), so \(x + y - 2z = 0\) for every \(t\).
+
+\textbf{Orientation.} \(\vb{r}(0) = \vb{u} = \left(\frac{1}{\sqrt2}, -\frac{1}{\sqrt2}, 0\right)\) and \(\vb{r}(\frac{\pi}{2}) = \vb{v} = \left(\frac{1}{\sqrt3}, \frac{1}{\sqrt3}, \frac{1}{\sqrt3}\right)\); the circle turns from \(\vb{u}\) toward \(\vb{v}\), counterclockwise as seen from the side that \(\vb{u}\times\vb{v}\) points to.
+
+\[
+\boxed{\text{The unit circle centered at the origin in the plane } x + y - 2z = 0 .}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex63}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Graph and describe \(\vb{r}(t) = (2\cos t + 2\sin t)\,\vb{i} + (-\cos t + 2\sin t)\,\vb{j} + (\cos t - 2\sin t)\,\vb{k}\).
+\end{exercise}
+\begin{solution}
+\textbf{Read off \(\vb{u}\) and \(\vb{v}\).} \(a = 2\), \(b = 2\), \(c = -1\), \(d = 2\), \(e = 1\), \(f = -2\):
+
+\[
+\vb{u} = \ang{2, -1, 1}, \qquad \vb{v} = \ang{2, 2, -2}.
+\]
+
+\textbf{Lengths and dot product.}
+
+\[
+\begin{gathered}
+\norm{\vb{u}}^2 = 4 + 1 + 1 = 6, \qquad \norm{\vb{v}}^2 = 4 + 4 + 4 = 12, \\
+\vb{u}\cdot\vb{v} = 2(2) + (-1)(2) + 1(-2) = 4 - 2 - 2 = 0 .
+\end{gathered}
+\]
+
+The vectors are orthogonal but have different lengths (\(\sqrt6\) and \(\sqrt{12} = 2\sqrt3\)), so the conditions of Exercise 62 fail and the curve is not a circle.
+
+\textbf{Its shape.} Let \(\hat{\vb{u}} = \vb{u}/\sqrt6\) and \(\hat{\vb{v}} = \vb{v}/(2\sqrt3)\), orthonormal vectors in the plane of the curve. Then
+
+\[
+\vb{r}(t) = \sqrt6\cos t\,\hat{\vb{u}} + 2\sqrt3\sin t\,\hat{\vb{v}} .
+\]
+
+With coordinates \(p = \sqrt6\cos t\) along \(\hat{\vb{u}}\) and \(q = 2\sqrt3\sin t\) along \(\hat{\vb{v}}\),
+
+\[
+\frac{p^2}{6} + \frac{q^2}{12} = \cos^2 t + \sin^2 t = 1,
+\]
+
+an ellipse centered at the origin with semi-axes \(\sqrt6 \approx 2.45\) (along \(\vb{u}\)) and \(2\sqrt3 \approx 3.46\) (along \(\vb{v}\)).
+
+\textbf{Its plane.}
+
+\[
+\begin{gathered}
+\vb{u}\times\vb{v} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 2 & -1 & 1 \\ 2 & 2 & -2 \end{vmatrix}
+= \begin{vmatrix} -1 & 1 \\ 2 & -2 \end{vmatrix}\vb{i} - \begin{vmatrix} 2 & 1 \\ 2 & -2 \end{vmatrix}\vb{j} + \begin{vmatrix} 2 & -1 \\ 2 & 2 \end{vmatrix}\vb{k} \\
+= (2 - 2)\,\vb{i} - (-4 - 2)\,\vb{j} + (4 + 2)\,\vb{k} = 0\,\vb{i} + 6\,\vb{j} + 6\,\vb{k} = \ang{0, 6, 6}.
+\end{gathered}
+\]
+
+Dividing by \(6\), the normal \(\ang{0, 1, 1}\) gives the plane \(y + z = 0\). Check: \(y + z = (-\cos t + 2\sin t) + (\cos t - 2\sin t) = 0\) for every \(t\).
+
+\[
+\boxed{\begin{gathered}\text{An ellipse centered at the origin in the plane } y + z = 0, \\ \text{semi-axes } \sqrt6 \text{ (along } \ang{2,-1,1}\text{) and } 2\sqrt3 \text{ (along } \ang{1,1,-1}\text{)}\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/14-1-ex64}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Find a general nonzero vector orthogonal to the plane of the curve with components \(a\cos t + b\sin t\), \(c\cos t + d\sin t\), \(e\cos t + f\sin t\), where \(\ang{a, c, e}\times\ang{b, d, f} \ne \vb{0}\).
+\end{exercise}
+\begin{solution}
+Write \(\vb{r}(t) = \cos t\,\vb{u} + \sin t\,\vb{v}\) with \(\vb{u} = \ang{a, c, e}\), \(\vb{v} = \ang{b, d, f}\). Since \(\vb{u}\times\vb{v} \ne \vb{0}\), the vectors are not parallel, and every \(\vb{r}(t)\) is a combination of them; so the curve lies in the plane through the origin spanned by \(\vb{u}\) and \(\vb{v}\). The cross product is orthogonal to both \(\vb{u}\) and \(\vb{v}\), hence to every vector in that plane, and it is nonzero by assumption. Compute it:
+
+\[
+\begin{gathered}
+\vb{u}\times\vb{v} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ a & c & e \\ b & d & f \end{vmatrix}
+= \begin{vmatrix} c & e \\ d & f \end{vmatrix}\vb{i} - \begin{vmatrix} a & e \\ b & f \end{vmatrix}\vb{j} + \begin{vmatrix} a & c \\ b & d \end{vmatrix}\vb{k} \\
+= (cf - de)\,\vb{i} - (af - be)\,\vb{j} + (ad - bc)\,\vb{k} .
+\end{gathered}
+\]
+
+Check: \(\vb{r}(t)\cdot(\vb{u}\times\vb{v}) = \cos t\,\vb{u}\cdot(\vb{u}\times\vb{v}) + \sin t\,\vb{v}\cdot(\vb{u}\times\vb{v}) = 0 + 0 = 0\) for every \(t\).
+
+\[
+\boxed{\vb{n} = \ang{a, c, e}\times\ang{b, d, f} = \ang{cf - de,\ be - af,\ ad - bc}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+Let \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) and \(\vb{L} = \ang{L_1, L_2, L_3}\). (a) Prove: if \(\lim_{t\to a}\norm{\vb{r}(t) - \vb{L}} = 0\), then \(\lim_{t\to a}f(t) = L_1\), \(\lim_{t\to a}g(t) = L_2\) and \(\lim_{t\to a}h(t) = L_3\). (b) Prove the converse: if the three component limits are \(L_1\), \(L_2\), \(L_3\), then \(\lim_{t\to a}\norm{\vb{r}(t) - \vb{L}} = 0\).
+\end{exercise}
+\begin{solution}
+Throughout,
+
+\[
+\norm{\vb{r}(t) - \vb{L}} = \sqrt{(f(t) - L_1)^2 + (g(t) - L_2)^2 + (h(t) - L_3)^2} .
+\]
+
+\textbf{(a)} Assume \(\lim_{t\to a}\norm{\vb{r}(t) - \vb{L}} = 0\).
+
+\emph{First component.} The other two squares are \(\ge 0\), so
+
+\[
+\lvert f(t) - L_1\rvert = \sqrt{(f(t) - L_1)^2} \le \sqrt{(f(t) - L_1)^2 + (g(t) - L_2)^2 + (h(t) - L_3)^2} = \norm{\vb{r}(t) - \vb{L}} .
+\]
+
+Hence \(0 \le \lvert f(t) - L_1\rvert \le \norm{\vb{r}(t) - \vb{L}}\) for all \(t\). Both outer expressions have limit \(0\) as \(t\to a\), so by the squeeze theorem \(\lim_{t\to a}\lvert f(t) - L_1\rvert = 0\). A quantity whose absolute value goes to \(0\) goes to \(0\), so \(\lim_{t\to a}(f(t) - L_1) = 0\), that is, \(\lim_{t\to a}f(t) = L_1\).
+
+\emph{Second component.} Dropping the first and third squares instead,
+
+\[
+0 \le \lvert g(t) - L_2\rvert = \sqrt{(g(t) - L_2)^2} \le \norm{\vb{r}(t) - \vb{L}} .
+\]
+
+By the squeeze theorem \(\lim_{t\to a}\lvert g(t) - L_2\rvert = 0\), so \(\lim_{t\to a}g(t) = L_2\).
+
+\emph{Third component.} Dropping the first two squares,
+
+\[
+0 \le \lvert h(t) - L_3\rvert = \sqrt{(h(t) - L_3)^2} \le \norm{\vb{r}(t) - \vb{L}} .
+\]
+
+By the squeeze theorem \(\lim_{t\to a}\lvert h(t) - L_3\rvert = 0\), so \(\lim_{t\to a}h(t) = L_3\).
+
+\[
+\boxed{\lim_{t\to a}f(t) = L_1, \quad \lim_{t\to a}g(t) = L_2, \quad \lim_{t\to a}h(t) = L_3}
+\]
+
+\textbf{(b)} Assume \(\lim_{t\to a}f(t) = L_1\), \(\lim_{t\to a}g(t) = L_2\), \(\lim_{t\to a}h(t) = L_3\). By the difference law, \(\lim_{t\to a}(f(t) - L_1) = L_1 - L_1 = 0\), and by the product law,
+
+\[
+\lim_{t\to a}(f(t) - L_1)^2 = 0\cdot 0 = 0 .
+\]
+
+In the same way, using the difference and product laws on the second and third components, \(\lim_{t\to a}(g(t) - L_2)^2 = (L_2 - L_2)^2 = 0\) and \(\lim_{t\to a}(h(t) - L_3)^2 = (L_3 - L_3)^2 = 0\). By the sum law,
+
+\[
+\lim_{t\to a}\left[(f(t) - L_1)^2 + (g(t) - L_2)^2 + (h(t) - L_3)^2\right] = 0 + 0 + 0 = 0 .
+\]
+
+The square root function is continuous at \(0\) (with \(\sqrt0 = 0\)), and a limit can be moved inside a function that is continuous at the limit value, so
+
+\[
+\lim_{t\to a}\norm{\vb{r}(t) - \vb{L}} = \sqrt{\lim_{t\to a}\left[(f(t) - L_1)^2 + (g(t) - L_2)^2 + (h(t) - L_3)^2\right]} = \sqrt0 = 0 .
+\]
+
+\[
+\boxed{\lim_{t\to a}\norm{\vb{r}(t) - \vb{L}} = 0, \text{ that is, } \lim_{t\to a}\vb{r}(t) = \vb{L}}
+\]
+\end{solution}
+
+\end{document}
