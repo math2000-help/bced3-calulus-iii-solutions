@@ -1,0 +1,2887 @@
+% Compile from inside latex/sections:  pdflatex 13-6.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{13.6 Cylinders and Quadric Surfaces}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Cylinders parallel to a coordinate axis}
+If an equation in \(x\), \(y\), \(z\) does not contain one of the variables, that variable can take any value. The graph in \(\R^3\) is then a \emph{cylinder}: take the curve that the equation describes in the coordinate plane of the two variables that do appear, and move it along the axis of the missing variable. The surface is made of lines parallel to that axis, one through each point of the curve.
+
+\begin{itemize}
+\item \(x\) missing: lines parallel to the \(x\)-axis through a curve in the \(yz\)-plane.
+\item \(y\) missing: lines parallel to the \(y\)-axis through a curve in the \(xz\)-plane.
+\item \(z\) missing: lines parallel to the \(z\)-axis through a curve in the \(xy\)-plane.
+\end{itemize}
+
+To sketch one: draw the curve in its coordinate plane, draw a copy of it in a parallel plane, and join matching points of the two copies with lines parallel to the missing axis. A cylinder is named after its curve (circular, elliptic, parabolic, hyperbolic cylinder).
+
+\emph{When to use:} Exercises 1, 2, 7--14, 25, 26, 59(a), 59(b), 60.
+\end{formula}
+
+\begin{formula}{Traces and intercepts}
+A \emph{trace} of a surface is the curve where the surface meets a plane parallel to one of the coordinate planes, that is, a plane \(x = x_0\), \(y = y_0\) or \(z = z_0\). To find it, substitute the fixed value into the equation and read the result as an equation in the other two variables. The traces in the coordinate planes themselves are found by setting one variable equal to \(0\):
+
+\[
+xy\text{-trace: } z = 0, \qquad xz\text{-trace: } y = 0, \qquad yz\text{-trace: } x = 0 .
+\]
+
+An \emph{intercept} is a point where the surface meets a coordinate axis. On the \(x\)-axis we have \(y = z = 0\), so the \(x\)-intercepts come from setting \(y = 0\) and \(z = 0\) and solving for \(x\); the other axes work the same way. A trace or an intercept may not exist when the resulting equation has no real solutions.
+
+\emph{When to use:} Exercises 3, 15--20, 29--51, 59(b)--(d).
+\end{formula}
+
+\begin{formula}{Conic sections in a coordinate plane}
+After a substitution, a trace equation in two variables \(u\) and \(w\) usually has one of these forms (with \(p, q > 0\)):
+
+\begin{itemize}
+\item \(\dfrac{u^2}{p^2} + \dfrac{w^2}{q^2} = 1\): an ellipse centered at the origin with semi-axes \(p\) (along the \(u\)-axis) and \(q\) (along the \(w\)-axis); a circle of radius \(p\) when \(p = q\).
+\item \(\dfrac{u^2}{p^2} - \dfrac{w^2}{q^2} = 1\): a hyperbola crossing the \(u\)-axis at \(u = \pm p\); it never meets the \(w\)-axis.
+\item \(w = k u^2\) with \(k \ne 0\): a parabola with vertex at the origin, opening toward positive \(w\) if \(k > 0\) and negative \(w\) if \(k < 0\).
+\item \(\dfrac{u^2}{p^2} - \dfrac{w^2}{q^2} = 0\): the two lines \(w = \pm \dfrac{q}{p}u\) through the origin.
+\item \(\dfrac{u^2}{p^2} + \dfrac{w^2}{q^2} = 0\): only the point \(u = w = 0\).
+\item \(-\dfrac{u^2}{p^2} - \dfrac{w^2}{q^2} = 1\): no points at all.
+\end{itemize}
+
+To reach these forms, move the constant to the right side and divide the equation by it.
+
+\emph{When to use:} every trace in Exercises 15--20 and 29--58.
+\end{formula}
+
+\begin{formula}{Quadric surfaces}
+A \emph{quadric surface} is the graph of a second-degree equation in \(x\), \(y\), \(z\):
+
+\[
+Ax^2 + By^2 + Cz^2 + Dxy + Exz + Fyz + Gx + Hy + Iz + J = 0,
+\]
+
+with at least one of \(A, \ldots, F\) not zero. In this section there are no \(xy\), \(xz\) or \(yz\) terms. Cylinders whose equations have degree two (such as \(y = z^2\)) are quadric surfaces too.
+\end{formula}
+
+\begin{formula}{The six standard quadric surfaces}
+Here \(a, b, c > 0\) and the surfaces are written with their axis along the \(z\)-axis. Swapping the roles of the variables gives the same shapes along the \(x\)- or \(y\)-axis.
+
+\begin{itemize}
+\item \textbf{Ellipsoid}: \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1\). Every trace that exists is an ellipse (or a single point at the ends). Intercepts \(\pm a\), \(\pm b\), \(\pm c\). A sphere when \(a = b = c\).
+\item \textbf{Elliptic paraboloid}: \(z = \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2}\). Traces \(z = z_0 > 0\) are ellipses; traces \(x = x_0\) and \(y = y_0\) are parabolas opening upward. Bowl shape with vertex at the origin.
+\item \textbf{Hyperboloid of one sheet}: \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} - \dfrac{z^2}{c^2} = 1\). Traces \(z = z_0\) are ellipses for every \(z_0\); traces \(x = x_0\) and \(y = y_0\) are hyperbolas (or pairs of lines). One connected surface, narrowest at \(z = 0\).
+\item \textbf{Hyperboloid of two sheets}: \(-\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1\). Traces \(z = z_0\) are ellipses when \(\lvert z_0\rvert > c\), a point when \(\lvert z_0\rvert = c\), and empty when \(\lvert z_0\rvert < c\); traces \(x = x_0\) and \(y = y_0\) are hyperbolas. Two separate pieces with vertices \((0,0,\pm c)\).
+\item \textbf{Elliptic cone}: \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = \dfrac{z^2}{c^2}\). Traces \(z = z_0 \ne 0\) are ellipses; the \(xz\)- and \(yz\)-traces are pairs of lines through the origin; other traces \(x = x_0 \neq 0\) or \(y = y_0 \neq 0\) are hyperbolas. Two cones meeting at the vertex (origin).
+\item \textbf{Hyperbolic paraboloid}: \(z = \dfrac{x^2}{a^2} - \dfrac{y^2}{b^2}\). Traces \(z = z_0 \ne 0\) are hyperbolas and the \(xy\)-trace is a pair of lines; traces \(x = x_0\) and \(y = y_0\) are parabolas, opening up in one direction and down in the other. Saddle shape.
+\end{itemize}
+
+\emph{When to use:} Exercises 4--6, 15--58.
+\end{formula}
+
+\begin{theorem}{Recognizing a quadric surface}
+Put the equation (with no cross terms) in a form like those above, then look at two things.
+
+\begin{itemize}
+\item \textbf{Only squares and a constant, constant not zero.} Move the constant to the right and divide by it so the right side is \(1\). Count the plus signs on the three squares: three give an ellipsoid, two give a hyperboloid of one sheet, one gives a hyperboloid of two sheets, and none gives no points at all.
+\item \textbf{Only squares, constant zero.} If the squares do not all have the same sign, the surface is an elliptic cone.
+\item \textbf{One variable only to the first power}, the other two squared: a paraboloid along the axis of that variable. Same signs on the two squares give an elliptic paraboloid; opposite signs give a hyperbolic paraboloid.
+\item \textbf{One variable missing}: a cylinder parallel to the axis of the missing variable.
+\end{itemize}
+
+The axis of a hyperboloid is the variable whose sign differs from the other two (the minus sign for one sheet, the plus sign for two sheets). The axis of a cone is the variable that stands alone on one side when the equation is written as a sum of two squares equal to a third.
+
+\emph{When to use:} Exercises 4--6, 15--58.
+\end{theorem}
+
+\begin{theorem}{Shifted quadric surfaces}
+Replacing \(x\) by \(x - h\), \(y\) by \(y - k\) and \(z\) by \(z - l\) in an equation moves its graph by \(h\) units in the \(x\)-direction, \(k\) units in the \(y\)-direction and \(l\) units in the \(z\)-direction, without changing its shape. So \((z - 4)\) in place of \(z\) moves a surface \emph{up} \(4\) units, and \((z + 3)\) moves it \emph{down} \(3\) units.
+
+When an equation has both \(x^2\) and \(x\) terms (and so on), complete the square:
+
+\[
+x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \frac{b^2}{4}, \qquad A x^2 + Bx = A\left[\left(x + \frac{B}{2A}\right)^2 - \frac{B^2}{4A^2}\right].
+\]
+
+Then the equation becomes a standard quadric in the shifted variables, centered at the shifted point.
+
+\emph{When to use:} Exercises 52--57, 59(e).
+\end{theorem}
+
+\begin{theorem}{Surfaces of revolution}
+Let a curve lie in a coordinate plane and be revolved about one of that plane's axes. A point at distance \(r\) from the axis sweeps out a circle of radius \(r\). So in the equation of the curve, the variable measuring distance from the axis is replaced by the distance from the axis in space:
+
+\begin{itemize}
+\item curve in the \(xy\)-plane revolved about the \(x\)-axis: replace \(y^2\) by \(y^2 + z^2\);
+\item curve in the \(xy\)-plane revolved about the \(y\)-axis: replace \(x^2\) by \(x^2 + z^2\);
+\item curve in the \(xz\)-plane revolved about the \(z\)-axis: replace \(x^2\) by \(x^2 + y^2\).
+\end{itemize}
+
+In particular, a surface of revolution about the \(z\)-axis has circular traces in every plane \(z = z_0\) (where the trace exists); revolution about the \(x\)-axis gives circular traces \(x = x_0\), and about the \(y\)-axis circular traces \(y = y_0\).
+
+\emph{When to use:} Exercises 61, 62, 65.
+\end{theorem}
+
+\begin{formula}{Volume of a solid with a constant cross-section}
+If a solid lies between the planes \(z = 0\) and \(z = h\), and every cross-section \(z = z_0\) is the same region of area \(A\), then the volume is \(V = A h\). The area of a region between two curves \(y = g(x)\) (bottom) and \(y = f(x)\) (top) for \(a \le x \le b\) is
+
+\[
+A = \int_a^b \bigl(f(x) - g(x)\bigr)\dd x .
+\]
+
+\emph{When to use:} Exercise 63.
+\end{formula}
+
+\section*{Solutions}
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Which coordinate axis is each cylinder parallel to: \(x^2 + 2y^2 = 8\), \(z^2 + 2y^2 = 8\), \(x^2 + 2z^2 = 8\)?
+\end{exercise}
+\begin{solution}
+In each equation one variable is missing; that variable can take any value, so the cylinder is made of lines parallel to its axis.
+
+\begin{itemize}
+\item \(x^2 + 2y^2 = 8\): no \(z\), so the cylinder is parallel to the \(z\)-axis. Its \(xy\)-trace is the ellipse \(\frac{x^2}{8} + \frac{y^2}{4} = 1\).
+\item \(z^2 + 2y^2 = 8\): no \(x\), so the cylinder is parallel to the \(x\)-axis. Its \(yz\)-trace is the ellipse \(\frac{y^2}{4} + \frac{z^2}{8} = 1\).
+\item \(x^2 + 2z^2 = 8\): no \(y\), so the cylinder is parallel to the \(y\)-axis. Its \(xz\)-trace is the ellipse \(\frac{x^2}{8} + \frac{z^2}{4} = 1\).
+\end{itemize}
+
+(Each ellipse comes from dividing the equation by \(8\).)
+
+\[
+\boxed{z\text{-axis}, \quad x\text{-axis}, \quad y\text{-axis}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Describe the graph of \(x = z^2\) in \(\R^3\).
+\end{exercise}
+\begin{solution}
+The variable \(y\) is missing, so \(y\) can take any value and the graph is a cylinder parallel to the \(y\)-axis. Its trace in the \(xz\)-plane (\(y = 0\)) is the curve \(x = z^2\), a parabola with vertex at the origin opening toward positive \(x\). Every plane \(y = y_0\) cuts the surface in the same parabola.
+
+\[
+\boxed{\text{A parabolic cylinder: the parabola } x = z^2 \text{ in the } xz\text{-plane, moved along the } y\text{-axis.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+What is a trace of a surface?
+\end{exercise}
+\begin{solution}
+A trace is the curve in which a surface meets a plane parallel to one of the coordinate planes, that is, a plane \(x = x_0\), \(y = y_0\) or \(z = z_0\). The traces in the coordinate planes themselves are the \(xy\)-trace (\(z = 0\)), the \(xz\)-trace (\(y = 0\)) and the \(yz\)-trace (\(x = 0\)). To find a trace, substitute the fixed value into the surface's equation.
+
+\[
+\boxed{\text{Trace} = \text{surface} \cap \{\text{plane } x = x_0,\ y = y_0 \text{ or } z = z_0\}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Name the surface \(y = \frac{x^2}{4} + \frac{z^2}{8}\).
+\end{exercise}
+\begin{solution}
+The variable \(y\) appears only to the first power, and \(x\) and \(z\) are squared with the same sign (both \(+\)). That is the pattern of an elliptic paraboloid, here with its axis along the \(y\)-axis. Since the right side is never negative, \(y \ge 0\): the bowl opens toward positive \(y\) with vertex at the origin.
+
+\[
+\boxed{\text{Elliptic paraboloid, axis the positive } y\text{-axis}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Name the surface \(x^2 + \frac{y^2}{3} + 2z^2 = 1\).
+\end{exercise}
+\begin{solution}
+All three variables are squared with plus signs and the right side is \(1\). Writing \(2z^2 = \dfrac{z^2}{1/2}\),
+
+\[
+\frac{x^2}{1} + \frac{y^2}{3} + \frac{z^2}{1/2} = 1,
+\]
+
+which is an ellipsoid centered at the origin with semi-axes \(1\), \(\sqrt3\) and \(\frac{1}{\sqrt2}\) along the \(x\)-, \(y\)- and \(z\)-axes.
+
+\[
+\boxed{\text{Ellipsoid}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Name the surface \(-y^2 - \frac{z^2}{2} + x^2 = 1\).
+\end{exercise}
+\begin{solution}
+Reorder the terms:
+
+\[
+x^2 - y^2 - \frac{z^2}{2} = 1 .
+\]
+
+All three variables are squared, the right side is \(1\), and exactly one square (\(x^2\)) has a plus sign. That is a hyperboloid of two sheets, with its axis along the \(x\)-axis (the variable with the different sign). Setting \(y = z = 0\) gives \(x^2 = 1\), so the vertices are \((\pm 1, 0, 0)\); for \(\lvert x\rvert < 1\) the left side would need \(y^2 + \frac{z^2}{2} = x^2 - 1 < 0\), which is impossible, so there is a gap between the two sheets.
+
+\[
+\boxed{\text{Hyperboloid of two sheets, axis the } x\text{-axis}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 7--14}
+The missing variable names the axis the cylinder is parallel to. To sketch, draw the curve in the coordinate plane of the other two variables, copy it into a parallel plane, and join the copies with lines parallel to the missing axis.
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+For the cylinder \(z = y^2\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(x\) does not appear in \(z = y^2\), so \(x\) can take any value. The graph is a cylinder made of lines parallel to the \(x\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } x\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(yz\)-plane the equation describes the parabola \(z = y^2\), with vertex at the origin, opening upward (for example it passes through \((0, \pm 2, 4)\)). Moving this parabola along the \(x\)-axis gives a parabolic cylinder, shaped like a trough.
+
+\begin{center}
+  \input{../figures/13-6-ex07}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+For the cylinder \(x^2 + 4y^2 = 4\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(z\) does not appear in \(x^2 + 4y^2 = 4\), so \(z\) can take any value. The graph is a cylinder made of lines parallel to the \(z\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } z\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(xy\)-plane the equation describes an ellipse. Divide by \(4\):
+
+\[
+\frac{x^2}{4} + y^2 = 1,
+\]
+
+so the ellipse is centered at the origin with semi-axis \(2\) along the \(x\)-axis and \(1\) along the \(y\)-axis. Moving it along the \(z\)-axis gives an elliptic cylinder.
+
+\begin{center}
+  \input{../figures/13-6-ex08}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+For the cylinder \(x^2 + z^2 = 4\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(y\) does not appear in \(x^2 + z^2 = 4\), so \(y\) can take any value. The graph is a cylinder made of lines parallel to the \(y\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } y\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(xz\)-plane the equation describes the circle of radius \(\sqrt4 = 2\) centered at the origin. Moving it along the \(y\)-axis gives a circular cylinder of radius \(2\) whose central axis is the \(y\)-axis.
+
+\begin{center}
+  \input{../figures/13-6-ex09}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+For the cylinder \(x = z^2 - 4\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(y\) does not appear in \(x = z^2 - 4\), so \(y\) can take any value. The graph is a cylinder made of lines parallel to the \(y\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } y\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(xz\)-plane the equation describes the parabola \(x = z^2 - 4\). Its vertex is at \(z = 0\), \(x = -4\), and it opens toward positive \(x\). It crosses the \(z\)-axis where \(x = 0\): \(z^2 - 4 = 0\), so \(z = \pm 2\). Moving the parabola along the \(y\)-axis gives a parabolic cylinder.
+
+\begin{center}
+  \input{../figures/13-6-ex10}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+For the cylinder \(y - x^3 = 0\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(z\) does not appear in \(y - x^3 = 0\), so \(z\) can take any value. The graph is a cylinder made of lines parallel to the \(z\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } z\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(xy\)-plane the equation describes the cubic curve \(y = x^3\) (passing through \((-1,-1)\), \((0,0)\) and \((1,1)\)). Moving it along the \(z\)-axis gives a cylinder whose cross-sections \(z = z_0\) are all copies of the cubic.
+
+\begin{center}
+  \input{../figures/13-6-ex11}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+For the cylinder \(x - 2z^2 = 0\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(y\) does not appear in \(x - 2z^2 = 0\), so \(y\) can take any value. The graph is a cylinder made of lines parallel to the \(y\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } y\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(xz\)-plane the equation describes the parabola \(x = 2z^2\), with vertex at the origin, opening toward positive \(x\) (it passes through \(x = 2\), \(z = \pm 1\)). Moving it along the \(y\)-axis gives a parabolic cylinder.
+
+\begin{center}
+  \input{../figures/13-6-ex12}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+For the cylinder \(z - \ln y = 0\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(x\) does not appear in \(z - \ln y = 0\), so \(x\) can take any value. The graph is a cylinder made of lines parallel to the \(x\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } x\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(yz\)-plane the equation describes the curve \(z = \ln y\), defined only for \(y > 0\). It passes through \((y, z) = (1, 0)\), increases slowly as \(y\) grows, and drops toward \(-\infty\) as \(y \to 0^+\). Moving it along the \(x\)-axis gives a cylinder that lies entirely on the side \(y > 0\).
+
+\begin{center}
+  \input{../figures/13-6-ex13}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+For the cylinder \(x - \frac{1}{y} = 0\) in \(\R^3\): (a) find the coordinate axis it is parallel to; (b) sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The variable \(z\) does not appear in \(x - \frac{1}{y} = 0\), so \(z\) can take any value. The graph is a cylinder made of lines parallel to the \(z\)-axis.
+
+\[
+\boxed{\text{The cylinder is parallel to the } z\text{-axis.}}
+\]
+
+\textbf{(b)} In the \(xy\)-plane the equation describes the curve \(x = \frac{1}{y}\) (\(y \ne 0\)), which is the hyperbola \(xy = 1\). It has one branch with \(x, y > 0\) through \((1, 1)\) and one with \(x, y < 0\) through \((-1, -1)\), and approaches both axes. Moving it along the \(z\)-axis gives a hyperbolic cylinder with two separate sheets.
+
+\begin{center}
+  \input{../figures/13-6-ex14}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 15--20}
+Divide by the constant so that the equation looks like one of the standard forms, name the surface, and then set \(z = 0\), \(y = 0\) and \(x = 0\) in turn to get the three coordinate-plane traces.
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Name the surface \(25x^2 + 25y^2 + z^2 = 25\) and describe its \(xy\)-, \(xz\)- and \(yz\)-traces.
+\end{exercise}
+\begin{solution}
+Divide by \(25\):
+
+\[
+x^2 + y^2 + \frac{z^2}{25} = 1 .
+\]
+
+Three squares with plus signs equal to \(1\): an \textbf{ellipsoid} with semi-axes \(1\), \(1\), \(5\). Because the \(x\)- and \(y\)-semi-axes are equal, it is a surface of revolution about the \(z\)-axis (a stretched sphere).
+
+\textbf{xy-trace} (\(z = 0\)): \(x^2 + y^2 = 1\), the circle of radius \(1\) centered at the origin.
+
+\textbf{xz-trace} (\(y = 0\)): \(x^2 + \dfrac{z^2}{25} = 1\), an ellipse with semi-axis \(1\) along the \(x\)-axis and \(5\) along the \(z\)-axis.
+
+\textbf{yz-trace} (\(x = 0\)): \(y^2 + \dfrac{z^2}{25} = 1\), an ellipse with semi-axis \(1\) along the \(y\)-axis and \(5\) along the \(z\)-axis.
+
+\begin{center}
+  \input{../figures/13-6-ex15}
+\end{center}
+
+\[
+\boxed{\text{Ellipsoid; } xy\text{: circle } x^2 + y^2 = 1;\ xz\text{: ellipse } x^2 + \tfrac{z^2}{25} = 1;\ yz\text{: ellipse } y^2 + \tfrac{z^2}{25} = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Name the surface \(25x^2 + 25y^2 - z^2 = 25\) and describe its \(xy\)-, \(xz\)- and \(yz\)-traces.
+\end{exercise}
+\begin{solution}
+Divide by \(25\):
+
+\[
+x^2 + y^2 - \frac{z^2}{25} = 1 .
+\]
+
+Three squares, two plus signs, right side \(1\): a \textbf{hyperboloid of one sheet} with axis the \(z\)-axis (the variable with the minus sign).
+
+\textbf{xy-trace} (\(z = 0\)): \(x^2 + y^2 = 1\), the circle of radius \(1\) centered at the origin (the narrowest part, or ``waist'').
+
+\textbf{xz-trace} (\(y = 0\)): \(x^2 - \dfrac{z^2}{25} = 1\), a hyperbola crossing the \(x\)-axis at \(x = \pm 1\) and never meeting the \(z\)-axis.
+
+\textbf{yz-trace} (\(x = 0\)): \(y^2 - \dfrac{z^2}{25} = 1\), a hyperbola crossing the \(y\)-axis at \(y = \pm 1\) and never meeting the \(z\)-axis.
+
+\begin{center}
+  \input{../figures/13-6-ex16}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of one sheet; } xy\text{: circle } x^2 + y^2 = 1;\ xz, yz\text{: hyperbolas } x^2 - \tfrac{z^2}{25} = 1,\ y^2 - \tfrac{z^2}{25} = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Name the surface \(25x^2 + 25y^2 - z = 0\) and describe its \(xy\)-, \(xz\)- and \(yz\)-traces.
+\end{exercise}
+\begin{solution}
+Solve for \(z\):
+
+\[
+z = 25x^2 + 25y^2 .
+\]
+
+The variable \(z\) appears only to the first power and \(x^2\), \(y^2\) have the same sign: an \textbf{elliptic paraboloid} (here circular, since the coefficients are equal) with axis the positive \(z\)-axis and vertex at the origin.
+
+\textbf{xy-trace} (\(z = 0\)): \(25x^2 + 25y^2 = 0\). Both terms are squares times \(25\), so they are \(\ge 0\), and their sum is \(0\) only when \(x = 0\) and \(y = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{xz-trace} (\(y = 0\)): \(z = 25x^2\), a parabola with vertex at the origin opening upward.
+
+\textbf{yz-trace} (\(x = 0\)): \(z = 25y^2\), a parabola with vertex at the origin opening upward.
+
+\begin{center}
+  \input{../figures/13-6-ex17}
+\end{center}
+
+\[
+\boxed{\text{Elliptic paraboloid; } xy\text{: the origin only};\ xz\text{: } z = 25x^2;\ yz\text{: } z = 25y^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Name the surface \(25x^2 - 25y^2 - z = 0\) and describe its \(xy\)-, \(xz\)- and \(yz\)-traces.
+\end{exercise}
+\begin{solution}
+Solve for \(z\):
+
+\[
+z = 25x^2 - 25y^2 .
+\]
+
+The variable \(z\) appears only to the first power and \(x^2\), \(y^2\) have opposite signs: a \textbf{hyperbolic paraboloid} (saddle).
+
+\textbf{xy-trace} (\(z = 0\)):
+
+\[
+25x^2 - 25y^2 = 0 \;\Longrightarrow\; y^2 = x^2 \;\Longrightarrow\; y = \pm x .
+\]
+
+The trace is the pair of lines \(y = x\) and \(y = -x\) through the origin.
+
+\textbf{xz-trace} (\(y = 0\)): \(z = 25x^2\), a parabola opening upward.
+
+\textbf{yz-trace} (\(x = 0\)): \(z = -25y^2\), a parabola opening downward.
+
+\begin{center}
+  \input{../figures/13-6-ex18}
+\end{center}
+
+\[
+\boxed{\text{Hyperbolic paraboloid; } xy\text{: lines } y = \pm x;\ xz\text{: } z = 25x^2;\ yz\text{: } z = -25y^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Name the surface \(-25x^2 - 25y^2 + z^2 = 25\) and describe its \(xy\)-, \(xz\)- and \(yz\)-traces.
+\end{exercise}
+\begin{solution}
+Divide by \(25\):
+
+\[
+-x^2 - y^2 + \frac{z^2}{25} = 1 .
+\]
+
+Three squares, one plus sign, right side \(1\): a \textbf{hyperboloid of two sheets} with axis the \(z\)-axis.
+
+\textbf{xy-trace} (\(z = 0\)): \(-x^2 - y^2 = 1\). The left side is \(\le 0\) for every \(x\), \(y\), so it can never equal \(1\). There is \textbf{no} \(xy\)-trace (the two sheets are separated by the gap \(-5 < z < 5\)).
+
+\textbf{xz-trace} (\(y = 0\)): \(\dfrac{z^2}{25} - x^2 = 1\), a hyperbola crossing the \(z\)-axis at \(z = \pm 5\).
+
+\textbf{yz-trace} (\(x = 0\)): \(\dfrac{z^2}{25} - y^2 = 1\), a hyperbola crossing the \(z\)-axis at \(z = \pm 5\).
+
+\begin{center}
+  \input{../figures/13-6-ex19}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of two sheets; no } xy\text{-trace};\ xz, yz\text{: hyperbolas } \tfrac{z^2}{25} - x^2 = 1,\ \tfrac{z^2}{25} - y^2 = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Name the surface \(-25x^2 - 25y^2 + z^2 = 0\) and describe its \(xy\)-, \(xz\)- and \(yz\)-traces.
+\end{exercise}
+\begin{solution}
+Rearrange:
+
+\[
+z^2 = 25x^2 + 25y^2, \qquad\text{that is,}\qquad x^2 + y^2 = \frac{z^2}{25} .
+\]
+
+Only squares, constant zero, not all the same sign: an \textbf{elliptic cone} (here circular) with axis the \(z\)-axis and vertex at the origin.
+
+\textbf{xy-trace} (\(z = 0\)): \(25x^2 + 25y^2 = 0\), which holds only for \(x = y = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{xz-trace} (\(y = 0\)):
+
+\[
+z^2 = 25x^2 \;\Longrightarrow\; z = \pm 5x,
+\]
+
+a pair of lines through the origin.
+
+\textbf{yz-trace} (\(x = 0\)):
+
+\[
+z^2 = 25y^2 \;\Longrightarrow\; z = \pm 5y,
+\]
+
+a pair of lines through the origin.
+
+\begin{center}
+  \input{../figures/13-6-ex20}
+\end{center}
+
+\[
+\boxed{\text{Elliptic cone; } xy\text{: the origin only};\ xz\text{: lines } z = \pm 5x;\ yz\text{: lines } z = \pm 5y}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 21--28}
+Use the checklist in the box ``Recognizing a quadric surface'': which variables are squared, which appear only to the first power or not at all, and the signs.
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Identify the surface \(y = 4z^2 - x^2\).
+\end{exercise}
+\begin{solution}
+The variable \(y\) appears only to the first power; \(z^2\) and \(x^2\) have opposite signs (\(+4z^2\), \(-x^2\)). This is the pattern of a hyperbolic paraboloid, with \(y\) playing the role that \(z\) plays in the standard form \(z = \frac{x^2}{a^2} - \frac{y^2}{b^2}\). Its \(yz\)-trace \(y = 4z^2\) opens toward positive \(y\) and its \(xy\)-trace \(y = -x^2\) opens toward negative \(y\).
+
+\[
+\boxed{\text{Hyperbolic paraboloid}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Identify the surface \(-y^2 - 9z^2 + \frac{x^2}{4} = 1\).
+\end{exercise}
+\begin{solution}
+Reorder: \(\dfrac{x^2}{4} - y^2 - 9z^2 = 1\). Three squares, right side \(1\), exactly one plus sign (on \(x^2\)). This is a hyperboloid of two sheets with axis the \(x\)-axis; setting \(y = z = 0\) gives \(x^2 = 4\), so the vertices are \((\pm 2, 0, 0)\).
+
+\[
+\boxed{\text{Hyperboloid of two sheets (axis the } x\text{-axis)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Identify the surface \(y = \frac{x^2}{6} + \frac{z^2}{16}\).
+\end{exercise}
+\begin{solution}
+The variable \(y\) appears only to the first power and \(x^2\), \(z^2\) have the same sign. This is an elliptic paraboloid with axis the positive \(y\)-axis and vertex at the origin (\(y \ge 0\) everywhere on it).
+
+\[
+\boxed{\text{Elliptic paraboloid (axis the } y\text{-axis)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Identify the surface \(z^2 + 4y^2 - x^2 = 1\).
+\end{exercise}
+\begin{solution}
+Three squares, right side \(1\), two plus signs (on \(z^2\) and \(4y^2\)) and one minus sign (on \(x^2\)). This is a hyperboloid of one sheet with axis the \(x\)-axis. Its \(yz\)-trace \(4y^2 + z^2 = 1\) is the narrowest ellipse.
+
+\[
+\boxed{\text{Hyperboloid of one sheet (axis the } x\text{-axis)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Identify the surface \(y^2 - z^2 = 2\).
+\end{exercise}
+\begin{solution}
+The variable \(x\) is missing, so the surface is a cylinder parallel to the \(x\)-axis. Its \(yz\)-trace \(\dfrac{y^2}{2} - \dfrac{z^2}{2} = 1\) is a hyperbola crossing the \(y\)-axis at \(y = \pm\sqrt2\). So the surface is a hyperbolic cylinder.
+
+\[
+\boxed{\text{Hyperbolic cylinder (parallel to the } x\text{-axis)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Identify the surface \(x^2 + 4y^2 = 1\).
+\end{exercise}
+\begin{solution}
+The variable \(z\) is missing, so the surface is a cylinder parallel to the \(z\)-axis. Its \(xy\)-trace \(x^2 + \dfrac{y^2}{1/4} = 1\) is an ellipse with semi-axes \(1\) and \(\frac12\). So the surface is an elliptic cylinder.
+
+\[
+\boxed{\text{Elliptic cylinder (parallel to the } z\text{-axis)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Identify the surface \(9x^2 + 4z^2 - 36y = 0\).
+\end{exercise}
+\begin{solution}
+Solve for \(y\): \(36y = 9x^2 + 4z^2\), and dividing by \(36\),
+
+\[
+y = \frac{9x^2}{36} + \frac{4z^2}{36} = \frac{x^2}{4} + \frac{z^2}{9} .
+\]
+
+The variable \(y\) appears only to the first power and the two squares have the same sign: an elliptic paraboloid with axis the positive \(y\)-axis and vertex at the origin.
+
+\[
+\boxed{\text{Elliptic paraboloid (axis the } y\text{-axis)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Identify the surface \(9y^2 + 4z^2 - 36x^2 = 0\).
+\end{exercise}
+\begin{solution}
+Move the \(x\) term and divide by \(36\):
+
+\[
+9y^2 + 4z^2 = 36x^2 \;\Longrightarrow\; \frac{y^2}{4} + \frac{z^2}{9} = x^2 .
+\]
+
+Only squares, constant zero, and not all the same sign: an elliptic cone with axis the \(x\)-axis (the variable standing alone) and vertex at the origin.
+
+\[
+\boxed{\text{Elliptic cone (axis the } x\text{-axis)}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 29--51}
+For (a), set two of the variables equal to \(0\) and solve for the third. For (b), set one variable equal to \(0\) and identify the curve in the remaining two variables (see the box ``Conic sections in a coordinate plane''). For (c), use the box ``Recognizing a quadric surface''; the intercepts and traces give the outline of the sketch.
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+For the surface \(x^2 + \frac{y^2}{4} + \frac{z^2}{9} = 1\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+x^2 = 1 \;\Longrightarrow\; x = \pm 1
+\]
+
+The \(x\)-intercepts are \((1, 0, 0)\) and \((-1, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+\frac{y^2}{4} = 1 \;\Longrightarrow\; y^2 = 4 \;\Longrightarrow\; y = \pm 2
+\]
+
+The \(y\)-intercepts are \((0, 2, 0)\) and \((0, -2, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{9} = 1 \;\Longrightarrow\; z^2 = 9 \;\Longrightarrow\; z = \pm 3
+\]
+
+The \(z\)-intercepts are \((0, 0, 3)\) and \((0, 0, -3)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+x^2 + \frac{y^2}{4} = 1
+\]
+
+This is an ellipse in the \(xy\)-plane, centered at the origin, with semi-axis \(1\) along the \(x\)-axis and \(2\) along the \(y\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+x^2 + \frac{z^2}{9} = 1
+\]
+
+This is an ellipse in the \(xz\)-plane, centered at the origin, with semi-axis \(1\) along the \(x\)-axis and \(3\) along the \(z\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\frac{y^2}{4} + \frac{z^2}{9} = 1
+\]
+
+This is an ellipse in the \(yz\)-plane, centered at the origin, with semi-axis \(2\) along the \(y\)-axis and \(3\) along the \(z\)-axis.
+
+\textbf{(c) Identification.} All three variables are squared with plus signs and the right side is \(1\). Writing \(x^2 = \frac{x^2}{1^2}\), \(\frac{y^2}{4} = \frac{y^2}{2^2}\) and \(\frac{z^2}{9} = \frac{z^2}{3^2}\) shows an \textbf{ellipsoid} centered at the origin with semi-axes \(1\), \(2\), \(3\) along the \(x\)-, \(y\)- and \(z\)-axes. These are exactly the intercepts found in (a), and the three traces in (b) are its outlines in the coordinate planes.
+
+\begin{center}
+  \input{../figures/13-6-ex29}
+\end{center}
+
+\[
+\boxed{\text{Ellipsoid};\ \text{intercepts } (\pm 1, 0, 0),\ (0, \pm 2, 0),\ (0, 0, \pm 3)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+For the surface \(4x^2 + y^2 + \frac{z^2}{2} = 1\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+4x^2 = 1 \;\Longrightarrow\; x^2 = \frac{1}{4} \;\Longrightarrow\; x = \pm \frac{1}{2}
+\]
+
+The \(x\)-intercepts are \((\frac{1}{2}, 0, 0)\) and \((-\frac{1}{2}, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+y^2 = 1 \;\Longrightarrow\; y = \pm 1
+\]
+
+The \(y\)-intercepts are \((0, 1, 0)\) and \((0, -1, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{2} = 1 \;\Longrightarrow\; z^2 = 2 \;\Longrightarrow\; z = \pm \sqrt{2}
+\]
+
+The \(z\)-intercepts are \((0, 0, \sqrt{2})\) and \((0, 0, -\sqrt{2})\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+4x^2 + y^2 = 1 \;\Longrightarrow\; \frac{x^2}{1/4} + y^2 = 1
+\]
+
+This is an ellipse in the \(xy\)-plane, centered at the origin, with semi-axis \(\frac{1}{2}\) along the \(x\)-axis and \(1\) along the \(y\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+4x^2 + \frac{z^2}{2} = 1 \;\Longrightarrow\; \frac{x^2}{1/4} + \frac{z^2}{2} = 1
+\]
+
+This is an ellipse in the \(xz\)-plane, centered at the origin, with semi-axis \(\frac{1}{2}\) along the \(x\)-axis and \(\sqrt{2}\) along the \(z\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+y^2 + \frac{z^2}{2} = 1
+\]
+
+This is an ellipse in the \(yz\)-plane, centered at the origin, with semi-axis \(1\) along the \(y\)-axis and \(\sqrt{2}\) along the \(z\)-axis.
+
+\textbf{(c) Identification.} All three variables are squared with plus signs and the right side is \(1\). Since \(4x^2 = \dfrac{x^2}{1/4} = \dfrac{x^2}{(1/2)^2}\) and \(\dfrac{z^2}{2} = \dfrac{z^2}{(\sqrt2)^2}\), this is an \textbf{ellipsoid} centered at the origin with semi-axes \(\frac12\), \(1\), \(\sqrt2\) along the \(x\)-, \(y\)- and \(z\)-axes.
+
+\begin{center}
+  \input{../figures/13-6-ex30}
+\end{center}
+
+\[
+\boxed{\text{Ellipsoid};\ \text{intercepts } (\pm \frac{1}{2}, 0, 0),\ (0, \pm 1, 0),\ (0, 0, \pm \sqrt{2})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+For the surface \(x = y^2 + z^2\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+x = 0
+\]
+
+So the surface meets the \(x\)-axis only at \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+0 = y^2 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+0 = z^2 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+x = y^2
+\]
+
+This is a parabola in the \(xy\)-plane with vertex at the origin, opening toward positive \(x\) (along the \(x\)-axis).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+x = z^2
+\]
+
+This is a parabola in the \(xz\)-plane with vertex at the origin, opening toward positive \(x\) (along the \(x\)-axis).
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+0 = y^2 + z^2
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(y = 0\) and \(z = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{(c) Identification.} The variable \(x\) appears only to the first power and \(y^2\), \(z^2\) have the same sign: an \textbf{elliptic paraboloid} with vertex at the origin and axis the positive \(x\)-axis (the right side is never negative, so \(x \ge 0\)). The coefficients of \(y^2\) and \(z^2\) are equal, so the traces \(x = x_0 > 0\) are circles \(y^2 + z^2 = x_0\) of radius \(\sqrt{x_0}\): it is a circular paraboloid, the surface of revolution of the parabola \(x = y^2\) about the \(x\)-axis.
+
+\begin{center}
+  \input{../figures/13-6-ex31}
+\end{center}
+
+\[
+\boxed{\text{Elliptic (circular) paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+For the surface \(z = \frac{x^2}{4} + \frac{y^2}{9}\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+0 = \frac{x^2}{4} \;\Longrightarrow\; \frac{x^2}{4} = 0 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+0 = \frac{y^2}{9} \;\Longrightarrow\; \frac{y^2}{9} = 0 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+z = 0
+\]
+
+So the surface meets the \(z\)-axis only at \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+0 = \frac{x^2}{4} + \frac{y^2}{9}
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(x = 0\) and \(y = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+z = \frac{x^2}{4}
+\]
+
+This is a parabola in the \(xz\)-plane with vertex at the origin, opening toward positive \(z\) (along the \(z\)-axis).
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+z = \frac{y^2}{9}
+\]
+
+This is a parabola in the \(yz\)-plane with vertex at the origin, opening toward positive \(z\) (along the \(z\)-axis).
+
+\textbf{(c) Identification.} The variable \(z\) appears only to the first power and \(x^2\), \(y^2\) have the same sign: an \textbf{elliptic paraboloid} with vertex at the origin opening upward along the \(z\)-axis. For \(z = z_0 > 0\) the trace is the ellipse \(\dfrac{x^2}{4z_0} + \dfrac{y^2}{9z_0} = 1\), which grows as \(z_0\) grows.
+
+\begin{center}
+  \input{../figures/13-6-ex32}
+\end{center}
+
+\[
+\boxed{\text{Elliptic paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+For the surface \(\frac{x^2}{25} + \frac{y^2}{9} - z^2 = 1\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+\frac{x^2}{25} = 1 \;\Longrightarrow\; x^2 = 25 \;\Longrightarrow\; x = \pm 5
+\]
+
+The \(x\)-intercepts are \((5, 0, 0)\) and \((-5, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+\frac{y^2}{9} = 1 \;\Longrightarrow\; y^2 = 9 \;\Longrightarrow\; y = \pm 3
+\]
+
+The \(y\)-intercepts are \((0, 3, 0)\) and \((0, -3, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+-z^2 = 1 \;\Longrightarrow\; z^2 = -1
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(z\)-axis.
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\frac{x^2}{25} + \frac{y^2}{9} = 1
+\]
+
+This is an ellipse in the \(xy\)-plane, centered at the origin, with semi-axis \(5\) along the \(x\)-axis and \(3\) along the \(y\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\frac{x^2}{25} - z^2 = 1
+\]
+
+This is a hyperbola in the \(xz\)-plane. It crosses the \(x\)-axis at \(x = \pm 5\) (the points \((5, 0, 0)\) and \((-5, 0, 0)\)) and never meets the \(z\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\frac{y^2}{9} - z^2 = 1
+\]
+
+This is a hyperbola in the \(yz\)-plane. It crosses the \(y\)-axis at \(y = \pm 3\) (the points \((0, 3, 0)\) and \((0, -3, 0)\)) and never meets the \(z\)-axis.
+
+\textbf{(c) Identification.} Three squares, right side \(1\), two plus signs and a minus sign on \(z^2\): a \textbf{hyperboloid of one sheet} with axis the \(z\)-axis. Each trace \(z = z_0\) is the ellipse \(\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1 + z_0^2\), smallest at \(z_0 = 0\) (the \(xy\)-trace) and growing in both directions.
+
+\begin{center}
+  \input{../figures/13-6-ex33}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of one sheet};\ \text{intercepts } (\pm 5, 0, 0),\ (0, \pm 3, 0)\ (\text{none on the } z\text{-axis})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+For the surface \(\frac{y^2}{4} + \frac{z^2}{9} - \frac{x^2}{16} = 1\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+-\frac{x^2}{16} = 1 \;\Longrightarrow\; x^2 = -16
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(x\)-axis.
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+\frac{y^2}{4} = 1 \;\Longrightarrow\; y^2 = 4 \;\Longrightarrow\; y = \pm 2
+\]
+
+The \(y\)-intercepts are \((0, 2, 0)\) and \((0, -2, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{9} = 1 \;\Longrightarrow\; z^2 = 9 \;\Longrightarrow\; z = \pm 3
+\]
+
+The \(z\)-intercepts are \((0, 0, 3)\) and \((0, 0, -3)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\frac{y^2}{4} - \frac{x^2}{16} = 1
+\]
+
+This is a hyperbola in the \(xy\)-plane. It crosses the \(y\)-axis at \(y = \pm 2\) (the points \((0, 2, 0)\) and \((0, -2, 0)\)) and never meets the \(x\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\frac{z^2}{9} - \frac{x^2}{16} = 1
+\]
+
+This is a hyperbola in the \(xz\)-plane. It crosses the \(z\)-axis at \(z = \pm 3\) (the points \((0, 0, 3)\) and \((0, 0, -3)\)) and never meets the \(x\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\frac{y^2}{4} + \frac{z^2}{9} = 1
+\]
+
+This is an ellipse in the \(yz\)-plane, centered at the origin, with semi-axis \(2\) along the \(y\)-axis and \(3\) along the \(z\)-axis.
+
+\textbf{(c) Identification.} Three squares, right side \(1\), two plus signs and a minus sign on \(x^2\): a \textbf{hyperboloid of one sheet} with axis the \(x\)-axis. Each trace \(x = x_0\) is the ellipse \(\dfrac{y^2}{4} + \dfrac{z^2}{9} = 1 + \dfrac{x_0^2}{16}\), smallest at \(x_0 = 0\) (the \(yz\)-trace).
+
+\begin{center}
+  \input{../figures/13-6-ex34}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of one sheet};\ \text{intercepts } (0, \pm 2, 0),\ (0, 0, \pm 3)\ (\text{none on the } x\text{-axis})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+For the surface \(z = \frac{x^2}{9} - y^2\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+0 = \frac{x^2}{9} \;\Longrightarrow\; \frac{x^2}{9} = 0 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+0 = -y^2 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+z = 0
+\]
+
+So the surface meets the \(z\)-axis only at \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+0 = \frac{x^2}{9} - y^2 \;\Longrightarrow\; x^2 = 9y^2 \;\Longrightarrow\; x = \pm 3y
+\]
+
+This is a pair of lines through the origin, \(x = 3y\) and \(x = -3y\), in the \(xy\)-plane.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+z = \frac{x^2}{9}
+\]
+
+This is a parabola in the \(xz\)-plane with vertex at the origin, opening toward positive \(z\) (along the \(z\)-axis).
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+z = -y^2
+\]
+
+This is a parabola in the \(yz\)-plane with vertex at the origin, opening toward negative \(z\) (along the \(z\)-axis).
+
+\textbf{(c) Identification.} The variable \(z\) appears only to the first power and \(x^2\), \(y^2\) have opposite signs: a \textbf{hyperbolic paraboloid} (saddle). Along the \(x\)-direction it curves up (\(z = \frac{x^2}{9}\)), along the \(y\)-direction it curves down (\(z = -y^2\)), and the origin is the saddle point.
+
+\begin{center}
+  \input{../figures/13-6-ex35}
+\end{center}
+
+\[
+\boxed{\text{Hyperbolic paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+For the surface \(y = \frac{x^2}{16} - 4z^2\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+0 = \frac{x^2}{16} \;\Longrightarrow\; \frac{x^2}{16} = 0 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+y = 0
+\]
+
+So the surface meets the \(y\)-axis only at \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+0 = -4z^2 \;\Longrightarrow\; 4z^2 = 0 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+y = \frac{x^2}{16}
+\]
+
+This is a parabola in the \(xy\)-plane with vertex at the origin, opening toward positive \(y\) (along the \(y\)-axis).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+0 = \frac{x^2}{16} - 4z^2 \;\Longrightarrow\; x^2 = 64z^2 \;\Longrightarrow\; x = \pm 8z
+\]
+
+This is a pair of lines through the origin, \(x = 8z\) and \(x = -8z\), in the \(xz\)-plane.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+y = -4z^2
+\]
+
+This is a parabola in the \(yz\)-plane with vertex at the origin, opening toward negative \(y\) (along the \(y\)-axis).
+
+\textbf{(c) Identification.} The variable \(y\) appears only to the first power and \(x^2\), \(z^2\) have opposite signs: a \textbf{hyperbolic paraboloid} (saddle) in which \(y\) plays the role of the height. It curves toward positive \(y\) along the \(x\)-direction (\(y = \frac{x^2}{16}\)) and toward negative \(y\) along the \(z\)-direction (\(y = -4z^2\)).
+
+\begin{center}
+  \input{../figures/13-6-ex36}
+\end{center}
+
+\[
+\boxed{\text{Hyperbolic paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+For the surface \(x^2 + \frac{y^2}{4} = z^2\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+\frac{y^2}{4} = 0 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+0 = z^2 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+x^2 + \frac{y^2}{4} = 0
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(x = 0\) and \(y = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+x^2 = z^2 \;\Longrightarrow\; z^2 = x^2 \;\Longrightarrow\; z = \pm x
+\]
+
+This is a pair of lines through the origin, \(z = x\) and \(z = -x\), in the \(xz\)-plane.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\frac{y^2}{4} = z^2 \;\Longrightarrow\; z^2 = \frac{y^2}{4} \;\Longrightarrow\; z = \pm \frac{y}{2}
+\]
+
+This is a pair of lines through the origin, \(z = \frac{y}{2}\) and \(z = -\frac{y}{2}\), in the \(yz\)-plane.
+
+\textbf{(c) Identification.} Only squares, no constant, and \(z^2\) stands alone on one side: an \textbf{elliptic cone} with vertex at the origin and axis the \(z\)-axis. For \(z = z_0 \ne 0\) the trace is the ellipse \(\dfrac{x^2}{z_0^2} + \dfrac{y^2}{4z_0^2} = 1\), so the cross-sections grow in proportion to \(\lvert z_0\rvert\).
+
+\begin{center}
+  \input{../figures/13-6-ex37}
+\end{center}
+
+\[
+\boxed{\text{Elliptic cone};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+For the surface \(4y^2 + z^2 = x^2\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+0 = x^2 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+4y^2 = 0 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+4y^2 = x^2 \;\Longrightarrow\; x^2 = 4y^2 \;\Longrightarrow\; x = \pm 2y
+\]
+
+This is a pair of lines through the origin, \(x = 2y\) and \(x = -2y\), in the \(xy\)-plane.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+z^2 = x^2 \;\Longrightarrow\; x^2 = z^2 \;\Longrightarrow\; x = \pm z
+\]
+
+This is a pair of lines through the origin, \(x = z\) and \(x = -z\), in the \(xz\)-plane.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+4y^2 + z^2 = 0
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(y = 0\) and \(z = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{(c) Identification.} Only squares, no constant, and \(x^2\) stands alone on one side: an \textbf{elliptic cone} with vertex at the origin and axis the \(x\)-axis. For \(x = x_0 \ne 0\) the trace is the ellipse \(\dfrac{y^2}{x_0^2/4} + \dfrac{z^2}{x_0^2} = 1\).
+
+\begin{center}
+  \input{../figures/13-6-ex38}
+\end{center}
+
+\[
+\boxed{\text{Elliptic cone};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+For the surface \(\frac{x^2}{3} + 3y^2 + \frac{z^2}{12} = 3\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+\frac{x^2}{3} = 3 \;\Longrightarrow\; x^2 = 9 \;\Longrightarrow\; x = \pm 3
+\]
+
+The \(x\)-intercepts are \((3, 0, 0)\) and \((-3, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+3y^2 = 3 \;\Longrightarrow\; y^2 = 1 \;\Longrightarrow\; y = \pm 1
+\]
+
+The \(y\)-intercepts are \((0, 1, 0)\) and \((0, -1, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{12} = 3 \;\Longrightarrow\; z^2 = 36 \;\Longrightarrow\; z = \pm 6
+\]
+
+The \(z\)-intercepts are \((0, 0, 6)\) and \((0, 0, -6)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\frac{x^2}{3} + 3y^2 = 3 \;\Longrightarrow\; \frac{x^2}{9} + y^2 = 1
+\]
+
+This is an ellipse in the \(xy\)-plane, centered at the origin, with semi-axis \(3\) along the \(x\)-axis and \(1\) along the \(y\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\frac{x^2}{3} + \frac{z^2}{12} = 3 \;\Longrightarrow\; \frac{x^2}{9} + \frac{z^2}{36} = 1
+\]
+
+This is an ellipse in the \(xz\)-plane, centered at the origin, with semi-axis \(3\) along the \(x\)-axis and \(6\) along the \(z\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+3y^2 + \frac{z^2}{12} = 3 \;\Longrightarrow\; y^2 + \frac{z^2}{36} = 1
+\]
+
+This is an ellipse in the \(yz\)-plane, centered at the origin, with semi-axis \(1\) along the \(y\)-axis and \(6\) along the \(z\)-axis.
+
+\textbf{(c) Identification.} Divide the equation by \(3\):
+
+\[
+\frac{x^2}{9} + y^2 + \frac{z^2}{36} = 1 .
+\]
+
+Three squares with plus signs equal to \(1\): an \textbf{ellipsoid} centered at the origin with semi-axes \(3\), \(1\), \(6\) along the \(x\)-, \(y\)- and \(z\)-axes.
+
+\begin{center}
+  \input{../figures/13-6-ex39}
+\end{center}
+
+\[
+\boxed{\text{Ellipsoid};\ \text{intercepts } (\pm 3, 0, 0),\ (0, \pm 1, 0),\ (0, 0, \pm 6)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+For the surface \(\frac{x^2}{6} + 24y^2 + \frac{z^2}{24} - 6 = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+\frac{x^2}{6} - 6 = 0 \;\Longrightarrow\; \frac{x^2}{6} = 6 \;\Longrightarrow\; x^2 = 36 \;\Longrightarrow\; x = \pm 6
+\]
+
+The \(x\)-intercepts are \((6, 0, 0)\) and \((-6, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+24y^2 - 6 = 0 \;\Longrightarrow\; 24y^2 = 6 \;\Longrightarrow\; y^2 = \frac{1}{4} \;\Longrightarrow\; y = \pm \frac{1}{2}
+\]
+
+The \(y\)-intercepts are \((0, \frac{1}{2}, 0)\) and \((0, -\frac{1}{2}, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{24} - 6 = 0 \;\Longrightarrow\; \frac{z^2}{24} = 6 \;\Longrightarrow\; z^2 = 144 \;\Longrightarrow\; z = \pm 12
+\]
+
+The \(z\)-intercepts are \((0, 0, 12)\) and \((0, 0, -12)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\begin{gathered}
+\frac{x^2}{6} + 24y^2 - 6 = 0 \\
+\Longrightarrow\; \frac{x^2}{6} + 24y^2 = 6 \;\Longrightarrow\; \frac{x^2}{36} + \frac{y^2}{1/4} = 1
+\end{gathered}
+\]
+
+This is an ellipse in the \(xy\)-plane, centered at the origin, with semi-axis \(6\) along the \(x\)-axis and \(\frac{1}{2}\) along the \(y\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\begin{gathered}
+\frac{x^2}{6} + \frac{z^2}{24} - 6 = 0 \\
+\Longrightarrow\; \frac{x^2}{6} + \frac{z^2}{24} = 6 \;\Longrightarrow\; \frac{x^2}{36} + \frac{z^2}{144} = 1
+\end{gathered}
+\]
+
+This is an ellipse in the \(xz\)-plane, centered at the origin, with semi-axis \(6\) along the \(x\)-axis and \(12\) along the \(z\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\begin{gathered}
+24y^2 + \frac{z^2}{24} - 6 = 0 \\
+\Longrightarrow\; 24y^2 + \frac{z^2}{24} = 6 \;\Longrightarrow\; \frac{y^2}{1/4} + \frac{z^2}{144} = 1
+\end{gathered}
+\]
+
+This is an ellipse in the \(yz\)-plane, centered at the origin, with semi-axis \(\frac{1}{2}\) along the \(y\)-axis and \(12\) along the \(z\)-axis.
+
+\textbf{(c) Identification.} Move the constant and divide by \(6\):
+
+\[
+\frac{x^2}{6} + 24y^2 + \frac{z^2}{24} = 6 \;\Longrightarrow\; \frac{x^2}{36} + 4y^2 + \frac{z^2}{144} = 1 .
+\]
+
+Three squares with plus signs equal to \(1\): an \textbf{ellipsoid} centered at the origin. Since \(4y^2 = \dfrac{y^2}{(1/2)^2}\), the semi-axes are \(6\), \(\frac12\), \(12\) along the \(x\)-, \(y\)- and \(z\)-axes.
+
+\begin{center}
+  \input{../figures/13-6-ex40}
+\end{center}
+
+\[
+\boxed{\text{Ellipsoid};\ \text{intercepts } (\pm 6, 0, 0),\ (0, \pm \frac{1}{2}, 0),\ (0, 0, \pm 12)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+For the surface \(9x - 81y^2 - \frac{z^2}{4} = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+9x = 0 \;\Longrightarrow\; x = 0
+\]
+
+So the surface meets the \(x\)-axis only at \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+-81y^2 = 0 \;\Longrightarrow\; 81y^2 = 0 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+-\frac{z^2}{4} = 0 \;\Longrightarrow\; \frac{z^2}{4} = 0 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+9x - 81y^2 = 0 \;\Longrightarrow\; 9x = 81y^2 \;\Longrightarrow\; x = 9y^2
+\]
+
+This is a parabola in the \(xy\)-plane with vertex at the origin, opening toward positive \(x\) (along the \(x\)-axis).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+9x - \frac{z^2}{4} = 0 \;\Longrightarrow\; 9x = \frac{z^2}{4} \;\Longrightarrow\; x = \frac{z^2}{36}
+\]
+
+This is a parabola in the \(xz\)-plane with vertex at the origin, opening toward positive \(x\) (along the \(x\)-axis).
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+-81y^2 - \frac{z^2}{4} = 0
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(y = 0\) and \(z = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{(c) Identification.} Solve for \(x\): \(9x = 81y^2 + \dfrac{z^2}{4}\), and dividing by \(9\),
+
+\[
+x = 9y^2 + \frac{z^2}{36} .
+\]
+
+The variable \(x\) appears only to the first power and the squares have the same sign: an \textbf{elliptic paraboloid} with vertex at the origin and axis the positive \(x\)-axis (\(x \ge 0\) on the whole surface).
+
+\begin{center}
+  \input{../figures/13-6-ex41}
+\end{center}
+
+\[
+\boxed{\text{Elliptic paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+For the surface \(2y - \frac{x^2}{8} - \frac{z^2}{18} = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+-\frac{x^2}{8} = 0 \;\Longrightarrow\; \frac{x^2}{8} = 0 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+2y = 0 \;\Longrightarrow\; y = 0
+\]
+
+So the surface meets the \(y\)-axis only at \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+-\frac{z^2}{18} = 0 \;\Longrightarrow\; \frac{z^2}{18} = 0 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+2y - \frac{x^2}{8} = 0 \;\Longrightarrow\; 2y = \frac{x^2}{8} \;\Longrightarrow\; y = \frac{x^2}{16}
+\]
+
+This is a parabola in the \(xy\)-plane with vertex at the origin, opening toward positive \(y\) (along the \(y\)-axis).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+-\frac{x^2}{8} - \frac{z^2}{18} = 0
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(x = 0\) and \(z = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+2y - \frac{z^2}{18} = 0 \;\Longrightarrow\; 2y = \frac{z^2}{18} \;\Longrightarrow\; y = \frac{z^2}{36}
+\]
+
+This is a parabola in the \(yz\)-plane with vertex at the origin, opening toward positive \(y\) (along the \(y\)-axis).
+
+\textbf{(c) Identification.} Solve for \(y\): \(2y = \dfrac{x^2}{8} + \dfrac{z^2}{18}\), and dividing by \(2\),
+
+\[
+y = \frac{x^2}{16} + \frac{z^2}{36} .
+\]
+
+The variable \(y\) appears only to the first power and the squares have the same sign: an \textbf{elliptic paraboloid} with vertex at the origin and axis the positive \(y\)-axis.
+
+\begin{center}
+  \input{../figures/13-6-ex42}
+\end{center}
+
+\[
+\boxed{\text{Elliptic paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+For the surface \(\frac{y^2}{16} + 36z^2 - \frac{x^2}{4} - 9 = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+-\frac{x^2}{4} - 9 = 0 \;\Longrightarrow\; -\frac{x^2}{4} = 9 \;\Longrightarrow\; x^2 = -36
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(x\)-axis.
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+\frac{y^2}{16} - 9 = 0 \;\Longrightarrow\; \frac{y^2}{16} = 9 \;\Longrightarrow\; y^2 = 144 \;\Longrightarrow\; y = \pm 12
+\]
+
+The \(y\)-intercepts are \((0, 12, 0)\) and \((0, -12, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+36z^2 - 9 = 0 \;\Longrightarrow\; 36z^2 = 9 \;\Longrightarrow\; z^2 = \frac{1}{4} \;\Longrightarrow\; z = \pm \frac{1}{2}
+\]
+
+The \(z\)-intercepts are \((0, 0, \frac{1}{2})\) and \((0, 0, -\frac{1}{2})\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\begin{gathered}
+\frac{y^2}{16} - \frac{x^2}{4} - 9 = 0 \\
+\Longrightarrow\; \frac{y^2}{16} - \frac{x^2}{4} = 9 \;\Longrightarrow\; \frac{y^2}{144} - \frac{x^2}{36} = 1
+\end{gathered}
+\]
+
+This is a hyperbola in the \(xy\)-plane. It crosses the \(y\)-axis at \(y = \pm 12\) (the points \((0, 12, 0)\) and \((0, -12, 0)\)) and never meets the \(x\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\begin{gathered}
+36z^2 - \frac{x^2}{4} - 9 = 0 \\
+\Longrightarrow\; 36z^2 - \frac{x^2}{4} = 9 \;\Longrightarrow\; \frac{z^2}{1/4} - \frac{x^2}{36} = 1
+\end{gathered}
+\]
+
+This is a hyperbola in the \(xz\)-plane. It crosses the \(z\)-axis at \(z = \pm \frac{1}{2}\) (the points \((0, 0, \frac{1}{2})\) and \((0, 0, -\frac{1}{2})\)) and never meets the \(x\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\begin{gathered}
+\frac{y^2}{16} + 36z^2 - 9 = 0 \\
+\Longrightarrow\; \frac{y^2}{16} + 36z^2 = 9 \;\Longrightarrow\; \frac{y^2}{144} + \frac{z^2}{1/4} = 1
+\end{gathered}
+\]
+
+This is an ellipse in the \(yz\)-plane, centered at the origin, with semi-axis \(12\) along the \(y\)-axis and \(\frac{1}{2}\) along the \(z\)-axis.
+
+\textbf{(c) Identification.} Move the constant and divide by \(9\):
+
+\[
+\frac{y^2}{16} + 36z^2 - \frac{x^2}{4} = 9 \;\Longrightarrow\; \frac{y^2}{144} + 4z^2 - \frac{x^2}{36} = 1 .
+\]
+
+Three squares, right side \(1\), two plus signs and a minus sign on \(x^2\): a \textbf{hyperboloid of one sheet} with axis the \(x\)-axis. Its narrowest trace is the \(yz\)-trace, the ellipse with semi-axes \(12\) and \(\frac12\).
+
+\begin{center}
+  \input{../figures/13-6-ex43}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of one sheet};\ \text{intercepts } (0, \pm 12, 0),\ (0, 0, \pm \frac{1}{2})\ (\text{none on the } x\text{-axis})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+For the surface \(9z^2 + x^2 - \frac{y^2}{3} - 1 = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+x^2 - 1 = 0 \;\Longrightarrow\; x^2 = 1 \;\Longrightarrow\; x = \pm 1
+\]
+
+The \(x\)-intercepts are \((1, 0, 0)\) and \((-1, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+-\frac{y^2}{3} - 1 = 0 \;\Longrightarrow\; -\frac{y^2}{3} = 1 \;\Longrightarrow\; y^2 = -3
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(y\)-axis.
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+9z^2 - 1 = 0 \;\Longrightarrow\; 9z^2 = 1 \;\Longrightarrow\; z^2 = \frac{1}{9} \;\Longrightarrow\; z = \pm \frac{1}{3}
+\]
+
+The \(z\)-intercepts are \((0, 0, \frac{1}{3})\) and \((0, 0, -\frac{1}{3})\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+x^2 - \frac{y^2}{3} - 1 = 0 \;\Longrightarrow\; x^2 - \frac{y^2}{3} = 1
+\]
+
+This is a hyperbola in the \(xy\)-plane. It crosses the \(x\)-axis at \(x = \pm 1\) (the points \((1, 0, 0)\) and \((-1, 0, 0)\)) and never meets the \(y\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+9z^2 + x^2 - 1 = 0 \;\Longrightarrow\; x^2 + 9z^2 = 1 \;\Longrightarrow\; x^2 + \frac{z^2}{1/9} = 1
+\]
+
+This is an ellipse in the \(xz\)-plane, centered at the origin, with semi-axis \(1\) along the \(x\)-axis and \(\frac{1}{3}\) along the \(z\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\begin{gathered}
+9z^2 - \frac{y^2}{3} - 1 = 0 \\
+\Longrightarrow\; 9z^2 - \frac{y^2}{3} = 1 \;\Longrightarrow\; \frac{z^2}{1/9} - \frac{y^2}{3} = 1
+\end{gathered}
+\]
+
+This is a hyperbola in the \(yz\)-plane. It crosses the \(z\)-axis at \(z = \pm \frac{1}{3}\) (the points \((0, 0, \frac{1}{3})\) and \((0, 0, -\frac{1}{3})\)) and never meets the \(y\)-axis.
+
+\textbf{(c) Identification.} Move the constant: \(x^2 - \dfrac{y^2}{3} + 9z^2 = 1\). Three squares, right side \(1\), two plus signs and a minus sign on \(y^2\): a \textbf{hyperboloid of one sheet} with axis the \(y\)-axis. Its narrowest trace is the \(xz\)-trace, the ellipse with semi-axes \(1\) and \(\frac13\).
+
+\begin{center}
+  \input{../figures/13-6-ex44}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of one sheet};\ \text{intercepts } (\pm 1, 0, 0),\ (0, 0, \pm \frac{1}{3})\ (\text{none on the } y\text{-axis})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+For the surface \(5x - \frac{y^2}{5} + \frac{z^2}{20} = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+5x = 0 \;\Longrightarrow\; x = 0
+\]
+
+So the surface meets the \(x\)-axis only at \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+-\frac{y^2}{5} = 0 \;\Longrightarrow\; \frac{y^2}{5} = 0 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{20} = 0 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+5x - \frac{y^2}{5} = 0 \;\Longrightarrow\; 5x = \frac{y^2}{5} \;\Longrightarrow\; x = \frac{y^2}{25}
+\]
+
+This is a parabola in the \(xy\)-plane with vertex at the origin, opening toward positive \(x\) (along the \(x\)-axis).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+5x + \frac{z^2}{20} = 0 \;\Longrightarrow\; 5x = -\frac{z^2}{20} \;\Longrightarrow\; x = -\frac{z^2}{100}
+\]
+
+This is a parabola in the \(xz\)-plane with vertex at the origin, opening toward negative \(x\) (along the \(x\)-axis).
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\begin{gathered}
+-\frac{y^2}{5} + \frac{z^2}{20} = 0 \\
+\Longrightarrow\; y^2 = \frac{z^2}{4} \;\Longrightarrow\; y = \pm \frac{z}{2}
+\end{gathered}
+\]
+
+This is a pair of lines through the origin, \(y = \frac{z}{2}\) and \(y = -\frac{z}{2}\), in the \(yz\)-plane.
+
+\textbf{(c) Identification.} Solve for \(x\): \(5x = \dfrac{y^2}{5} - \dfrac{z^2}{20}\), and dividing by \(5\),
+
+\[
+x = \frac{y^2}{25} - \frac{z^2}{100} .
+\]
+
+The variable \(x\) appears only to the first power and the squares have opposite signs: a \textbf{hyperbolic paraboloid} (saddle) with \(x\) as the height. It curves toward positive \(x\) along the \(y\)-direction and toward negative \(x\) along the \(z\)-direction.
+
+\begin{center}
+  \input{../figures/13-6-ex45}
+\end{center}
+
+\[
+\boxed{\text{Hyperbolic paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+For the surface \(6y + \frac{x^2}{6} - \frac{z^2}{24} = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+\frac{x^2}{6} = 0 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+6y = 0 \;\Longrightarrow\; y = 0
+\]
+
+So the surface meets the \(y\)-axis only at \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+-\frac{z^2}{24} = 0 \;\Longrightarrow\; \frac{z^2}{24} = 0 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+6y + \frac{x^2}{6} = 0 \;\Longrightarrow\; 6y = -\frac{x^2}{6} \;\Longrightarrow\; y = -\frac{x^2}{36}
+\]
+
+This is a parabola in the \(xy\)-plane with vertex at the origin, opening toward negative \(y\) (along the \(y\)-axis).
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\frac{x^2}{6} - \frac{z^2}{24} = 0 \;\Longrightarrow\; z^2 = 4x^2 \;\Longrightarrow\; z = \pm 2x
+\]
+
+This is a pair of lines through the origin, \(z = 2x\) and \(z = -2x\), in the \(xz\)-plane.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+6y - \frac{z^2}{24} = 0 \;\Longrightarrow\; 6y = \frac{z^2}{24} \;\Longrightarrow\; y = \frac{z^2}{144}
+\]
+
+This is a parabola in the \(yz\)-plane with vertex at the origin, opening toward positive \(y\) (along the \(y\)-axis).
+
+\textbf{(c) Identification.} Solve for \(y\): \(6y = -\dfrac{x^2}{6} + \dfrac{z^2}{24}\), and dividing by \(6\),
+
+\[
+y = -\frac{x^2}{36} + \frac{z^2}{144} .
+\]
+
+The variable \(y\) appears only to the first power and the squares have opposite signs: a \textbf{hyperbolic paraboloid} (saddle) with \(y\) as the height. It curves toward negative \(y\) along the \(x\)-direction and toward positive \(y\) along the \(z\)-direction.
+
+\begin{center}
+  \input{../figures/13-6-ex46}
+\end{center}
+
+\[
+\boxed{\text{Hyperbolic paraboloid};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+For the surface \(\frac{z^2}{32} + \frac{y^2}{18} = 2x^2\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+0 = 2x^2 \;\Longrightarrow\; 2x^2 = 0 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+\frac{y^2}{18} = 0 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{32} = 0 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\frac{y^2}{18} = 2x^2 \;\Longrightarrow\; x^2 = \frac{y^2}{36} \;\Longrightarrow\; x = \pm \frac{y}{6}
+\]
+
+This is a pair of lines through the origin, \(x = \frac{y}{6}\) and \(x = -\frac{y}{6}\), in the \(xy\)-plane.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\frac{z^2}{32} = 2x^2 \;\Longrightarrow\; x^2 = \frac{z^2}{64} \;\Longrightarrow\; x = \pm \frac{z}{8}
+\]
+
+This is a pair of lines through the origin, \(x = \frac{z}{8}\) and \(x = -\frac{z}{8}\), in the \(xz\)-plane.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\frac{z^2}{32} + \frac{y^2}{18} = 0
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(y = 0\) and \(z = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{(c) Identification.} Divide by \(2\):
+
+\[
+\frac{y^2}{36} + \frac{z^2}{64} = x^2 .
+\]
+
+Only squares, no constant, and \(x^2\) stands alone: an \textbf{elliptic cone} with vertex at the origin and axis the \(x\)-axis. For \(x = x_0 \ne 0\) the trace is the ellipse \(\dfrac{y^2}{36x_0^2} + \dfrac{z^2}{64x_0^2} = 1\).
+
+\begin{center}
+  \input{../figures/13-6-ex47}
+\end{center}
+
+\[
+\boxed{\text{Elliptic cone};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+For the surface \(\frac{x^2}{3} + \frac{z^2}{12} = 3y^2\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+\frac{x^2}{3} = 0 \;\Longrightarrow\; x^2 = 0 \;\Longrightarrow\; x = 0
+\]
+
+The only point on the \(x\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+0 = 3y^2 \;\Longrightarrow\; 3y^2 = 0 \;\Longrightarrow\; y^2 = 0 \;\Longrightarrow\; y = 0
+\]
+
+The only point on the \(y\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{12} = 0 \;\Longrightarrow\; z^2 = 0 \;\Longrightarrow\; z = 0
+\]
+
+The only point on the \(z\)-axis is the origin \((0, 0, 0)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\frac{x^2}{3} = 3y^2 \;\Longrightarrow\; y^2 = \frac{x^2}{9} \;\Longrightarrow\; y = \pm \frac{x}{3}
+\]
+
+This is a pair of lines through the origin, \(y = \frac{x}{3}\) and \(y = -\frac{x}{3}\), in the \(xy\)-plane.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\frac{x^2}{3} + \frac{z^2}{12} = 0
+\]
+
+Both terms have the same sign and each is a square, so the sum is \(0\) only when \(x = 0\) and \(z = 0\). The trace is the single point \((0, 0, 0)\).
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\frac{z^2}{12} = 3y^2 \;\Longrightarrow\; y^2 = \frac{z^2}{36} \;\Longrightarrow\; y = \pm \frac{z}{6}
+\]
+
+This is a pair of lines through the origin, \(y = \frac{z}{6}\) and \(y = -\frac{z}{6}\), in the \(yz\)-plane.
+
+\textbf{(c) Identification.} Divide by \(3\):
+
+\[
+\frac{x^2}{9} + \frac{z^2}{36} = y^2 .
+\]
+
+Only squares, no constant, and \(y^2\) stands alone: an \textbf{elliptic cone} with vertex at the origin and axis the \(y\)-axis. For \(y = y_0 \ne 0\) the trace is the ellipse \(\dfrac{x^2}{9y_0^2} + \dfrac{z^2}{36y_0^2} = 1\).
+
+\begin{center}
+  \input{../figures/13-6-ex48}
+\end{center}
+
+\[
+\boxed{\text{Elliptic cone};\ \text{only intercept } (0, 0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+For the surface \(-x^2 + \frac{y^2}{4} - \frac{z^2}{9} = 1\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+-x^2 = 1 \;\Longrightarrow\; x^2 = -1
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(x\)-axis.
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+\frac{y^2}{4} = 1 \;\Longrightarrow\; y^2 = 4 \;\Longrightarrow\; y = \pm 2
+\]
+
+The \(y\)-intercepts are \((0, 2, 0)\) and \((0, -2, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+-\frac{z^2}{9} = 1 \;\Longrightarrow\; z^2 = -9
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(z\)-axis.
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+-x^2 + \frac{y^2}{4} = 1 \;\Longrightarrow\; \frac{y^2}{4} - x^2 = 1
+\]
+
+This is a hyperbola in the \(xy\)-plane. It crosses the \(y\)-axis at \(y = \pm 2\) (the points \((0, 2, 0)\) and \((0, -2, 0)\)) and never meets the \(x\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+-x^2 - \frac{z^2}{9} = 1
+\]
+
+Both terms on the left are \(\le 0\), so the left side can never equal \(1\). No point of the \(xz\)-plane is on the surface: there is no \(xz\)-trace.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\frac{y^2}{4} - \frac{z^2}{9} = 1
+\]
+
+This is a hyperbola in the \(yz\)-plane. It crosses the \(y\)-axis at \(y = \pm 2\) (the points \((0, 2, 0)\) and \((0, -2, 0)\)) and never meets the \(z\)-axis.
+
+\textbf{(c) Identification.} Three squares, right side \(1\), and only one plus sign (on \(y^2\)): a \textbf{hyperboloid of two sheets} with axis the \(y\)-axis. Its vertices are the \(y\)-intercepts \((0, \pm 2, 0)\). For \(y = y_0\) the trace satisfies \(x^2 + \dfrac{z^2}{9} = \dfrac{y_0^2}{4} - 1\), which is an ellipse when \(\lvert y_0\rvert > 2\) and empty when \(\lvert y_0\rvert < 2\), so the two sheets are separated by the slab \(-2 < y < 2\).
+
+\begin{center}
+  \input{../figures/13-6-ex49}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of two sheets};\ \text{intercepts } (0, \pm 2, 0)\ (\text{none on the } x\text{- or }z\text{-axis})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+For the surface \(-\frac{x^2}{6} - 24y^2 + \frac{z^2}{24} - 6 = 0\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+-\frac{x^2}{6} - 6 = 0 \;\Longrightarrow\; -\frac{x^2}{6} = 6 \;\Longrightarrow\; x^2 = -36
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(x\)-axis.
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+-24y^2 - 6 = 0 \;\Longrightarrow\; -24y^2 = 6 \;\Longrightarrow\; y^2 = -\frac{1}{4}
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(y\)-axis.
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+\frac{z^2}{24} - 6 = 0 \;\Longrightarrow\; \frac{z^2}{24} = 6 \;\Longrightarrow\; z^2 = 144 \;\Longrightarrow\; z = \pm 12
+\]
+
+The \(z\)-intercepts are \((0, 0, 12)\) and \((0, 0, -12)\).
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\begin{gathered}
+-\frac{x^2}{6} - 24y^2 - 6 = 0 \\
+\Longrightarrow\; -\frac{x^2}{6} - 24y^2 = 6 \;\Longrightarrow\; -\frac{x^2}{36} - \frac{y^2}{1/4} = 1
+\end{gathered}
+\]
+
+Both terms on the left are \(\le 0\), so the left side can never equal \(1\). No point of the \(xy\)-plane is on the surface: there is no \(xy\)-trace.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+\begin{gathered}
+-\frac{x^2}{6} + \frac{z^2}{24} - 6 = 0 \\
+\Longrightarrow\; \frac{z^2}{24} - \frac{x^2}{6} = 6 \;\Longrightarrow\; \frac{z^2}{144} - \frac{x^2}{36} = 1
+\end{gathered}
+\]
+
+This is a hyperbola in the \(xz\)-plane. It crosses the \(z\)-axis at \(z = \pm 12\) (the points \((0, 0, 12)\) and \((0, 0, -12)\)) and never meets the \(x\)-axis.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+\begin{gathered}
+-24y^2 + \frac{z^2}{24} - 6 = 0 \\
+\Longrightarrow\; \frac{z^2}{24} - 24y^2 = 6 \;\Longrightarrow\; \frac{z^2}{144} - \frac{y^2}{1/4} = 1
+\end{gathered}
+\]
+
+This is a hyperbola in the \(yz\)-plane. It crosses the \(z\)-axis at \(z = \pm 12\) (the points \((0, 0, 12)\) and \((0, 0, -12)\)) and never meets the \(y\)-axis.
+
+\textbf{(c) Identification.} Move the constant and divide by \(6\):
+
+\[
+-\frac{x^2}{6} - 24y^2 + \frac{z^2}{24} = 6 \;\Longrightarrow\; -\frac{x^2}{36} - 4y^2 + \frac{z^2}{144} = 1 .
+\]
+
+Three squares, right side \(1\), and only one plus sign (on \(z^2\)): a \textbf{hyperboloid of two sheets} with axis the \(z\)-axis and vertices \((0, 0, \pm 12)\). There are no points with \(-12 < z < 12\).
+
+\begin{center}
+  \input{../figures/13-6-ex50}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of two sheets};\ \text{intercepts } (0, 0, \pm 12)\ (\text{none on the } x\text{- or }y\text{-axis})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+For the surface \(-\frac{x^2}{3} + 3y^2 - \frac{z^2}{12} = 1\): (a) find its intercepts with the coordinate axes; (b) find its \(xy\)-, \(xz\)- and \(yz\)-traces; (c) identify and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Intercepts.} On a coordinate axis the other two coordinates are \(0\).
+
+\textbf{x-intercepts.} Put \(y = 0\) and \(z = 0\):
+
+\[
+-\frac{x^2}{3} = 1 \;\Longrightarrow\; x^2 = -3
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(x\)-axis.
+
+\textbf{y-intercepts.} Put \(x = 0\) and \(z = 0\):
+
+\[
+3y^2 = 1 \;\Longrightarrow\; y^2 = \frac{1}{3} \;\Longrightarrow\; y = \pm \frac{\sqrt{3}}{3}
+\]
+
+The \(y\)-intercepts are \((0, \frac{\sqrt{3}}{3}, 0)\) and \((0, -\frac{\sqrt{3}}{3}, 0)\).
+
+\textbf{z-intercepts.} Put \(x = 0\) and \(y = 0\):
+
+\[
+-\frac{z^2}{12} = 1 \;\Longrightarrow\; z^2 = -12
+\]
+
+A square cannot be negative, so there is no real solution: the surface does not meet the \(z\)-axis.
+
+\textbf{(b) Traces.} Each coordinate-plane trace comes from setting one variable equal to \(0\).
+
+\textbf{xy-trace.} Put \(z = 0\):
+
+\[
+\begin{gathered}
+-\frac{x^2}{3} + 3y^2 = 1 \\
+\Longrightarrow\; 3y^2 - \frac{x^2}{3} = 1 \;\Longrightarrow\; \frac{y^2}{1/3} - \frac{x^2}{3} = 1
+\end{gathered}
+\]
+
+This is a hyperbola in the \(xy\)-plane. It crosses the \(y\)-axis at \(y = \pm \frac{\sqrt{3}}{3}\) (the points \((0, \frac{\sqrt{3}}{3}, 0)\) and \((0, -\frac{\sqrt{3}}{3}, 0)\)) and never meets the \(x\)-axis.
+
+\textbf{xz-trace.} Put \(y = 0\):
+
+\[
+-\frac{x^2}{3} - \frac{z^2}{12} = 1
+\]
+
+Both terms on the left are \(\le 0\), so the left side can never equal \(1\). No point of the \(xz\)-plane is on the surface: there is no \(xz\)-trace.
+
+\textbf{yz-trace.} Put \(x = 0\):
+
+\[
+3y^2 - \frac{z^2}{12} = 1 \;\Longrightarrow\; \frac{y^2}{1/3} - \frac{z^2}{12} = 1
+\]
+
+This is a hyperbola in the \(yz\)-plane. It crosses the \(y\)-axis at \(y = \pm \frac{\sqrt{3}}{3}\) (the points \((0, \frac{\sqrt{3}}{3}, 0)\) and \((0, -\frac{\sqrt{3}}{3}, 0)\)) and never meets the \(z\)-axis.
+
+\textbf{(c) Identification.} Three squares, right side \(1\), and only one plus sign (on \(3y^2 = \dfrac{y^2}{1/3}\)): a \textbf{hyperboloid of two sheets} with axis the \(y\)-axis and vertices \(\left(0, \pm\frac{\sqrt3}{3}, 0\right)\) (note \(\frac{\sqrt3}{3} = \frac{1}{\sqrt3} \approx 0.577\)). There are no points with \(\lvert y\rvert < \frac{\sqrt3}{3}\).
+
+\begin{center}
+  \input{../figures/13-6-ex51}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of two sheets};\ \text{intercepts } (0, \pm \frac{\sqrt{3}}{3}, 0)\ (\text{none on the } x\text{- or }z\text{-axis})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Describe how the graphs of \(x^2 + y^2 - z^2 + 2z = 1\) and \(x^2 + y^2 - z^2 = 0\) are related, and name both surfaces.
+\end{exercise}
+\begin{solution}
+\textbf{Second surface.} \(x^2 + y^2 - z^2 = 0\) means \(x^2 + y^2 = z^2\): only squares, constant zero, \(z^2\) alone on one side. It is an elliptic cone (in fact a circular cone, since the coefficients of \(x^2\) and \(y^2\) are equal) with vertex at the origin and axis the \(z\)-axis.
+
+\textbf{First surface.} Complete the square in \(z\):
+
+\[
+-z^2 + 2z = -(z^2 - 2z) = -\bigl[(z - 1)^2 - 1\bigr] = -(z - 1)^2 + 1 .
+\]
+
+Substitute this into the equation:
+
+\[
+x^2 + y^2 - (z - 1)^2 + 1 = 1 \;\Longrightarrow\; x^2 + y^2 - (z - 1)^2 = 0 \;\Longrightarrow\; x^2 + y^2 = (z - 1)^2 .
+\]
+
+This is the second equation with \(z\) replaced by \(z - 1\). By the shifting rule, it is the same cone moved up \(1\) unit, with vertex \((0, 0, 1)\) and axis the \(z\)-axis.
+
+\begin{center}
+  \input{../figures/13-6-ex52}
+\end{center}
+
+\[
+\boxed{\begin{gathered}\text{Both are (circular) elliptic cones. The first is the second moved up 1 unit:} \\ \text{vertex } (0,0,1) \text{ instead of } (0,0,0).\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Describe how the graphs of \(x^2 + 4y^2 + 9z^2 = 100\) and \(x^2 + 4y^2 + 9z^2 + 54z = 19\) are related, and name both surfaces.
+\end{exercise}
+\begin{solution}
+\textbf{First surface.} Divide by \(100\):
+
+\[
+\frac{x^2}{100} + \frac{4y^2}{100} + \frac{9z^2}{100} = 1 \;\Longrightarrow\; \frac{x^2}{100} + \frac{y^2}{25} + \frac{z^2}{100/9} = 1 .
+\]
+
+This is an ellipsoid centered at the origin with semi-axes \(10\), \(5\), \(\frac{10}{3}\).
+
+\textbf{Second surface.} Complete the square in \(z\):
+
+\[
+9z^2 + 54z = 9(z^2 + 6z) = 9\bigl[(z + 3)^2 - 9\bigr] = 9(z + 3)^2 - 81 .
+\]
+
+Substitute:
+
+\[
+x^2 + 4y^2 + 9(z + 3)^2 - 81 = 19 \;\Longrightarrow\; x^2 + 4y^2 + 9(z + 3)^2 = 100 .
+\]
+
+This is the first equation with \(z\) replaced by \(z + 3 = z - (-3)\), so it is the same ellipsoid moved \(3\) units down, centered at \((0, 0, -3)\).
+
+\begin{center}
+  \input{../figures/13-6-ex53}
+\end{center}
+
+\[
+\boxed{\text{Both are ellipsoids; the second is the first shifted down 3 units, center } (0,0,-3).}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 54--58}
+Complete the square in every variable that has both a square and a linear term, move the constant to the right, and divide so that the right side is \(1\) (or \(0\)). The result is a standard quadric in shifted variables; its center is read off from the shifts.
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Identify and briefly describe the surface \(x^2 + y^2 + 4z^2 + 2x = 0\).
+\end{exercise}
+\begin{solution}
+Complete the square in \(x\):
+
+\[
+x^2 + 2x = (x + 1)^2 - 1 .
+\]
+
+Substitute and move the constant:
+
+\[
+(x + 1)^2 - 1 + y^2 + 4z^2 = 0 \;\Longrightarrow\; (x + 1)^2 + y^2 + 4z^2 = 1 \;\Longrightarrow\; \frac{(x + 1)^2}{1} + \frac{y^2}{1} + \frac{z^2}{1/4} = 1 .
+\]
+
+Three squares with plus signs equal to \(1\): an ellipsoid centered at \((-1, 0, 0)\), with semi-axes \(1\) in the \(x\)- and \(y\)-directions and \(\frac12\) in the \(z\)-direction. It is a sphere of radius \(1\) flattened to half height; it passes through the origin, and its \(x\)-range is \(-2 \le x \le 0\).
+
+\begin{center}
+  \input{../figures/13-6-ex54}
+\end{center}
+
+\[
+\boxed{\text{Ellipsoid, center } (-1, 0, 0), \text{ semi-axes } 1, 1, \tfrac12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Identify and briefly describe the surface \(9x^2 + y^2 - 4z^2 + 2y = 0\).
+\end{exercise}
+\begin{solution}
+Complete the square in \(y\):
+
+\[
+y^2 + 2y = (y + 1)^2 - 1 .
+\]
+
+Substitute and move the constant:
+
+\[
+9x^2 + (y + 1)^2 - 1 - 4z^2 = 0 \;\Longrightarrow\; 9x^2 + (y + 1)^2 - 4z^2 = 1 \;\Longrightarrow\; \frac{x^2}{1/9} + \frac{(y + 1)^2}{1} - \frac{z^2}{1/4} = 1 .
+\]
+
+Three squares, right side \(1\), two plus signs and a minus sign on \(z^2\): a hyperboloid of one sheet centered at \((0, -1, 0)\). Its axis is the vertical line \(x = 0\), \(y = -1\) (parallel to the \(z\)-axis). The narrowest trace is at \(z = 0\): the ellipse \(9x^2 + (y + 1)^2 = 1\) with semi-axes \(\frac13\) (in \(x\)) and \(1\) (in \(y\)).
+
+\begin{center}
+  \input{../figures/13-6-ex55}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of one sheet, center } (0, -1, 0), \text{ axis parallel to the } z\text{-axis}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Identify and briefly describe the surface \(-x^2 - y^2 + \frac{z^2}{9} + 6x - 8y = 26\).
+\end{exercise}
+\begin{solution}
+Group the \(x\) terms and the \(y\) terms and complete both squares:
+
+\[
+-x^2 + 6x = -(x^2 - 6x) = -\bigl[(x - 3)^2 - 9\bigr] = -(x - 3)^2 + 9,
+\]
+
+\[
+-y^2 - 8y = -(y^2 + 8y) = -\bigl[(y + 4)^2 - 16\bigr] = -(y + 4)^2 + 16 .
+\]
+
+Substitute:
+
+\[
+-(x - 3)^2 + 9 - (y + 4)^2 + 16 + \frac{z^2}{9} = 26 \;\Longrightarrow\; -(x - 3)^2 - (y + 4)^2 + \frac{z^2}{9} = 26 - 25 = 1 .
+\]
+
+Three squares, right side \(1\), one plus sign (on \(z^2\)): a hyperboloid of two sheets centered at \((3, -4, 0)\) with axis the vertical line \(x = 3\), \(y = -4\). Setting \(x = 3\), \(y = -4\) gives \(\frac{z^2}{9} = 1\), so the vertices are \((3, -4, \pm 3)\); there are no points with \(-3 < z < 3\). The traces \(z = z_0\) with \(\lvert z_0\rvert > 3\) are circles \((x - 3)^2 + (y + 4)^2 = \frac{z_0^2}{9} - 1\).
+
+\begin{center}
+  \input{../figures/13-6-ex56}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of two sheets, center } (3, -4, 0), \text{ vertices } (3, -4, \pm 3)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Identify and briefly describe the surface \(\frac{x^2}{4} + y^2 - 2x - 10y - z^2 + 41 = 0\).
+\end{exercise}
+\begin{solution}
+Complete the square in \(x\) (factor out \(\frac14\) first) and in \(y\):
+
+\[
+\frac{x^2}{4} - 2x = \frac14\left(x^2 - 8x\right) = \frac14\bigl[(x - 4)^2 - 16\bigr] = \frac{(x - 4)^2}{4} - 4,
+\]
+
+\[
+y^2 - 10y = (y - 5)^2 - 25 .
+\]
+
+Substitute:
+
+\[
+\frac{(x - 4)^2}{4} - 4 + (y - 5)^2 - 25 - z^2 + 41 = 0 \;\Longrightarrow\; \frac{(x - 4)^2}{4} + (y - 5)^2 - z^2 = -12 .
+\]
+
+Divide by \(-12\):
+
+\[
+-\frac{(x - 4)^2}{48} - \frac{(y - 5)^2}{12} + \frac{z^2}{12} = 1 .
+\]
+
+Three squares, right side \(1\), one plus sign (on \(z^2\)): a hyperboloid of two sheets centered at \((4, 5, 0)\) with axis the vertical line \(x = 4\), \(y = 5\). Setting \(x = 4\), \(y = 5\) gives \(z^2 = 12\), so the vertices are \((4, 5, \pm 2\sqrt3)\) (about \(\pm 3.46\)).
+
+\begin{center}
+  \input{../figures/13-6-ex57}
+\end{center}
+
+\[
+\boxed{\text{Hyperboloid of two sheets, center } (4, 5, 0), \text{ vertices } (4, 5, \pm 2\sqrt3)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Identify and briefly describe the surface \(z = -x^2 - y^2\).
+\end{exercise}
+\begin{solution}
+The variable \(z\) appears only to the first power and \(x^2\), \(y^2\) have the same sign (both \(-\)): an elliptic paraboloid. Since \(-x^2 - y^2 \le 0\), every point has \(z \le 0\): the bowl opens downward with vertex at the origin. The coefficients of \(x^2\) and \(y^2\) are equal, so each trace \(z = z_0 < 0\) is the circle \(x^2 + y^2 = -z_0\) of radius \(\sqrt{-z_0}\); the surface is a circular paraboloid, the mirror image of \(z = x^2 + y^2\) in the \(xy\)-plane.
+
+\begin{center}
+  \input{../figures/13-6-ex58}
+\end{center}
+
+\[
+\boxed{\text{Elliptic (circular) paraboloid, vertex } (0,0,0), \text{ opening downward}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+True or false, with a reason or counterexample. (a) The graph of \(y = z^2\) in \(\R^3\) is both a cylinder and a quadric surface. (b) The \(xy\)-traces of the ellipsoid \(x^2 + 2y^2 + 3z^2 = 16\) and of the cylinder \(x^2 + 2y^2 = 16\) are the same. (c) The traces of \(y = 3x^2 - z^2\) in planes parallel to the \(xy\)-plane are parabolas. (d) The traces of \(y = 3x^2 - z^2\) in planes parallel to the \(xz\)-plane are parabolas. (e) The ellipsoid \(x^2 + 2y^2 + 3(z - 4)^2 = 25\) is the ellipsoid \(x^2 + 2y^2 + 3z^2 = 25\) moved down \(4\) units.
+\end{exercise}
+\begin{solution}
+\textbf{(a) True.} The variable \(x\) is missing, so the graph is a cylinder parallel to the \(x\)-axis (a parabolic cylinder through the parabola \(y = z^2\) in the \(yz\)-plane). The equation \(y - z^2 = 0\) has degree two in the variables, so it is also a quadric surface (with \(C = -1\), \(H = 1\) and all other coefficients \(0\) in the general form).
+
+\textbf{(b) True.} Setting \(z = 0\) in the ellipsoid gives \(x^2 + 2y^2 + 3\cdot 0^2 = 16\), that is, \(x^2 + 2y^2 = 16\). The cylinder's equation does not contain \(z\), so its trace in \(z = 0\) is also \(x^2 + 2y^2 = 16\). Both traces are the ellipse \(\frac{x^2}{16} + \frac{y^2}{8} = 1\) in the \(xy\)-plane.
+
+\textbf{(c) True.} A plane parallel to the \(xy\)-plane is \(z = z_0\). Substituting,
+
+\[
+y = 3x^2 - z_0^2,
+\]
+
+which is a parabola in that plane (vertex at \(x = 0\), \(y = -z_0^2\), opening toward positive \(y\)) for every \(z_0\).
+
+\textbf{(d) False.} A plane parallel to the \(xz\)-plane is \(y = y_0\). Substituting gives
+
+\[
+3x^2 - z^2 = y_0 .
+\]
+
+For \(y_0 \ne 0\) this is a hyperbola (for example, \(y_0 = 3\) gives \(x^2 - \frac{z^2}{3} = 1\)), and for \(y_0 = 0\) it is the pair of lines \(z = \pm\sqrt3\,x\). None of these traces is a parabola.
+
+\textbf{(e) False.} Replacing \(z\) by \(z - 4\) moves a graph \(4\) units in the \emph{positive} \(z\)-direction. For example, the top of the first ellipsoid (\(x = y = 0\)): \(3z^2 = 25\) gives \(z = \frac{5}{\sqrt3}\); for the second, \(3(z - 4)^2 = 25\) gives \(z = 4 + \frac{5}{\sqrt3}\), which is higher by \(4\). So the second ellipsoid is the first moved \textbf{up} \(4\) units, not down.
+
+\[
+\boxed{\text{(a) True \quad (b) True \quad (c) True \quad (d) False \quad (e) False}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Match the equations (a) \(y - z^2 = 0\), (b) \(2x + 3y - z = 5\), (c) \(4x^2 + \frac{y^2}{9} + z^2 = 1\), (d) \(x^2 + \frac{y^2}{9} - z^2 = 1\), (e) \(x^2 + \frac{y^2}{9} = z^2\), (f) \(y = \lvert x\rvert\) with the six surfaces pictured in the book, labeled A--F. As read from the book's pictures: A is a tilted flat plane; B is a double cone with vertex at the origin; C is two vertical half-planes meeting along the \(z\)-axis in a V; D is a curved trough (a parabolic sheet) running along the \(x\)-axis; E is a closed egg shape stretched along the \(y\)-axis; F is an hourglass-shaped single surface around the \(z\)-axis.
+\end{exercise}
+\begin{solution}
+Identify each equation, then match it with the description.
+
+\begin{itemize}
+\item \textbf{(a)} \(y = z^2\): \(x\) is missing, so this is a parabolic cylinder parallel to the \(x\)-axis, a trough: \textbf{D}.
+\item \textbf{(b)} \(2x + 3y - z = 5\): a linear equation, so a plane (with normal \(\ang{2, 3, -1}\)): \textbf{A}.
+\item \textbf{(c)} \(4x^2 + \frac{y^2}{9} + z^2 = 1\): three plus signs equal to \(1\), an ellipsoid with semi-axes \(\frac12\), \(3\), \(1\), longest along the \(y\)-axis: \textbf{E}.
+\item \textbf{(d)} \(x^2 + \frac{y^2}{9} - z^2 = 1\): two plus signs and one minus sign equal to \(1\), a hyperboloid of one sheet around the \(z\)-axis: \textbf{F}.
+\item \textbf{(e)} \(x^2 + \frac{y^2}{9} = z^2\): squares equal to a square with no constant, an elliptic cone with axis the \(z\)-axis: \textbf{B}.
+\item \textbf{(f)} \(y = \lvert x\rvert\): \(z\) is missing, so this is a cylinder parallel to the \(z\)-axis through the V-shaped graph \(y = \lvert x\rvert\) in the \(xy\)-plane, which is two half-planes meeting along the \(z\)-axis: \textbf{C}.
+\end{itemize}
+
+\[
+\boxed{\text{a--D, \quad b--A, \quad c--E, \quad d--F, \quad e--B, \quad f--C}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+Which of the quadric surfaces in the standard list (ellipsoid, elliptic paraboloid, hyperboloids of one and two sheets, elliptic cone, hyperbolic paraboloid) can be generated by revolving a curve in a coordinate plane about a coordinate axis, when \(a = b = c \ne 0\)?
+\end{exercise}
+\begin{solution}
+A surface of revolution about the \(z\)-axis has an equation in which \(x\) and \(y\) appear only through \(x^2 + y^2\) (see the box ``Surfaces of revolution''), and then every trace \(z = z_0\) is a circle, a point or empty. The same holds for the other axes with the other pairs of variables. Put \(a = b = c\) in each standard form.
+
+\begin{itemize}
+\item \textbf{Ellipsoid}: \(x^2 + y^2 + z^2 = a^2\), a sphere. Revolve the circle \(x^2 + z^2 = a^2\) of the \(xz\)-plane about the \(z\)-axis. \textbf{Yes.}
+\item \textbf{Elliptic paraboloid}: \(z = \dfrac{x^2 + y^2}{a^2}\). Revolve the parabola \(z = \dfrac{x^2}{a^2}\) of the \(xz\)-plane about the \(z\)-axis. \textbf{Yes.}
+\item \textbf{Hyperboloid of one sheet}: \(x^2 + y^2 - z^2 = a^2\). Revolve the hyperbola \(x^2 - z^2 = a^2\) of the \(xz\)-plane about the \(z\)-axis. \textbf{Yes.}
+\item \textbf{Hyperboloid of two sheets}: \(-(x^2 + y^2) + z^2 = a^2\). Revolve the hyperbola \(z^2 - x^2 = a^2\) of the \(xz\)-plane about the \(z\)-axis. \textbf{Yes.}
+\item \textbf{Elliptic cone}: \(x^2 + y^2 = z^2\). Revolve the pair of lines \(z = \pm x\) of the \(xz\)-plane about the \(z\)-axis (one line \(z = x\) is enough). \textbf{Yes.}
+\item \textbf{Hyperbolic paraboloid}: \(z = \dfrac{x^2 - y^2}{a^2}\). \textbf{No.} About the \(z\)-axis the trace \(z = 1\) would have to be a circle, but it is the hyperbola \(x^2 - y^2 = a^2\). About the \(x\)-axis the trace \(x = 0\) would have to be a circle, a point or empty, but it is the parabola \(z = -\dfrac{y^2}{a^2}\). About the \(y\)-axis the trace \(y = 0\) is the parabola \(z = \dfrac{x^2}{a^2}\), again not a circle.
+\end{itemize}
+
+\[
+\boxed{\begin{gathered}\text{All except the hyperbolic paraboloid:} \\ \text{ellipsoid, elliptic paraboloid, both hyperboloids, elliptic cone}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+The ellipse \(x^2 + 4y^2 = 1\) in the \(xy\)-plane is revolved (a) about the \(x\)-axis and (b) about the \(y\)-axis. Find the equation of each ellipsoid.
+\end{exercise}
+\begin{solution}
+\textbf{(a) About the x-axis.} A point \((x, y)\) of the ellipse is at distance \(\lvert y\rvert\) from the \(x\)-axis. When it revolves, it traces the circle of points \((x, y', z')\) with \(y'^2 + z'^2 = y^2\). So replace \(y^2\) by \(y^2 + z^2\):
+
+\[
+x^2 + 4(y^2 + z^2) = 1 \;\Longrightarrow\; x^2 + 4y^2 + 4z^2 = 1 .
+\]
+
+Check: the \(xy\)-trace (\(z = 0\)) is the original ellipse, and every trace \(x = x_0\) with \(\lvert x_0\rvert < 1\) is the circle \(y^2 + z^2 = \frac{1 - x_0^2}{4}\).
+
+\textbf{(b) About the y-axis.} Now the distance from the axis is \(\lvert x\rvert\), so replace \(x^2\) by \(x^2 + z^2\):
+
+\[
+(x^2 + z^2) + 4y^2 = 1 \;\Longrightarrow\; x^2 + 4y^2 + z^2 = 1 .
+\]
+
+Check: the \(xy\)-trace is the original ellipse, and every trace \(y = y_0\) with \(\lvert y_0\rvert < \frac12\) is the circle \(x^2 + z^2 = 1 - 4y_0^2\).
+
+\[
+\boxed{\text{(a) } x^2 + 4y^2 + 4z^2 = 1 \qquad \text{(b) } x^2 + 4y^2 + z^2 = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Find the volume of the solid between the planes \(z = 0\) and \(z = 3\) and between the cylinders \(y = x^2\) and \(y = 2 - x^2\).
+\end{exercise}
+\begin{solution}
+Both cylinders are parallel to the \(z\)-axis (no \(z\) in their equations), so every horizontal cross-section \(z = z_0\), \(0 \le z_0 \le 3\), is the same region \(R\) of the \(xy\)-plane: the region between the parabolas \(y = x^2\) and \(y = 2 - x^2\). The volume is therefore (area of \(R\)) \(\times\) (height \(3\)).
+
+\textbf{Where the parabolas meet.}
+
+\[
+x^2 = 2 - x^2 \;\Longrightarrow\; 2x^2 = 2 \;\Longrightarrow\; x^2 = 1 \;\Longrightarrow\; x = \pm 1 .
+\]
+
+For \(-1 < x < 1\) we have \(x^2 < 1 < 2 - x^2\) (for example at \(x = 0\): \(0 < 2\)), so \(y = 2 - x^2\) is on top.
+
+\textbf{Area of the base.}
+
+\[
+A = \int_{-1}^{1} \bigl[(2 - x^2) - x^2\bigr]\dd x = \int_{-1}^{1} (2 - 2x^2)\dd x = \Bigl[2x - \frac{2x^3}{3}\Bigr]_{-1}^{1} .
+\]
+
+Evaluate at the limits:
+
+\[
+\Bigl(2 - \frac23\Bigr) - \Bigl(-2 + \frac23\Bigr) = \frac43 + \frac43 = \frac83 .
+\]
+
+\textbf{Volume.}
+
+\[
+V = A \cdot 3 = \frac83 \cdot 3 = 8 .
+\]
+
+\begin{center}
+  \input{../figures/13-6-ex63}
+\end{center}
+
+\[
+\boxed{V = 8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Light cones: the \(xy\)-plane stands for space and the \(z\)-axis for time \(t\); an event \(E\) happens at the origin. (a) If time is in seconds and distance in light-seconds, the light cone makes a \(45^\circ\) angle with the \(xy\)-plane; write its equation. (b) If distance is in meters and time in seconds, with the speed of light \(3 \times 10^8\) m/s, write the equation of the light cone.
+\end{exercise}
+\begin{solution}
+A light signal leaving the origin at time \(0\) has, at time \(t\), traveled the distance (speed)\(\times\lvert t\rvert\). The point \((x, y)\) is at distance \(\sqrt{x^2 + y^2}\) from the origin, so the light cone is
+
+\[
+\sqrt{x^2 + y^2} = c\,\lvert t\rvert \qquad\Longleftrightarrow\qquad x^2 + y^2 = c^2 t^2,
+\]
+
+where \(c\) is the speed of light in the units being used. (Squaring is reversible here because both sides are \(\ge 0\).) This is a circular cone about the time axis with vertex at \(E\); the part with \(t > 0\) is the future cone and \(t < 0\) the past cone.
+
+\textbf{(a)} In light-seconds per second, \(c = 1\). The cone \(x^2 + y^2 = t^2\) contains the line \(t = x\) (in the plane \(y = 0\)), which rises \(1\) unit for each unit out, that is, at \(45^\circ\) to the \(xy\)-plane, matching the statement. With the time axis labeled \(z\):
+
+\[
+x^2 + y^2 = z^2 .
+\]
+
+\textbf{(b)} Now \(c = 3 \times 10^8\) m/s, so \(c^2 = 9 \times 10^{16}\):
+
+\[
+x^2 + y^2 = 9 \times 10^{16}\, t^2 \qquad (\text{equivalently } x^2 + y^2 = 9 \times 10^{16} z^2).
+\]
+
+The interiors (events that can affect or be affected by \(E\)) are \(x^2 + y^2 < c^2 t^2\).
+
+\[
+\boxed{\text{(a) } x^2 + y^2 = z^2 \qquad \text{(b) } x^2 + y^2 = 9\times 10^{16}\, z^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+A prolate spheroid is obtained by revolving an ellipse about its major axis. (a) Explain why \(\frac{x^2 + z^2}{a^2} + \frac{y^2}{b^2} = 1\) with \(b > a > 0\) is a prolate spheroid. (b) A football is a prolate spheroid with long axis between \(11\) and \(11.25\) in and short circumference (the circumference of the \(xz\)-trace) between \(21\) and \(21.25\) in. Find its equation if the long axis is \(11.1\) in and the short circumference is \(21.1\) in.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Start with the ellipse \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) in the \(xy\)-plane. Since \(b > a\), its major axis (length \(2b\)) lies along the \(y\)-axis. Revolve it about the \(y\)-axis: a point at distance \(\lvert x\rvert\) from the \(y\)-axis sweeps out a circle, so \(x^2\) is replaced by \(x^2 + z^2\):
+
+\[
+\frac{x^2 + z^2}{a^2} + \frac{y^2}{b^2} = 1 .
+\]
+
+This is a surface of revolution of an ellipse about its major axis, which is exactly a prolate spheroid. (Check: every trace \(y = y_0\) with \(\lvert y_0\rvert < b\) is a circle \(x^2 + z^2 = a^2\bigl(1 - \frac{y_0^2}{b^2}\bigr)\) centered on the \(y\)-axis.)
+
+\textbf{(b) Long axis.} The long axis runs along the \(y\)-axis from \(y = -b\) to \(y = b\), so its length is \(2b\):
+
+\[
+2b = 11.1 \;\Longrightarrow\; b = 5.55, \qquad b^2 = 30.8025 .
+\]
+
+\textbf{Short circumference.} The \(xz\)-trace (\(y = 0\)) is the circle \(x^2 + z^2 = a^2\) of radius \(a\), with circumference \(2\pi a\):
+
+\[
+2\pi a = 21.1 \;\Longrightarrow\; a = \frac{21.1}{2\pi} = \frac{10.55}{\pi} \approx 3.358, \qquad a^2 = \frac{10.55^2}{\pi^2} = \frac{111.3025}{\pi^2} \approx 11.277 .
+\]
+
+Both values are inside the allowed ranges, and \(b > a\) as required.
+
+\begin{center}
+  \input{../figures/13-6-ex65}
+\end{center}
+
+\[
+\boxed{\frac{\pi^2(x^2 + z^2)}{111.3025} + \frac{y^2}{30.8025} = 1, \quad\text{about}\quad \frac{x^2 + z^2}{11.28} + \frac{y^2}{30.80} = 1 \text{ (inches)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+A hand model's palm is the truncated elliptic cylinder \(\frac{4x^2}{9} + 4y^2 = 1\), \(0 \le z \le 3\), capped by the upper half of an ellipsoid whose bottom matches the top of the cylinder. The top of the ellipsoid is \(\frac12\) above the top of the cylinder. Find an equation of the upper half of the ellipsoid.
+\end{exercise}
+\begin{solution}
+\textbf{The cylinder's top edge.} Write the cylinder in standard form:
+
+\[
+\frac{4x^2}{9} + 4y^2 = 1 \;\Longrightarrow\; \frac{x^2}{9/4} + \frac{y^2}{1/4} = 1,
+\]
+
+so its cross-section is an ellipse with semi-axes \(\frac32\) (along \(x\)) and \(\frac12\) (along \(y\)). The top edge is this ellipse in the plane \(z = 3\).
+
+\textbf{The ellipsoid.} Center the ellipsoid at \((0, 0, 3)\), in the plane of the top edge, with the same \(x\)- and \(y\)-semi-axes and an unknown \(z\)-semi-axis \(c\):
+
+\[
+\frac{x^2}{9/4} + \frac{y^2}{1/4} + \frac{(z - 3)^2}{c^2} = 1 .
+\]
+
+Its trace in \(z = 3\) is \(\frac{x^2}{9/4} + \frac{y^2}{1/4} = 1\), exactly the top edge of the cylinder, so the two pieces fit. The highest point is at \(x = y = 0\), where \((z - 3)^2 = c^2\), so \(z = 3 + c\). This must be \(\frac12\) above the cylinder's top:
+
+\[
+3 + c = 3 + \frac12 \;\Longrightarrow\; c = \frac12, \qquad c^2 = \frac14 .
+\]
+
+So the ellipsoid is \(\dfrac{4x^2}{9} + 4y^2 + 4(z - 3)^2 = 1\), and the cap is its upper half, \(z \ge 3\). Solving for \(z\) on that half:
+
+\[
+4(z - 3)^2 = 1 - \frac{4x^2}{9} - 4y^2 \;\Longrightarrow\; z = 3 + \frac12\sqrt{1 - \frac{4x^2}{9} - 4y^2} .
+\]
+
+(The book's sketch has tick marks \(3\), \(2\) and \(4\) on the axes. They do not match the given equation, which has semi-axes \(\frac32\) and \(\frac12\) and a top at \(z = \frac72\); the solution follows the equation.)
+
+\begin{center}
+  \input{../figures/13-6-ex66}
+\end{center}
+
+\[
+\boxed{\frac{4x^2}{9} + 4y^2 + 4(z - 3)^2 = 1, \quad 3 \le z \le \tfrac72}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+A snow cone is the truncated cone \(\frac{x^2}{2} + y^2 = \frac{z^2}{8}\), \(0 \le z \le 3\), capped by the upper half of an ellipsoid. Find an equation of the upper half of the ellipsoid so that its bottom edge and the top edge of the cone coincide and its top is \(\frac32\) above the top of the cone.
+\end{exercise}
+\begin{solution}
+\textbf{The cone's top edge.} Put \(z = 3\):
+
+\[
+\frac{x^2}{2} + y^2 = \frac{9}{8} .
+\]
+
+Divide by \(\frac98\):
+
+\[
+\frac{x^2}{2 \cdot \frac98} + \frac{y^2}{\frac98} = 1 \;\Longrightarrow\; \frac{x^2}{9/4} + \frac{y^2}{9/8} = 1 .
+\]
+
+So the top edge is the ellipse with semi-axes \(\frac32\) (along \(x\)) and \(\sqrt{\frac98} = \frac{3}{2\sqrt2}\) (along \(y\)) in the plane \(z = 3\).
+
+\textbf{The ellipsoid.} Center it at \((0, 0, 3)\) with these \(x\)- and \(y\)-semi-axes and \(z\)-semi-axis \(c\):
+
+\[
+\frac{x^2}{9/4} + \frac{y^2}{9/8} + \frac{(z - 3)^2}{c^2} = 1 .
+\]
+
+Its trace in \(z = 3\) is exactly the top edge of the cone. Its highest point is \((0, 0, 3 + c)\), which must be \(\frac32\) above \(z = 3\), so \(c = \frac32\) and \(c^2 = \frac94\). Writing \(\frac{x^2}{9/4} = \frac{4x^2}{9}\), \(\frac{y^2}{9/8} = \frac{8y^2}{9}\) and \(\frac{(z-3)^2}{9/4} = \frac{4(z - 3)^2}{9}\), and multiplying by \(9\):
+
+\[
+4x^2 + 8y^2 + 4(z - 3)^2 = 9, \qquad z \ge 3 .
+\]
+
+Solving for \(z\) on the upper half:
+
+\[
+4(z - 3)^2 = 9 - 4x^2 - 8y^2 \;\Longrightarrow\; z = 3 + \frac12\sqrt{9 - 4x^2 - 8y^2} .
+\]
+
+\begin{center}
+  \input{../figures/13-6-ex67}
+\end{center}
+
+\[
+\boxed{\frac{4x^2}{9} + \frac{8y^2}{9} + \frac{4(z - 3)^2}{9} = 1, \quad 3 \le z \le \tfrac92}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+The outer side of a glass \(6\) in tall is the truncated hyperboloid of one sheet \(\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1\), \(0 \le z \le 6\). The base has radius \(1\) in, the top has radius \(2\) in, and horizontal traces are circles. Find \(a^2\), \(b^2\) and \(c^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Circular traces.} The trace \(z = z_0\) is \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1 + \dfrac{z_0^2}{c^2}\). It is a circle only if the coefficients of \(x^2\) and \(y^2\) are equal, so \(a^2 = b^2\). Then the trace is
+
+\[
+x^2 + y^2 = a^2\left(1 + \frac{z_0^2}{c^2}\right),
+\]
+
+a circle of radius \(a\sqrt{1 + z_0^2/c^2}\).
+
+\textbf{Base, z = 0.} The radius is \(a\), and it must be \(1\):
+
+\[
+a^2 = 1, \qquad b^2 = 1 .
+\]
+
+\textbf{Top, z = 6.} The radius squared is \(1\cdot\left(1 + \frac{36}{c^2}\right)\), and it must be \(2^2 = 4\):
+
+\[
+1 + \frac{36}{c^2} = 4 \;\Longrightarrow\; \frac{36}{c^2} = 3 \;\Longrightarrow\; c^2 = 12 .
+\]
+
+So the glass is \(x^2 + y^2 - \dfrac{z^2}{12} = 1\), \(0 \le z \le 6\). Check: at \(z = 6\), \(x^2 + y^2 = 1 + \frac{36}{12} = 4\), radius \(2\).
+
+\begin{center}
+  \input{../figures/13-6-ex68}
+\end{center}
+
+\[
+\boxed{a^2 = 1, \quad b^2 = 1, \quad c^2 = 12}
+\]
+\end{solution}
+
+\end{document}
