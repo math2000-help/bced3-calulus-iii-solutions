@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.173cm,-0.142cm)}, y={(0.315cm,0cm)}, z={(0cm,0.315cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-9.518, xmax=9.538, ymin=-9.536, ymax=9.536, zmin=-9.425, zmax=9.425, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:9.538,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,9.536,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,9.425)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.2, draw=black!25, line width=0.1pt, samples=25, samples y=9, domain=0:6.283, y domain=-6.283:6.283] ({sqrt(y^2+1)*cos(x)}, {sqrt(y^2+1)*sin(x)}, {y});
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=-6.283:6.283, samples=300] ({sqrt(\t^2+1)*cos(\t)}, {sqrt(\t^2+1)*sin(\t)}, {\t});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,1.862,1.571) -- (axis cs:-0.09570,1.90228,1.62106);
+\end{axis}
+\end{tikzpicture}

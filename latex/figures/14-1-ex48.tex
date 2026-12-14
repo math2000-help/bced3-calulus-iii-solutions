@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.516cm,-0.422cm)}, y={(0.938cm,0cm)}, z={(0cm,0.938cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-1.8, xmax=1.8, ymin=-1.8, ymax=1.8, zmin=-0.4, zmax=6, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:1.8,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,1.8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,6)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!45)}, point meta=z, opacity=0.3, draw=black!25, line width=0.1pt, samples=33, samples y=7, domain=0:6.283, y domain=0:1] ({y*cos(x)}, {y*sin(x)}, {3*y^2*cos(x)^2+y^2*sin(x)^2+1});
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!10) color=(red!40)}, point meta=z, opacity=0.3, draw=black!25, line width=0.1pt, samples=33, samples y=7, domain=0:6.283, y domain=0:1] ({y*cos(x)}, {y*sin(x)}, {5-y^2*cos(x)^2-3*y^2*sin(x)^2});
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=120] ({cos(\t)}, {sin(\t)}, {2+2*cos(\t)^2});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(1,0,4)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:1,0,4) {$(1,0,4)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,1,2)};
+  \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,1,2) {$(0,1,2)$};
+\end{axis}
+\end{tikzpicture}

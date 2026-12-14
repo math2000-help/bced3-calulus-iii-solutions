@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, trig format plots=rad, width=6.5cm, xmin=-0.8, xmax=3, ymin=-0.6, ymax=3.6, xtick={1,2}, ytick={1,2,3}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=100] ({1+cos(\t)}, {2+sin(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1.707,2.707) -- (axis cs:1.68911,2.72465);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.293,1.293) -- (axis cs:0.31089,1.27535);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(2,2)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(2,2)};
+  \node[font=\scriptsize, anchor=west] at (axis cs:2,2) {$(2,2)$};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,2)};
+  \node[font=\scriptsize, anchor=north] at (axis cs:1,2) {$(1,2)$};
+\end{axis}
+\end{tikzpicture}

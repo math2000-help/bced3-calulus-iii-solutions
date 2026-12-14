@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.058cm,-0.048cm)}, y={(0.106cm,0cm)}, z={(0cm,0.106cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-28.198, xmax=28.259, ymin=-28.251, ymax=28.251, zmin=-4.712, zmax=23.562, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:28.259,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,28.251,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,23.562)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.25, draw=black!25, line width=0.1pt, samples=25, samples y=7, domain=0:6.283, y domain=0:18.85] ({y*cos(x)}, {y*sin(x)}, {y});
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:18.85, samples=360] ({\t*cos(\t)}, {\t*sin(\t)}, {\t});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,1.571,1.571) -- (axis cs:-0.12400,1.64152,1.64619);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,7.854,7.854) -- (axis cs:-0.59729,7.90685,7.92938);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,14.137,14.137) -- (axis cs:-1.07059,14.17219,14.21257);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,0,0)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(18.85,0,18.85)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:18.85,0,18.85) {$(6\pi,0,6\pi)$};
+\end{axis}
+\end{tikzpicture}

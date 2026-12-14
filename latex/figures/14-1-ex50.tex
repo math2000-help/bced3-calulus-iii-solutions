@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.508cm,-0.415cm)}, y={(0.923cm,0cm)}, z={(0cm,0.923cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-2.6, xmax=2.6, ymin=-1, ymax=5, zmin=-0.5, zmax=6, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.6,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,6)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!45)}, point meta=z, opacity=0.3, draw=black!25, line width=0.1pt, samples=17, samples y=5, domain=-2:2, y domain=-0.5:4] ({x}, {y}, {x^2+1});
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!10) color=(red!40)}, point meta=z, opacity=0.45, draw=black!25, line width=0.1pt, samples=5, samples y=5, domain=-2:2, y domain=-0.5:4] ({x}, {y}, {y+1});
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=-2:2, samples=80] ({\t}, {\t^2}, {\t^2+1});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,1)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,1) {$(0,0,1)$};
+\end{axis}
+\end{tikzpicture}
