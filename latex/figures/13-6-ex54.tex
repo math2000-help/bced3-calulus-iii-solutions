@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-1.101cm,-0.901cm)}, y={(2.001cm,0cm)}, z={(0cm,2.001cm)}, axis lines=center, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-2.598, xmax=0.599, ymin=-1.599, ymax=1.599, zmin=-0.8, zmax=0.8, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:0.599,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,1.599,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,0.8)}, anchor=south}]
+  \addplot3[surf, shader=faceted, z buffer=sort, colormap={c}{color=(blue!22) color=(blue!60)}, point meta=z, opacity=0.8, draw=black!45, line width=0.15pt, samples=25, samples y=13, domain=0:360, y domain=0:180] ({-1+cos(x)*sin(y)}, {sin(x)*sin(y)}, {0.5*cos(y)});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(-1,0,0)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:-1,0,0) {$(-1,0,0)$};
+\end{axis}
+\end{tikzpicture}

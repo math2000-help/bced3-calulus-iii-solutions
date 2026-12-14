@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-2.293cm,-1.876cm)}, y={(3.335cm,0cm)}, z={(0cm,0.444cm)}, axis lines=center, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-0.959, xmax=0.96, ymin=-0.96, ymax=0.96, zmin=-2.7, zmax=11.7, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:0.96,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,0.96,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,11.7)}, anchor=south}]
+  \addplot3[surf, shader=faceted, z buffer=sort, colormap={c}{color=(blue!22) color=(blue!60)}, point meta=z, opacity=0.8, draw=black!45, line width=0.15pt, samples=25, samples y=9, domain=0:360, y domain=0:0.6] ({y*cos(x)}, {y*sin(x)}, {25*y*y});
+\end{axis}
+\end{tikzpicture}

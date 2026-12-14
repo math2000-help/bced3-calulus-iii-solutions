@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.31cm,-0.116cm)}, y={(0.31cm,-0.097cm)}, z={(0cm,0.388cm)}, axis lines=center, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-8.96, xmax=8.96, ymin=-5.499, ymax=5.504, zmin=-8.255, zmax=8.255, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:8.96,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,5.504,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,8.255)}, anchor=south}]
+  \addplot3[surf, shader=faceted, z buffer=sort, colormap={c}{color=(blue!22) color=(blue!60)}, point meta=z, opacity=0.8, draw=black!45, line width=0.15pt, samples=25, samples y=11, domain=0:360, y domain=-1.4:1.4] ({4*y}, {2*sqrt(1+y*y)*cos(x)}, {3*sqrt(1+y*y)*sin(x)});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,2,0)};
+  \node[font=\scriptsize, anchor=north west, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0,2,0) {$(0,2,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,3)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0,0,3) {$(0,0,3)$};
+\end{axis}
+\end{tikzpicture}
