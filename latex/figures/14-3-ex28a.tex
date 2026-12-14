@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.066cm,-0.054cm)}, y={(0.096cm,0cm)}, z={(0cm,0.232cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-34, xmax=34, ymin=-34, ymax=34, zmin=-14, zmax=14, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:34,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,34,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,14)}, anchor=south}]
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=400] ({20*cos(\t)+10*cos(5*\t)}, {20*sin(\t)+10*sin(5*\t)}, {5*sin(2*\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:22.531,14.438,2.397) -- (axis cs:21.18675,15.24371,2.61457);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-16.714,12.746,-3.784) -- (axis cs:-16.42004,11.52210,-3.94344);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-11.332,-16.36,3.968) -- (axis cs:-10.21476,-15.92138,4.11616);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:15.84,-10.044,-4.139) -- (axis cs:15.27384,-9.05178,-4.27484);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(30,0,0)};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=1.5cm, y=1.5cm, xmin=-2.3, xmax=2.3, ymin=-2.3, ymax=2.3, xtick={-1,1}, ytick={-1,1}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \draw[blue!80!black, semithick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0) -- (axis cs:1,0);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,0) -- (axis cs:1,1);
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,0) -- (axis cs:0.55,0);
+  \draw[blue!80!black, semithick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0) -- (axis cs:0,1);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,1) -- (axis cs:-1,1);
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,1) -- (axis cs:0,0.55);
+  \draw[blue!80!black, semithick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0) -- (axis cs:-1,0);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-1,0) -- (axis cs:-1,-1);
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-1,0) -- (axis cs:-0.55,0);
+  \draw[blue!80!black, semithick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0) -- (axis cs:0,-1);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,-1) -- (axis cs:1,-1);
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,-1) -- (axis cs:0,-0.55);
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:0.5,0) {$\mathbf{r}$};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1,1) {$\mathbf{v}$};
+  \node[font=\scriptsize, text=green!50!black, anchor=south, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:0.78,0) {$\mathbf{a}$};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1,0) {$t=0$};
+  \node[font=\scriptsize, text=black, anchor=south east, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:-0.1,1.05) {$t=\frac{\pi}{2}$};
+  \node[font=\scriptsize, text=black, anchor=north east, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:-1,0) {$t=\pi$};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:0,-1) {$t=\frac{3\pi}{2}$};
+  \addplot[black!55, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=100] ({cos(\t)}, {sin(\t)});
+  \draw[black!55, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.707,0.707) -- (axis cs:0.68911,0.72465);
+  \draw[black!55, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-0.707,-0.707) -- (axis cs:-0.68911,-0.72465);
+\end{axis}
+\end{tikzpicture}

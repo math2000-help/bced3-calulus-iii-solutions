@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=6.8cm, height=3.6cm, scale only axis, xmin=0, xmax=40, ymin=0, ymax=2.4, xtick={10,20,30,36.73}, ytick={1,1.84}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:1.224, samples=120] ({30*\t}, {6*\t-4.9*\t^2});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:11.02,1.543) -- (axis cs:11.16735,1.55449);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:27.551,1.378) -- (axis cs:27.69796,1.36274);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(36.73,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(18.37,1.837)};
+  \node[font=\scriptsize, anchor=south, inner sep=1.5pt] at (axis cs:18.37,1.837) {$(18.4,\,1.84)$};
+\end{axis}
+\end{tikzpicture}

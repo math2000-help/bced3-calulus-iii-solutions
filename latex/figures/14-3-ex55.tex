@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.055cm,-0.045cm)}, y={(0.1cm,0cm)}, z={(0cm,0.1cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=0, xmax=34, ymin=0, ymax=60, zmin=0, zmax=15, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:34,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,60,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,15)}, anchor=south}]
+  \addplot3[black!45, semithick, smooth, samples y=1, variable=\t, domain=0:102.061, samples=60, dashed] ({0.3*\t}, {0.4*\t+0.00125*\t^2}, {0});
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:102.061, samples=150] ({0.3*\t}, {0.4*\t+0.00125*\t^2}, {(-4.9*\t^2+500*\t+10)/1000});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:10.716,15.884,11.618) -- (axis cs:10.83886,16.08349,11.67858);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:24.495,40.993,8.168) -- (axis cs:24.61707,41.23942,8.04511);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,0,0.01)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(30.618,53.845,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:30.618,53.845,0) {$(30.6,\,53.8,\,0)$ km};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.42cm, y=0.42cm, xmin=-2.6, xmax=2.6, ymin=-7.2, ymax=7.4, xtick=\empty, ytick={-6,6}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=150] ({cos(\t)}, {6*sin(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.697,4.304) -- (axis cs:0.67846,4.40783);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-0.726,-4.127) -- (axis cs:-0.70842,-4.23475);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(1,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(0,6)};
+  \node[font=\scriptsize, anchor=south west, inner sep=1.5pt] at (axis cs:0,6) {min};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(0,-6)};
+  \node[font=\scriptsize, anchor=north west, inner sep=1.5pt] at (axis cs:0,-6) {min};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,0)};
+  \node[font=\scriptsize, anchor=south west, inner sep=1.5pt] at (axis cs:1,0) {max};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(-1,0)};
+  \node[font=\scriptsize, anchor=south east, inner sep=1.5pt] at (axis cs:-1,0) {max};
+\end{axis}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=5.2cm, height=4.2cm, scale only axis, xmin=0, xmax=6.9, ymin=0, ymax=6.8, xtick={1.571,3.142,4.712,6.283}, ytick={1,2,4,6}, xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={speed}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, xshift=3.4cm]
+  \addplot[blue!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=200] ({\t}, {sqrt(1+35*cos(\t)^2)});
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1.571,1)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(4.712,1)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(0,6)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(3.142,6)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(6.283,6)};
+\end{axis}
+\end{tikzpicture}

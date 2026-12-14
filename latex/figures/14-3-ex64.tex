@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=6.8cm, height=4.6cm, scale only axis, xmin=0, xmax=1.75, ymin=0, ymax=400, xtick={0.393,0.785,1.178,1.571}, ytick={100,200,300}, xticklabels={$\frac{\pi}{8}$,$\frac{\pi}{4}$,$\frac{3\pi}{8}$,$\frac{\pi}{2}$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$\alpha$}, ylabel={$|\mathbf{v}_0|$ (m/s)}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \draw[black!30, dashed] (axis cs:1.5708,0) -- (axis cs:1.5708,400);
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0.04:1.531, samples=200] ({\t}, {sqrt(9800/sin(2*\t))});
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(0.785,98.99)};
+  \node[font=\scriptsize, anchor=north, inner sep=1.5pt] at (axis cs:0.785,98.99) {$(\frac{\pi}{4},\,99.0)$};
+\end{axis}
+\end{tikzpicture}

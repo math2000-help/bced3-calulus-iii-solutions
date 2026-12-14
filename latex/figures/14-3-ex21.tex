@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=6.8cm, height=4.6cm, scale only axis, xmin=0, xmax=2.4, ymin=0, ymax=9.5, xtick={0.5,1,1.5,2}, ytick={2,4,6,8}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={speed}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \node[font=\scriptsize, text=red!80!black, anchor=south east, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:2,4.12) {$|\mathbf{r}^{\prime}(t)|$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1,8.25) {$|\mathbf{R}^{\prime}(t)|$};
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2, samples=120] ({\t}, {sqrt(1+4*\t^2)});
+  \addplot[blue!80!black, thick, smooth, samples y=1, variable=\t, domain=0:1, samples=120] ({\t}, {2*sqrt(1+16*\t^2)});
+\end{axis}
+\end{tikzpicture}

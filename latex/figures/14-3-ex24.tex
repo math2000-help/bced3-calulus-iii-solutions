@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=6.8cm, height=4.6cm, scale only axis, xmin=0, xmax=10.8, ymin=0, ymax=11, xtick={1,2,4,6,8,10}, ytick={1,2,4,6,8,10}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={speed}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:2.303,10) {$|\mathbf{r}^{\prime}(t)|$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=south, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:7,1) {$|\mathbf{R}^{\prime}(t)|$};
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2.303, samples=120] ({\t}, {sqrt(exp(2*\t)+exp(-2*\t))});
+  \addplot[blue!80!black, thick, smooth, samples y=1, variable=\t, domain=1:10, samples=120] ({\t}, {sqrt(1+1/\t^4)});
+\end{axis}
+\end{tikzpicture}

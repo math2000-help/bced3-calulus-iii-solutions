@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=6.8cm, height=3.6cm, scale only axis, xmin=0, xmax=1850, ymin=0, ymax=850, xtick={500,1000,1500,1702.9}, ytick={20,250,500,752.4}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:13.623, samples=120] ({125*\t}, {-16*\t^2+125*sqrt(3)*\t+20});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:510.878,637.606) -- (axis cs:517.68923,642.22986);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1277.194,561.791) -- (axis cs:1284.00553,555.72453);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,20)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1702.9,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(846.6,752.4)};
+  \node[font=\scriptsize, anchor=south, inner sep=1.5pt] at (axis cs:846.6,752.4) {$(846.6,\,752.4)$};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(0,20)};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.1cm, y=0.1cm, xmin=-34, xmax=36, ymin=-34, ymax=34, xtick={-20,20}, ytick={-20,20}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[black!45, dashed, domain=0:6.2832, samples=80, variable=\t] ({20*cos(\t)}, {20*sin(\t)});
+  \draw[blue!80!black, semithick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0) -- (axis cs:17.552,9.589);
+  \node[font=\scriptsize, text=blue!80!black, anchor=south east, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:17.552,9.589) {$C$};
+  \node[font=\scriptsize, text=black, anchor=north east, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:0,0) {$O$};
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=400] ({20*cos(\t)+10*cos(5*\t)}, {20*sin(\t)+10*sin(5*\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:22.531,14.438) -- (axis cs:21.18675,15.24371);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-16.714,12.746) -- (axis cs:-16.42004,11.52210);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-11.332,-16.36) -- (axis cs:-10.21476,-15.92138);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:15.84,-10.044) -- (axis cs:15.27384,-9.05178);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(30,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(30,0)};
+  \node[font=\scriptsize, anchor=south west, inner sep=1.5pt] at (axis cs:30,0) {$(30,0)$};
+\end{axis}
+\end{tikzpicture}

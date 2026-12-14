@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=6.8cm, height=4.6cm, scale only axis, xmin=0, xmax=6.9, ymin=0, ymax=13, xtick={1.571,3.142,4.712,6.283}, ytick={3,6,9,12}, xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={speed}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \node[font=\scriptsize, text=red!80!black, anchor=south, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:3.142,4) {$|\mathbf{r}^{\prime}(t)|$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:2.094,12) {$|\mathbf{R}^{\prime}(t)|$};
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=200] ({\t}, {sqrt(1+15*cos(\t)^2)});
+  \addplot[blue!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2.094, samples=200] ({\t}, {3*sqrt(1+15*cos(3*\t)^2)});
+\end{axis}
+\end{tikzpicture}
