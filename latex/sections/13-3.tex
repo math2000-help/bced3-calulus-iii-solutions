@@ -1,0 +1,2301 @@
+% Compile from inside latex/sections:  pdflatex 13-3.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{13.3 Dot Products}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Dot product (definition by angle)}
+For nonzero vectors \(\vb{u}\) and \(\vb{v}\) in two or three dimensions, let \(\theta\) be the angle between them, with \(0 \le \theta \le \pi\). Then
+
+\[
+\vb{u} \cdot \vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta .
+\]
+
+If \(\vb{u} = \vb{0}\) or \(\vb{v} = \vb{0}\), we set \(\vb{u} \cdot \vb{v} = 0\) (the angle is then undefined). The result is a number, not a vector.
+
+\emph{When to use:} the lengths and the angle are known (Exercises 13--18), or to explain what the sign of a dot product means.
+\end{formula}
+
+\begin{theorem}{Dot product in components}
+For \(\vb{u} = \ang{u_1,u_2,u_3}\) and \(\vb{v} = \ang{v_1,v_2,v_3}\),
+
+\[
+\vb{u} \cdot \vb{v} = u_1v_1 + u_2v_2 + u_3v_3 .
+\]
+
+In the plane drop the third term; with \(n\) components, add \(n\) products. This agrees with the angle definition (the proof uses the Law of Cosines on the triangle with sides \(\vb{u}\), \(\vb{v}\), \(\vb{u}-\vb{v}\)).
+
+\emph{When to use:} almost every computation, because no angle is needed.
+\end{theorem}
+
+\begin{formula}{Angle between two vectors}
+For nonzero \(\vb{u}\) and \(\vb{v}\), combining the two forms gives
+
+\[
+\cos\theta = \frac{\vb{u} \cdot \vb{v}}{\norm{\vb{u}}\,\norm{\vb{v}}}, \qquad \theta = \cos^{-1}\!\left(\frac{\vb{u} \cdot \vb{v}}{\norm{\vb{u}}\,\norm{\vb{v}}}\right) \in [0,\pi].
+\]
+
+The sign of \(\vb{u} \cdot \vb{v}\) tells the kind of angle: positive means \(0 \le \theta < \pi/2\) (acute), zero means \(\theta = \pi/2\), negative means \(\pi/2 < \theta \le \pi\) (obtuse).
+
+\emph{When to use:} any ``find the angle'' question, including the angles of a triangle (use the two sides leaving each vertex).
+\end{formula}
+
+\begin{formula}{Orthogonal and parallel vectors}
+\(\vb{u}\) and \(\vb{v}\) are \emph{orthogonal} exactly when \(\vb{u} \cdot \vb{v} = 0\). The zero vector is orthogonal to every vector; two nonzero orthogonal vectors are perpendicular.
+
+Nonzero \(\vb{u}\) and \(\vb{v}\) are parallel (\(\theta = 0\) or \(\theta = \pi\)) exactly when \(\vb{u} \cdot \vb{v} = \pm\norm{\vb{u}}\,\norm{\vb{v}}\).
+
+\emph{When to use:} testing perpendicularity, or finding an unknown component that makes two vectors perpendicular (set the dot product equal to \(0\) and solve).
+\end{formula}
+
+\begin{formula}{Dot product and length}
+\[
+\vb{u} \cdot \vb{u} = u_1^2 + u_2^2 + u_3^2 = \norm{\vb{u}}^2, \qquad \norm{\vb{u}} = \sqrt{\vb{u} \cdot \vb{u}} .
+\]
+
+\emph{When to use:} expanding lengths of sums and differences, such as \(\norm{\vb{u}+\vb{v}}^2 = (\vb{u}+\vb{v})\cdot(\vb{u}+\vb{v})\).
+\end{formula}
+
+\begin{theorem}{Properties of the dot product}
+For vectors \(\vb{u}\), \(\vb{v}\), \(\vb{w}\) (any number of components) and a scalar \(c\):
+
+\[
+\begin{aligned}
+&\vb{u} \cdot \vb{v} = \vb{v} \cdot \vb{u} &\quad& \text{(commutative)}\\
+&c(\vb{u} \cdot \vb{v}) = (c\vb{u}) \cdot \vb{v} = \vb{u} \cdot (c\vb{v}) && \text{(associative with scalars)}\\
+&\vb{u} \cdot (\vb{v} + \vb{w}) = \vb{u} \cdot \vb{v} + \vb{u} \cdot \vb{w} && \text{(distributive)}
+\end{aligned}
+\]
+
+\emph{When to use:} expanding products such as \((\vb{u}+\vb{v})\cdot(\vb{u}-\vb{v})\) like ordinary algebra (Exercises 82, 87, 89).
+\end{theorem}
+
+\begin{formula}{Scalar component and orthogonal projection}
+For \(\vb{v} \ne \vb{0}\), the \emph{scalar component} of \(\vb{u}\) in the direction of \(\vb{v}\) and the \emph{orthogonal projection} of \(\vb{u}\) onto \(\vb{v}\) are
+
+\[
+\begin{gathered}
+\operatorname{scal}_{\vb{v}}\vb{u} = \norm{\vb{u}}\cos\theta = \frac{\vb{u} \cdot \vb{v}}{\norm{\vb{v}}}, \\
+\operatorname{proj}_{\vb{v}}\vb{u} = \operatorname{scal}_{\vb{v}}\vb{u}\,\frac{\vb{v}}{\norm{\vb{v}}} = \left(\frac{\vb{u} \cdot \vb{v}}{\vb{v} \cdot \vb{v}}\right)\vb{v} .
+\end{gathered}
+\]
+
+The projection is the ``shadow'' of \(\vb{u}\) on the line through \(\vb{v}\). The scalar component is a signed length: positive when the projection points the same way as \(\vb{v}\), negative when it points the opposite way, \(0\) when \(\vb{u} \perp \vb{v}\). Its absolute value is the length of the projection. Only the direction of \(\vb{v}\) matters: replacing \(\vb{v}\) by a positive multiple changes neither.
+
+\emph{When to use:} "how much of \(\vb{u}\) lies along \(\vb{v}\)"; components of forces; decomposing a vector.
+\end{formula}
+
+\begin{formula}{Decomposing a vector along and across a direction}
+For \(\vb{v} \ne \vb{0}\), every \(\vb{u}\) splits as
+
+\[
+\vb{u} = \vb{p} + \vb{n}, \qquad \vb{p} = \operatorname{proj}_{\vb{v}}\vb{u} \ \ (\text{parallel to } \vb{v}), \qquad \vb{n} = \vb{u} - \operatorname{proj}_{\vb{v}}\vb{u} \ \ (\text{orthogonal to } \vb{v}).
+\]
+
+Check: \(\vb{n} \cdot \vb{v} = \vb{u}\cdot\vb{v} - \frac{\vb{u}\cdot\vb{v}}{\vb{v}\cdot\vb{v}}\,\vb{v}\cdot\vb{v} = 0\).
+
+\emph{When to use:} parallel and normal components of a force on an inclined plane (Exercises 47--50), Exercises 62--65.
+\end{formula}
+
+\begin{formula}{Work done by a constant force}
+If a constant force \(\vb{F}\) moves an object along the displacement \(\vb{d}\) and \(\theta\) is the angle between them,
+
+\[
+W = \norm{\vb{F}}\,\norm{\vb{d}}\cos\theta = \vb{F} \cdot \vb{d} .
+\]
+
+Only the component \(\norm{\vb{F}}\cos\theta\) of the force along the motion does work. Units: newtons times meters give joules (J); pounds times feet give foot-pounds (ft-lb).
+
+\emph{When to use:} any work problem; with an angle use the first form, with components the second.
+\end{formula}
+
+\begin{formula}{Forces on an inclined plane}
+For an object of weight \(w\) on a plane tilted at angle \(\theta\) to the horizontal, the weight splits into a part along the plane (down the slope) and a part pressing into the plane, with
+
+\[
+\text{magnitude along the plane} = w\sin\theta, \qquad \text{magnitude normal to the plane} = w\cos\theta .
+\]
+
+These come from projecting \(\ang{0,-w}\) onto the unit vector down the slope, \(\ang{\cos\theta,-\sin\theta}\). A mass of \(m\) kilograms has weight \(mg\) newtons, with \(g \approx 9.8\ \text{m/s}^2\).
+
+\emph{When to use:} Exercises 47--50.
+\end{formula}
+
+\begin{formula}{A line through a point with a given normal vector}
+The line through \(P_0(x_0,y_0)\) that is perpendicular to \(\vb{n} = \ang{a,b} \ne \vb{0}\) is
+
+\[
+a(x - x_0) + b(y - y_0) = 0 .
+\]
+
+If \(b \ne 0\), its slope is \(-a/b\). (Proved in Exercise 66.)
+
+\emph{When to use:} writing a line from a point and a normal vector (Exercises 66--69).
+\end{formula}
+
+\begin{theorem}{Cauchy--Schwarz and Triangle Inequalities}
+For any vectors \(\vb{u}\) and \(\vb{v}\) (any number of components),
+
+\[
+\norm{\vb{u} \cdot \vb{v}} \le \norm{\vb{u}}\,\norm{\vb{v}}, \qquad \norm{\vb{u} + \vb{v}} \le \norm{\vb{u}} + \norm{\vb{v}} .
+\]
+
+Equality holds in the first exactly when one vector is a scalar multiple of the other (this includes the case where one is \(\vb{0}\)). Here \(\norm{\vb{u}\cdot\vb{v}}\) is the absolute value of a number.
+
+\emph{When to use:} proving inequalities (Exercises 78, 84--88).
+\end{theorem}
+
+\section*{Solutions}
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Write \(\vb{u} \cdot \vb{v}\) using the lengths of \(\vb{u}\) and \(\vb{v}\) and the angle between them.
+\end{exercise}
+\begin{solution}
+By the definition of the dot product, if \(\theta\) is the angle between the nonzero vectors \(\vb{u}\) and \(\vb{v}\) (with \(0 \le \theta \le \pi\)), the dot product is the product of the two lengths and the cosine of that angle. If either vector is \(\vb{0}\), the dot product is \(0\).
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Write \(\vb{u} \cdot \vb{v}\) using the components of \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+By the component form of the dot product, multiply matching components and add. For \(\vb{u} = \ang{u_1,u_2,u_3}\) and \(\vb{v} = \ang{v_1,v_2,v_3}\):
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = u_1v_1 + u_2v_2 + u_3v_3}
+\]
+
+In the plane the last term is left out: \(\vb{u} \cdot \vb{v} = u_1v_1 + u_2v_2\).
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Compute \(\ang{2,3,-6} \cdot \ang{1,-8,3}\).
+\end{exercise}
+\begin{solution}
+Use the component form: multiply matching components and add.
+
+\[
+\ang{2,3,-6} \cdot \ang{1,-8,3} = (2)(1) + (3)(-8) + (-6)(3) = 2 - 24 - 18 = \boxed{-40}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Explain from the angle definition of the dot product why \(\vb{v} \cdot \vb{v} = \norm{\vb{v}}^2\).
+\end{exercise}
+\begin{solution}
+If \(\vb{v} \ne \vb{0}\), the angle between \(\vb{v}\) and itself is \(\theta = 0\), and \(\cos 0 = 1\). The definition gives
+
+\[
+\vb{v} \cdot \vb{v} = \norm{\vb{v}}\,\norm{\vb{v}}\cos 0 = \norm{\vb{v}}^2 \cdot 1 = \norm{\vb{v}}^2 .
+\]
+
+If \(\vb{v} = \vb{0}\), then \(\vb{v} \cdot \vb{v} = 0\) by definition and \(\norm{\vb{v}}^2 = 0^2 = 0\), so the equation still holds.
+
+\[
+\boxed{\vb{v} \cdot \vb{v} = \norm{\vb{v}}^2 \text{ because the angle between } \vb{v} \text{ and itself is } 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Explain how to find the angle between two nonzero vectors.
+\end{exercise}
+\begin{solution}
+Compute the dot product from the components and the two lengths. Since \(\vb{u} \cdot \vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\) and both lengths are positive, divide to get \(\cos\theta\). Then take the inverse cosine; it returns an angle in \([0,\pi]\), which is exactly the range allowed for the angle between two vectors, so there is no ambiguity.
+
+\[
+\boxed{\theta = \cos^{-1}\!\left(\frac{\vb{u} \cdot \vb{v}}{\norm{\vb{u}}\,\norm{\vb{v}}}\right)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Given \(\operatorname{scal}_{\vb{v}}\vb{u} = -2\) and \(\norm{\vb{u}} = 4\), find the angle \(\theta\) between \(\vb{u}\) and \(\vb{v}\), with \(0 \le \theta \le \pi\).
+\end{exercise}
+\begin{solution}
+By the definition of the scalar component, \(\operatorname{scal}_{\vb{v}}\vb{u} = \norm{\vb{u}}\cos\theta\). Substitute the given values:
+
+\[
+-2 = 4\cos\theta \quad\Longrightarrow\quad \cos\theta = -\frac{2}{4} = -\frac12 .
+\]
+
+The only angle in \([0,\pi]\) with cosine \(-\tfrac12\) is \(\theta = \cos^{-1}(-\tfrac12) = \tfrac{2\pi}{3}\).
+
+\[
+\boxed{\theta = \frac{2\pi}{3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Given \(\operatorname{scal}_{\vb{v}}\vb{u} = -2\) and \(\vb{v} = \ang{2,-1,-2}\), find \(\operatorname{proj}_{\vb{v}}\vb{u}\).
+\end{exercise}
+\begin{solution}
+The projection is the scalar component times the unit vector in the direction of \(\vb{v}\): \(\operatorname{proj}_{\vb{v}}\vb{u} = \operatorname{scal}_{\vb{v}}\vb{u}\,\dfrac{\vb{v}}{\norm{\vb{v}}}\). First the length of \(\vb{v}\):
+
+\[
+\norm{\vb{v}} = \sqrt{2^2 + (-1)^2 + (-2)^2} = \sqrt{4 + 1 + 4} = \sqrt9 = 3 .
+\]
+
+Then
+
+\[
+\operatorname{proj}_{\vb{v}}\vb{u} = -2 \cdot \frac{\ang{2,-1,-2}}{3} = \ang{-\frac43,\ \frac23,\ \frac43} .
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{-\tfrac43,\ \tfrac23,\ \tfrac43}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Decide with a dot product whether \(\vb{u} = \ang{1,2,3}\) and \(\vb{v} = \ang{4,1,-2}\) are orthogonal.
+\end{exercise}
+\begin{solution}
+Two vectors are orthogonal exactly when their dot product is \(0\).
+
+\[
+\vb{u} \cdot \vb{v} = (1)(4) + (2)(1) + (3)(-2) = 4 + 2 - 6 = 0 .
+\]
+
+\[
+\boxed{\text{Yes, } \vb{u} \cdot \vb{v} = 0, \text{ so } \vb{u} \text{ and } \vb{v} \text{ are orthogonal.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+\(\vb{u}\) and \(\vb{v}\) are unit vectors with angle \(\pi\) between them. Find \(\vb{u} \cdot \vb{v}\).
+\end{exercise}
+\begin{solution}
+Use the definition with \(\norm{\vb{u}} = \norm{\vb{v}} = 1\) and \(\theta = \pi\):
+
+\[
+\vb{u} \cdot \vb{v} = (1)(1)\cos\pi = 1 \cdot 1 \cdot (-1) = \boxed{-1}
+\]
+
+(The vectors point in opposite directions, so \(\vb{v} = -\vb{u}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Explain how dot products give the work done by a force that moves an object.
+\end{exercise}
+\begin{solution}
+Work is (force along the direction of motion) times (distance moved). If the constant force \(\vb{F}\) makes an angle \(\theta\) with the displacement \(\vb{d}\), the part of the force along the motion has size \(\norm{\vb{F}}\cos\theta\) (its scalar component along \(\vb{d}\)), and the distance is \(\norm{\vb{d}}\). Their product is exactly the dot product of \(\vb{F}\) and \(\vb{d}\). The part of the force perpendicular to the motion does no work.
+
+\[
+\boxed{W = \norm{\vb{F}}\,\norm{\vb{d}}\cos\theta = \vb{F} \cdot \vb{d}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+\(\vb{v}\) is a nonzero position vector in the \(xy\)-plane. How many position vectors of length \(2\) in the \(xy\)-plane are orthogonal to \(\vb{v}\)?
+\end{exercise}
+\begin{solution}
+Write \(\vb{v} = \ang{a,b} \ne \vb{0}\). A vector \(\ang{x,y}\) is orthogonal to \(\vb{v}\) exactly when \(ax + by = 0\). This equation describes a single line through the origin, perpendicular to \(\vb{v}\); all vectors orthogonal to \(\vb{v}\) point along that line. On a line through the origin there are exactly two points at distance \(2\) from the origin, one in each direction. Concretely, \(\ang{-b,a}\) is orthogonal to \(\vb{v}\) (since \(a(-b) + b(a) = 0\)), and the two vectors are
+
+\[
+\pm\frac{2}{\sqrt{a^2+b^2}}\ang{-b,\ a} .
+\]
+
+\[
+\boxed{\text{exactly } 2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+\(\vb{v}\) is a nonzero position vector in \(xyz\)-space. How many position vectors of length \(2\) are orthogonal to \(\vb{v}\)?
+\end{exercise}
+\begin{solution}
+Write \(\vb{v} = \ang{a,b,c} \ne \vb{0}\). A vector \(\ang{x,y,z}\) is orthogonal to \(\vb{v}\) exactly when \(ax + by + cz = 0\). In space this is a whole plane through the origin (perpendicular to \(\vb{v}\)), not a line. The heads of the vectors of length \(2\) in that plane form a circle of radius \(2\) centered at the origin, and a circle has infinitely many points.
+
+\[
+\boxed{\text{infinitely many}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+For \(\vb{u} = 4\vb{i}\) and \(\vb{v} = 6\vb{j}\): sketch the vectors, find the angle between them, and compute \(\vb{u} \cdot \vb{v}\) from \(\norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\).
+\end{exercise}
+\begin{solution}
+\(\vb{u} = 4\vb{i}\) points along the positive \(x\)-axis and \(\vb{v} = 6\vb{j}\) along the positive \(y\)-axis. The axes are perpendicular, so
+
+\[
+\theta = \frac{\pi}{2}, \qquad \norm{\vb{u}} = 4, \qquad \norm{\vb{v}} = 6 .
+\]
+
+By the definition,
+
+\[
+\vb{u} \cdot \vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta = 4 \cdot 6 \cdot \cos\frac{\pi}{2} = 24 \cdot 0 = 0 .
+\]
+
+\begin{center}
+  \input{../figures/13-3-ex13}
+\end{center}
+
+\[
+\boxed{\theta = \frac{\pi}{2}, \qquad \vb{u} \cdot \vb{v} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+For \(\vb{u} = \ang{-3,2,0}\) and \(\vb{v} = \ang{0,0,6}\): sketch the vectors, find the angle between them, and compute \(\vb{u} \cdot \vb{v}\) from \(\norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\).
+\end{exercise}
+\begin{solution}
+\(\vb{u}\) has third component \(0\), so it lies in the \(xy\)-plane. \(\vb{v} = 6\vb{k}\) points along the positive \(z\)-axis, which is perpendicular to every vector in the \(xy\)-plane. So \(\theta = \pi/2\). The lengths are
+
+\[
+\norm{\vb{u}} = \sqrt{(-3)^2 + 2^2 + 0^2} = \sqrt{13}, \qquad \norm{\vb{v}} = 6 .
+\]
+
+By the definition,
+
+\[
+\vb{u} \cdot \vb{v} = \sqrt{13} \cdot 6 \cdot \cos\frac{\pi}{2} = 6\sqrt{13} \cdot 0 = 0 .
+\]
+
+\begin{center}
+  \input{../figures/13-3-ex14}
+\end{center}
+
+\[
+\boxed{\theta = \frac{\pi}{2}, \qquad \vb{u} \cdot \vb{v} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+For \(\vb{u} = \ang{10,0}\) and \(\vb{v} = \ang{10,10}\): sketch the vectors, find the angle between them, and compute \(\vb{u} \cdot \vb{v}\) from \(\norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\).
+\end{exercise}
+\begin{solution}
+\(\vb{u}\) points along the positive \(x\)-axis. \(\vb{v}\) has equal positive components, so it lies on the line \(y = x\), which makes the angle \(\pi/4\) with the positive \(x\)-axis. Hence \(\theta = \pi/4\). The lengths are
+
+\[
+\norm{\vb{u}} = \sqrt{10^2 + 0^2} = 10, \qquad \norm{\vb{v}} = \sqrt{10^2 + 10^2} = \sqrt{200} = 10\sqrt2 .
+\]
+
+By the definition,
+
+\[
+\vb{u} \cdot \vb{v} = 10 \cdot 10\sqrt2 \cdot \cos\frac{\pi}{4} = 100\sqrt2 \cdot \frac{\sqrt2}{2} = 100 \cdot \frac{2}{2} = 100 .
+\]
+
+(Check with components: \(10 \cdot 10 + 0 \cdot 10 = 100\).)
+
+\begin{center}
+  \input{../figures/13-3-ex15}
+\end{center}
+
+\[
+\boxed{\theta = \frac{\pi}{4}, \qquad \vb{u} \cdot \vb{v} = 100}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+For \(\vb{u} = \ang{-\sqrt3,1}\) and \(\vb{v} = \ang{\sqrt3,1}\): sketch the vectors, find the angle between them, and compute \(\vb{u} \cdot \vb{v}\) from \(\norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\).
+\end{exercise}
+\begin{solution}
+Both vectors have length
+
+\[
+\norm{\vb{u}} = \sqrt{(-\sqrt3)^2 + 1^2} = \sqrt{3 + 1} = 2, \qquad \norm{\vb{v}} = \sqrt{(\sqrt3)^2 + 1^2} = 2 .
+\]
+
+\(\vb{v} = 2\ang{\tfrac{\sqrt3}{2}, \tfrac12} = 2\ang{\cos\tfrac{\pi}{6}, \sin\tfrac{\pi}{6}}\), so \(\vb{v}\) makes the angle \(\pi/6\) with the positive \(x\)-axis. \(\vb{u} = 2\ang{-\tfrac{\sqrt3}{2}, \tfrac12} = 2\ang{\cos\tfrac{5\pi}{6}, \sin\tfrac{5\pi}{6}}\), so \(\vb{u}\) makes the angle \(5\pi/6\). The angle between them is the difference:
+
+\[
+\theta = \frac{5\pi}{6} - \frac{\pi}{6} = \frac{4\pi}{6} = \frac{2\pi}{3} .
+\]
+
+By the definition,
+
+\[
+\vb{u} \cdot \vb{v} = 2 \cdot 2 \cdot \cos\frac{2\pi}{3} = 4 \cdot \left(-\frac12\right) = -2 .
+\]
+
+(Check with components: \((-\sqrt3)(\sqrt3) + (1)(1) = -3 + 1 = -2\).)
+
+\begin{center}
+  \input{../figures/13-3-ex16}
+\end{center}
+
+\[
+\boxed{\theta = \frac{2\pi}{3}, \qquad \vb{u} \cdot \vb{v} = -2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+\(\vb{u}\) and \(\vb{v}\) are unit vectors with angle \(\pi/3\) between them. Find \(\vb{u} \cdot \vb{v}\) from the definition.
+\end{exercise}
+\begin{solution}
+Use \(\vb{u} \cdot \vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\) with \(\norm{\vb{u}} = \norm{\vb{v}} = 1\) and \(\theta = \pi/3\):
+
+\[
+\vb{u} \cdot \vb{v} = 1 \cdot 1 \cdot \cos\frac{\pi}{3} = \boxed{\frac12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+\(\vb{u}\) is a unit vector, \(\norm{\vb{v}} = 2\), and the angle between them is \(3\pi/4\). Find \(\vb{u} \cdot \vb{v}\) from the definition.
+\end{exercise}
+\begin{solution}
+Use \(\vb{u} \cdot \vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\) with \(\norm{\vb{u}} = 1\), \(\norm{\vb{v}} = 2\), \(\theta = 3\pi/4\), and \(\cos\frac{3\pi}{4} = -\frac{\sqrt2}{2}\):
+
+\[
+\vb{u} \cdot \vb{v} = 1 \cdot 2 \cdot \left(-\frac{\sqrt2}{2}\right) = \boxed{-\sqrt2}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 19--28}
+In each exercise we compute \(\vb{u} \cdot \vb{v}\) with the component form, then the two lengths, and then
+
+\[
+\theta = \cos^{-1}\!\left(\frac{\vb{u} \cdot \vb{v}}{\norm{\vb{u}}\,\norm{\vb{v}}}\right).
+\]
+
+When the cosine is not a standard value, the angle is given to three decimals in radians and to one decimal in degrees (from a calculator; all values were rechecked in SymPy). A vector such as \(2\vb{i} - 3\vb{k}\) is first written as \(\ang{2,0,-3}\).
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+\(\vb{u} = \vb{i} + \vb{j}\), \(\vb{v} = \vb{i} - \vb{j}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+In components, \(\vb{u} = \ang{1,1}\) and \(\vb{v} = \ang{1,-1}\).
+
+\[
+\vb{u} \cdot \vb{v} = (1)(1) + (1)(-1) = 1 - 1 = 0 .
+\]
+
+Both lengths are \(\sqrt{1 + 1} = \sqrt2\), so
+
+\[
+\cos\theta = \frac{0}{\sqrt2\,\sqrt2} = 0, \qquad \theta = \cos^{-1}0 = \frac{\pi}{2} .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = 0, \qquad \theta = \frac{\pi}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+\(\vb{u} = \ang{10,0}\), \(\vb{v} = \ang{-5,5}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u} \cdot \vb{v} = (10)(-5) + (0)(5) = -50 .
+\]
+
+Lengths:
+
+\[
+\norm{\vb{u}} = \sqrt{10^2 + 0^2} = 10, \qquad \norm{\vb{v}} = \sqrt{(-5)^2 + 5^2} = \sqrt{50} = 5\sqrt2 .
+\]
+
+Angle:
+
+\[
+\cos\theta = \frac{-50}{10 \cdot 5\sqrt2} = \frac{-50}{50\sqrt2} = -\frac{1}{\sqrt2}, \qquad \theta = \cos^{-1}\!\left(-\frac{1}{\sqrt2}\right) = \frac{3\pi}{4} .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = -50, \qquad \theta = \frac{3\pi}{4}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+\(\vb{u} = \vb{i}\), \(\vb{v} = \vb{i} + \sqrt3\,\vb{j}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+In components, \(\vb{u} = \ang{1,0}\) and \(\vb{v} = \ang{1,\sqrt3}\).
+
+\[
+\vb{u} \cdot \vb{v} = (1)(1) + (0)(\sqrt3) = 1 .
+\]
+
+Lengths: \(\norm{\vb{u}} = 1\) and \(\norm{\vb{v}} = \sqrt{1 + 3} = 2\). Angle:
+
+\[
+\cos\theta = \frac{1}{1 \cdot 2} = \frac12, \qquad \theta = \cos^{-1}\frac12 = \frac{\pi}{3} .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = 1, \qquad \theta = \frac{\pi}{3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+\(\vb{u} = \sqrt2\,\vb{i} + \sqrt2\,\vb{j}\), \(\vb{v} = -\sqrt2\,\vb{i} - \sqrt2\,\vb{j}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+In components, \(\vb{u} = \ang{\sqrt2,\sqrt2}\) and \(\vb{v} = \ang{-\sqrt2,-\sqrt2}\).
+
+\[
+\vb{u} \cdot \vb{v} = (\sqrt2)(-\sqrt2) + (\sqrt2)(-\sqrt2) = -2 - 2 = -4 .
+\]
+
+Both lengths are \(\sqrt{2 + 2} = 2\). Angle:
+
+\[
+\cos\theta = \frac{-4}{2 \cdot 2} = -1, \qquad \theta = \cos^{-1}(-1) = \pi .
+\]
+
+This fits the fact that \(\vb{v} = -\vb{u}\).
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = -4, \qquad \theta = \pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+\(\vb{u} = 4\vb{i} + 3\vb{j}\), \(\vb{v} = 4\vb{i} - 6\vb{j}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u} \cdot \vb{v} = (4)(4) + (3)(-6) = 16 - 18 = -2 .
+\]
+
+Lengths:
+
+\[
+\norm{\vb{u}} = \sqrt{16 + 9} = 5, \qquad \norm{\vb{v}} = \sqrt{16 + 36} = \sqrt{52} = 2\sqrt{13} .
+\]
+
+Angle:
+
+\[
+\cos\theta = \frac{-2}{5 \cdot 2\sqrt{13}} = -\frac{1}{5\sqrt{13}} \approx -0.0555, \qquad \theta = \cos^{-1}\!\left(-\frac{1}{5\sqrt{13}}\right) \approx 1.626 \text{ rad} \approx 93.2^\circ .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = -2, \qquad \theta = \cos^{-1}\!\left(-\tfrac{1}{5\sqrt{13}}\right) \approx 1.626 \text{ rad} \approx 93.2^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+\(\vb{u} = \ang{3,4,0}\), \(\vb{v} = \ang{0,4,5}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u} \cdot \vb{v} = (3)(0) + (4)(4) + (0)(5) = 16 .
+\]
+
+Lengths:
+
+\[
+\norm{\vb{u}} = \sqrt{9 + 16 + 0} = 5, \qquad \norm{\vb{v}} = \sqrt{0 + 16 + 25} = \sqrt{41} .
+\]
+
+Angle:
+
+\[
+\cos\theta = \frac{16}{5\sqrt{41}} \approx 0.4998, \qquad \theta = \cos^{-1}\!\left(\frac{16}{5\sqrt{41}}\right) \approx 1.047 \text{ rad} \approx 60.0^\circ .
+\]
+
+(The angle is very close to, but not exactly, \(60^\circ\): \(\cos 60^\circ = 0.5\) while \(16/(5\sqrt{41}) \approx 0.49976\), giving \(\theta \approx 60.02^\circ\).)
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = 16, \qquad \theta = \cos^{-1}\!\left(\tfrac{16}{5\sqrt{41}}\right) \approx 1.047 \text{ rad} \approx 60.0^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+\(\vb{u} = \ang{-10,0,4}\), \(\vb{v} = \ang{1,2,3}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u} \cdot \vb{v} = (-10)(1) + (0)(2) + (4)(3) = -10 + 0 + 12 = 2 .
+\]
+
+Lengths:
+
+\[
+\norm{\vb{u}} = \sqrt{100 + 0 + 16} = \sqrt{116} = 2\sqrt{29}, \qquad \norm{\vb{v}} = \sqrt{1 + 4 + 9} = \sqrt{14} .
+\]
+
+Angle:
+
+\[
+\cos\theta = \frac{2}{2\sqrt{29}\,\sqrt{14}} = \frac{1}{\sqrt{406}} \approx 0.0496, \qquad \theta = \cos^{-1}\!\left(\frac{1}{\sqrt{406}}\right) \approx 1.521 \text{ rad} \approx 87.2^\circ .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = 2, \qquad \theta = \cos^{-1}\!\left(\tfrac{1}{\sqrt{406}}\right) \approx 1.521 \text{ rad} \approx 87.2^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+\(\vb{u} = \ang{3,-5,2}\), \(\vb{v} = \ang{-9,5,1}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u} \cdot \vb{v} = (3)(-9) + (-5)(5) + (2)(1) = -27 - 25 + 2 = -50 .
+\]
+
+Lengths:
+
+\[
+\norm{\vb{u}} = \sqrt{9 + 25 + 4} = \sqrt{38}, \qquad \norm{\vb{v}} = \sqrt{81 + 25 + 1} = \sqrt{107} .
+\]
+
+Angle (note \(38 \cdot 107 = 4066\)):
+
+\[
+\cos\theta = \frac{-50}{\sqrt{38}\,\sqrt{107}} = -\frac{50}{\sqrt{4066}} \approx -0.7841, \qquad \theta = \cos^{-1}\!\left(-\frac{50}{\sqrt{4066}}\right) \approx 2.472 \text{ rad} \approx 141.6^\circ .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = -50, \qquad \theta = \cos^{-1}\!\left(-\tfrac{50}{\sqrt{4066}}\right) \approx 2.472 \text{ rad} \approx 141.6^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+\(\vb{u} = 2\vb{i} - 3\vb{k}\), \(\vb{v} = \vb{i} + 4\vb{j} + 2\vb{k}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+In components, \(\vb{u} = \ang{2,0,-3}\) and \(\vb{v} = \ang{1,4,2}\).
+
+\[
+\vb{u} \cdot \vb{v} = (2)(1) + (0)(4) + (-3)(2) = 2 + 0 - 6 = -4 .
+\]
+
+Lengths:
+
+\[
+\norm{\vb{u}} = \sqrt{4 + 0 + 9} = \sqrt{13}, \qquad \norm{\vb{v}} = \sqrt{1 + 16 + 4} = \sqrt{21} .
+\]
+
+Angle (note \(13 \cdot 21 = 273\)):
+
+\[
+\cos\theta = \frac{-4}{\sqrt{13}\,\sqrt{21}} = -\frac{4}{\sqrt{273}} \approx -0.2421, \qquad \theta = \cos^{-1}\!\left(-\frac{4}{\sqrt{273}}\right) \approx 1.815 \text{ rad} \approx 104.0^\circ .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = -4, \qquad \theta = \cos^{-1}\!\left(-\tfrac{4}{\sqrt{273}}\right) \approx 1.815 \text{ rad} \approx 104.0^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+\(\vb{u} = \vb{i} - 4\vb{j} - 6\vb{k}\), \(\vb{v} = 2\vb{i} - 4\vb{j} + 2\vb{k}\). Find \(\vb{u} \cdot \vb{v}\) and the angle between \(\vb{u}\) and \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+In components, \(\vb{u} = \ang{1,-4,-6}\) and \(\vb{v} = \ang{2,-4,2}\).
+
+\[
+\vb{u} \cdot \vb{v} = (1)(2) + (-4)(-4) + (-6)(2) = 2 + 16 - 12 = 6 .
+\]
+
+Lengths:
+
+\[
+\norm{\vb{u}} = \sqrt{1 + 16 + 36} = \sqrt{53}, \qquad \norm{\vb{v}} = \sqrt{4 + 16 + 4} = \sqrt{24} = 2\sqrt6 .
+\]
+
+Angle (note \(53 \cdot 6 = 318\)):
+
+\[
+\cos\theta = \frac{6}{2\sqrt6\,\sqrt{53}} = \frac{3}{\sqrt{318}} \approx 0.1682, \qquad \theta = \cos^{-1}\!\left(\frac{3}{\sqrt{318}}\right) \approx 1.402 \text{ rad} \approx 80.3^\circ .
+\]
+
+\[
+\boxed{\vb{u} \cdot \vb{v} = 6, \qquad \theta = \cos^{-1}\!\left(\tfrac{3}{\sqrt{318}}\right) \approx 1.402 \text{ rad} \approx 80.3^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Find the approximate angles of triangle \(PQR\) with \(P(0,-1,3)\), \(Q(2,2,1)\), \(R(-2,2,4)\).
+\end{exercise}
+\begin{solution}
+The angle at a vertex is the angle between the two side vectors that leave that vertex, so we use \(\cos\theta = \dfrac{\vb{a}\cdot\vb{b}}{\norm{\vb{a}}\,\norm{\vb{b}}}\) three times.
+
+Side vectors (head minus tail) and their lengths:
+
+\[
+\overrightarrow{PQ} = \ang{2-0,\ 2-(-1),\ 1-3} = \ang{2,3,-2}, \qquad \norm{\overrightarrow{PQ}} = \sqrt{4 + 9 + 4} = \sqrt{17},
+\]
+
+\[
+\overrightarrow{PR} = \ang{-2-0,\ 2-(-1),\ 4-3} = \ang{-2,3,1}, \qquad \norm{\overrightarrow{PR}} = \sqrt{4 + 9 + 1} = \sqrt{14},
+\]
+
+\[
+\overrightarrow{QR} = \ang{-2-2,\ 2-2,\ 4-1} = \ang{-4,0,3}, \qquad \norm{\overrightarrow{QR}} = \sqrt{16 + 0 + 9} = 5 .
+\]
+
+Angle at \(P\) (between \(\overrightarrow{PQ}\) and \(\overrightarrow{PR}\)):
+
+\[
+\begin{gathered}
+\overrightarrow{PQ} \cdot \overrightarrow{PR} = (2)(-2) + (3)(3) + (-2)(1) = -4 + 9 - 2 = 3, \\
+\cos P = \frac{3}{\sqrt{17}\,\sqrt{14}} = \frac{3}{\sqrt{238}} \approx 0.1945, \qquad P \approx 78.8^\circ .
+\end{gathered}
+\]
+
+Angle at \(Q\) (between \(\overrightarrow{QP} = -\overrightarrow{PQ} = \ang{-2,-3,2}\) and \(\overrightarrow{QR}\)):
+
+\[
+\begin{gathered}
+\overrightarrow{QP} \cdot \overrightarrow{QR} = (-2)(-4) + (-3)(0) + (2)(3) = 8 + 0 + 6 = 14, \\
+\cos Q = \frac{14}{\sqrt{17} \cdot 5} = \frac{14}{5\sqrt{17}} \approx 0.6791, \qquad Q \approx 47.2^\circ .
+\end{gathered}
+\]
+
+Angle at \(R\) (between \(\overrightarrow{RP} = \ang{2,-3,-1}\) and \(\overrightarrow{RQ} = \ang{4,0,-3}\)):
+
+\[
+\begin{gathered}
+\overrightarrow{RP} \cdot \overrightarrow{RQ} = (2)(4) + (-3)(0) + (-1)(-3) = 8 + 0 + 3 = 11, \\
+\cos R = \frac{11}{\sqrt{14} \cdot 5} = \frac{11}{5\sqrt{14}} \approx 0.5880, \qquad R \approx 54.0^\circ .
+\end{gathered}
+\]
+
+Check: \(78.8^\circ + 47.2^\circ + 54.0^\circ = 180.0^\circ\).
+
+\[
+\boxed{\angle P \approx 78.8^\circ, \quad \angle Q \approx 47.2^\circ, \quad \angle R \approx 54.0^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Find the approximate angles of triangle \(PQR\) with \(P(1,-4)\), \(Q(2,7)\), \(R(-2,2)\).
+\end{exercise}
+\begin{solution}
+As in Exercise 29, the angle at each vertex is the angle between the two sides leaving it.
+
+Side vectors and lengths:
+
+\[
+\overrightarrow{PQ} = \ang{2-1,\ 7-(-4)} = \ang{1,11}, \qquad \norm{\overrightarrow{PQ}} = \sqrt{1 + 121} = \sqrt{122},
+\]
+
+\[
+\overrightarrow{PR} = \ang{-2-1,\ 2-(-4)} = \ang{-3,6}, \qquad \norm{\overrightarrow{PR}} = \sqrt{9 + 36} = \sqrt{45} = 3\sqrt5,
+\]
+
+\[
+\overrightarrow{QR} = \ang{-2-2,\ 2-7} = \ang{-4,-5}, \qquad \norm{\overrightarrow{QR}} = \sqrt{16 + 25} = \sqrt{41} .
+\]
+
+Angle at \(P\):
+
+\[
+\begin{gathered}
+\overrightarrow{PQ} \cdot \overrightarrow{PR} = (1)(-3) + (11)(6) = -3 + 66 = 63, \\
+\cos P = \frac{63}{\sqrt{122} \cdot 3\sqrt5} = \frac{21}{\sqrt{610}} \approx 0.8503, \qquad P \approx 31.8^\circ .
+\end{gathered}
+\]
+
+Angle at \(Q\) (between \(\overrightarrow{QP} = \ang{-1,-11}\) and \(\overrightarrow{QR} = \ang{-4,-5}\)):
+
+\[
+\begin{gathered}
+\overrightarrow{QP} \cdot \overrightarrow{QR} = (-1)(-4) + (-11)(-5) = 4 + 55 = 59, \\
+\cos Q = \frac{59}{\sqrt{122}\,\sqrt{41}} = \frac{59}{\sqrt{5002}} \approx 0.8342, \qquad Q \approx 33.5^\circ .
+\end{gathered}
+\]
+
+Angle at \(R\) (between \(\overrightarrow{RP} = \ang{3,-6}\) and \(\overrightarrow{RQ} = \ang{4,5}\)):
+
+\[
+\begin{gathered}
+\overrightarrow{RP} \cdot \overrightarrow{RQ} = (3)(4) + (-6)(5) = 12 - 30 = -18, \\
+\cos R = \frac{-18}{3\sqrt5\,\sqrt{41}} = -\frac{6}{\sqrt{205}} \approx -0.4191, \qquad R \approx 114.8^\circ .
+\end{gathered}
+\]
+
+The negative dot product shows that the angle at \(R\) is obtuse. Check: \(31.8^\circ + 33.5^\circ + 114.8^\circ = 180.1^\circ\), which is \(180^\circ\) up to rounding (unrounded: \(31.76^\circ + 33.47^\circ + 114.78^\circ = 180.00^\circ\)).
+
+\begin{center}
+  \input{../figures/13-3-ex30}
+\end{center}
+
+\[
+\boxed{\angle P \approx 31.8^\circ, \quad \angle Q \approx 33.5^\circ, \quad \angle R \approx 114.8^\circ}
+\]
+\end{solution}
+
+\subsection*{Reading the graphs in Exercises 31--34}
+Each grid square is \(1\) unit on a side, and every vector starts at the origin. Reading the heads off the grid gives:
+
+\textbullet\ Exercise 31: \(\vb{u} = \ang{3,4}\); \(\vb{v}\) lies on the positive \(x\)-axis (its head is between \(4\) and \(5\)).
+
+\textbullet\ Exercise 32: \(\vb{u} = \ang{-3,4}\); \(\vb{v} = \ang{2,0}\), on the positive \(x\)-axis.
+
+\textbullet\ Exercise 33: \(\vb{u} = \ang{4,3}\); \(\vb{v} = \ang{0,2}\), on the positive \(y\)-axis.
+
+\textbullet\ Exercise 34: \(\vb{u} = \ang{-1,-3}\); \(\vb{v} = \ang{2,2}\), on the line \(y = x\) in the first quadrant.
+
+Only the \emph{direction} of \(\vb{v}\) matters for \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\), so the exact length of \(\vb{v}\) in Exercise 31 does not affect the answer. ``By inspection'' means: drop a perpendicular from the head of \(\vb{u}\) to the line through \(\vb{v}\); the foot of that perpendicular is the head of the projection, and the scalar component is its signed distance from the origin (positive on the side \(\vb{v}\) points to). Our own redrawings show the projection in green.
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+From the graph, \(\vb{u} = \ang{3,4}\) and \(\vb{v}\) points along the positive \(x\)-axis. Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\) by inspection.
+\end{exercise}
+\begin{solution}
+The line through \(\vb{v}\) is the \(x\)-axis. The perpendicular from the head \((3,4)\) of \(\vb{u}\) to the \(x\)-axis is vertical and lands at \((3,0)\). So the shadow of \(\vb{u}\) is the vector from the origin to \((3,0)\). It points the same way as \(\vb{v}\), so the scalar component is \(+3\), its length.
+
+\begin{center}
+  \input{../figures/13-3-ex31}
+\end{center}
+
+Check with the formula, using the unit vector \(\vb{i}\) in the direction of \(\vb{v}\): \(\operatorname{scal}_{\vb{v}}\vb{u} = \vb{u}\cdot\vb{i} = 3\).
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{3,0} = 3\vb{i}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = 3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+From the graph, \(\vb{u} = \ang{-3,4}\) and \(\vb{v} = \ang{2,0}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\) by inspection.
+\end{exercise}
+\begin{solution}
+The line through \(\vb{v}\) is the \(x\)-axis. The perpendicular from \((-3,4)\) to the \(x\)-axis lands at \((-3,0)\), so the projection is the vector from the origin to \((-3,0)\). It points opposite to \(\vb{v}\) (which points right), so the scalar component is negative: \(-3\).
+
+\begin{center}
+  \input{../figures/13-3-ex32}
+\end{center}
+
+Check: \(\operatorname{scal}_{\vb{v}}\vb{u} = \dfrac{\vb{u}\cdot\vb{v}}{\norm{\vb{v}}} = \dfrac{(-3)(2) + (4)(0)}{2} = -3\).
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{-3,0} = -3\vb{i}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = -3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+From the graph, \(\vb{u} = \ang{4,3}\) and \(\vb{v} = \ang{0,2}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\) by inspection.
+\end{exercise}
+\begin{solution}
+The line through \(\vb{v}\) is the \(y\)-axis. The perpendicular from \((4,3)\) to the \(y\)-axis is horizontal and lands at \((0,3)\). The projection is the vector from the origin to \((0,3)\), pointing the same way as \(\vb{v}\), so the scalar component is \(+3\).
+
+\begin{center}
+  \input{../figures/13-3-ex33}
+\end{center}
+
+Check: \(\operatorname{scal}_{\vb{v}}\vb{u} = \dfrac{(4)(0) + (3)(2)}{2} = 3\).
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{0,3} = 3\vb{j}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = 3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+From the graph, \(\vb{u} = \ang{-1,-3}\) and \(\vb{v} = \ang{2,2}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\) by inspection.
+\end{exercise}
+\begin{solution}
+The line through \(\vb{v}\) is \(y = x\). The perpendicular to it through the head \((-1,-3)\) of \(\vb{u}\) has slope \(-1\), so it is the line \(y + 3 = -(x + 1)\), that is \(y = -x - 4\). It meets \(y = x\) where \(x = -x - 4\), so \(2x = -4\), \(x = -2\), and the foot is \((-2,-2)\). The projection is the vector from the origin to \((-2,-2)\). Its length is \(\sqrt{4 + 4} = 2\sqrt2\), and it points opposite to \(\vb{v}\) (into the third quadrant), so the scalar component is \(-2\sqrt2\).
+
+\begin{center}
+  \input{../figures/13-3-ex34}
+\end{center}
+
+Check with the formulas: \(\vb{u}\cdot\vb{v} = (-1)(2) + (-3)(2) = -8\), \(\vb{v}\cdot\vb{v} = 8\), \(\norm{\vb{v}} = 2\sqrt2\), so
+
+\[
+\operatorname{proj}_{\vb{v}}\vb{u} = \frac{-8}{8}\ang{2,2} = \ang{-2,-2}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = \frac{-8}{2\sqrt2} = -2\sqrt2 .
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{-2,-2}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = -2\sqrt2 \approx -2.83}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 35--40}
+For each pair we compute \(\vb{u}\cdot\vb{v}\), \(\vb{v}\cdot\vb{v}\) and \(\norm{\vb{v}} = \sqrt{\vb{v}\cdot\vb{v}}\), then
+
+\[
+\operatorname{proj}_{\vb{v}}\vb{u} = \left(\frac{\vb{u}\cdot\vb{v}}{\vb{v}\cdot\vb{v}}\right)\vb{v}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = \frac{\vb{u}\cdot\vb{v}}{\norm{\vb{v}}} .
+\]
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+\(\vb{u} = \ang{-1,4}\), \(\vb{v} = \ang{-4,2}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u}\cdot\vb{v} = (-1)(-4) + (4)(2) = 4 + 8 = 12, \qquad \vb{v}\cdot\vb{v} = 16 + 4 = 20, \qquad \norm{\vb{v}} = \sqrt{20} = 2\sqrt5 .
+\]
+
+\[
+\begin{gathered}
+\operatorname{proj}_{\vb{v}}\vb{u} = \frac{12}{20}\ang{-4,2} = \frac35\ang{-4,2} = \ang{-\frac{12}{5},\ \frac65}, \\
+\operatorname{scal}_{\vb{v}}\vb{u} = \frac{12}{2\sqrt5} = \frac{6}{\sqrt5} = \frac{6\sqrt5}{5} .
+\end{gathered}
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{-\tfrac{12}{5},\ \tfrac65}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = \tfrac{6\sqrt5}{5} \approx 2.68}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+\(\vb{u} = \ang{10,5}\), \(\vb{v} = \ang{2,6}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u}\cdot\vb{v} = (10)(2) + (5)(6) = 20 + 30 = 50, \qquad \vb{v}\cdot\vb{v} = 4 + 36 = 40, \qquad \norm{\vb{v}} = \sqrt{40} = 2\sqrt{10} .
+\]
+
+\[
+\begin{gathered}
+\operatorname{proj}_{\vb{v}}\vb{u} = \frac{50}{40}\ang{2,6} = \frac54\ang{2,6} = \ang{\frac52,\ \frac{15}{2}}, \\
+\operatorname{scal}_{\vb{v}}\vb{u} = \frac{50}{2\sqrt{10}} = \frac{25}{\sqrt{10}} = \frac{25\sqrt{10}}{10} = \frac{5\sqrt{10}}{2} .
+\end{gathered}
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{\tfrac52,\ \tfrac{15}{2}}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = \tfrac{5\sqrt{10}}{2} \approx 7.91}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+\(\vb{u} = \ang{-8,0,2}\), \(\vb{v} = \ang{1,3,-3}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u}\cdot\vb{v} = (-8)(1) + (0)(3) + (2)(-3) = -8 + 0 - 6 = -14, \qquad \vb{v}\cdot\vb{v} = 1 + 9 + 9 = 19, \qquad \norm{\vb{v}} = \sqrt{19} .
+\]
+
+\[
+\begin{gathered}
+\operatorname{proj}_{\vb{v}}\vb{u} = -\frac{14}{19}\ang{1,3,-3} = \ang{-\frac{14}{19},\ -\frac{42}{19},\ \frac{42}{19}}, \\
+\operatorname{scal}_{\vb{v}}\vb{u} = -\frac{14}{\sqrt{19}} = -\frac{14\sqrt{19}}{19} .
+\end{gathered}
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{-\tfrac{14}{19},\ -\tfrac{42}{19},\ \tfrac{42}{19}}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = -\tfrac{14}{\sqrt{19}} \approx -3.21}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+\(\vb{u} = \ang{5,0,15}\), \(\vb{v} = \ang{0,4,-2}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u}\cdot\vb{v} = (5)(0) + (0)(4) + (15)(-2) = -30, \qquad \vb{v}\cdot\vb{v} = 0 + 16 + 4 = 20, \qquad \norm{\vb{v}} = \sqrt{20} = 2\sqrt5 .
+\]
+
+\[
+\begin{gathered}
+\operatorname{proj}_{\vb{v}}\vb{u} = -\frac{30}{20}\ang{0,4,-2} = -\frac32\ang{0,4,-2} = \ang{0,-6,3}, \\
+\operatorname{scal}_{\vb{v}}\vb{u} = -\frac{30}{2\sqrt5} = -\frac{15}{\sqrt5} = -\frac{15\sqrt5}{5} = -3\sqrt5 .
+\end{gathered}
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \ang{0,-6,3}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = -3\sqrt5 \approx -6.71}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+\(\vb{u} = 5\vb{i} + \vb{j} - 5\vb{k}\), \(\vb{v} = -\vb{i} + \vb{j} - 2\vb{k}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\).
+\end{exercise}
+\begin{solution}
+In components, \(\vb{u} = \ang{5,1,-5}\) and \(\vb{v} = \ang{-1,1,-2}\).
+
+\[
+\vb{u}\cdot\vb{v} = (5)(-1) + (1)(1) + (-5)(-2) = -5 + 1 + 10 = 6, \qquad \vb{v}\cdot\vb{v} = 1 + 1 + 4 = 6, \qquad \norm{\vb{v}} = \sqrt6 .
+\]
+
+\[
+\begin{gathered}
+\operatorname{proj}_{\vb{v}}\vb{u} = \frac66\,\vb{v} = \ang{-1,1,-2}, \\
+\operatorname{scal}_{\vb{v}}\vb{u} = \frac{6}{\sqrt6} = \sqrt6 .
+\end{gathered}
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = -\vb{i} + \vb{j} - 2\vb{k}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = \sqrt6 \approx 2.45}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+\(\vb{u} = \vb{i} + 4\vb{j} + 7\vb{k}\), \(\vb{v} = 2\vb{i} - 4\vb{j} + 2\vb{k}\). Find \(\operatorname{proj}_{\vb{v}}\vb{u}\) and \(\operatorname{scal}_{\vb{v}}\vb{u}\).
+\end{exercise}
+\begin{solution}
+In components, \(\vb{u} = \ang{1,4,7}\) and \(\vb{v} = \ang{2,-4,2}\).
+
+\[
+\vb{u}\cdot\vb{v} = (1)(2) + (4)(-4) + (7)(2) = 2 - 16 + 14 = 0 .
+\]
+
+The vectors are orthogonal, so \(\vb{u}\) casts no shadow on the line through \(\vb{v}\):
+
+\[
+\operatorname{proj}_{\vb{v}}\vb{u} = \frac{0}{\vb{v}\cdot\vb{v}}\,\vb{v} = \vb{0}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = \frac{0}{\norm{\vb{v}}} = 0 .
+\]
+
+\[
+\boxed{\operatorname{proj}_{\vb{v}}\vb{u} = \vb{0}, \qquad \operatorname{scal}_{\vb{v}}\vb{u} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+A suitcase is pulled \(50\) ft along level ground by a constant force of \(30\) lb directed \(30^\circ\) above the horizontal. Find the work done.
+\end{exercise}
+\begin{solution}
+The motion is horizontal and the force makes the angle \(\theta = 30^\circ\) with it, so by the work formula \(W = \norm{\vb{F}}\,\norm{\vb{d}}\cos\theta\) with \(\norm{\vb{F}} = 30\) lb and \(\norm{\vb{d}} = 50\) ft:
+
+\[
+W = 30 \cdot 50 \cdot \cos 30^\circ = 1500 \cdot \frac{\sqrt3}{2} = 750\sqrt3 \approx 1299 \text{ ft-lb} .
+\]
+
+\[
+\boxed{W = 750\sqrt3 \approx 1299 \text{ ft-lb}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+A stroller is pushed \(20\) m along level ground by a constant force of \(10\) N directed \(15^\circ\) below the horizontal. Find the work done.
+\end{exercise}
+\begin{solution}
+The angle between the force and the horizontal displacement is \(\theta = 15^\circ\) (below or above does not change the angle between the two vectors). With \(\norm{\vb{F}} = 10\) N and \(\norm{\vb{d}} = 20\) m:
+
+\[
+W = 10 \cdot 20 \cdot \cos 15^\circ = 200\cos 15^\circ \approx 200(0.96593) \approx 193.2 \text{ J} .
+\]
+
+(Exactly, \(\cos 15^\circ = \frac{\sqrt6 + \sqrt2}{4}\), so \(W = 50(\sqrt6 + \sqrt2)\) J.)
+
+\[
+\boxed{W = 200\cos 15^\circ = 50(\sqrt6+\sqrt2) \approx 193.2 \text{ J}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+A sled is pulled \(10\) m along level ground by a constant force of \(5\) N directed \(45^\circ\) above the horizontal. Find the work done.
+\end{exercise}
+\begin{solution}
+With \(\norm{\vb{F}} = 5\) N, \(\norm{\vb{d}} = 10\) m and \(\theta = 45^\circ\):
+
+\[
+W = 5 \cdot 10 \cdot \cos 45^\circ = 50 \cdot \frac{\sqrt2}{2} = 25\sqrt2 \approx 35.4 \text{ J} .
+\]
+
+\[
+\boxed{W = 25\sqrt2 \approx 35.4 \text{ J}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+A constant force \(\vb{F} = \ang{4,3,2}\) (newtons) moves an object from \((0,0,0)\) to \((8,6,0)\) (meters). Find the work done.
+\end{exercise}
+\begin{solution}
+The displacement is head minus tail: \(\vb{d} = \ang{8-0,\ 6-0,\ 0-0} = \ang{8,6,0}\). By \(W = \vb{F}\cdot\vb{d}\):
+
+\[
+W = (4)(8) + (3)(6) + (2)(0) = 32 + 18 + 0 = 50 \text{ J} .
+\]
+
+\[
+\boxed{W = 50 \text{ J}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+A constant force \(\vb{F} = \ang{40,30}\) (newtons) moves a sled \(10\) m horizontally. Find the work done.
+\end{exercise}
+\begin{solution}
+We read ``horizontally'' as \(10\) m in the positive \(x\)-direction (the direction of the horizontal part of \(\vb{F}\)), so \(\vb{d} = \ang{10,0}\). By \(W = \vb{F}\cdot\vb{d}\):
+
+\[
+W = (40)(10) + (30)(0) = 400 \text{ J} .
+\]
+
+The vertical part of the force, \(30\) N, is perpendicular to the motion and does no work.
+
+\[
+\boxed{W = 400 \text{ J}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+A constant force \(\vb{F} = \ang{2,4,1}\) (newtons) moves an object from \((0,0,0)\) to \((2,4,6)\) (meters). Find the work done.
+\end{exercise}
+\begin{solution}
+The displacement is \(\vb{d} = \ang{2,4,6}\). By \(W = \vb{F}\cdot\vb{d}\):
+
+\[
+W = (2)(2) + (4)(4) + (1)(6) = 4 + 16 + 6 = 26 \text{ J} .
+\]
+
+\[
+\boxed{W = 26 \text{ J}}
+\]
+\end{solution}
+
+\subsection*{Setting up Exercises 47--48}
+The force is \(\vb{F} = \ang{0,-10}\), straight down. A ``plane'' here is a line in the \(xy\)-plane (a side view of a ramp) that makes the given angle with the positive \(x\)-axis. If \(\vb{w}\) is a unit vector along it, the component of \(\vb{F}\) parallel to the plane is \(\operatorname{proj}_{\vb{w}}\vb{F} = (\vb{F}\cdot\vb{w})\,\vb{w}\) (because \(\vb{w}\cdot\vb{w} = 1\)), and the normal component is \(\vb{N} = \vb{F} - \operatorname{proj}_{\vb{w}}\vb{F}\). Using \(-\vb{w}\) instead of \(\vb{w}\) gives the same projection, so either direction along the plane works.
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Split \(\vb{F} = \ang{0,-10}\) into components parallel and normal to a plane that makes the angle \(\pi/3\) with the positive \(x\)-axis, and show that they add up to \(\vb{F}\).
+\end{exercise}
+\begin{solution}
+A unit vector along the plane is \(\vb{w} = \ang{\cos\frac{\pi}{3}, \sin\frac{\pi}{3}} = \ang{\frac12, \frac{\sqrt3}{2}}\). Then
+
+\[
+\vb{F}\cdot\vb{w} = (0)\left(\frac12\right) + (-10)\left(\frac{\sqrt3}{2}\right) = -5\sqrt3 .
+\]
+
+Parallel component:
+
+\[
+\operatorname{proj}_{\vb{w}}\vb{F} = -5\sqrt3\ang{\frac12, \frac{\sqrt3}{2}} = \ang{-\frac{5\sqrt3}{2},\ -\frac{15}{2}} .
+\]
+
+Normal component:
+
+\[
+\vb{N} = \vb{F} - \operatorname{proj}_{\vb{w}}\vb{F} = \ang{0 + \frac{5\sqrt3}{2},\ -10 + \frac{15}{2}} = \ang{\frac{5\sqrt3}{2},\ -\frac52} .
+\]
+
+Check that \(\vb{N}\) is normal to the plane: \(\vb{N}\cdot\vb{w} = \frac{5\sqrt3}{2}\cdot\frac12 + \left(-\frac52\right)\frac{\sqrt3}{2} = \frac{5\sqrt3}{4} - \frac{5\sqrt3}{4} = 0\). Check the sum:
+
+\[
+\ang{-\frac{5\sqrt3}{2},\ -\frac{15}{2}} + \ang{\frac{5\sqrt3}{2},\ -\frac52} = \ang{0,\ -\frac{20}{2}} = \ang{0,-10} = \vb{F} .
+\]
+
+The sizes are \(\norm{\operatorname{proj}_{\vb{w}}\vb{F}} = 5\sqrt3 \approx 8.66\) and \(\norm{\vb{N}} = \sqrt{\frac{75}{4} + \frac{25}{4}} = 5\), matching \(10\sin\frac{\pi}{3}\) and \(10\cos\frac{\pi}{3}\).
+
+\begin{center}
+  \input{../figures/13-3-ex47}
+\end{center}
+
+\[
+\boxed{\text{parallel: } \ang{-\tfrac{5\sqrt3}{2},\ -\tfrac{15}{2}}, \qquad \text{normal: } \ang{\tfrac{5\sqrt3}{2},\ -\tfrac52}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Split \(\vb{F} = \ang{0,-10}\) into components parallel and normal to a plane that makes the angle \(\theta = \tan^{-1}\frac45\) with the positive \(x\)-axis, and show that they add up to \(\vb{F}\).
+\end{exercise}
+\begin{solution}
+An angle with \(\tan\theta = \frac45\) is the direction of \(\ang{5,4}\) (rise \(4\) over run \(5\)). Its length is \(\sqrt{25 + 16} = \sqrt{41}\), so a unit vector along the plane is \(\vb{w} = \frac{1}{\sqrt{41}}\ang{5,4}\). Then
+
+\[
+\vb{F}\cdot\vb{w} = \frac{(0)(5) + (-10)(4)}{\sqrt{41}} = -\frac{40}{\sqrt{41}} .
+\]
+
+Parallel component:
+
+\[
+\operatorname{proj}_{\vb{w}}\vb{F} = (\vb{F}\cdot\vb{w})\,\vb{w} = -\frac{40}{\sqrt{41}}\cdot\frac{1}{\sqrt{41}}\ang{5,4} = -\frac{40}{41}\ang{5,4} = \ang{-\frac{200}{41},\ -\frac{160}{41}} .
+\]
+
+Normal component:
+
+\[
+\vb{N} = \ang{0,-10} - \ang{-\frac{200}{41},\ -\frac{160}{41}} = \ang{\frac{200}{41},\ -\frac{410}{41} + \frac{160}{41}} = \ang{\frac{200}{41},\ -\frac{250}{41}} .
+\]
+
+Check that \(\vb{N}\) is normal: \(\vb{N}\cdot\ang{5,4} = \frac{1000}{41} - \frac{1000}{41} = 0\). Check the sum:
+
+\[
+\ang{-\frac{200}{41},\ -\frac{160}{41}} + \ang{\frac{200}{41},\ -\frac{250}{41}} = \ang{0,\ -\frac{410}{41}} = \ang{0,-10} = \vb{F} .
+\]
+
+The sizes are \(\frac{40}{\sqrt{41}} \approx 6.25\) and \(\frac{50}{\sqrt{41}} \approx 7.81\).
+
+\begin{center}
+  \input{../figures/13-3-ex48}
+\end{center}
+
+\[
+\boxed{\text{parallel: } \ang{-\tfrac{200}{41},\ -\tfrac{160}{41}}, \qquad \text{normal: } \ang{\tfrac{200}{41},\ -\tfrac{250}{41}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+A \(100\)-kg object rests on a plane inclined at \(45^\circ\) to the floor. Find the components of the gravitational force parallel and perpendicular to the plane.
+\end{exercise}
+\begin{solution}
+With \(g = 9.8\ \text{m/s}^2\), the weight is \(100 \cdot 9.8 = 980\) N, so \(\vb{F} = \ang{0,-980}\). Put the plane so that it slopes down to the right. A unit vector pointing down the plane is
+
+\[
+\vb{w} = \ang{\cos(-45^\circ),\ \sin(-45^\circ)} = \ang{\frac{\sqrt2}{2},\ -\frac{\sqrt2}{2}} .
+\]
+
+Then \(\vb{F}\cdot\vb{w} = (0)\frac{\sqrt2}{2} + (-980)\left(-\frac{\sqrt2}{2}\right) = 490\sqrt2\).
+
+Parallel component (down the slope):
+
+\[
+\operatorname{proj}_{\vb{w}}\vb{F} = 490\sqrt2\ang{\frac{\sqrt2}{2},\ -\frac{\sqrt2}{2}} = \ang{490,\ -490} .
+\]
+
+Perpendicular component (into the plane):
+
+\[
+\vb{N} = \ang{0,-980} - \ang{490,-490} = \ang{-490,\ -490} .
+\]
+
+Check: \(\vb{N}\cdot\vb{w} = -490\frac{\sqrt2}{2} + 490\frac{\sqrt2}{2} = 0\), and the two components add to \(\ang{0,-980}\). Both have magnitude \(\sqrt{490^2 + 490^2} = 490\sqrt2 \approx 693\) N, as expected from \(980\sin 45^\circ = 980\cos 45^\circ\).
+
+\[
+\boxed{\text{parallel: } \ang{490,-490}\ \text{N}, \quad \text{perpendicular: } \ang{-490,-490}\ \text{N}, \quad \text{each of size } 490\sqrt2 \approx 693 \text{ N}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+A \(100\)-lb block rests on a plane tilted \(\theta = 20^\circ\) from the horizontal. The weight splits into \(\vb{W}_{\text{par}}\) (along the plane) and \(\vb{W}_{\text{perp}}\) (into the plane); friction can hold the block with force up to \(\mu\norm{\vb{W}_{\text{perp}}}\), and the block does not slide when \(\norm{\vb{W}_{\text{par}}} \le \mu\norm{\vb{W}_{\text{perp}}}\). (a) Find \(\norm{\vb{W}_{\text{par}}}\) and \(\norm{\vb{W}_{\text{perp}}}\). (b) With \(\mu = 0.65\), does the block slide? (c) Above what angle does it slide?
+\end{exercise}
+\begin{solution}
+(a) The weight is \(\vb{W} = \ang{0,-100}\). Let the plane slope down to the right. Unit vectors along the plane (downhill) and into the plane are
+
+\[
+\vb{w} = \ang{\cos 20^\circ,\ -\sin 20^\circ}, \qquad \vb{n} = \ang{-\sin 20^\circ,\ -\cos 20^\circ} .
+\]
+
+They are orthogonal unit vectors: \(\vb{w}\cdot\vb{n} = -\cos 20^\circ\sin 20^\circ + \sin 20^\circ\cos 20^\circ = 0\), and each has length \(\sqrt{\cos^2 20^\circ + \sin^2 20^\circ} = 1\). The lengths we want are the scalar components of \(\vb{W}\) along \(\vb{w}\) and \(\vb{n}\), so we do not need the vectors \(\vb{W}_{\text{par}}\) and \(\vb{W}_{\text{perp}}\) themselves:
+
+\[
+\norm{\vb{W}_{\text{par}}} = \vb{W}\cdot\vb{w} = (0)\cos 20^\circ + (-100)(-\sin 20^\circ) = 100\sin 20^\circ \approx 34.2 \text{ lb},
+\]
+
+\[
+\norm{\vb{W}_{\text{perp}}} = \vb{W}\cdot\vb{n} = (0)(-\sin 20^\circ) + (-100)(-\cos 20^\circ) = 100\cos 20^\circ \approx 94.0 \text{ lb} .
+\]
+
+(b) The largest friction force is \(\mu\norm{\vb{W}_{\text{perp}}} = 0.65 \cdot 100\cos 20^\circ \approx 0.65 \cdot 93.97 \approx 61.1\) lb. Since \(34.2 \le 61.1\), the condition for not sliding holds: the block does not slide.
+
+\begin{center}
+  \input{../figures/13-3-ex50}
+\end{center}
+
+(c) For a general tilt \(\theta\) with \(0^\circ < \theta < 90^\circ\), the same computation gives \(\norm{\vb{W}_{\text{par}}} = 100\sin\theta\) and \(\norm{\vb{W}_{\text{perp}}} = 100\cos\theta\). The block slides when
+
+\[
+100\sin\theta > 0.65 \cdot 100\cos\theta \iff \frac{\sin\theta}{\cos\theta} > 0.65 \iff \tan\theta > 0.65,
+\]
+
+where dividing by \(100\cos\theta > 0\) keeps the direction of the inequality. Because \(\tan\) is increasing on \((0^\circ, 90^\circ)\), this means \(\theta > \tan^{-1}(0.65) \approx 33.0^\circ\). The weight of the block does not matter.
+
+\[
+\boxed{\text{(a) } 100\sin 20^\circ \approx 34.2 \text{ lb},\ 100\cos 20^\circ \approx 94.0 \text{ lb}; \quad \text{(b) no}; \quad \text{(c) } \theta_c = \tan^{-1}0.65 \approx 33.0^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+True or false? Explain or give a counterexample. (a) \(\operatorname{proj}_{\vb{v}}\vb{u} = \operatorname{proj}_{\vb{u}}\vb{v}\). (b) If nonzero \(\vb{u}\) and \(\vb{v}\) have the same length, they make equal angles with \(\vb{u} + \vb{v}\). (c) \((\vb{u}\cdot\vb{i})^2 + (\vb{u}\cdot\vb{j})^2 + (\vb{u}\cdot\vb{k})^2 = \norm{\vb{u}}^2\). (d) If \(\vb{u} \perp \vb{v}\) and \(\vb{v} \perp \vb{w}\), then \(\vb{u} \perp \vb{w}\). (e) The vectors orthogonal to \(\ang{1,1,1}\) lie on one line. (f) If \(\operatorname{proj}_{\vb{v}}\vb{u} = \vb{0}\) for nonzero \(\vb{u}\), \(\vb{v}\), then \(\vb{u}\) and \(\vb{v}\) are orthogonal.
+\end{exercise}
+\begin{solution}
+(a) \textbf{False.} \(\operatorname{proj}_{\vb{v}}\vb{u}\) is a multiple of \(\vb{v}\) and \(\operatorname{proj}_{\vb{u}}\vb{v}\) is a multiple of \(\vb{u}\), so they usually point in different directions. Take \(\vb{u} = \ang{1,0}\), \(\vb{v} = \ang{1,1}\); then \(\vb{u}\cdot\vb{v} = 1\), \(\vb{v}\cdot\vb{v} = 2\), \(\vb{u}\cdot\vb{u} = 1\), and
+
+\[
+\operatorname{proj}_{\vb{v}}\vb{u} = \frac12\ang{1,1} = \ang{\frac12,\frac12}, \qquad \operatorname{proj}_{\vb{u}}\vb{v} = \frac11\ang{1,0} = \ang{1,0} .
+\]
+
+(b) \textbf{True} (as long as \(\vb{u} + \vb{v} \ne \vb{0}\), so that the angles exist). Let \(\norm{\vb{u}} = \norm{\vb{v}} = L\) and \(\vb{s} = \vb{u} + \vb{v}\). By the distributive property,
+
+\[
+\begin{gathered}
+\cos\angle(\vb{u},\vb{s}) = \frac{\vb{u}\cdot(\vb{u}+\vb{v})}{\norm{\vb{u}}\,\norm{\vb{s}}} = \frac{L^2 + \vb{u}\cdot\vb{v}}{L\norm{\vb{s}}}, \\
+\cos\angle(\vb{v},\vb{s}) = \frac{\vb{v}\cdot(\vb{u}+\vb{v})}{\norm{\vb{v}}\,\norm{\vb{s}}} = \frac{\vb{v}\cdot\vb{u} + L^2}{L\norm{\vb{s}}} .
+\end{gathered}
+\]
+
+The two cosines are equal (since \(\vb{v}\cdot\vb{u} = \vb{u}\cdot\vb{v}\)), and \(\cos^{-1}\) is one-to-one on \([0,\pi]\), so the angles are equal. Geometrically, the parallelogram on \(\vb{u}\) and \(\vb{v}\) is a rhombus, and a diagonal of a rhombus bisects its angles. (If \(\vb{v} = -\vb{u}\), then \(\vb{u}+\vb{v} = \vb{0}\) and no angle is defined.)
+
+(c) \textbf{True.} For \(\vb{u} = \ang{u_1,u_2,u_3}\), \(\vb{u}\cdot\vb{i} = u_1\), \(\vb{u}\cdot\vb{j} = u_2\), \(\vb{u}\cdot\vb{k} = u_3\), so the left side is \(u_1^2 + u_2^2 + u_3^2 = \norm{\vb{u}}^2\).
+
+(d) \textbf{False.} Take \(\vb{u} = \vb{i}\), \(\vb{v} = \vb{j}\), \(\vb{w} = \vb{i}\). Then \(\vb{u}\cdot\vb{v} = 0\) and \(\vb{v}\cdot\vb{w} = 0\), but \(\vb{u}\cdot\vb{w} = 1 \ne 0\).
+
+(e) \textbf{False.} \(\ang{x,y,z}\) is orthogonal to \(\ang{1,1,1}\) exactly when \(x + y + z = 0\), which is a plane through the origin. For example \(\ang{1,-1,0}\) and \(\ang{1,0,-1}\) both satisfy it (\(1 - 1 + 0 = 0\), \(1 + 0 - 1 = 0\)) but are not multiples of each other, so they do not lie on one line.
+
+(f) \textbf{True.} \(\operatorname{proj}_{\vb{v}}\vb{u} = \dfrac{\vb{u}\cdot\vb{v}}{\vb{v}\cdot\vb{v}}\,\vb{v}\). Since \(\vb{v} \ne \vb{0}\), this vector is \(\vb{0}\) only when the number \(\dfrac{\vb{u}\cdot\vb{v}}{\vb{v}\cdot\vb{v}}\) is \(0\), that is when \(\vb{u}\cdot\vb{v} = 0\). So \(\vb{u}\) and \(\vb{v}\) are orthogonal.
+
+\[
+\boxed{\text{(a) F, (b) T, (c) T, (d) F, (e) F, (f) T}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Find \(a\) so that \(\vb{v} = \ang{4,-3,7}\) is orthogonal to \(\vb{w} = \ang{a,8,3}\).
+\end{exercise}
+\begin{solution}
+Orthogonal means \(\vb{v}\cdot\vb{w} = 0\):
+
+\[
+(4)(a) + (-3)(8) + (7)(3) = 4a - 24 + 21 = 4a - 3 = 0 \quad\Longrightarrow\quad a = \frac34 .
+\]
+
+\[
+\boxed{a = \frac34}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Find \(c\) so that \(\vb{v} = \ang{2,-5,c}\) is orthogonal to \(\vb{w} = \ang{3,2,9}\).
+\end{exercise}
+\begin{solution}
+Set \(\vb{v}\cdot\vb{w} = 0\):
+
+\[
+(2)(3) + (-5)(2) + (c)(9) = 6 - 10 + 9c = 9c - 4 = 0 \quad\Longrightarrow\quad c = \frac49 .
+\]
+
+\[
+\boxed{c = \frac49}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Find two vectors that are orthogonal to \(\ang{0,1,1}\) and to each other.
+\end{exercise}
+\begin{solution}
+A vector \(\ang{x,y,z}\) is orthogonal to \(\ang{0,1,1}\) when \(0x + y + z = 0\), that is \(z = -y\) (with \(x\) free). Two simple choices:
+
+\textbullet\ \(x = 1,\ y = 0\): \(\vb{a} = \ang{1,0,0}\);
+
+\textbullet\ \(x = 0,\ y = 1\): \(\vb{b} = \ang{0,1,-1}\).
+
+Checks:
+
+\[
+\vb{a}\cdot\ang{0,1,1} = 0 + 0 + 0 = 0, \qquad \vb{b}\cdot\ang{0,1,1} = 0 + 1 - 1 = 0, \qquad \vb{a}\cdot\vb{b} = 0 + 0 + 0 = 0 .
+\]
+
+Any nonzero multiples of these also work, and there are many other answers.
+
+\[
+\boxed{\ang{1,0,0} \text{ and } \ang{0,1,-1} \ \text{(one possible answer)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+For real numbers \(a\), \(b\), find all vectors \(\ang{1,a,b}\) orthogonal to \(\ang{4,-8,2}\).
+\end{exercise}
+\begin{solution}
+Set the dot product equal to \(0\):
+
+\[
+(1)(4) + (a)(-8) + (b)(2) = 4 - 8a + 2b = 0 \quad\Longrightarrow\quad 2b = 8a - 4 \quad\Longrightarrow\quad b = 4a - 2 .
+\]
+
+So \(a\) can be any real number and \(b\) is then determined.
+
+\[
+\boxed{\ang{1,\ a,\ 4a - 2}, \quad a \in \R}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Find three mutually orthogonal unit vectors in \(\R^3\) other than \(\pm\vb{i}\), \(\pm\vb{j}\), \(\pm\vb{k}\).
+\end{exercise}
+\begin{solution}
+Try
+
+\[
+\vb{a} = \frac13\ang{1,2,2}, \qquad \vb{b} = \frac13\ang{2,1,-2}, \qquad \vb{c} = \frac13\ang{2,-2,1} .
+\]
+
+Unit length: each has squared length \(\frac19(1 + 4 + 4) = 1\) (the components of each are \(1, 2, 2\) up to order and sign).
+
+Pairwise orthogonal (the factor \(\frac19\) does not affect whether the product is \(0\)):
+
+\[
+\begin{aligned}
+\ang{1,2,2}\cdot\ang{2,1,-2} &= 2 + 2 - 4 = 0,\\
+\ang{1,2,2}\cdot\ang{2,-2,1} &= 2 - 4 + 2 = 0,\\
+\ang{2,1,-2}\cdot\ang{2,-2,1} &= 4 - 2 - 2 = 0 .
+\end{aligned}
+\]
+
+None of them is \(\pm\vb{i}\), \(\pm\vb{j}\) or \(\pm\vb{k}\). (Exercise 73 gives another such set.)
+
+\[
+\boxed{\tfrac13\ang{1,2,2},\quad \tfrac13\ang{2,1,-2},\quad \tfrac13\ang{2,-2,1} \ \text{(one possible answer)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Consider all unit position vectors \(\vb{u}\) in \(\R^3\) that make a \(60^\circ\) angle with \(\vb{k}\). (a) Prove that \(\operatorname{proj}_{\vb{k}}\vb{u}\) is the same for all of them. (b) Is \(\operatorname{scal}_{\vb{k}}\vb{u}\) the same for all of them?
+\end{exercise}
+\begin{solution}
+(a) For such a \(\vb{u}\), the definition of the dot product with \(\norm{\vb{u}} = \norm{\vb{k}} = 1\) and \(\theta = 60^\circ\) gives
+
+\[
+\vb{u}\cdot\vb{k} = 1 \cdot 1 \cdot \cos 60^\circ = \frac12 .
+\]
+
+Since \(\vb{k}\cdot\vb{k} = 1\),
+
+\[
+\operatorname{proj}_{\vb{k}}\vb{u} = \frac{\vb{u}\cdot\vb{k}}{\vb{k}\cdot\vb{k}}\,\vb{k} = \frac12\vb{k} = \ang{0,0,\tfrac12},
+\]
+
+which does not depend on which \(\vb{u}\) in the set we chose. (These vectors form a cone around the \(z\)-axis; their heads all lie on the circle at height \(\frac12\).)
+
+(b) Yes: \(\operatorname{scal}_{\vb{k}}\vb{u} = \dfrac{\vb{u}\cdot\vb{k}}{\norm{\vb{k}}} = \dfrac{1/2}{1} = \dfrac12\) for every vector in the set.
+
+\[
+\boxed{\text{(a) } \operatorname{proj}_{\vb{k}}\vb{u} = \tfrac12\vb{k}; \quad \text{(b) yes, } \operatorname{scal}_{\vb{k}}\vb{u} = \tfrac12}
+\]
+\end{solution}
+
+\subsection*{Idea for Exercises 58--61}
+With \(\vb{v}\) fixed, \(\operatorname{proj}_{\vb{v}}\vb{u} = \dfrac{\vb{u}\cdot\vb{v}}{\vb{v}\cdot\vb{v}}\,\vb{v}\) depends on \(\vb{u}\) only through the number \(\vb{u}\cdot\vb{v}\). So two vectors have the same projection onto \(\vb{v}\) exactly when they have the same dot product with \(\vb{v}\). Their difference is then orthogonal to \(\vb{v}\).
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Find another vector with the same projection onto \(\vb{v} = \ang{1,1}\) as \(\vb{u} = \ang{1,2}\), and draw a picture.
+\end{exercise}
+\begin{solution}
+First the given projection: \(\vb{u}\cdot\vb{v} = 1 + 2 = 3\) and \(\vb{v}\cdot\vb{v} = 2\), so
+
+\[
+\operatorname{proj}_{\vb{v}}\vb{u} = \frac32\ang{1,1} = \ang{\frac32,\frac32} .
+\]
+
+Any \(\vb{w} = \ang{x,y}\) with \(\vb{w}\cdot\vb{v} = x + y = 3\) has the same projection. Take \(\vb{w} = \ang{2,1}\): \(2 + 1 = 3\), and indeed \(\operatorname{proj}_{\vb{v}}\vb{w} = \frac32\ang{1,1}\). In the picture, the heads of all such vectors lie on the line \(x + y = 3\), which is perpendicular to \(\vb{v}\) and crosses the line \(y = x\) at the common projection \((\frac32,\frac32)\).
+
+\begin{center}
+  \input{../figures/13-3-ex58}
+\end{center}
+
+\[
+\boxed{\vb{w} = \ang{2,1} \ \text{(any } \ang{x,y} \text{ with } x + y = 3\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+With \(\vb{v} = \ang{1,1}\), describe all position vectors \(\vb{u}\) with \(\operatorname{proj}_{\vb{v}}\vb{u} = \operatorname{proj}_{\vb{v}}\ang{1,2}\).
+\end{exercise}
+\begin{solution}
+By the idea above, the condition is \(\vb{u}\cdot\vb{v} = \ang{1,2}\cdot\ang{1,1} = 3\). Writing \(\vb{u} = \ang{x,y}\), this is \(x + y = 3\).
+
+\[
+\boxed{\text{all } \vb{u} = \ang{x,y} \text{ with } x + y = 3: \text{ the heads fill the line } x + y = 3 \text{ (perpendicular to } \vb{v}\text{)}}
+\]
+
+The picture in Exercise 58 shows this line.
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Find another vector with the same projection onto \(\vb{v} = \ang{1,1,1}\) as \(\vb{u} = \ang{1,2,3}\).
+\end{exercise}
+\begin{solution}
+\(\vb{u}\cdot\vb{v} = 1 + 2 + 3 = 6\) and \(\vb{v}\cdot\vb{v} = 3\), so \(\operatorname{proj}_{\vb{v}}\vb{u} = \frac63\ang{1,1,1} = \ang{2,2,2}\). Any \(\vb{w} = \ang{x,y,z}\) with \(x + y + z = 6\) has the same projection. Take \(\vb{w} = \ang{3,2,1}\): \(3 + 2 + 1 = 6\), so \(\operatorname{proj}_{\vb{v}}\vb{w} = \frac63\ang{1,1,1} = \ang{2,2,2}\).
+
+\[
+\boxed{\vb{w} = \ang{3,2,1} \ \text{(any } \ang{x,y,z} \text{ with } x + y + z = 6\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+With \(\vb{v} = \ang{0,0,1}\), describe all position vectors \(\vb{u}\) with \(\operatorname{proj}_{\vb{v}}\vb{u} = \operatorname{proj}_{\vb{v}}\ang{1,2,3}\).
+\end{exercise}
+\begin{solution}
+Here \(\vb{v}\cdot\vb{v} = 1\). For \(\vb{u} = \ang{x,y,z}\), \(\vb{u}\cdot\vb{v} = z\), so \(\operatorname{proj}_{\vb{v}}\vb{u} = z\,\vb{k}\). In particular \(\operatorname{proj}_{\vb{v}}\ang{1,2,3} = 3\vb{k}\). The two projections agree exactly when \(z = 3\), with \(x\) and \(y\) free.
+
+\[
+\boxed{\text{all } \vb{u} = \ang{x,y,3}: \text{ the heads fill the horizontal plane } z = 3}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 62--65}
+Take \(\vb{p} = \operatorname{proj}_{\vb{v}}\vb{u} = \dfrac{\vb{u}\cdot\vb{v}}{\vb{v}\cdot\vb{v}}\,\vb{v}\) (parallel to \(\vb{v}\)) and \(\vb{n} = \vb{u} - \vb{p}\). Then \(\vb{u} = \vb{p} + \vb{n}\) automatically, and we check \(\vb{n}\cdot\vb{v} = 0\).
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+Write \(\vb{u} = \ang{4,3}\) as \(\vb{p} + \vb{n}\) with \(\vb{p}\) parallel and \(\vb{n}\) orthogonal to \(\vb{v} = \ang{1,1}\).
+\end{exercise}
+\begin{solution}
+\(\vb{u}\cdot\vb{v} = 4 + 3 = 7\), \(\vb{v}\cdot\vb{v} = 2\).
+
+\[
+\vb{p} = \frac72\ang{1,1} = \ang{\frac72,\frac72}, \qquad \vb{n} = \ang{4 - \frac72,\ 3 - \frac72} = \ang{\frac12,\ -\frac12} .
+\]
+
+Check: \(\vb{n}\cdot\vb{v} = \frac12 - \frac12 = 0\).
+
+\[
+\boxed{\ang{4,3} = \ang{\tfrac72,\tfrac72} + \ang{\tfrac12,-\tfrac12}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Write \(\vb{u} = \ang{-2,2}\) as \(\vb{p} + \vb{n}\) with \(\vb{p}\) parallel and \(\vb{n}\) orthogonal to \(\vb{v} = \ang{2,1}\).
+\end{exercise}
+\begin{solution}
+\(\vb{u}\cdot\vb{v} = (-2)(2) + (2)(1) = -4 + 2 = -2\), \(\vb{v}\cdot\vb{v} = 4 + 1 = 5\).
+
+\[
+\vb{p} = -\frac25\ang{2,1} = \ang{-\frac45,\ -\frac25}, \qquad \vb{n} = \ang{-2 + \frac45,\ 2 + \frac25} = \ang{-\frac65,\ \frac{12}{5}} .
+\]
+
+Check: \(\vb{n}\cdot\vb{v} = -\frac{12}{5} + \frac{12}{5} = 0\).
+
+\[
+\boxed{\ang{-2,2} = \ang{-\tfrac45,-\tfrac25} + \ang{-\tfrac65,\tfrac{12}{5}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Write \(\vb{u} = \ang{4,3,0}\) as \(\vb{p} + \vb{n}\) with \(\vb{p}\) parallel and \(\vb{n}\) orthogonal to \(\vb{v} = \ang{1,1,1}\).
+\end{exercise}
+\begin{solution}
+\(\vb{u}\cdot\vb{v} = 4 + 3 + 0 = 7\), \(\vb{v}\cdot\vb{v} = 3\).
+
+\[
+\vb{p} = \frac73\ang{1,1,1} = \ang{\frac73,\frac73,\frac73}, \qquad \vb{n} = \ang{4 - \frac73,\ 3 - \frac73,\ 0 - \frac73} = \ang{\frac53,\ \frac23,\ -\frac73} .
+\]
+
+Check: \(\vb{n}\cdot\vb{v} = \frac53 + \frac23 - \frac73 = 0\).
+
+\[
+\boxed{\ang{4,3,0} = \ang{\tfrac73,\tfrac73,\tfrac73} + \ang{\tfrac53,\tfrac23,-\tfrac73}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Write \(\vb{u} = \ang{-1,2,3}\) as \(\vb{p} + \vb{n}\) with \(\vb{p}\) parallel and \(\vb{n}\) orthogonal to \(\vb{v} = \ang{2,1,1}\).
+\end{exercise}
+\begin{solution}
+\(\vb{u}\cdot\vb{v} = (-1)(2) + (2)(1) + (3)(1) = -2 + 2 + 3 = 3\), \(\vb{v}\cdot\vb{v} = 4 + 1 + 1 = 6\).
+
+\[
+\vb{p} = \frac36\ang{2,1,1} = \ang{1,\ \frac12,\ \frac12}, \qquad \vb{n} = \ang{-1 - 1,\ 2 - \frac12,\ 3 - \frac12} = \ang{-2,\ \frac32,\ \frac52} .
+\]
+
+Check: \(\vb{n}\cdot\vb{v} = -4 + \frac32 + \frac52 = -4 + 4 = 0\).
+
+\[
+\boxed{\ang{-1,2,3} = \ang{1,\tfrac12,\tfrac12} + \ang{-2,\tfrac32,\tfrac52}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+A line \(\ell\) is the set of points \(P(x,y)\) for which \(\overrightarrow{P_0P}\) is orthogonal to a fixed nonzero vector \(\vb{n} = \ang{a,b}\), where \(P_0(x_0,y_0)\) is a fixed point. Show that its equation is \(a(x - x_0) + b(y - y_0) = 0\).
+\end{exercise}
+\begin{solution}
+For any point \(P(x,y)\), head minus tail gives \(\overrightarrow{P_0P} = \ang{x - x_0,\ y - y_0}\). By the definition of \(\ell\) and the test for orthogonality,
+
+\[
+P \text{ is on } \ell \iff \vb{n}\cdot\overrightarrow{P_0P} = 0 \iff \ang{a,b}\cdot\ang{x - x_0,\ y - y_0} = 0 \iff a(x - x_0) + b(y - y_0) = 0 .
+\]
+
+(The point \(P_0\) itself is on \(\ell\), since \(\overrightarrow{P_0P_0} = \vb{0}\) is orthogonal to every vector.) Because \(\vb{n} \ne \vb{0}\), at least one of \(a\), \(b\) is nonzero, so this is the equation of a genuine line.
+
+\[
+\boxed{a(x - x_0) + b(y - y_0) = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+Use Exercise 66 to find the line through \(P_0(2,6)\) with normal vector \(\vb{n} = \ang{3,-7}\), written as \(ax + by = c\).
+\end{exercise}
+\begin{solution}
+Substitute \(a = 3\), \(b = -7\), \(x_0 = 2\), \(y_0 = 6\):
+
+\[
+3(x - 2) - 7(y - 6) = 0 \quad\Longrightarrow\quad 3x - 6 - 7y + 42 = 0 \quad\Longrightarrow\quad 3x - 7y = -36 .
+\]
+
+Check: \(3(2) - 7(6) = 6 - 42 = -36\), so \(P_0\) is on the line.
+
+\[
+\boxed{3x - 7y = -36}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+Use Exercise 66 to find the line through \(P_0(1,-3)\) with normal vector \(\vb{n} = \ang{4,0}\).
+\end{exercise}
+\begin{solution}
+Substitute \(a = 4\), \(b = 0\), \(x_0 = 1\), \(y_0 = -3\):
+
+\[
+4(x - 1) + 0\,(y + 3) = 0 \quad\Longrightarrow\quad 4x - 4 = 0 \quad\Longrightarrow\quad x = 1 .
+\]
+
+This is the vertical line through \(P_0\); it is perpendicular to the horizontal vector \(\ang{4,0}\), as it should be.
+
+\[
+\boxed{x = 1 \quad (\text{equivalently } 4x + 0y = 4)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+A line is normal to \(\vb{n} = \ang{5,3}\). Find its slope.
+\end{exercise}
+\begin{solution}
+By Exercise 66, the line has the form \(5(x - x_0) + 3(y - y_0) = 0\) for some point \((x_0,y_0)\) on it. Solve for \(y - y_0\):
+
+\[
+3(y - y_0) = -5(x - x_0) \quad\Longrightarrow\quad y - y_0 = -\frac53(x - x_0),
+\]
+
+so the slope is \(-\frac53\), whatever the point. (This agrees with the slope \(-a/b\).)
+
+\[
+\boxed{\text{slope} = -\frac53}
+\]
+\end{solution}
+
+\subsection*{The vectors in Exercises 70--72}
+Throughout, \(\vb{I} = \ang{\frac{1}{\sqrt2}, \frac{1}{\sqrt2}}\) and \(\vb{J} = \ang{-\frac{1}{\sqrt2}, \frac{1}{\sqrt2}}\). They are \(\vb{i}\) and \(\vb{j}\) turned counterclockwise by \(45^\circ\).
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+Show that \(\vb{I}\) and \(\vb{J}\) are orthogonal unit vectors.
+\end{exercise}
+\begin{solution}
+Lengths:
+
+\[
+\norm{\vb{I}}^2 = \frac12 + \frac12 = 1, \qquad \norm{\vb{J}}^2 = \frac12 + \frac12 = 1,
+\]
+
+so both have length \(1\). Dot product:
+
+\[
+\vb{I}\cdot\vb{J} = \frac{1}{\sqrt2}\left(-\frac{1}{\sqrt2}\right) + \frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2} = -\frac12 + \frac12 = 0 .
+\]
+
+\[
+\boxed{\norm{\vb{I}} = \norm{\vb{J}} = 1 \text{ and } \vb{I}\cdot\vb{J} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+Write \(\vb{I}\) and \(\vb{J}\) in terms of \(\vb{i}\) and \(\vb{j}\), then write \(\vb{i}\) and \(\vb{j}\) in terms of \(\vb{I}\) and \(\vb{J}\).
+\end{exercise}
+\begin{solution}
+From the components,
+
+\[
+\vb{I} = \frac{1}{\sqrt2}\vb{i} + \frac{1}{\sqrt2}\vb{j}, \qquad \vb{J} = -\frac{1}{\sqrt2}\vb{i} + \frac{1}{\sqrt2}\vb{j} .
+\]
+
+Subtract and add these two equations:
+
+\[
+\vb{I} - \vb{J} = \frac{2}{\sqrt2}\vb{i} = \sqrt2\,\vb{i}, \qquad \vb{I} + \vb{J} = \frac{2}{\sqrt2}\vb{j} = \sqrt2\,\vb{j} .
+\]
+
+Divide by \(\sqrt2\):
+
+\[
+\vb{i} = \frac{1}{\sqrt2}(\vb{I} - \vb{J}), \qquad \vb{j} = \frac{1}{\sqrt2}(\vb{I} + \vb{J}) .
+\]
+
+\[
+\boxed{\vb{I} = \tfrac{1}{\sqrt2}(\vb{i} + \vb{j}),\ \ \vb{J} = \tfrac{1}{\sqrt2}(-\vb{i} + \vb{j}); \qquad \vb{i} = \tfrac{1}{\sqrt2}(\vb{I} - \vb{J}),\ \ \vb{j} = \tfrac{1}{\sqrt2}(\vb{I} + \vb{J})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+Write \(\ang{2,-6}\) in terms of \(\vb{I}\) and \(\vb{J}\).
+\end{exercise}
+\begin{solution}
+Use Exercise 71:
+
+\[
+\ang{2,-6} = 2\vb{i} - 6\vb{j} = \frac{2}{\sqrt2}(\vb{I} - \vb{J}) - \frac{6}{\sqrt2}(\vb{I} + \vb{J}) = \frac{2 - 6}{\sqrt2}\vb{I} + \frac{-2 - 6}{\sqrt2}\vb{J} = -\frac{4}{\sqrt2}\vb{I} - \frac{8}{\sqrt2}\vb{J} = -2\sqrt2\,\vb{I} - 4\sqrt2\,\vb{J} .
+\]
+
+Check another way: because \(\vb{I}\), \(\vb{J}\) are orthogonal unit vectors, the coefficients are the dot products, \(\ang{2,-6}\cdot\vb{I} = \frac{2 - 6}{\sqrt2} = -2\sqrt2\) and \(\ang{2,-6}\cdot\vb{J} = \frac{-2 - 6}{\sqrt2} = -4\sqrt2\).
+
+\[
+\boxed{\ang{2,-6} = -2\sqrt2\,\vb{I} - 4\sqrt2\,\vb{J}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+Let \(\vb{I} = \ang{\frac12, \frac12, \frac{1}{\sqrt2}}\), \(\vb{J} = \ang{-\frac{1}{\sqrt2}, \frac{1}{\sqrt2}, 0}\), \(\vb{K} = \ang{\frac12, \frac12, -\frac{1}{\sqrt2}}\). (a) Sketch them and show they are unit vectors. (b) Show they are pairwise orthogonal. (c) Write \(\ang{1,0,0}\) in terms of \(\vb{I}\), \(\vb{J}\), \(\vb{K}\).
+\end{exercise}
+\begin{solution}
+(a) Squared lengths:
+
+\[
+\norm{\vb{I}}^2 = \frac14 + \frac14 + \frac12 = 1, \qquad \norm{\vb{J}}^2 = \frac12 + \frac12 + 0 = 1, \qquad \norm{\vb{K}}^2 = \frac14 + \frac14 + \frac12 = 1 .
+\]
+
+So all three are unit vectors. In the sketch, \(\vb{J}\) is horizontal (in the \(xy\)-plane, halfway between \(-\vb{i}\) and \(\vb{j}\)); \(\vb{I}\) and \(\vb{K}\) lie above and below the direction \(\ang{1,1,0}\), each at \(45^\circ\) to the \(xy\)-plane.
+
+\begin{center}
+  \input{../figures/13-3-ex73}
+\end{center}
+
+(b) Dot products:
+
+\[
+\begin{aligned}
+\vb{I}\cdot\vb{J} &= \frac12\left(-\frac{1}{\sqrt2}\right) + \frac12\cdot\frac{1}{\sqrt2} + \frac{1}{\sqrt2}\cdot 0 = -\frac{1}{2\sqrt2} + \frac{1}{2\sqrt2} + 0 = 0,\\
+\vb{I}\cdot\vb{K} &= \frac12\cdot\frac12 + \frac12\cdot\frac12 + \frac{1}{\sqrt2}\left(-\frac{1}{\sqrt2}\right) = \frac14 + \frac14 - \frac12 = 0,\\
+\vb{J}\cdot\vb{K} &= -\frac{1}{\sqrt2}\cdot\frac12 + \frac{1}{\sqrt2}\cdot\frac12 + 0\left(-\frac{1}{\sqrt2}\right) = 0 .
+\end{aligned}
+\]
+
+(c) Look for \(\ang{1,0,0} = a\vb{I} + b\vb{J} + c\vb{K}\). Dotting both sides with \(\vb{I}\) and using (a) and (b) leaves \(\ang{1,0,0}\cdot\vb{I} = a\); in the same way \(b = \ang{1,0,0}\cdot\vb{J}\) and \(c = \ang{1,0,0}\cdot\vb{K}\). These are the first components:
+
+\[
+a = \frac12, \qquad b = -\frac{1}{\sqrt2}, \qquad c = \frac12 .
+\]
+
+Verify by adding up:
+
+\[
+\frac12\vb{I} - \frac{1}{\sqrt2}\vb{J} + \frac12\vb{K} = \ang{\frac14 + \frac12 + \frac14,\ \ \frac14 - \frac12 + \frac14,\ \ \frac{1}{2\sqrt2} + 0 - \frac{1}{2\sqrt2}} = \ang{1,0,0} .
+\]
+
+\[
+\boxed{\ang{1,0,0} = \tfrac12\vb{I} - \tfrac{1}{\sqrt2}\vb{J} + \tfrac12\vb{K}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+Water flows over the \(xy\)-plane with constant velocity \(\vb{v} = \ang{1,2}\) (m/s); \(C\) is the unit circle. (a) Show that the outward unit normal to \(C\) at \((x,y)\) is \(\vb{n} = \ang{x,y}\). (b) Show that at \((\cos\theta,\sin\theta)\) it is \(\ang{\cos\theta,\sin\theta}\). (c) Where on \(C\) is the velocity normal to \(C\)? (d) Where is it tangent to \(C\)? (e) At each point of \(C\), find the component of \(\vb{v}\) normal to \(C\), as a function of \((x,y)\) and of \(\theta\). (f) What is the net flow through \(C\)? Does water build up inside?
+\end{exercise}
+\begin{solution}
+(a) The circle has center \(O\) and radius \(1\). The vector \(\ang{x,y}\) runs from the center to the point \((x,y)\) of \(C\), so it points outward along the radius. A tangent line to a circle is perpendicular to the radius at the point of contact, so \(\ang{x,y}\) is normal to \(C\). Its length is \(\sqrt{x^2 + y^2} = 1\) because \((x,y)\) is on the unit circle. So \(\vb{n} = \ang{x,y}\) is the outward unit normal.
+
+(b) The point \((\cos\theta,\sin\theta)\) lies on \(C\) (since \(\cos^2\theta + \sin^2\theta = 1\)); substituting \(x = \cos\theta\), \(y = \sin\theta\) in (a) gives \(\vb{n} = \ang{\cos\theta,\sin\theta}\).
+
+(c) \(\vb{v}\) is normal to \(C\) where it is parallel to \(\vb{n}\), that is \(\vb{n} = \pm\dfrac{\vb{v}}{\norm{\vb{v}}} = \pm\dfrac{1}{\sqrt5}\ang{1,2}\). Since \(\vb{n} = \ang{x,y}\), the points are
+
+\[
+\left(\frac{1}{\sqrt5},\ \frac{2}{\sqrt5}\right) \ \text{(flow straight out)}, \qquad \left(-\frac{1}{\sqrt5},\ -\frac{2}{\sqrt5}\right) \ \text{(flow straight in)} .
+\]
+
+(d) \(\vb{v}\) is tangent to \(C\) where it is orthogonal to \(\vb{n}\): \(\vb{v}\cdot\vb{n} = x + 2y = 0\), so \(x = -2y\). Substitute into \(x^2 + y^2 = 1\): \(4y^2 + y^2 = 1\), \(y^2 = \frac15\), \(y = \pm\frac{1}{\sqrt5}\), and then \(x = \mp\frac{2}{\sqrt5}\). The points are
+
+\[
+\left(-\frac{2}{\sqrt5},\ \frac{1}{\sqrt5}\right), \qquad \left(\frac{2}{\sqrt5},\ -\frac{1}{\sqrt5}\right) .
+\]
+
+\begin{center}
+  \input{../figures/13-3-ex74}
+\end{center}
+
+(e) The (scalar) component of \(\vb{v}\) normal to \(C\) is \(\operatorname{scal}_{\vb{n}}\vb{v} = \vb{v}\cdot\vb{n}\), since \(\norm{\vb{n}} = 1\):
+
+\[
+\vb{v}\cdot\vb{n} = (1)(x) + (2)(y) = x + 2y = \cos\theta + 2\sin\theta .
+\]
+
+The normal component as a vector is \((\vb{v}\cdot\vb{n})\,\vb{n} = (x + 2y)\ang{x,y} = (\cos\theta + 2\sin\theta)\ang{\cos\theta,\sin\theta}\). It is positive (outflow) where \(x + 2y > 0\) and negative (inflow) where \(x + 2y < 0\).
+
+(f) The net flow out through \(C\) adds up the normal component around the circle. On the unit circle, arc length is \(ds = d\theta\), so
+
+\[
+\int_0^{2\pi} (\cos\theta + 2\sin\theta)\dd\theta = \Big[\sin\theta - 2\cos\theta\Big]_0^{2\pi} = (\sin 2\pi - 2\cos 2\pi) - (\sin 0 - 2\cos 0) = (0 - 2) - (0 - 2) = 0 .
+\]
+
+Without integrals: at opposite points \((x,y)\) and \((-x,-y)\) the normal components are \(x + 2y\) and \(-(x + 2y)\), so every bit of outflow on one half of the circle is matched by an equal inflow on the other half.
+
+\[
+\boxed{\text{(c) } \pm\left(\tfrac{1}{\sqrt5}, \tfrac{2}{\sqrt5}\right); \ \text{(d) } \pm\left(-\tfrac{2}{\sqrt5}, \tfrac{1}{\sqrt5}\right); \ \text{(e) } x + 2y = \cos\theta + 2\sin\theta; \ \text{(f) net flow } 0, \text{ no build-up}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+\(D\) is the cube \(0 \le x \le 1\), \(0 \le y \le 1\), \(0 \le z \le 1\), and the heat flow at every point is \(\vb{Q} = \ang{0,2,1}\). (a) Through which faces does \(\vb{Q}\) point into \(D\)? (b) Out of \(D\)? (c) On which faces is \(\vb{Q}\) tangential? (d)--(f) Find the scalar component of \(\vb{Q}\) normal to the faces \(x = 0\), \(z = 1\), \(y = 0\).
+\end{exercise}
+\begin{solution}
+For each face use the \emph{outward} unit normal \(\vb{n}\) (pointing away from the cube). The sign of \(\vb{Q}\cdot\vb{n}\) decides: positive means \(\vb{Q}\) points out through that face, negative means in, zero means tangential.
+
+\[
+\begin{aligned}
+x = 0:&\ \ \vb{n} = -\vb{i}, & \vb{Q}\cdot\vb{n} &= 0, \qquad & x = 1:&\ \ \vb{n} = \vb{i}, & \vb{Q}\cdot\vb{n} &= 0,\\
+y = 0:&\ \ \vb{n} = -\vb{j}, & \vb{Q}\cdot\vb{n} &= -2, & y = 1:&\ \ \vb{n} = \vb{j}, & \vb{Q}\cdot\vb{n} &= 2,\\
+z = 0:&\ \ \vb{n} = -\vb{k}, & \vb{Q}\cdot\vb{n} &= -1, & z = 1:&\ \ \vb{n} = \vb{k}, & \vb{Q}\cdot\vb{n} &= 1 .
+\end{aligned}
+\]
+
+(a) Into \(D\): the faces \(y = 0\) and \(z = 0\).
+
+(b) Out of \(D\): the faces \(y = 1\) and \(z = 1\).
+
+(c) Tangential: the faces \(x = 0\) and \(x = 1\) (\(\vb{Q}\) has no \(x\)-component).
+
+(d) Face \(x = 0\): \(\operatorname{scal}_{\vb{n}}\vb{Q} = \vb{Q}\cdot(-\vb{i}) = 0\).
+
+(e) Face \(z = 1\): \(\operatorname{scal}_{\vb{n}}\vb{Q} = \vb{Q}\cdot\vb{k} = 1\).
+
+(f) Face \(y = 0\): \(\operatorname{scal}_{\vb{n}}\vb{Q} = \vb{Q}\cdot(-\vb{j}) = -2\) (the minus sign records that heat flows in; measured along \(+\vb{j}\) instead, the value would be \(2\)).
+
+\[
+\boxed{\text{(a) } y=0,\ z=0; \ \text{(b) } y=1,\ z=1; \ \text{(c) } x=0,\ x=1; \ \text{(d) } 0; \ \text{(e) } 1; \ \text{(f) } -2 \text{ (outward normal)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 76
+\begin{exercise}{76}
+Unit circles are packed on a hexagonal grid: circle \(0\) is centered at the origin and circles \(1\) to \(6\) surround it, circle \(1\) centered on the positive \(x\)-axis and the others numbered counterclockwise; circle \(7\) touches circles \(1\) and \(2\) on the outside. \(\vb{r}_{ij}\) is the vector from the center of circle \(i\) to the center of circle \(j\). (a) Find \(\vb{r}_{0j}\) for \(j = 1, \dots, 6\). (b) Find \(\vb{r}_{12}\), \(\vb{r}_{34}\), \(\vb{r}_{61}\). (c) Find \(\vb{r}_{07}\), \(\vb{r}_{17}\), \(\vb{r}_{47}\), \(\vb{r}_{75}\).
+\end{exercise}
+\begin{solution}
+Touching unit circles have centers \(2\) apart. Each outer circle touches circle \(0\) and its two neighbors, so the centers \(0\), \(j\), \(j+1\) form equilateral triangles with side \(2\) and the six outer centers are spaced \(60^\circ\) apart on the circle of radius \(2\). From the figure, circle \(1\) sits on the positive \(x\)-axis and the numbering runs counterclockwise, and circle \(7\) sits to the right of circle \(2\), touching circles \(1\) and \(2\).
+
+\begin{center}
+  \input{../figures/13-3-ex76}
+\end{center}
+
+(a) \(\vb{r}_{0j} = 2\ang{\cos(60^\circ(j-1)),\ \sin(60^\circ(j-1))}\):
+
+\[
+\begin{aligned}
+\vb{r}_{01} &= \ang{2,0}, & \vb{r}_{02} &= \ang{1,\sqrt3}, & \vb{r}_{03} &= \ang{-1,\sqrt3},\\
+\vb{r}_{04} &= \ang{-2,0}, & \vb{r}_{05} &= \ang{-1,-\sqrt3}, & \vb{r}_{06} &= \ang{1,-\sqrt3} .
+\end{aligned}
+\]
+
+(For example \(\vb{r}_{02} = 2\ang{\cos 60^\circ, \sin 60^\circ} = 2\ang{\frac12, \frac{\sqrt3}{2}}\).)
+
+(b) The vector from center \(i\) to center \(j\) is \(\vb{r}_{ij} = \vb{r}_{0j} - \vb{r}_{0i}\):
+
+\[
+\begin{gathered}
+\vb{r}_{12} = \ang{1 - 2,\ \sqrt3 - 0} = \ang{-1,\sqrt3}, \\
+\vb{r}_{34} = \ang{-2 + 1,\ 0 - \sqrt3} = \ang{-1,-\sqrt3}, \\
+\vb{r}_{61} = \ang{2 - 1,\ 0 + \sqrt3} = \ang{1,\sqrt3} .
+\end{gathered}
+\]
+
+(c) Circles \(1\), \(2\), \(7\) touch one another, and circles \(0\), \(1\), \(2\) also do, so the centers \(0, 1, 7, 2\) form a rhombus with side \(2\) and \(\vb{r}_{07} = \vb{r}_{01} + \vb{r}_{02} = \ang{3,\sqrt3}\). (Check: \(\norm{\vb{r}_{07} - \vb{r}_{01}} = \norm{\ang{1,\sqrt3}} = 2\) and \(\norm{\vb{r}_{07} - \vb{r}_{02}} = \norm{\ang{2,0}} = 2\).) Then
+
+\[
+\begin{aligned}
+\vb{r}_{17} &= \vb{r}_{07} - \vb{r}_{01} = \ang{3 - 2,\ \sqrt3 - 0} = \ang{1,\sqrt3},\\
+\vb{r}_{47} &= \vb{r}_{07} - \vb{r}_{04} = \ang{3 + 2,\ \sqrt3 - 0} = \ang{5,\sqrt3},\\
+\vb{r}_{75} &= \vb{r}_{05} - \vb{r}_{07} = \ang{-1 - 3,\ -\sqrt3 - \sqrt3} = \ang{-4,-2\sqrt3} .
+\end{aligned}
+\]
+
+\[
+\boxed{\vb{r}_{07} = \ang{3,\sqrt3},\quad \vb{r}_{17} = \ang{1,\sqrt3},\quad \vb{r}_{47} = \ang{5,\sqrt3},\quad \vb{r}_{75} = \ang{-4,-2\sqrt3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 77
+\begin{exercise}{77}
+Three unit spheres have centers \(O(0,0,0)\), \(P(\sqrt3,-1,0)\), \(Q(\sqrt3,1,0)\). A fourth unit sphere rests symmetrically on top of them with center \(R\). (a) Find \(R\). (b) With \(\vb{r}_{IJ}\) the vector from \(I\) to \(J\), find \(\vb{r}_{OP}\), \(\vb{r}_{OQ}\), \(\vb{r}_{PQ}\), \(\vb{r}_{OR}\), \(\vb{r}_{PR}\).
+\end{exercise}
+\begin{solution}
+(a) The top sphere touches each of the three, so \(R\) is at distance \(2\) from \(O\), \(P\) and \(Q\). (The bottom three also touch one another: \(\norm{OP} = \sqrt{3 + 1} = 2\), \(\norm{OQ} = 2\), \(\norm{PQ} = \sqrt{0 + 4 + 0} = 2\).) Let \(R = (x,y,z)\) with \(z > 0\).
+
+From \(\norm{RP}^2 = \norm{RQ}^2\):
+
+\[
+(x - \sqrt3)^2 + (y + 1)^2 + z^2 = (x - \sqrt3)^2 + (y - 1)^2 + z^2 \ \Longrightarrow\ (y + 1)^2 = (y - 1)^2 \ \Longrightarrow\ 4y = 0 \ \Longrightarrow\ y = 0 .
+\]
+
+From \(\norm{RO}^2 = \norm{RP}^2\) with \(y = 0\):
+
+\[
+x^2 + z^2 = (x - \sqrt3)^2 + 1 + z^2 \ \Longrightarrow\ x^2 = x^2 - 2\sqrt3\,x + 3 + 1 \ \Longrightarrow\ 2\sqrt3\,x = 4 \ \Longrightarrow\ x = \frac{2}{\sqrt3} = \frac{2\sqrt3}{3} .
+\]
+
+From \(\norm{RO}^2 = 4\):
+
+\[
+\frac43 + z^2 = 4 \ \Longrightarrow\ z^2 = \frac83 \ \Longrightarrow\ z = \sqrt{\frac83} = \frac{2\sqrt2}{\sqrt3} = \frac{2\sqrt6}{3} \quad (z > 0) .
+\]
+
+So \(R\) is directly above the center \(\left(\frac{2\sqrt3}{3}, 0, 0\right)\) of the triangle \(OPQ\), at height \(\frac{2\sqrt6}{3} \approx 1.63\).
+
+\begin{center}
+  \input{../figures/13-3-ex77}
+\end{center}
+
+(b) Head minus tail:
+
+\[
+\begin{aligned}
+\vb{r}_{OP} &= \ang{\sqrt3,\ -1,\ 0}, \qquad \vb{r}_{OQ} = \ang{\sqrt3,\ 1,\ 0}, \qquad \vb{r}_{PQ} = \ang{\sqrt3 - \sqrt3,\ 1 + 1,\ 0} = \ang{0,\ 2,\ 0},\\
+\vb{r}_{OR} &= \ang{\frac{2\sqrt3}{3},\ 0,\ \frac{2\sqrt6}{3}}, \qquad \vb{r}_{PR} = \ang{\frac{2\sqrt3}{3} - \sqrt3,\ 0 + 1,\ \frac{2\sqrt6}{3}} = \ang{-\frac{\sqrt3}{3},\ 1,\ \frac{2\sqrt6}{3}} .
+\end{aligned}
+\]
+
+Check: \(\norm{\vb{r}_{PR}}^2 = \frac13 + 1 + \frac{24}{9} = \frac{3 + 9 + 24}{9} = 4\), so \(\norm{PR} = 2\) as required.
+
+\[
+\boxed{R = \left(\tfrac{2\sqrt3}{3},\ 0,\ \tfrac{2\sqrt6}{3}\right); \quad \vb{r}_{PQ} = \ang{0,2,0},\ \vb{r}_{OR} = \ang{\tfrac{2\sqrt3}{3}, 0, \tfrac{2\sqrt6}{3}},\ \vb{r}_{PR} = \ang{-\tfrac{\sqrt3}{3}, 1, \tfrac{2\sqrt6}{3}}}
+\]
+\end{solution}
+
+\subsection*{Setting for Exercises 78--81}
+Here \(\vb{u} = \ang{u_1,u_2,u_3}\), \(\vb{v} = \ang{v_1,v_2,v_3}\), \(\vb{w} = \ang{w_1,w_2,w_3}\) and \(c\) is a scalar. The proofs use the component form of the dot product and the ordinary rules of arithmetic for real numbers.
+
+% ---------------------------------------------------------------- 78
+\begin{exercise}{78}
+Prove \(\norm{\vb{u}\cdot\vb{v}} \le \norm{\vb{u}}\,\norm{\vb{v}}\).
+\end{exercise}
+\begin{solution}
+*Case 1: \(\vb{u} = \vb{0}\) or \(\vb{v} = \vb{0}\).* Then \(\vb{u}\cdot\vb{v} = 0\) and \(\norm{\vb{u}}\,\norm{\vb{v}} = 0\), so the inequality reads \(0 \le 0\), which is true.
+
+\emph{Case 2: both nonzero.} Let \(\theta\) be the angle between them. The component form of the dot product agrees with the angle form (Theorem on the dot product in components), so \(\vb{u}\cdot\vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta\). Taking absolute values, and using that lengths are nonnegative,
+
+\[
+\norm{\vb{u}\cdot\vb{v}} = \norm{\vb{u}}\,\norm{\vb{v}}\,\norm{\cos\theta} \le \norm{\vb{u}}\,\norm{\vb{v}} \cdot 1,
+\]
+
+because \(\norm{\cos\theta} \le 1\) for every \(\theta\).
+
+\[
+\boxed{\norm{\vb{u}\cdot\vb{v}} = \norm{\vb{u}}\,\norm{\vb{v}}\,\norm{\cos\theta} \le \norm{\vb{u}}\,\norm{\vb{v}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 79
+\begin{exercise}{79}
+Prove \(\vb{u}\cdot\vb{v} = \vb{v}\cdot\vb{u}\).
+\end{exercise}
+\begin{solution}
+Multiplication of real numbers is commutative (\(u_kv_k = v_ku_k\)), so
+
+\[
+\vb{u}\cdot\vb{v} = u_1v_1 + u_2v_2 + u_3v_3 = v_1u_1 + v_2u_2 + v_3u_3 = \vb{v}\cdot\vb{u} .
+\]
+
+\[
+\boxed{\vb{u}\cdot\vb{v} = \vb{v}\cdot\vb{u}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 80
+\begin{exercise}{80}
+Prove \(c(\vb{u}\cdot\vb{v}) = (c\vb{u})\cdot\vb{v} = \vb{u}\cdot(c\vb{v})\).
+\end{exercise}
+\begin{solution}
+Recall \(c\vb{u} = \ang{cu_1, cu_2, cu_3}\) and \(c\vb{v} = \ang{cv_1, cv_2, cv_3}\). Distribute \(c\) over the sum, then regroup each product (associativity and commutativity of real multiplication):
+
+\[
+c(\vb{u}\cdot\vb{v}) = c(u_1v_1 + u_2v_2 + u_3v_3) = (cu_1)v_1 + (cu_2)v_2 + (cu_3)v_3 = (c\vb{u})\cdot\vb{v},
+\]
+
+\[
+c(\vb{u}\cdot\vb{v}) = cu_1v_1 + cu_2v_2 + cu_3v_3 = u_1(cv_1) + u_2(cv_2) + u_3(cv_3) = \vb{u}\cdot(c\vb{v}) .
+\]
+
+\[
+\boxed{c(\vb{u}\cdot\vb{v}) = (c\vb{u})\cdot\vb{v} = \vb{u}\cdot(c\vb{v})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 81
+\begin{exercise}{81}
+Prove \(\vb{u}\cdot(\vb{v} + \vb{w}) = \vb{u}\cdot\vb{v} + \vb{u}\cdot\vb{w}\).
+\end{exercise}
+\begin{solution}
+Since \(\vb{v} + \vb{w} = \ang{v_1 + w_1,\ v_2 + w_2,\ v_3 + w_3}\), the distributive law for real numbers and regrouping give
+
+\[
+\begin{aligned}
+\vb{u}\cdot(\vb{v} + \vb{w}) &= u_1(v_1 + w_1) + u_2(v_2 + w_2) + u_3(v_3 + w_3)\\
+&= u_1v_1 + u_1w_1 + u_2v_2 + u_2w_2 + u_3v_3 + u_3w_3\\
+&= (u_1v_1 + u_2v_2 + u_3v_3) + (u_1w_1 + u_2w_2 + u_3w_3)\\
+&= \vb{u}\cdot\vb{v} + \vb{u}\cdot\vb{w} .
+\end{aligned}
+\]
+
+\[
+\boxed{\vb{u}\cdot(\vb{v} + \vb{w}) = \vb{u}\cdot\vb{v} + \vb{u}\cdot\vb{w}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 82
+\begin{exercise}{82}
+Show (a) \((\vb{u} + \vb{v})\cdot(\vb{u} + \vb{v}) = \norm{\vb{u}}^2 + 2\vb{u}\cdot\vb{v} + \norm{\vb{v}}^2\); (b) \((\vb{u} + \vb{v})\cdot(\vb{u} + \vb{v}) = \norm{\vb{u}}^2 + \norm{\vb{v}}^2\) if \(\vb{u} \perp \vb{v}\); (c) \((\vb{u} + \vb{v})\cdot(\vb{u} - \vb{v}) = \norm{\vb{u}}^2 - \norm{\vb{v}}^2\).
+\end{exercise}
+\begin{solution}
+We use the distributive property (Exercise 81) on each side of the product, the commutative property (Exercise 79), and \(\vb{x}\cdot\vb{x} = \norm{\vb{x}}^2\).
+
+(a)
+
+\[
+\begin{aligned}
+(\vb{u} + \vb{v})\cdot(\vb{u} + \vb{v}) &= (\vb{u} + \vb{v})\cdot\vb{u} + (\vb{u} + \vb{v})\cdot\vb{v}\\
+&= \vb{u}\cdot\vb{u} + \vb{v}\cdot\vb{u} + \vb{u}\cdot\vb{v} + \vb{v}\cdot\vb{v}\\
+&= \norm{\vb{u}}^2 + 2\,\vb{u}\cdot\vb{v} + \norm{\vb{v}}^2 .
+\end{aligned}
+\]
+
+(b) If \(\vb{u}\) is orthogonal to \(\vb{v}\), then \(\vb{u}\cdot\vb{v} = 0\), and (a) becomes \(\norm{\vb{u}}^2 + 0 + \norm{\vb{v}}^2\). (This is the Pythagorean theorem for the right triangle with legs \(\vb{u}\), \(\vb{v}\) and hypotenuse \(\vb{u} + \vb{v}\).)
+
+(c) Here \(\vb{u} - \vb{v} = \vb{u} + (-1)\vb{v}\), so the scalar \(-1\) can be pulled out (Exercise 80):
+
+\[
+\begin{aligned}
+(\vb{u} + \vb{v})\cdot(\vb{u} - \vb{v}) &= (\vb{u} + \vb{v})\cdot\vb{u} - (\vb{u} + \vb{v})\cdot\vb{v}\\
+&= \vb{u}\cdot\vb{u} + \vb{v}\cdot\vb{u} - \vb{u}\cdot\vb{v} - \vb{v}\cdot\vb{v}\\
+&= \norm{\vb{u}}^2 - \norm{\vb{v}}^2 .
+\end{aligned}
+\]
+
+\[
+\boxed{\text{(a) } \norm{\vb{u}}^2 + 2\vb{u}\cdot\vb{v} + \norm{\vb{v}}^2; \quad \text{(b) } \norm{\vb{u}}^2 + \norm{\vb{v}}^2; \quad \text{(c) } \norm{\vb{u}}^2 - \norm{\vb{v}}^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 83
+\begin{exercise}{83}
+For \(\vb{v} = \ang{a,b,c} \ne \vb{0}\), let \(\alpha\), \(\beta\), \(\gamma\) be the angles between \(\vb{v}\) and the positive \(x\)-, \(y\)- and \(z\)-axes. (a) Prove \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1\). (b) Find a vector at \(45^\circ\) to \(\vb{i}\) and \(\vb{j}\); what angle does it make with \(\vb{k}\)? (c) The same with \(60^\circ\). (d) Is there a vector at \(30^\circ\) to both \(\vb{i}\) and \(\vb{j}\)? (e) Find \(\vb{v}\) with \(\alpha = \beta = \gamma\), and the angle.
+\end{exercise}
+\begin{solution}
+(a) The angle between \(\vb{v}\) and the positive \(x\)-axis is the angle between \(\vb{v}\) and \(\vb{i}\), so by the angle formula
+
+\[
+\cos\alpha = \frac{\vb{v}\cdot\vb{i}}{\norm{\vb{v}}\,\norm{\vb{i}}} = \frac{a}{\norm{\vb{v}}}, \qquad \cos\beta = \frac{\vb{v}\cdot\vb{j}}{\norm{\vb{v}}} = \frac{b}{\norm{\vb{v}}}, \qquad \cos\gamma = \frac{\vb{v}\cdot\vb{k}}{\norm{\vb{v}}} = \frac{c}{\norm{\vb{v}}} .
+\]
+
+Therefore
+
+\[
+\cos^2\alpha + \cos^2\beta + \cos^2\gamma = \frac{a^2 + b^2 + c^2}{\norm{\vb{v}}^2} = \frac{\norm{\vb{v}}^2}{\norm{\vb{v}}^2} = 1 .
+\]
+
+\begin{center}
+  \input{../figures/13-3-ex83}
+\end{center}
+
+(b) With \(\alpha = \beta = 45^\circ\), part (a) gives \(\cos^2\gamma = 1 - \frac12 - \frac12 = 0\), so \(\cos\gamma = 0\) and \(\gamma = 90^\circ\). A vector with \(\cos\alpha = \cos\beta = \frac{1}{\sqrt2}\) and \(\cos\gamma = 0\) is \(\vb{v} = \ang{1,1,0}\): its length is \(\sqrt2\), and \(\frac{1}{\sqrt2}\), \(\frac{1}{\sqrt2}\), \(0\) are its components divided by \(\sqrt2\).
+
+(c) With \(\alpha = \beta = 60^\circ\), \(\cos^2\gamma = 1 - \frac14 - \frac14 = \frac12\), so \(\cos\gamma = \pm\frac{1}{\sqrt2}\) and \(\gamma = 45^\circ\) or \(135^\circ\). The vector \(\vb{v} = \ang{1,1,\sqrt2}\) has length \(\sqrt{1 + 1 + 2} = 2\) and direction cosines \(\frac12\), \(\frac12\), \(\frac{\sqrt2}{2}\), so it makes \(60^\circ\), \(60^\circ\) and \(45^\circ\) with the axes. (The vector \(\ang{1,1,-\sqrt2}\) gives \(\gamma = 135^\circ\).)
+
+(d) With \(\alpha = \beta = 30^\circ\), part (a) would require \(\cos^2\gamma = 1 - \frac34 - \frac34 = -\frac12\), but a square cannot be negative. So no such vector exists. (Intuitively, being within \(30^\circ\) of both \(\vb{i}\) and \(\vb{j}\) is impossible because \(\vb{i}\) and \(\vb{j}\) are \(90^\circ\) apart and \(30^\circ + 30^\circ < 90^\circ\).)
+
+(e) With \(\alpha = \beta = \gamma\), part (a) gives \(3\cos^2\alpha = 1\), so \(\cos\alpha = \pm\frac{1}{\sqrt3}\). Taking the plus sign, \(\vb{v} = \ang{1,1,1}\) (length \(\sqrt3\), each direction cosine \(\frac{1}{\sqrt3}\)), and
+
+\[
+\alpha = \beta = \gamma = \cos^{-1}\frac{1}{\sqrt3} \approx 54.7^\circ .
+\]
+
+(The minus sign gives \(\ang{-1,-1,-1}\) with all three angles \(\cos^{-1}(-\frac{1}{\sqrt3}) \approx 125.3^\circ\).)
+
+\[
+\boxed{\text{(b) } \ang{1,1,0},\ 90^\circ; \ \text{(c) } \ang{1,1,\sqrt2},\ 45^\circ \text{ (or } 135^\circ\text{)}; \ \text{(d) no}; \ \text{(e) } \ang{1,1,1},\ \cos^{-1}\tfrac{1}{\sqrt3} \approx 54.7^\circ}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 84
+\begin{exercise}{84}
+When does equality hold in the Cauchy--Schwarz Inequality \(\norm{\vb{u}\cdot\vb{v}} \le \norm{\vb{u}}\,\norm{\vb{v}}\)?
+\end{exercise}
+\begin{solution}
+If \(\vb{u}\) or \(\vb{v}\) is \(\vb{0}\), both sides are \(0\) and equality holds. Otherwise \(\norm{\vb{u}\cdot\vb{v}} = \norm{\vb{u}}\,\norm{\vb{v}}\,\norm{\cos\theta}\) with both lengths positive, so equality holds exactly when \(\norm{\cos\theta} = 1\), that is \(\theta = 0\) or \(\theta = \pi\): the vectors point in the same or in opposite directions. In both cases, one vector is a scalar multiple of the other.
+
+\[
+\boxed{\text{equality} \iff \vb{u} \text{ and } \vb{v} \text{ are parallel (one is a scalar multiple of the other, including } \vb{0}\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 85
+\begin{exercise}{85}
+Check the Cauchy--Schwarz Inequality for \(\vb{u} = \ang{3,-5,6}\) and \(\vb{v} = \ang{-8,3,1}\).
+\end{exercise}
+\begin{solution}
+\[
+\vb{u}\cdot\vb{v} = (3)(-8) + (-5)(3) + (6)(1) = -24 - 15 + 6 = -33, \qquad \norm{\vb{u}\cdot\vb{v}} = 33 .
+\]
+
+\[
+\norm{\vb{u}} = \sqrt{9 + 25 + 36} = \sqrt{70}, \qquad \norm{\vb{v}} = \sqrt{64 + 9 + 1} = \sqrt{74}, \qquad \norm{\vb{u}}\,\norm{\vb{v}} = \sqrt{5180} \approx 71.97 .
+\]
+
+Since \(33 \le 71.97\) (exactly: \(33^2 = 1089 \le 5180\)), the inequality holds.
+
+\[
+\boxed{33 \le \sqrt{5180} \approx 71.97}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 86
+\begin{exercise}{86}
+For \(a \ge 0\) and \(b \ge 0\), use \(\vb{u} = \ang{\sqrt a, \sqrt b}\) and \(\vb{v} = \ang{\sqrt b, \sqrt a}\) to show \(\sqrt{ab} \le \frac{a + b}{2}\).
+\end{exercise}
+\begin{solution}
+Both vectors are defined because \(a, b \ge 0\). Compute (using \(\sqrt a\,\sqrt b = \sqrt{ab}\) for \(a, b \ge 0\)):
+
+\[
+\begin{gathered}
+\vb{u}\cdot\vb{v} = \sqrt a\,\sqrt b + \sqrt b\,\sqrt a = 2\sqrt{ab}, \\
+\norm{\vb{u}} = \sqrt{(\sqrt a)^2 + (\sqrt b)^2} = \sqrt{a + b}, \\
+\norm{\vb{v}} = \sqrt{(\sqrt b)^2 + (\sqrt a)^2} = \sqrt{a + b} .
+\end{gathered}
+\]
+
+The Cauchy--Schwarz Inequality \(\norm{\vb{u}\cdot\vb{v}} \le \norm{\vb{u}}\,\norm{\vb{v}}\) becomes (the left side is already nonnegative)
+
+\[
+2\sqrt{ab} \le \sqrt{a + b}\,\sqrt{a + b} = a + b .
+\]
+
+Dividing by \(2\):
+
+\[
+\boxed{\sqrt{ab} \le \frac{a + b}{2}}
+\]
+
+By Exercise 84, equality holds exactly when \(\vb{u}\) and \(\vb{v}\) are parallel, which happens when \(a = b\).
+\end{solution}
+
+% ---------------------------------------------------------------- 87
+\begin{exercise}{87}
+Prove the Triangle Inequality \(\norm{\vb{u} + \vb{v}} \le \norm{\vb{u}} + \norm{\vb{v}}\): (a) show \(\norm{\vb{u} + \vb{v}}^2 = (\vb{u} + \vb{v})\cdot(\vb{u} + \vb{v}) = \norm{\vb{u}}^2 + 2\vb{u}\cdot\vb{v} + \norm{\vb{v}}^2\); (b) use Cauchy--Schwarz to show \(\norm{\vb{u} + \vb{v}}^2 \le (\norm{\vb{u}} + \norm{\vb{v}})^2\); (c) conclude; (d) interpret geometrically in \(\R^2\) or \(\R^3\).
+\end{exercise}
+\begin{solution}
+(a) The first equality is \(\vb{x}\cdot\vb{x} = \norm{\vb{x}}^2\) with \(\vb{x} = \vb{u} + \vb{v}\). The second is Exercise 82(a): expanding with the distributive and commutative properties,
+
+\[
+(\vb{u} + \vb{v})\cdot(\vb{u} + \vb{v}) = \vb{u}\cdot\vb{u} + \vb{u}\cdot\vb{v} + \vb{v}\cdot\vb{u} + \vb{v}\cdot\vb{v} = \norm{\vb{u}}^2 + 2\vb{u}\cdot\vb{v} + \norm{\vb{v}}^2 .
+\]
+
+(b) Any number is at most its absolute value, so by Cauchy--Schwarz \(\vb{u}\cdot\vb{v} \le \norm{\vb{u}\cdot\vb{v}} \le \norm{\vb{u}}\,\norm{\vb{v}}\). Put this into (a):
+
+\[
+\norm{\vb{u} + \vb{v}}^2 \le \norm{\vb{u}}^2 + 2\norm{\vb{u}}\,\norm{\vb{v}} + \norm{\vb{v}}^2 = (\norm{\vb{u}} + \norm{\vb{v}})^2 .
+\]
+
+(c) Both \(\norm{\vb{u} + \vb{v}}\) and \(\norm{\vb{u}} + \norm{\vb{v}}\) are nonnegative, and for nonnegative numbers \(A^2 \le B^2\) implies \(A \le B\) (the square root is increasing). Hence \(\norm{\vb{u} + \vb{v}} \le \norm{\vb{u}} + \norm{\vb{v}}\).
+
+(d) Place \(\vb{u}\) and then \(\vb{v}\) head to tail; \(\vb{u} + \vb{v}\) closes the triangle. The inequality says that one side of a triangle is never longer than the other two sides together: the straight path from the start to the end is the shortest. Equality holds only when \(\vb{u}\) and \(\vb{v}\) point the same way (the ``triangle'' is flat).
+
+\begin{center}
+  \input{../figures/13-3-ex87}
+\end{center}
+
+\[
+\boxed{\norm{\vb{u} + \vb{v}} \le \norm{\vb{u}} + \norm{\vb{v}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 88
+\begin{exercise}{88}
+Show that \((u_1 + u_2 + u_3)^2 \le 3(u_1^2 + u_2^2 + u_3^2)\) for all real \(u_1\), \(u_2\), \(u_3\), using Cauchy--Schwarz with \(\vb{u} = \ang{u_1,u_2,u_3}\) and a suitable \(\vb{v}\).
+\end{exercise}
+\begin{solution}
+Take \(\vb{v} = \ang{1,1,1}\). Then
+
+\[
+\vb{u}\cdot\vb{v} = u_1 + u_2 + u_3, \qquad \norm{\vb{u}} = \sqrt{u_1^2 + u_2^2 + u_3^2}, \qquad \norm{\vb{v}} = \sqrt{1 + 1 + 1} = \sqrt3 .
+\]
+
+Cauchy--Schwarz gives
+
+\[
+\norm{u_1 + u_2 + u_3} \le \sqrt3\,\sqrt{u_1^2 + u_2^2 + u_3^2} .
+\]
+
+Both sides are nonnegative, so squaring keeps the inequality, and \(\norm{x}^2 = x^2\):
+
+\[
+\boxed{(u_1 + u_2 + u_3)^2 \le 3(u_1^2 + u_2^2 + u_3^2)}
+\]
+
+Equality holds when \(\vb{u}\) is a multiple of \(\ang{1,1,1}\), that is \(u_1 = u_2 = u_3\).
+\end{solution}
+
+% ---------------------------------------------------------------- 89
+\begin{exercise}{89}
+A parallelogram has adjacent sides \(\vb{u}\) and \(\vb{v}\). (a) Show that its diagonals are \(\vb{u} + \vb{v}\) and \(\vb{u} - \vb{v}\). (b) Prove the diagonals have equal length if and only if \(\vb{u}\cdot\vb{v} = 0\). (c) Show that the sum of the squares of the diagonal lengths equals the sum of the squares of the side lengths.
+\end{exercise}
+\begin{solution}
+(a) Put the vertices at \(O\), \(A\), \(B\), \(C\) with \(\overrightarrow{OA} = \vb{u}\) and \(\overrightarrow{OC} = \vb{v}\). Opposite sides of a parallelogram are equal vectors, so \(\overrightarrow{AB} = \overrightarrow{OC} = \vb{v}\). The diagonal from \(O\) to \(B\) is \(\overrightarrow{OB} = \overrightarrow{OA} + \overrightarrow{AB} = \vb{u} + \vb{v}\) (Triangle Rule). The other diagonal runs from \(C\) to \(A\): \(\overrightarrow{CA} = \overrightarrow{OA} - \overrightarrow{OC} = \vb{u} - \vb{v}\).
+
+\begin{center}
+  \input{../figures/13-3-ex89}
+\end{center}
+
+(b) By Exercise 82(a), \(\norm{\vb{u} + \vb{v}}^2 = \norm{\vb{u}}^2 + 2\vb{u}\cdot\vb{v} + \norm{\vb{v}}^2\). The same expansion with \(-\vb{v}\) in place of \(\vb{v}\) gives
+
+\[
+\norm{\vb{u} - \vb{v}}^2 = (\vb{u} - \vb{v})\cdot(\vb{u} - \vb{v}) = \vb{u}\cdot\vb{u} - \vb{u}\cdot\vb{v} - \vb{v}\cdot\vb{u} + \vb{v}\cdot\vb{v} = \norm{\vb{u}}^2 - 2\vb{u}\cdot\vb{v} + \norm{\vb{v}}^2 .
+\]
+
+Subtracting,
+
+\[
+\norm{\vb{u} + \vb{v}}^2 - \norm{\vb{u} - \vb{v}}^2 = 4\,\vb{u}\cdot\vb{v} .
+\]
+
+Lengths are nonnegative, so the diagonals have equal length \(\iff\) their squares are equal \(\iff\) \(4\,\vb{u}\cdot\vb{v} = 0\) \(\iff\) \(\vb{u}\cdot\vb{v} = 0\). (So a parallelogram has equal diagonals exactly when it is a rectangle.)
+
+(c) Adding the two expansions instead,
+
+\[
+\norm{\vb{u} + \vb{v}}^2 + \norm{\vb{u} - \vb{v}}^2 = 2\norm{\vb{u}}^2 + 2\norm{\vb{v}}^2 = \norm{\vb{u}}^2 + \norm{\vb{v}}^2 + \norm{\vb{u}}^2 + \norm{\vb{v}}^2,
+\]
+
+and the right side is the sum of the squares of the four sides, whose lengths are \(\norm{\vb{u}}\), \(\norm{\vb{v}}\), \(\norm{\vb{u}}\), \(\norm{\vb{v}}\).
+
+\[
+\boxed{\norm{\vb{u}+\vb{v}}^2 - \norm{\vb{u}-\vb{v}}^2 = 4\,\vb{u}\cdot\vb{v}, \qquad \norm{\vb{u}+\vb{v}}^2 + \norm{\vb{u}-\vb{v}}^2 = 2\norm{\vb{u}}^2 + 2\norm{\vb{v}}^2}
+\]
+\end{solution}
+
+\end{document}
