@@ -1,0 +1,1851 @@
+% Compile from inside latex/sections:  pdflatex 14-4.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{14.4 Length of Curves}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Arc length of a parameterized curve}
+\emph{Hypotheses:} \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) for \(a \le t \le b\), the derivatives \(f'\), \(g'\), \(h'\) are continuous on \([a, b]\), and the curve is traced exactly once as \(t\) runs from \(a\) to \(b\).
+
+\emph{Formula:} the length of the curve from \(\vb{r}(a)\) to \(\vb{r}(b)\) is
+
+\[
+L = \int_a^b \sqrt{f'(t)^2 + g'(t)^2 + h'(t)^2}\dd t = \int_a^b \norm{\vb{r}'(t)}\dd t .
+\]
+
+For a curve in the \(xy\)-plane drop the third component: \(L = \int_a^b \sqrt{f'(t)^2 + g'(t)^2}\dd t\).
+
+\emph{How to use:} differentiate each component, square and add, simplify inside the root (look for \(\sin^2 t + \cos^2 t = 1\) and perfect squares), then integrate.
+
+\emph{When to use:} Exercises 1, 2, 6, 9--32, 44--50.
+\end{formula}
+
+\begin{formula}{Distance traveled and speed}
+If \(\vb{r}(t)\) is the position of a moving object, then \(\vb{v}(t) = \vb{r}'(t)\) and the speed is \(\norm{\vb{v}(t)}\). The distance traveled from \(t = a\) to \(t = b\) is
+
+\[
+L = \int_a^b \norm{\vb{v}(t)}\dd t .
+\]
+
+If the speed is a constant \(S\), this is \(L = S(b - a)\) (distance equals speed times elapsed time). If the object goes around a closed path more than once, this integral counts every lap.
+
+\emph{When to use:} Exercises 3, 4, 5, 23--28, 43(a), 48, 49.
+\end{formula}
+
+\begin{formula}{Length of a line segment}
+For the segment from \(P(x_0, y_0, z_0)\) to \(Q(x_1, y_1, z_1)\), the arc length formula and the distance formula agree:
+
+\[
+L = \norm{\overrightarrow{PQ}} = \sqrt{(x_1 - x_0)^2 + (y_1 - y_0)^2 + (z_1 - z_0)^2}.
+\]
+
+A line \(\vb{r}(t) = \ang{x_0, y_0, z_0} + t\ang{a, b, c}\) has the constant speed \(\sqrt{a^2 + b^2 + c^2}\).
+
+\emph{When to use:} Exercises 1, 6, 10, 15, 44, 51 (and as a check in 34--36, 40, 41).
+\end{formula}
+
+\begin{formula}{Length of an ellipse}
+For the ellipse \(\vb{r}(t) = \ang{a\cos t, b\sin t}\), \(0 \le t \le 2\pi\), with \(a > 0\), \(b > 0\), and \(\alpha = \frac{b}{a}\):
+
+\[
+L = \int_0^{2\pi} \sqrt{a^2\sin^2 t + b^2\cos^2 t}\dd t = 4a\int_0^{\pi/2} \sqrt{\sin^2 t + \alpha^2\cos^2 t}\dd t .
+\]
+
+The second form comes from factoring \(a^2\) out of the root and using the fact that the four quarters of the ellipse have the same length. There is no elementary antiderivative, so the integral is approximated numerically. If \(\alpha = 1\) the ellipse is a circle and \(L = 2\pi a\).
+
+\emph{When to use:} Exercises 27--30.
+\end{formula}
+
+\begin{formula}{A useful antiderivative}
+For a constant \(c > 0\),
+
+\[
+\int \sqrt{c^2 + u^2}\dd u = \frac{u}{2}\sqrt{c^2 + u^2} + \frac{c^2}{2}\ln\left(u + \sqrt{c^2 + u^2}\right) + C .
+\]
+
+\emph{Check by differentiating:} the derivative of the first term is \(\frac{1}{2}\sqrt{c^2 + u^2} + \frac{u^2}{2\sqrt{c^2 + u^2}}\), and the derivative of the second is \(\frac{c^2}{2}\cdot\frac{1 + \frac{u}{\sqrt{c^2 + u^2}}}{u + \sqrt{c^2 + u^2}} = \frac{c^2}{2\sqrt{c^2 + u^2}}\). Their sum is
+
+\[
+\frac{(c^2 + u^2) + u^2 + c^2}{2\sqrt{c^2 + u^2}} = \frac{2(c^2 + u^2)}{2\sqrt{c^2 + u^2}} = \sqrt{c^2 + u^2}.
+\]
+
+(The formula can also be found with the substitution \(u = c\tan\theta\).)
+
+\emph{When to use:} Exercises 31, 49.
+\end{formula}
+
+\begin{theorem}{Arc length function}
+\emph{Hypotheses:} \(\vb{r}(t)\) is a smooth curve for \(t \ge a\) (\(\vb{r}'\) is continuous and never \(\vb{0}\)).
+
+\emph{Conclusion:} the length of the curve from \(\vb{r}(a)\) to \(\vb{r}(t)\) is
+
+\[
+s(t) = \int_a^t \norm{\vb{v}(u)}\dd u, \qquad \frac{ds}{dt} = \norm{\vb{v}(t)} .
+\]
+
+The second formula is the Fundamental Theorem of Calculus applied to the first. The letter \(u\) is used inside the integral because \(t\) is the upper limit.
+
+\emph{Parameterized by arc length:} the parameter \(t\) measures arc length (an increase of \(\Delta t\) in the parameter always gives exactly \(\Delta t\) of length) exactly when \(\norm{\vb{v}(t)} = 1\) for all \(t\). Then \(s(t) = t - a\).
+
+\emph{When to use:} Exercises 7, 8, 33--42, 51, 52.
+\end{theorem}
+
+\begin{formula}{Finding an arc length parameterization}
+To describe a curve \(\vb{r}(t)\), \(t \ge a\), with arc length \(s\) as the parameter:
+
+\begin{itemize}
+\item Compute the speed \(\norm{\vb{r}'(t)}\). If it is \(1\) for every \(t\), the curve already uses arc length (measured from \(t = a\)).
+\item Otherwise compute \(s(t) = \int_a^t \norm{\vb{r}'(u)}\dd u\).
+\item Solve \(s = s(t)\) for \(t\) in terms of \(s\) (possible because \(s(t)\) is increasing).
+\item Substitute into \(\vb{r}\). The new function \(\vb{r}_1(s) = \vb{r}\big(t(s)\big)\) has domain \(0 \le s \le L\), where \(L\) is the total length.
+\end{itemize}
+
+\emph{Check:} the new function must have speed \(\norm{\vb{r}_1'(s)} = 1\).
+
+\emph{When to use:} Exercises 35--42.
+\end{formula}
+
+\begin{theorem}{Arc length does not depend on the parameterization}
+\emph{Hypotheses:} \(\vb{r}(t)\) has continuous derivative on \([a, b]\); \(u\) is continuously differentiable and one-to-one on an interval \(I\) and maps \(I\) onto \([a, b]\); \(\vb{R}(t) = \vb{r}\big(u(t)\big)\).
+
+\emph{Conclusion:} \(\vb{R}\) on \(I\) traces the same curve as \(\vb{r}\) on \([a, b]\), and
+
+\[
+\int_I \norm{\vb{R}'(t)}\dd t = \int_a^b \norm{\vb{r}'(\tau)}\dd\tau .
+\]
+
+\emph{Reason:} by the Chain Rule \(\vb{R}'(t) = \vb{r}'\big(u(t)\big)\,u'(t)\), so \(\norm{\vb{R}'(t)} = \norm{\vb{r}'\big(u(t)\big)}\,\norm{u'(t)}\); then substitute \(\tau = u(t)\) (proved in full in Exercise 54).
+
+\emph{Related fact:} multiplying a plane or space curve by a nonzero constant \(c\) multiplies its length by \(\norm{c}\) (Exercise 53).
+
+\emph{When to use:} Exercises 43(c), 53, 54.
+\end{theorem}
+
+\section*{Solutions}
+
+\subsection*{Notation in this section}
+\(L\) is the length of a curve, \(s\) is arc length, and \(\norm{\vb{r}'(t)}\) is the speed. When a curve must be traced only once for the arc length formula, the solution says why it is. Where a function of arc length is needed, it is called \(\vb{r}_1(s)\), as in the book's example.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Find the length of the line \(\vb{r}(t) = \ang{t, 2t}\) for \(a \le t \le b\).
+\end{exercise}
+\begin{solution}
+\textbf{Formula.} Arc length of a parameterized curve, \(L = \int_a^b \norm{\vb{r}'(t)}\dd t\). The components \(t\) and \(2t\) have continuous derivatives, and a line with nonzero direction is traced once.
+
+\textbf{Derivative and speed.}
+
+\[
+\vb{r}'(t) = \ang{1, 2}, \qquad \norm{\vb{r}'(t)} = \sqrt{1^2 + 2^2} = \sqrt{5}.
+\]
+
+\textbf{Integrate.}
+
+\[
+L = \int_a^b \sqrt{5}\dd t = \sqrt{5}\,t\Big|_a^b = \sqrt{5}\,(b - a).
+\]
+
+\textbf{Check with the distance formula.} The endpoints are \((a, 2a)\) and \((b, 2b)\), so the distance is \(\sqrt{(b - a)^2 + (2b - 2a)^2} = \sqrt{5(b - a)^2} = \sqrt{5}\,(b - a)\) (since \(b \ge a\)).
+
+\[
+\boxed{L = \sqrt{5}\,(b - a)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Explain how to find the length of the curve \(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) for \(a \le t \le b\).
+\end{exercise}
+\begin{solution}
+First make sure the formula applies: \(f'\), \(g'\) and \(h'\) should be continuous on \([a, b]\), and the curve should be traced only once as \(t\) goes from \(a\) to \(b\) (otherwise the integral counts some pieces more than once).
+
+Then:
+
+\begin{itemize}
+\item Differentiate each component: \(\vb{r}'(t) = \ang{f'(t), g'(t), h'(t)}\).
+\item Find its length: \(\norm{\vb{r}'(t)} = \sqrt{f'(t)^2 + g'(t)^2 + h'(t)^2}\), and simplify.
+\item Integrate from \(a\) to \(b\).
+\end{itemize}
+
+\[
+\boxed{L = \int_a^b \sqrt{f'(t)^2 + g'(t)^2 + h'(t)^2}\dd t = \int_a^b \norm{\vb{r}'(t)}\dd t}
+\]
+
+If no antiderivative can be found, approximate the integral numerically.
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Write the arc length of a curve in terms of the speed of an object moving along it.
+\end{exercise}
+\begin{solution}
+If the object's position is \(\vb{r}(t)\) for \(a \le t \le b\), its velocity is \(\vb{v}(t) = \vb{r}'(t)\) and its speed is \(\norm{\vb{v}(t)}\). The arc length formula integrates exactly this quantity, so the length of the curve (traced once) is the integral of the speed over the time interval:
+
+\[
+\boxed{L = \int_a^b \norm{\vb{v}(t)}\dd t}
+\]
+
+This is the moving-object version of the rule that distance equals speed times time, with the speed allowed to change.
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+An object moves in space with position \(\vb{r}(t) = \ang{x(t), y(t), z(t)}\). Write the integral for the distance it travels between \(t = a\) and \(t = b\).
+\end{exercise}
+\begin{solution}
+The velocity is \(\vb{v}(t) = \ang{x'(t), y'(t), z'(t)}\), and the distance traveled is the integral of the speed (formula: distance traveled and speed):
+
+\[
+\boxed{\text{distance} = \int_a^b \sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}\dd t}
+\]
+
+This assumes \(x'\), \(y'\), \(z'\) are continuous on \([a, b]\). If the path is retraced, the integral counts the retraced part again, which is correct for distance traveled.
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+An object moves along \(\vb{r}(t) = \ang{10\cos 2t, 10\sin 2t}\) for \(0 \le t \le \pi\). How far does it travel?
+\end{exercise}
+\begin{solution}
+\textbf{Formula.} Distance traveled \(= \int_0^\pi \norm{\vb{v}(t)}\dd t\).
+
+\textbf{Velocity.} By the Chain Rule, \(\frac{d}{dt}\cos 2t = -2\sin 2t\) and \(\frac{d}{dt}\sin 2t = 2\cos 2t\), so
+
+\[
+\vb{v}(t) = \ang{-20\sin 2t,\ 20\cos 2t}.
+\]
+
+\textbf{Speed.}
+
+\[
+\norm{\vb{v}(t)} = \sqrt{400\sin^2 2t + 400\cos^2 2t} = \sqrt{400(\sin^2 2t + \cos^2 2t)} = \sqrt{400} = 20.
+\]
+
+\textbf{Integrate.}
+
+\[
+\int_0^\pi 20\dd t = 20t\Big|_0^\pi = 20\pi.
+\]
+
+\textbf{Check by geometry.} \(\norm{\vb{r}(t)} = 10\), so the object moves on the circle of radius \(10\). The angle \(2t\) runs from \(0\) to \(2\pi\), so it goes around exactly once, a distance of \(2\pi\cdot 10 = 20\pi\).
+
+\[
+\boxed{20\pi \approx 62.83}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Use calculus to find the length of the segment \(\vb{r}(t) = \ang{t, -8t, 4t}\), \(0 \le t \le 2\), and check the answer without calculus.
+\end{exercise}
+\begin{solution}
+\textbf{Formula.} \(L = \int_0^2 \norm{\vb{r}'(t)}\dd t\). The derivatives are constants (continuous) and a line is traced once.
+
+\[
+\vb{r}'(t) = \ang{1, -8, 4}, \qquad \norm{\vb{r}'(t)} = \sqrt{1 + 64 + 16} = \sqrt{81} = 9.
+\]
+
+\[
+L = \int_0^2 9\dd t = 9t\Big|_0^2 = 18.
+\]
+
+\textbf{Check without calculus.} The endpoints are \(\vb{r}(0) = (0, 0, 0)\) and \(\vb{r}(2) = (2, -16, 8)\). By the distance formula,
+
+\[
+\sqrt{2^2 + (-16)^2 + 8^2} = \sqrt{4 + 256 + 64} = \sqrt{324} = 18 .
+\]
+
+\[
+\boxed{L = 18}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Explain what it means for a curve to be parameterized by its arc length.
+\end{exercise}
+\begin{solution}
+A curve \(\vb{r}(t)\), \(t \ge a\), is parameterized by arc length when the value of the parameter tells how far along the curve you are: the length of the piece from \(\vb{r}(a)\) to \(\vb{r}(t)\) is \(t - a\), so an increase of \(\Delta t\) in the parameter always moves you exactly \(\Delta t\) units along the curve.
+
+By the arc length function theorem, \(s(t) = \int_a^t \norm{\vb{r}'(u)}\dd u\). This equals \(t - a\) for every \(t\) exactly when the integrand is \(1\). So the test is:
+
+\[
+\boxed{\text{the curve is parameterized by arc length} \iff \norm{\vb{r}'(t)} = 1 \text{ for all } t}
+\]
+
+In motion terms, the object moves with constant speed \(1\).
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Is \(\vb{r}(t) = \ang{\cos t, \sin t}\) parameterized by its arc length? Explain.
+\end{exercise}
+\begin{solution}
+Use the test from Exercise 7: compute the speed.
+
+\[
+\vb{r}'(t) = \ang{-\sin t, \cos t}, \qquad \norm{\vb{r}'(t)} = \sqrt{\sin^2 t + \cos^2 t} = 1 .
+\]
+
+The speed is \(1\) for every \(t\), so the length from \(\vb{r}(a)\) to \(\vb{r}(t)\) is \(\int_a^t 1\dd u = t - a\).
+
+\[
+\boxed{\text{Yes: } \norm{\vb{r}'(t)} = 1 \text{ for all } t}
+\]
+
+On the unit circle the parameter \(t\) is the angle in radians, and an arc of angle \(t\) on a circle of radius \(1\) has length \(t\).
+\end{solution}
+
+\subsection*{Method for Exercises 9--26}
+Each solution follows the arc length formula: (1) check that the derivatives are continuous and that the curve is traced once on the interval, (2) differentiate each component, (3) compute and simplify the speed \(\norm{\vb{r}'(t)}\), (4) integrate over the interval. In Exercises 23--26 step (3) is the requested speed.
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Find the length of \(\vb{r}(t) = \ang{3t^2 - 1,\ 4t^2 + 5}\) for \(0 \le t \le 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The components are polynomials, so their derivatives are continuous. Both \(x = 3t^2 - 1\) and \(y = 4t^2 + 5\) increase on \([0, 1]\), so no point is visited twice: the curve is traced once.
+
+\textbf{Derivative.}
+
+\[
+\vb{r}'(t) = \ang{6t,\ 8t}.
+\]
+
+\textbf{Speed.} For \(t \ge 0\),
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{36t^2 + 64t^2} = \sqrt{100t^2} = 10t .
+\]
+
+\textbf{Integrate.}
+
+\[
+L = \int_0^1 10t\dd t = 5t^2\Big|_0^1 = 5 - 0 = 5 .
+\]
+
+\textbf{Check.} The curve is the segment from \(\vb{r}(0) = (-1, 5)\) to \(\vb{r}(1) = (2, 9)\) (both components are linear in \(t^2\)), and \(\sqrt{3^2 + 4^2} = 5\).
+
+\[
+\boxed{L = 5}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Find the length of \(\vb{r}(t) = \ang{3t - 1,\ 4t + 5,\ t}\) for \(0 \le t \le 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Linear components: constant (continuous) derivatives; a line is traced once.
+
+\[
+\vb{r}'(t) = \ang{3, 4, 1}, \qquad \norm{\vb{r}'(t)} = \sqrt{9 + 16 + 1} = \sqrt{26}.
+\]
+
+\[
+L = \int_0^1 \sqrt{26}\dd t = \sqrt{26}\,t\Big|_0^1 = \sqrt{26}.
+\]
+
+\textbf{Check.} From \((-1, 5, 0)\) to \((2, 9, 1)\): \(\sqrt{3^2 + 4^2 + 1^2} = \sqrt{26}\).
+
+\[
+\boxed{L = \sqrt{26} \approx 5.10}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Find the length of \(\vb{r}(t) = \ang{3\cos t,\ 3\sin t}\) for \(0 \le t \le \pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} \(\cos t\) and \(\sin t\) have continuous derivatives. The point moves on the circle of radius \(3\) with polar angle \(t\), which increases from \(0\) to \(\pi\): the upper half circle, traced once.
+
+\[
+\vb{r}'(t) = \ang{-3\sin t,\ 3\cos t}, \qquad \norm{\vb{r}'(t)} = \sqrt{9\sin^2 t + 9\cos^2 t} = \sqrt{9} = 3 .
+\]
+
+\[
+L = \int_0^\pi 3\dd t = 3t\Big|_0^\pi = 3\pi .
+\]
+
+\textbf{Check.} Half of the circumference \(2\pi\cdot 3\) is \(3\pi\).
+
+\[
+\boxed{L = 3\pi \approx 9.42}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Find the length of \(\vb{r}(t) = \ang{4\cos 3t,\ 4\sin 3t}\) for \(0 \le t \le \frac{2\pi}{3}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Continuous derivatives. The point is on the circle of radius \(4\) with polar angle \(3t\), which runs from \(0\) to \(3\cdot\frac{2\pi}{3} = 2\pi\): one full lap, traced once.
+
+\textbf{Derivative} (Chain Rule):
+
+\[
+\vb{r}'(t) = \ang{-12\sin 3t,\ 12\cos 3t}.
+\]
+
+\textbf{Speed.}
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{144\sin^2 3t + 144\cos^2 3t} = \sqrt{144} = 12 .
+\]
+
+\[
+L = \int_0^{2\pi/3} 12\dd t = 12\cdot\frac{2\pi}{3} = 8\pi .
+\]
+
+\textbf{Check.} The circumference of a circle of radius \(4\) is \(8\pi\).
+
+\[
+\boxed{L = 8\pi \approx 25.13}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Find the length of \(\vb{r}(t) = \ang{\cos t + t\sin t,\ \sin t - t\cos t}\) for \(0 \le t \le \frac{\pi}{2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.} Use the Product Rule on \(t\sin t\) and \(t\cos t\):
+
+\[
+x'(t) = -\sin t + (\sin t + t\cos t) = t\cos t, \qquad y'(t) = \cos t - (\cos t - t\sin t) = t\sin t .
+\]
+
+Both are continuous. \textbf{Speed.} For \(t \ge 0\),
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{t^2\cos^2 t + t^2\sin^2 t} = \sqrt{t^2} = t .
+\]
+
+\textbf{Traced once.} The direction of \(\vb{r}'(t) = t\ang{\cos t, \sin t}\) turns steadily counterclockwise, and the distance from the origin, \(\norm{\vb{r}(t)}^2 = (\cos t + t\sin t)^2 + (\sin t - t\cos t)^2 = 1 + t^2\), increases, so no point repeats.
+
+\textbf{Integrate.}
+
+\[
+L = \int_0^{\pi/2} t\dd t = \frac{t^2}{2}\Big|_0^{\pi/2} = \frac{1}{2}\cdot\frac{\pi^2}{4} = \frac{\pi^2}{8}.
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex13}
+\end{center}
+\[
+\boxed{L = \frac{\pi^2}{8} \approx 1.23}
+\]
+
+(The curve is part of the \emph{involute} of the unit circle: the path of the end of a string unwound from the circle.)
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Find the length of \(\vb{r}(t) = \ang{\cos t + \sin t,\ \cos t - \sin t}\) for \(0 \le t \le 2\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.}
+
+\[
+\vb{r}'(t) = \ang{-\sin t + \cos t,\ -\sin t - \cos t}.
+\]
+
+\textbf{Speed.} Expand the squares:
+
+\[
+\begin{gathered}
+(\cos t - \sin t)^2 = \cos^2 t - 2\sin t\cos t + \sin^2 t = 1 - 2\sin t\cos t, \\
+(\sin t + \cos t)^2 = \sin^2 t + 2\sin t\cos t + \cos^2 t = 1 + 2\sin t\cos t,
+\end{gathered}
+\]
+
+so \(\norm{\vb{r}'(t)} = \sqrt{(1 - 2\sin t\cos t) + (1 + 2\sin t\cos t)} = \sqrt{2}\).
+
+\textbf{Traced once.} In the same way \(\norm{\vb{r}(t)}^2 = 2\), so the curve is on the circle of radius \(\sqrt{2}\). Its speed is the constant \(\sqrt{2}\) and \(\vb{r}\) has period \(2\pi\), so in time \(2\pi\) it covers \(2\pi\sqrt{2}\), exactly one circumference: one lap.
+
+\[
+L = \int_0^{2\pi} \sqrt{2}\dd t = 2\sqrt{2}\,\pi .
+\]
+
+\[
+\boxed{L = 2\sqrt{2}\,\pi \approx 8.89}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find the length of \(\vb{r}(t) = \ang{2 + 3t,\ 1 - 4t,\ -4 + 3t}\) for \(1 \le t \le 6\).
+\end{exercise}
+\begin{solution}
+A line, traced once, with constant derivative:
+
+\[
+\vb{r}'(t) = \ang{3, -4, 3}, \qquad \norm{\vb{r}'(t)} = \sqrt{9 + 16 + 9} = \sqrt{34}.
+\]
+
+\[
+L = \int_1^6 \sqrt{34}\dd t = \sqrt{34}\,(6 - 1) = 5\sqrt{34}.
+\]
+
+\textbf{Check.} \(\vb{r}(1) = (5, -3, -1)\) and \(\vb{r}(6) = (20, -23, 14)\); the distance is \(\sqrt{15^2 + 20^2 + 15^2} = \sqrt{850} = 5\sqrt{34}\).
+
+\[
+\boxed{L = 5\sqrt{34} \approx 29.15}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find the length of the helix \(\vb{r}(t) = \ang{4\cos t,\ 4\sin t,\ 3t}\) for \(0 \le t \le 6\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Continuous derivatives; the height \(3t\) increases, so no point repeats.
+
+\[
+\vb{r}'(t) = \ang{-4\sin t,\ 4\cos t,\ 3},
+\]
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{16\sin^2 t + 16\cos^2 t + 9} = \sqrt{16 + 9} = 5 .
+\]
+
+\[
+L = \int_0^{6\pi} 5\dd t = 30\pi .
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex16}
+\end{center}
+\[
+\boxed{L = 30\pi \approx 94.25}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Find the length of \(\vb{r}(t) = \ang{t,\ 8\sin t,\ 8\cos t}\) for \(0 \le t \le 4\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Continuous derivatives; the \(x\)-coordinate \(t\) increases, so the curve (a helix around the \(x\)-axis) is traced once.
+
+\[
+\vb{r}'(t) = \ang{1,\ 8\cos t,\ -8\sin t},
+\]
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{1 + 64\cos^2 t + 64\sin^2 t} = \sqrt{1 + 64} = \sqrt{65}.
+\]
+
+\[
+L = \int_0^{4\pi} \sqrt{65}\dd t = 4\pi\sqrt{65}.
+\]
+
+\[
+\boxed{L = 4\sqrt{65}\,\pi \approx 101.31}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Find the length of \(\vb{r}(t) = \ang{\frac{t^2}{2},\ \frac{(2t + 1)^{3/2}}{3}}\) for \(0 \le t \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.} By the Chain Rule,
+
+\[
+\frac{d}{dt}\,\frac{(2t + 1)^{3/2}}{3} = \frac{1}{3}\cdot\frac{3}{2}(2t + 1)^{1/2}\cdot 2 = (2t + 1)^{1/2},
+\]
+
+so \(\vb{r}'(t) = \ang{t,\ (2t + 1)^{1/2}}\), continuous on \([0, 2]\). Both components of \(\vb{r}\) increase, so the curve is traced once.
+
+\textbf{Speed.} The expression under the root is a perfect square:
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{t^2 + (2t + 1)} = \sqrt{(t + 1)^2} = t + 1 \quad (t \ge 0).
+\]
+
+\textbf{Integrate.}
+
+\[
+L = \int_0^2 (t + 1)\dd t = \left(\frac{t^2}{2} + t\right)\Big|_0^2 = (2 + 2) - 0 = 4 .
+\]
+
+\[
+\boxed{L = 4}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Find the length of \(\vb{r}(t) = \ang{e^{2t},\ 2e^{2t} + 5,\ 2e^{2t} - 20}\) for \(0 \le t \le \ln 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.}
+
+\[
+\vb{r}'(t) = \ang{2e^{2t},\ 4e^{2t},\ 4e^{2t}} = 2e^{2t}\ang{1, 2, 2}.
+\]
+
+This is continuous and always a positive multiple of \(\ang{1, 2, 2}\), so the curve is a line segment traced once in that direction.
+
+\textbf{Speed.}
+
+\[
+\norm{\vb{r}'(t)} = 2e^{2t}\sqrt{1 + 4 + 4} = 6e^{2t}.
+\]
+
+\textbf{Integrate} (\(e^{2\ln 2} = e^{\ln 4} = 4\)):
+
+\[
+L = \int_0^{\ln 2} 6e^{2t}\dd t = 3e^{2t}\Big|_0^{\ln 2} = 3\cdot 4 - 3\cdot 1 = 9 .
+\]
+
+\textbf{Check.} From \(\vb{r}(0) = (1, 7, -18)\) to \(\vb{r}(\ln 2) = (4, 13, -12)\): \(\sqrt{3^2 + 6^2 + 6^2} = \sqrt{81} = 9\).
+
+\[
+\boxed{L = 9}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Find the length of \(\vb{r}(t) = \ang{t^2,\ t^3}\) for \(0 \le t \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(x = t^2\) increases on \([0, 4]\), so the curve is traced once.
+
+\[
+\vb{r}'(t) = \ang{2t,\ 3t^2}.
+\]
+
+\textbf{Speed.} Factor \(t^2\) out of the root; \(\sqrt{t^2} = t\) because \(t \ge 0\):
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{4t^2 + 9t^4} = \sqrt{t^2(4 + 9t^2)} = t\sqrt{4 + 9t^2}.
+\]
+
+\textbf{Integrate} with \(u = 4 + 9t^2\), \(du = 18t\dd t\), so \(t\dd t = \frac{1}{18}\dd u\). Limits: \(t = 0 \Rightarrow u = 4\); \(t = 4 \Rightarrow u = 4 + 144 = 148\).
+
+\[
+L = \int_0^4 t\sqrt{4 + 9t^2}\dd t = \frac{1}{18}\int_4^{148} u^{1/2}\dd u = \frac{1}{18}\cdot\frac{2}{3}u^{3/2}\Big|_4^{148} = \frac{1}{27}\left(148^{3/2} - 4^{3/2}\right).
+\]
+
+Now \(148^{3/2} = 148\sqrt{148} = 148\cdot 2\sqrt{37} = 296\sqrt{37}\) and \(4^{3/2} = 8\), so
+
+\[
+L = \frac{296\sqrt{37} - 8}{27}.
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex20}
+\end{center}
+\[
+\boxed{L = \frac{296\sqrt{37} - 8}{27} \approx 66.39}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Find the length of \(\vb{r}(t) = \ang{\cos^3 t,\ \sin^3 t}\) for \(0 \le t \le \frac{\pi}{2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative} (Chain Rule):
+
+\[
+x'(t) = 3\cos^2 t\,(-\sin t) = -3\cos^2 t\sin t, \qquad y'(t) = 3\sin^2 t\cos t .
+\]
+
+These are continuous. On \([0, \frac{\pi}{2}]\), \(x = \cos^3 t\) decreases from \(1\) to \(0\), so the curve is traced once.
+
+\textbf{Speed.} Factor out \(9\sin^2 t\cos^2 t\):
+
+\[
+\begin{aligned}
+\norm{\vb{r}'(t)} &= \sqrt{9\cos^4 t\sin^2 t + 9\sin^4 t\cos^2 t} = \sqrt{9\sin^2 t\cos^2 t\,(\cos^2 t + \sin^2 t)} \\
+&= \sqrt{9\sin^2 t\cos^2 t} = 3\sin t\cos t,
+\end{aligned}
+\]
+
+where the last step uses \(\sin t \ge 0\) and \(\cos t \ge 0\) on \([0, \frac{\pi}{2}]\).
+
+\textbf{Integrate} with \(u = \sin t\), \(du = \cos t\dd t\) (limits \(0\) and \(1\)):
+
+\[
+L = \int_0^{\pi/2} 3\sin t\cos t\dd t = \int_0^1 3u\dd u = \frac{3u^2}{2}\Big|_0^1 = \frac{3}{2}.
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex21}
+\end{center}
+\[
+\boxed{L = \frac{3}{2}}
+\]
+
+(The whole astroid, \(0 \le t \le 2\pi\), has length \(4\cdot\frac{3}{2} = 6\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Find the length of \(\vb{r}(t) = \ang{2\cos t,\ 2\sqrt{3}\cos t,\ 4\sin t}\) for \(0 \le t \le 2\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.}
+
+\[
+\vb{r}'(t) = \ang{-2\sin t,\ -2\sqrt{3}\sin t,\ 4\cos t}.
+\]
+
+\textbf{Speed.}
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{4\sin^2 t + 12\sin^2 t + 16\cos^2 t} = \sqrt{16\sin^2 t + 16\cos^2 t} = \sqrt{16} = 4 .
+\]
+
+\textbf{Traced once.} In the same way \(\norm{\vb{r}(t)}^2 = 4\cos^2 t + 12\cos^2 t + 16\sin^2 t = 16\), and the curve lies in the plane \(y = \sqrt{3}\,x\) through the origin. So it is on the circle of radius \(4\) centered at the origin in that plane. With constant speed \(4\) it covers \(8\pi\) (one circumference) in the period \(2\pi\): one lap.
+
+\[
+L = \int_0^{2\pi} 4\dd t = 8\pi .
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex22}
+\end{center}
+\[
+\boxed{L = 8\pi \approx 25.13}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Find the speed of \(\vb{r}(t) = \ang{2t^3,\ -t^3,\ 5t^3}\) and then the length of the trajectory for \(0 \le t \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Speed.}
+
+\[
+\vb{v}(t) = \ang{6t^2,\ -3t^2,\ 15t^2} = 3t^2\ang{2, -1, 5},
+\]
+
+\[
+\norm{\vb{v}(t)} = 3t^2\sqrt{4 + 1 + 25} = 3\sqrt{30}\,t^2 .
+\]
+
+The motion is along the line through the origin with direction \(\ang{2, -1, 5}\), always forward (\(t^3\) increases), so the path is traced once.
+
+\textbf{Length.}
+
+\[
+L = \int_0^4 3\sqrt{30}\,t^2\dd t = \sqrt{30}\,t^3\Big|_0^4 = 64\sqrt{30}.
+\]
+
+\textbf{Check.} \(\vb{r}(4) = 64\ang{2, -1, 5}\), at distance \(64\sqrt{30}\) from \(\vb{r}(0) = \vb{0}\).
+
+\[
+\boxed{\norm{\vb{v}(t)} = 3\sqrt{30}\,t^2, \qquad L = 64\sqrt{30} \approx 350.54}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Find the speed of \(\vb{r}(t) = \ang{5\cos t^2,\ 5\sin t^2,\ 12t^2}\) and then the length of the trajectory for \(0 \le t \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity} (Chain Rule, \(\frac{d}{dt}t^2 = 2t\)):
+
+\[
+\vb{v}(t) = \ang{-10t\sin t^2,\ 10t\cos t^2,\ 24t}.
+\]
+
+\textbf{Speed.} For \(t \ge 0\),
+
+\[
+\norm{\vb{v}(t)} = \sqrt{100t^2\sin^2 t^2 + 100t^2\cos^2 t^2 + 576t^2} = \sqrt{100t^2 + 576t^2} = \sqrt{676t^2} = 26t .
+\]
+
+The height \(12t^2\) increases, so the helix is traced once.
+
+\textbf{Length.}
+
+\[
+L = \int_0^2 26t\dd t = 13t^2\Big|_0^2 = 52 .
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex24}
+\end{center}
+\[
+\boxed{\norm{\vb{v}(t)} = 26t, \qquad L = 52}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Find the speed of \(\vb{r}(t) = \ang{13\sin 2t,\ 12\cos 2t,\ 5\cos 2t}\) and then the length of the trajectory for \(0 \le t \le \pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity.}
+
+\[
+\vb{v}(t) = \ang{26\cos 2t,\ -24\sin 2t,\ -10\sin 2t}.
+\]
+
+\textbf{Speed.} Since \(576 + 100 = 676\),
+
+\[
+\norm{\vb{v}(t)} = \sqrt{676\cos^2 2t + 576\sin^2 2t + 100\sin^2 2t} = \sqrt{676\cos^2 2t + 676\sin^2 2t} = \sqrt{676} = 26 .
+\]
+
+\textbf{Traced once.} \(\norm{\vb{r}(t)}^2 = 169\sin^2 2t + (144 + 25)\cos^2 2t = 169\), and the curve lies in the plane \(5y = 12z\), so it is a circle of radius \(13\) centered at the origin. The angle \(2t\) runs from \(0\) to \(2\pi\) once, and the length \(26\pi\) found below is exactly one circumference \(2\pi\cdot 13\).
+
+\textbf{Length.}
+
+\[
+L = \int_0^\pi 26\dd t = 26\pi .
+\]
+
+\[
+\boxed{\norm{\vb{v}(t)} = 26, \qquad L = 26\pi \approx 81.68}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Find the speed of \(\vb{r}(t) = \ang{e^t\sin t,\ e^t\cos t,\ e^t}\) and then the length of the trajectory for \(0 \le t \le \ln 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity} (Product Rule):
+
+\[
+\vb{v}(t) = \ang{e^t\sin t + e^t\cos t,\ e^t\cos t - e^t\sin t,\ e^t} = e^t\ang{\sin t + \cos t,\ \cos t - \sin t,\ 1}.
+\]
+
+\textbf{Speed.} As in Exercise 14, \((\sin t + \cos t)^2 + (\cos t - \sin t)^2 = (1 + 2\sin t\cos t) + (1 - 2\sin t\cos t) = 2\), so
+
+\[
+\norm{\vb{v}(t)} = e^t\sqrt{2 + 1} = \sqrt{3}\,e^t .
+\]
+
+The height \(z = e^t\) increases, so the curve is traced once.
+
+\textbf{Length.}
+
+\[
+L = \int_0^{\ln 2} \sqrt{3}\,e^t\dd t = \sqrt{3}\,e^t\Big|_0^{\ln 2} = \sqrt{3}\,(2 - 1) = \sqrt{3}.
+\]
+
+\[
+\boxed{\norm{\vb{v}(t)} = \sqrt{3}\,e^t, \qquad L = \sqrt{3} \approx 1.73}
+\]
+\end{solution}
+
+\subsection*{Data for Exercises 27--28}
+The book's Table 14.1 gives, for each planet, the semimajor axis \(a\) and semiminor axis \(b\) of its orbit in astronomical units (AU), where 1 AU is about 93 million miles. The orbit is modeled by \(\vb{r}(t) = \ang{a\cos t, b\sin t}\), \(0 \le t \le 2\pi\). The values used here are Earth: \(a = 1.000\), \(b = 0.999\); Jupiter: \(a = 5.203\), \(b = 5.179\). Integrals were evaluated numerically (adaptive quadrature in SciPy) in full precision and rounded at the end.
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Verify that one orbit of Earth (\(a = 1.000\) AU, \(b = 0.999\) AU) has length about \(6.280\) AU, then find Earth's average speed relative to the sun in miles per hour, using \(365.25\) days per orbit.
+\end{exercise}
+\begin{solution}
+\textbf{Length.} Use the length of an ellipse. The hypotheses hold: \(a\cos t\) and \(b\sin t\) have continuous derivatives and the ellipse is traced once for \(0 \le t \le 2\pi\).
+
+\[
+\vb{r}'(t) = \ang{-a\sin t,\ b\cos t}, \qquad \norm{\vb{r}'(t)} = \sqrt{a^2\sin^2 t + b^2\cos^2 t}.
+\]
+
+Factor out \(a^2\) and use the four equal quarters, with \(\alpha = \frac{b}{a} = 0.999\) and \(\alpha^2 = 0.998001\):
+
+\[
+\begin{aligned}
+L &= 4a\int_0^{\pi/2}\sqrt{\sin^2 t + \alpha^2\cos^2 t}\dd t = 4\int_0^{\pi/2}\sqrt{\sin^2 t + 0.998001\cos^2 t}\dd t \\
+&\approx 4(1.570011) \approx 6.280 \text{ AU}.
+\end{aligned}
+\]
+
+This matches the table. (For comparison, a circle of radius \(1\) has length \(2\pi \approx 6.283\).)
+
+\textbf{Average speed.} Convert the distance to miles and the time to hours:
+
+\[
+\begin{gathered}
+\text{distance} \approx 6.28004 \times 93{,}000{,}000 \approx 584{,}044{,}000 \text{ mi}, \\
+\text{time} = 365.25 \times 24 = 8766 \text{ h}.
+\end{gathered}
+\]
+
+\[
+\text{average speed} = \frac{\text{distance}}{\text{time}} \approx \frac{584{,}044{,}000}{8766} \approx 66{,}626 \text{ mi/h}.
+\]
+
+\[
+\boxed{L \approx 6.280 \text{ AU}, \qquad \text{average speed} \approx 66{,}600 \text{ mi/h}}
+\]
+
+(The answer depends on the value used for 1 AU; with the more precise 92.96 million miles it is still about \(66{,}600\) mi/h.)
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Verify that one orbit of Jupiter (\(a = 5.203\) AU, \(b = 5.179\) AU) has length about \(32.616\) AU, then find Jupiter's average speed relative to the sun in miles per hour, using \(11.8618\) Earth years per orbit.
+\end{exercise}
+\begin{solution}
+\textbf{Length.} As in Exercise 27, with \(a = 5.203\), \(\alpha = \frac{5.179}{5.203}\), so \(\alpha^2 = \left(\frac{5.179}{5.203}\right)^2 \approx 0.990796\):
+
+\[
+L = 4(5.203)\int_0^{\pi/2}\sqrt{\sin^2 t + 0.990796\cos^2 t}\dd t \approx 20.812 \times 1.567175 \approx 32.616 \text{ AU}.
+\]
+
+This matches the table.
+
+\textbf{Average speed.} One Earth year is \(365.25\) days, so
+
+\[
+\begin{gathered}
+\text{time} = 11.8618 \times 365.25 \times 24 \approx 103{,}980.5 \text{ h}, \\
+\text{distance} \approx 32.61606 \times 93{,}000{,}000 \approx 3{,}033{,}293{,}000 \text{ mi}.
+\end{gathered}
+\]
+
+\[
+\text{average speed} \approx \frac{3{,}033{,}293{,}000}{103{,}980.5} \approx 29{,}172 \text{ mi/h}.
+\]
+
+\[
+\boxed{L \approx 32.616 \text{ AU}, \qquad \text{average speed} \approx 29{,}200 \text{ mi/h}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 29--32}
+Simplify the speed as far as possible (combine \(\sin^2 t\) and \(\cos^2 t\) terms with \(\sin^2 t + \cos^2 t = 1\), and use symmetry to shorten the interval), then approximate the integral numerically. The numbers below come from adaptive quadrature in SciPy and were confirmed by a second method in the check script.
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Approximate the length of the ellipse \(\vb{r}(t) = \ang{2\cos t,\ 4\sin t}\), \(0 \le t \le 2\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Speed.}
+
+\[
+\vb{r}'(t) = \ang{-2\sin t,\ 4\cos t}, \qquad \norm{\vb{r}'(t)} = \sqrt{4\sin^2 t + 16\cos^2 t}.
+\]
+
+\textbf{Simplify.} Write \(4\sin^2 t = 4 - 4\cos^2 t\):
+
+\[
+\sqrt{4 - 4\cos^2 t + 16\cos^2 t} = \sqrt{4 + 12\cos^2 t} = 2\sqrt{1 + 3\cos^2 t}.
+\]
+
+The ellipse is traced once for \(0 \le t \le 2\pi\). The integrand has the same values on each of the four quarter intervals of length \(\frac{\pi}{2}\) (because \(\cos^2\) is symmetric about \(\frac{\pi}{2}\) and has period \(\pi\)), so
+
+\[
+L = \int_0^{2\pi} 2\sqrt{1 + 3\cos^2 t}\dd t = 8\int_0^{\pi/2}\sqrt{1 + 3\cos^2 t}\dd t \approx 8(2.422112) \approx 19.377 .
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex29}
+\end{center}
+\[
+\boxed{L \approx 19.38}
+\]
+
+(Sanity check: the length lies between the circumferences \(2\pi\cdot 2 \approx 12.6\) and \(2\pi\cdot 4 \approx 25.1\) of the circles through the ends of the axes.)
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Approximate the length of \(\vb{r}(t) = \ang{2\cos t,\ 4\sin t,\ 6\cos t}\), \(0 \le t \le 2\pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Speed.}
+
+\[
+\vb{r}'(t) = \ang{-2\sin t,\ 4\cos t,\ -6\sin t},
+\]
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{4\sin^2 t + 16\cos^2 t + 36\sin^2 t} = \sqrt{40\sin^2 t + 16\cos^2 t}.
+\]
+
+\textbf{Simplify.} \(16\cos^2 t = 16 - 16\sin^2 t\), so
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{16 + 24\sin^2 t} = 2\sqrt{4 + 6\sin^2 t}.
+\]
+
+\textbf{Traced once.} The curve lies in the plane \(z = 3x\) and \(\vb{r}\) has period \(2\pi\); its points are \(\cos t\ang{2, 0, 6} + \sin t\ang{0, 4, 0}\), an ellipse with perpendicular semi-axes of lengths \(\norm{\ang{2, 0, 6}} = 2\sqrt{10}\) and \(4\), traced once.
+
+\textbf{Integrate.} By the same quarter-interval symmetry as in Exercise 29,
+
+\[
+L = \int_0^{2\pi} 2\sqrt{4 + 6\sin^2 t}\dd t = 8\int_0^{\pi/2}\sqrt{4 + 6\sin^2 t}\dd t \approx 8(4.105990) \approx 32.848 .
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex30}
+\end{center}
+\[
+\boxed{L \approx 32.85}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Approximate the length of \(\vb{r}(t) = \ang{t,\ 4t^2,\ 10}\), \(-2 \le t \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} The curve is the parabola \(y = 4x^2\) in the plane \(z = 10\), traced once (\(x = t\) increases).
+
+\[
+\vb{r}'(t) = \ang{1,\ 8t,\ 0}, \qquad \norm{\vb{r}'(t)} = \sqrt{1 + 64t^2}.
+\]
+
+\textbf{Simplify.} The integrand is even, so
+
+\[
+L = \int_{-2}^{2}\sqrt{1 + 64t^2}\dd t = 2\int_0^2\sqrt{1 + 64t^2}\dd t \approx 2(16.247889) \approx 32.496 .
+\]
+
+\textbf{Exact value (a check).} Substitute \(u = 8t\), \(du = 8\dd t\), limits \(0\) and \(16\), and use the useful antiderivative with \(c = 1\):
+
+\[
+L = \frac{2}{8}\int_0^{16}\sqrt{1 + u^2}\dd u = \frac{1}{4}\left[\frac{u}{2}\sqrt{1 + u^2} + \frac{1}{2}\ln\left(u + \sqrt{1 + u^2}\right)\right]_0^{16} .
+\]
+
+At \(u = 16\): \(8\sqrt{257} + \frac{1}{2}\ln\left(16 + \sqrt{257}\right)\). At \(u = 0\): \(0 + \frac{1}{2}\ln 1 = 0\). So
+
+\[
+L = 2\sqrt{257} + \frac{1}{8}\ln\left(16 + \sqrt{257}\right) \approx 32.0624 + 0.4334 = 32.496,
+\]
+
+which agrees with the numerical value.
+
+\begin{center}
+  \input{../figures/14-4-ex31}
+\end{center}
+\[
+\boxed{L = 2\sqrt{257} + \frac{1}{8}\ln\left(16 + \sqrt{257}\right) \approx 32.50}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Approximate the length of \(\vb{r}(t) = \ang{e^t,\ 2e^{-t},\ t}\), \(0 \le t \le \ln 3\).
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} The third component \(t\) increases, so the curve is traced once.
+
+\[
+\vb{r}'(t) = \ang{e^t,\ -2e^{-t},\ 1}, \qquad \norm{\vb{r}'(t)} = \sqrt{e^{2t} + 4e^{-2t} + 1}.
+\]
+
+\textbf{Simplify.} The root is not a perfect square: \(\left(e^t + 2e^{-t}\right)^2 = e^{2t} + 4 + 4e^{-2t}\) has \(4\) where we have \(1\). Multiplying inside by \(e^{2t}\) and outside by \(e^{-t}\) gives the slightly simpler form
+
+\[
+\norm{\vb{r}'(t)} = e^{-t}\sqrt{e^{4t} + e^{2t} + 4}.
+\]
+
+\textbf{Approximate.}
+
+\[
+L = \int_0^{\ln 3}\sqrt{e^{2t} + 4e^{-2t} + 1}\dd t \approx 2.7317 .
+\]
+
+\[
+\boxed{L \approx 2.73}
+\]
+
+(Sanity check: the curve runs from \((1, 2, 0)\) to \((3, \frac{2}{3}, \ln 3)\). The straight-line distance between these points is \(\sqrt{4 + \frac{16}{9} + (\ln 3)^2} \approx 2.64\), a little less than \(L\), as it must be.)
+\end{solution}
+
+\subsection*{Method for Exercises 33--42}
+Compute the speed. If it is \(1\) for every \(t\), the curve already uses arc length. Otherwise find \(s(t) = \int_a^t \norm{\vb{r}'(u)}\dd u\) from the starting value \(t = a\), solve for \(t\), substitute, and check that the new speed is \(1\) (see the key formula on finding an arc length parameterization). The new function is \(\vb{r}_1(s)\).
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Does \(\vb{r}(t) = \ang{1, \sin t, \cos t}\), \(t \ge 1\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.}
+
+\[
+\vb{r}'(t) = \ang{0,\ \cos t,\ -\sin t}, \qquad \norm{\vb{r}'(t)} = \sqrt{\cos^2 t + \sin^2 t} = 1 .
+\]
+
+The speed is \(1\) for every \(t\), so the length from \(\vb{r}(1)\) to \(\vb{r}(t)\) is \(\int_1^t 1\dd u = t - 1\): equal steps in \(t\) give equal steps of arc length.
+
+\[
+\boxed{\text{Yes: } \norm{\vb{r}'(t)} = 1}
+\]
+
+Because the curve starts at \(t = 1\), the arc length measured from the start is \(s = t - 1\). If one wants the parameter to start at \(s = 0\), use \(\vb{r}_1(s) = \ang{1, \sin(s + 1), \cos(s + 1)}\), \(s \ge 0\), which is the same description shifted.
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Does \(\vb{r}(t) = \ang{\frac{t}{\sqrt{3}}, \frac{t}{\sqrt{3}}, \frac{t}{\sqrt{3}}}\), \(0 \le t \le 10\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.}
+
+\[
+\vb{r}'(t) = \ang{\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}}, \qquad \norm{\vb{r}'(t)} = \sqrt{\frac{1}{3} + \frac{1}{3} + \frac{1}{3}} = 1 .
+\]
+
+\[
+\boxed{\text{Yes: } \norm{\vb{r}'(t)} = 1, \text{ so } s = t}
+\]
+
+(Check: \(\vb{r}(10)\) is at distance \(\sqrt{3\cdot\frac{100}{3}} = 10\) from \(\vb{r}(0) = \vb{0}\), the same as the parameter change.)
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Does \(\vb{r}(t) = \ang{t, 2t}\), \(0 \le t \le 3\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} \(\vb{r}'(t) = \ang{1, 2}\) and \(\norm{\vb{r}'(t)} = \sqrt{5} \ne 1\). \textbf{No.}
+
+\textbf{Arc length function.}
+
+\[
+s(t) = \int_0^t \sqrt{5}\dd u = \sqrt{5}\,t .
+\]
+
+\textbf{Solve for \(t\).} \(t = \frac{s}{\sqrt{5}}\). When \(t = 3\), \(s = 3\sqrt{5}\).
+
+\textbf{Substitute.}
+
+\[
+\vb{r}_1(s) = \ang{\frac{s}{\sqrt{5}},\ \frac{2s}{\sqrt{5}}}, \qquad 0 \le s \le 3\sqrt{5}.
+\]
+
+\textbf{Check.} \(\norm{\vb{r}_1'(s)} = \sqrt{\frac{1}{5} + \frac{4}{5}} = 1\).
+
+\[
+\boxed{\text{No; } \vb{r}_1(s) = \ang{\frac{s}{\sqrt{5}}, \frac{2s}{\sqrt{5}}}, \quad 0 \le s \le 3\sqrt{5}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Does \(\vb{r}(t) = \ang{t + 1,\ 2t - 3,\ 6t}\), \(0 \le t \le 10\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} \(\vb{r}'(t) = \ang{1, 2, 6}\), \(\norm{\vb{r}'(t)} = \sqrt{1 + 4 + 36} = \sqrt{41} \ne 1\). \textbf{No.}
+
+\textbf{Arc length function.} \(s(t) = \int_0^t \sqrt{41}\dd u = \sqrt{41}\,t\), so \(t = \frac{s}{\sqrt{41}}\), and \(t = 10\) gives \(s = 10\sqrt{41}\).
+
+\textbf{Substitute.}
+
+\[
+\vb{r}_1(s) = \ang{\frac{s}{\sqrt{41}} + 1,\ \frac{2s}{\sqrt{41}} - 3,\ \frac{6s}{\sqrt{41}}}, \qquad 0 \le s \le 10\sqrt{41}.
+\]
+
+\textbf{Check.} \(\norm{\vb{r}_1'(s)} = \frac{1}{\sqrt{41}}\sqrt{1 + 4 + 36} = 1\).
+
+\[
+\boxed{\text{No; } \vb{r}_1(s) = \ang{1 + \frac{s}{\sqrt{41}},\ -3 + \frac{2s}{\sqrt{41}},\ \frac{6s}{\sqrt{41}}}, \quad 0 \le s \le 10\sqrt{41}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Does \(\vb{r}(t) = \ang{2\cos t,\ 2\sin t}\), \(0 \le t \le 2\pi\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} \(\vb{r}'(t) = \ang{-2\sin t, 2\cos t}\), \(\norm{\vb{r}'(t)} = \sqrt{4\sin^2 t + 4\cos^2 t} = 2 \ne 1\). \textbf{No.}
+
+\textbf{Arc length function.} \(s(t) = \int_0^t 2\dd u = 2t\), so \(t = \frac{s}{2}\); \(t = 2\pi\) gives \(s = 4\pi\).
+
+\[
+\vb{r}_1(s) = \ang{2\cos\frac{s}{2},\ 2\sin\frac{s}{2}}, \qquad 0 \le s \le 4\pi .
+\]
+
+\textbf{Check.} \(\vb{r}_1'(s) = \ang{-\sin\frac{s}{2}, \cos\frac{s}{2}}\), which has length \(1\).
+
+\[
+\boxed{\text{No; } \vb{r}_1(s) = \ang{2\cos\frac{s}{2},\ 2\sin\frac{s}{2}}, \quad 0 \le s \le 4\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Does \(\vb{r}(t) = \ang{17\cos t,\ 15\sin t,\ 8\sin t}\), \(0 \le t \le \pi\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.}
+
+\[
+\vb{r}'(t) = \ang{-17\sin t,\ 15\cos t,\ 8\cos t},
+\]
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{289\sin^2 t + 225\cos^2 t + 64\cos^2 t} = \sqrt{289\sin^2 t + 289\cos^2 t} = 17 \ne 1 .
+\]
+
+\textbf{No.} \textbf{Arc length function.} \(s(t) = \int_0^t 17\dd u = 17t\), so \(t = \frac{s}{17}\); \(t = \pi\) gives \(s = 17\pi\).
+
+\[
+\vb{r}_1(s) = \ang{17\cos\frac{s}{17},\ 15\sin\frac{s}{17},\ 8\sin\frac{s}{17}}, \qquad 0 \le s \le 17\pi .
+\]
+
+\textbf{Check.} \(\vb{r}_1'(s) = \frac{1}{17}\vb{r}'\!\left(\frac{s}{17}\right)\), which has length \(\frac{17}{17} = 1\).
+
+\[
+\boxed{\text{No; } \vb{r}_1(s) = \ang{17\cos\frac{s}{17},\ 15\sin\frac{s}{17},\ 8\sin\frac{s}{17}}, \quad 0 \le s \le 17\pi}
+\]
+
+(This is half of a circle of radius \(17\), since \(17^2 = 15^2 + 8^2\); compare Exercise 45.)
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Does \(\vb{r}(t) = \ang{\cos t^2,\ \sin t^2}\), \(0 \le t \le \sqrt{\pi}\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed} (Chain Rule):
+
+\[
+\vb{r}'(t) = \ang{-2t\sin t^2,\ 2t\cos t^2}, \qquad \norm{\vb{r}'(t)} = \sqrt{4t^2(\sin^2 t^2 + \cos^2 t^2)} = 2t \quad (t \ge 0).
+\]
+
+This is not \(1\) for all \(t\). \textbf{No.}
+
+\textbf{Arc length function.}
+
+\[
+s(t) = \int_0^t 2u\dd u = u^2\Big|_0^t = t^2 .
+\]
+
+\textbf{Solve for \(t\).} \(t = \sqrt{s}\) (since \(t \ge 0\)); \(t = \sqrt{\pi}\) gives \(s = \pi\).
+
+\textbf{Substitute.} \(t^2 = s\), so
+
+\[
+\vb{r}_1(s) = \ang{\cos s,\ \sin s}, \qquad 0 \le s \le \pi .
+\]
+
+\textbf{Check.} \(\norm{\vb{r}_1'(s)} = \norm{\ang{-\sin s, \cos s}} = 1\).
+
+\[
+\boxed{\text{No; } \vb{r}_1(s) = \ang{\cos s,\ \sin s}, \quad 0 \le s \le \pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Does \(\vb{r}(t) = \ang{t^2,\ 2t^2,\ 4t^2}\), \(1 \le t \le 4\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} \(\vb{r}'(t) = \ang{2t, 4t, 8t} = 2t\ang{1, 2, 4}\), so for \(t \ge 1\)
+
+\[
+\norm{\vb{r}'(t)} = 2t\sqrt{1 + 4 + 16} = 2\sqrt{21}\,t \ne 1 .
+\]
+
+\textbf{No.} \textbf{Arc length function} (starting at \(t = 1\)):
+
+\[
+s(t) = \int_1^t 2\sqrt{21}\,u\dd u = \sqrt{21}\,u^2\Big|_1^t = \sqrt{21}\,(t^2 - 1).
+\]
+
+\textbf{Solve for \(t^2\)} (only \(t^2\) appears in \(\vb{r}\)): \(t^2 = 1 + \frac{s}{\sqrt{21}}\). At \(t = 4\), \(s = 15\sqrt{21}\).
+
+\textbf{Substitute.}
+
+\[
+\vb{r}_1(s) = \left(1 + \frac{s}{\sqrt{21}}\right)\ang{1, 2, 4}, \qquad 0 \le s \le 15\sqrt{21}.
+\]
+
+\textbf{Check.} \(\vb{r}_1'(s) = \frac{1}{\sqrt{21}}\ang{1, 2, 4}\), of length \(\frac{\sqrt{21}}{\sqrt{21}} = 1\).
+
+\[
+\boxed{\text{No; } \vb{r}_1(s) = \ang{1 + \frac{s}{\sqrt{21}},\ 2 + \frac{2s}{\sqrt{21}},\ 4 + \frac{4s}{\sqrt{21}}}, \quad 0 \le s \le 15\sqrt{21}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Does \(\vb{r}(t) = \ang{e^t, e^t, e^t}\), \(t \ge 0\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} \(\vb{r}'(t) = e^t\ang{1, 1, 1}\), \(\norm{\vb{r}'(t)} = \sqrt{3}\,e^t \ne 1\). \textbf{No.}
+
+\textbf{Arc length function.}
+
+\[
+s(t) = \int_0^t \sqrt{3}\,e^u\dd u = \sqrt{3}\,e^u\Big|_0^t = \sqrt{3}\,(e^t - 1).
+\]
+
+\textbf{Solve for \(e^t\).} \(e^t = 1 + \frac{s}{\sqrt{3}}\), and \(t \ge 0\) corresponds to \(s \ge 0\).
+
+\textbf{Substitute.}
+
+\[
+\vb{r}_1(s) = \ang{1 + \frac{s}{\sqrt{3}},\ 1 + \frac{s}{\sqrt{3}},\ 1 + \frac{s}{\sqrt{3}}}, \qquad s \ge 0 .
+\]
+
+\textbf{Check.} \(\norm{\vb{r}_1'(s)} = \sqrt{3\cdot\frac{1}{3}} = 1\).
+
+\[
+\boxed{\text{No; } \vb{r}_1(s) = \ang{1 + \frac{s}{\sqrt{3}},\ 1 + \frac{s}{\sqrt{3}},\ 1 + \frac{s}{\sqrt{3}}}, \quad s \ge 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Does \(\vb{r}(t) = \ang{\frac{\cos t}{\sqrt{2}},\ \frac{\cos t}{\sqrt{2}},\ \sin t}\), \(0 \le t \le 10\), use arc length as a parameter? If not, find a description that does.
+\end{exercise}
+\begin{solution}
+\textbf{Speed.}
+
+\[
+\vb{r}'(t) = \ang{-\frac{\sin t}{\sqrt{2}},\ -\frac{\sin t}{\sqrt{2}},\ \cos t}, \qquad \norm{\vb{r}'(t)} = \sqrt{\frac{\sin^2 t}{2} + \frac{\sin^2 t}{2} + \cos^2 t} = \sqrt{\sin^2 t + \cos^2 t} = 1 .
+\]
+
+\[
+\boxed{\text{Yes: } \norm{\vb{r}'(t)} = 1, \text{ so } s = t}
+\]
+
+The curve is the unit circle in the plane \(y = x\) (\(\norm{\vb{r}(t)} = 1\)). Since \(10 > 2\pi\), the interval covers a bit more than one and a half laps, so the parameter measures the distance traveled, \(10\), which counts the repeated part.
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+True or false? Give an explanation or a counterexample. (a) If an object moves with constant speed \(S\) for \(a \le t \le b\), the length of its trajectory is \(S(b - a)\). (b) \(\vb{r}(t) = \ang{f(t), g(t)}\) and \(\vb{R}(t) = \ang{g(t), f(t)}\) have the same length on \([a, b]\). (c) \(\vb{r}(t) = \ang{f(t), g(t)}\), \(0 \le a \le t \le b\), and \(\vb{R}(t) = \ang{f(t^2), g(t^2)}\), \(\sqrt{a} \le t \le \sqrt{b}\), have the same length. (d) \(\vb{r}(t) = \ang{t, t^2, 3t^2}\), \(1 \le t \le 4\), is parameterized by arc length.
+\end{exercise}
+\begin{solution}
+\textbf{(a) True.} By the formula for distance traveled, with \(\norm{\vb{v}(t)} = S\) for all \(t\),
+
+\[
+L = \int_a^b \norm{\vb{v}(t)}\dd t = \int_a^b S\dd t = S(b - a).
+\]
+
+(If the path is traced more than once, this is the total distance traveled, counting the repeated part.)
+
+\textbf{(b) True.} \(\vb{R}'(t) = \ang{g'(t), f'(t)}\), so
+
+\[
+\norm{\vb{R}'(t)} = \sqrt{g'(t)^2 + f'(t)^2} = \sqrt{f'(t)^2 + g'(t)^2} = \norm{\vb{r}'(t)}.
+\]
+
+The two arc length integrals have the same integrand and the same limits, so they are equal. Geometrically, \(\vb{R}\) is the mirror image of \(\vb{r}\) in the line \(y = x\), and a reflection does not change lengths.
+
+\textbf{(c) True} (assuming \(f'\) and \(g'\) are continuous). By the Chain Rule, \(\vb{R}'(t) = \ang{2t\,f'(t^2),\ 2t\,g'(t^2)}\), so for \(t \ge 0\)
+
+\[
+\norm{\vb{R}'(t)} = \sqrt{4t^2\left(f'(t^2)^2 + g'(t^2)^2\right)} = 2t\sqrt{f'(t^2)^2 + g'(t^2)^2}.
+\]
+
+Substitute \(u = t^2\), \(du = 2t\dd t\); \(t = \sqrt{a}\) gives \(u = a\) and \(t = \sqrt{b}\) gives \(u = b\):
+
+\[
+\int_{\sqrt{a}}^{\sqrt{b}} 2t\sqrt{f'(t^2)^2 + g'(t^2)^2}\dd t = \int_a^b \sqrt{f'(u)^2 + g'(u)^2}\dd u,
+\]
+
+which is the length of \(\vb{r}\). (This is a case of the theorem that arc length does not depend on the parameterization, with \(u(t) = t^2\), one-to-one for \(t \ge 0\).)
+
+\textbf{(d) False.} \(\vb{r}'(t) = \ang{1, 2t, 6t}\) and
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{1 + 4t^2 + 36t^2} = \sqrt{1 + 40t^2} \ge \sqrt{41} > 1 \quad \text{for } 1 \le t \le 4,
+\]
+
+so the speed is never \(1\). For example, from \(t = 1\) to \(t = 2\) the parameter grows by \(1\) but the length is \(\int_1^2\sqrt{1 + 40t^2}\dd t > \sqrt{41} > 1\).
+
+\[
+\boxed{\text{(a) True} \quad \text{(b) True} \quad \text{(c) True} \quad \text{(d) False}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+For the segment joining \(P(x_0, y_0, z_0)\) and \(Q(x_1, y_1, z_1)\): (a) find a function \(\vb{r}(t)\) for the segment; (b) find its length with the arc length formula; (c) check (b) with the distance formula.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Start at \(P\) and move along \(\overrightarrow{PQ} = \ang{x_1 - x_0, y_1 - y_0, z_1 - z_0}\):
+
+\[
+\vb{r}(t) = \ang{x_0 + (x_1 - x_0)t,\ y_0 + (y_1 - y_0)t,\ z_0 + (z_1 - z_0)t}, \qquad 0 \le t \le 1 .
+\]
+
+Then \(\vb{r}(0) = (x_0, y_0, z_0) = P\) and \(\vb{r}(1) = (x_1, y_1, z_1) = Q\).
+
+\textbf{(b)} The derivative is constant (continuous), and for \(P \ne Q\) the segment is traced once:
+
+\[
+\vb{r}'(t) = \ang{x_1 - x_0,\ y_1 - y_0,\ z_1 - z_0}, \qquad \norm{\vb{r}'(t)} = \sqrt{(x_1 - x_0)^2 + (y_1 - y_0)^2 + (z_1 - z_0)^2}.
+\]
+
+Call this constant \(D\). Then
+
+\[
+L = \int_0^1 D\dd t = D\,t\Big|_0^1 = D = \sqrt{(x_1 - x_0)^2 + (y_1 - y_0)^2 + (z_1 - z_0)^2}.
+\]
+
+\textbf{(c)} The distance formula for the points \(P\) and \(Q\) gives exactly the same number:
+
+\[
+\norm{PQ} = \sqrt{(x_1 - x_0)^2 + (y_1 - y_0)^2 + (z_1 - z_0)^2}.
+\]
+
+\[
+\boxed{\vb{r}(t) = P + t\,\overrightarrow{PQ},\ 0 \le t \le 1; \qquad L = \sqrt{(x_1 - x_0)^2 + (y_1 - y_0)^2 + (z_1 - z_0)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+\(C\) is \(\vb{r}(t) = \ang{a\cos t,\ b\sin t,\ c\sin t}\) with \(a, b, c > 0\). (a) Assuming \(C\) lies in a plane, show that \(C\) is a circle centered at the origin if \(a^2 = b^2 + c^2\). (b) Find the arc length of that circle. (c) Assuming the curve lies in a plane, find conditions under which the curve \(\vb{r}(t)\) with components \(a\cos t + b\sin t\), \(c\cos t + d\sin t\), \(e\cos t + f\sin t\) is a circle, and find its arc length.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \emph{The plane.} For every \(t\), \(c\,y - b\,z = c\,b\sin t - b\,c\sin t = 0\), so \(C\) lies in the plane \(cy - bz = 0\), which passes through the origin.
+
+\emph{Distance from the origin.} Using \(a^2 = b^2 + c^2\),
+
+\[
+\norm{\vb{r}(t)}^2 = a^2\cos^2 t + b^2\sin^2 t + c^2\sin^2 t = a^2\cos^2 t + (b^2 + c^2)\sin^2 t = a^2(\cos^2 t + \sin^2 t) = a^2 .
+\]
+
+So every point of \(C\) is at distance \(a\) from the origin.
+
+\emph{It is the whole circle.} Let \(\vb{e}_1 = \ang{1, 0, 0}\) and \(\vb{e}_2 = \frac{1}{a}\ang{0, b, c}\). Then \(\norm{\vb{e}_2} = \frac{\sqrt{b^2 + c^2}}{a} = 1\), \(\vb{e}_1\cdot\vb{e}_2 = 0\), and
+
+\[
+\vb{r}(t) = a\cos t\,\vb{e}_1 + a\sin t\,\vb{e}_2 .
+\]
+
+This is the standard description of the circle of radius \(a\) centered at the origin in the plane spanned by the perpendicular unit vectors \(\vb{e}_1\) and \(\vb{e}_2\), traced once for \(0 \le t \le 2\pi\).
+
+\[
+\boxed{C \text{ is the circle of radius } a \text{ centered at the origin in the plane } cy = bz}
+\]
+
+\textbf{(b)} \(\vb{r}'(t) = \ang{-a\sin t,\ b\cos t,\ c\cos t}\), so
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{a^2\sin^2 t + (b^2 + c^2)\cos^2 t} = \sqrt{a^2\sin^2 t + a^2\cos^2 t} = a,
+\]
+
+\[
+L = \int_0^{2\pi} a\dd t = 2\pi a .
+\]
+
+\[
+\boxed{L = 2\pi a}
+\]
+
+\textbf{(c)} Write the curve with two constant vectors \(\vb{P} = \ang{a, c, e}\) and \(\vb{Q} = \ang{b, d, f}\):
+
+\[
+\vb{r}(t) = \cos t\,\vb{P} + \sin t\,\vb{Q}.
+\]
+
+\emph{Claim:} the curve is a circle exactly when
+
+\[
+\vb{P}\cdot\vb{Q} = ab + cd + ef = 0 \qquad \text{and} \qquad \norm{\vb{P}}^2 = \norm{\vb{Q}}^2, \text{ that is, } a^2 + c^2 + e^2 = b^2 + d^2 + f^2 \ne 0 .
+\]
+
+\emph{These conditions give a circle.} Let \(R = \norm{\vb{P}} = \norm{\vb{Q}} > 0\). Then \(\vb{e}_1 = \frac{\vb{P}}{R}\) and \(\vb{e}_2 = \frac{\vb{Q}}{R}\) are perpendicular unit vectors and \(\vb{r}(t) = R\cos t\,\vb{e}_1 + R\sin t\,\vb{e}_2\): the circle of radius \(R\) centered at the origin in the plane of \(\vb{P}\) and \(\vb{Q}\), as in (a).
+
+\emph{A circle forces these conditions.} Because \(\cos(t + \pi) = -\cos t\) and \(\sin(t + \pi) = -\sin t\), we have \(\vb{r}(t + \pi) = -\vb{r}(t)\): whenever a point is on the curve, so is its reflection through the origin. If the curve is a circle with center \(K\), its reflection through the origin is the circle with center \(-K\); these are the same circle, so \(-K = K\) and \(K\) is the origin. Then \(\norm{\vb{r}(t)}^2\) is a constant \(\rho^2 > 0\). Expanding,
+
+\[
+\norm{\vb{r}(t)}^2 = \cos^2 t\,\norm{\vb{P}}^2 + 2\sin t\cos t\,(\vb{P}\cdot\vb{Q}) + \sin^2 t\,\norm{\vb{Q}}^2 .
+\]
+
+At \(t = 0\) this is \(\norm{\vb{P}}^2\), and at \(t = \frac{\pi}{2}\) it is \(\norm{\vb{Q}}^2\), so \(\norm{\vb{P}}^2 = \norm{\vb{Q}}^2 = \rho^2\). At \(t = \frac{\pi}{4}\) it is \(\frac{1}{2}\rho^2 + \vb{P}\cdot\vb{Q} + \frac{1}{2}\rho^2 = \rho^2 + \vb{P}\cdot\vb{Q}\), which must equal \(\rho^2\); so \(\vb{P}\cdot\vb{Q} = 0\).
+
+\emph{Arc length.} \(\vb{r}'(t) = -\sin t\,\vb{P} + \cos t\,\vb{Q}\), so with the conditions
+
+\[
+\norm{\vb{r}'(t)}^2 = \sin^2 t\,\norm{\vb{P}}^2 - 2\sin t\cos t\,(\vb{P}\cdot\vb{Q}) + \cos^2 t\,\norm{\vb{Q}}^2 = R^2(\sin^2 t + \cos^2 t) = R^2,
+\]
+
+\[
+L = \int_0^{2\pi} R\dd t = 2\pi R = 2\pi\sqrt{a^2 + c^2 + e^2}.
+\]
+
+\[
+\boxed{\begin{gathered} \text{circle} \iff ab + cd + ef = 0 \text{ and } a^2 + c^2 + e^2 = b^2 + d^2 + f^2 \ne 0; \\ L = 2\pi\sqrt{a^2 + c^2 + e^2} \end{gathered}}
+\]
+
+(Part (a) is the case \(\vb{P} = \ang{a, 0, 0}\), \(\vb{Q} = \ang{0, b, c}\); and the curve does lie in a plane, the plane through the origin containing \(\vb{P}\) and \(\vb{Q}\), whenever \(\vb{P}\) and \(\vb{Q}\) are not parallel.)
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Find the length of \(\vb{r}(t) = \ang{t^m,\ t^m,\ t^{3m/2}}\) for \(0 \le a \le t \le b\), where \(m\) is a real number, in terms of \(m\), \(a\) and \(b\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.} By the Power Rule,
+
+\[
+\vb{r}'(t) = \ang{m\,t^{m - 1},\ m\,t^{m - 1},\ \frac{3m}{2}\,t^{3m/2 - 1}}.
+\]
+
+\textbf{Speed.} Square and add, then factor out \(m^2t^{2m - 2}\) (note \(t^{3m - 2} = t^{2m - 2}\cdot t^m\)):
+
+\[
+\norm{\vb{r}'(t)}^2 = 2m^2t^{2m - 2} + \frac{9m^2}{4}t^{3m - 2} = m^2t^{2m - 2}\left(2 + \frac{9}{4}t^m\right) = \frac{m^2t^{2m - 2}}{4}\left(8 + 9t^m\right),
+\]
+
+\[
+\norm{\vb{r}'(t)} = \frac{\norm{m}}{2}\,t^{m - 1}\sqrt{8 + 9t^m}.
+\]
+
+\textbf{Traced once.} For \(m \ne 0\), \(x = t^m\) is strictly monotonic for \(t > 0\), so no point repeats. (For \(m = 0\) the ``curve'' is the single point \((1, 1, 1)\) and \(L = 0\).)
+
+\textbf{Integrate, case \(m > 0\).} Let \(w = 8 + 9t^m\), \(dw = 9m\,t^{m - 1}\dd t\), so \(\frac{m}{2}t^{m - 1}\dd t = \frac{1}{18}\dd w\):
+
+\[
+\begin{aligned}
+L &= \int_a^b \frac{m}{2}t^{m - 1}\sqrt{8 + 9t^m}\dd t = \frac{1}{18}\int_{8 + 9a^m}^{8 + 9b^m} w^{1/2}\dd w \\
+&= \frac{1}{18}\cdot\frac{2}{3}w^{3/2}\Big|_{8 + 9a^m}^{8 + 9b^m} = \frac{1}{27}\left[(8 + 9b^m)^{3/2} - (8 + 9a^m)^{3/2}\right].
+\end{aligned}
+\]
+
+\textbf{Case \(m < 0\)} (then \(t^m\) needs \(a > 0\)). Now \(\norm{m} = -m\), so the same substitution gives the negative of the bracket:
+
+\[
+L = -\frac{1}{27}\left[(8 + 9b^m)^{3/2} - (8 + 9a^m)^{3/2}\right] = \frac{1}{27}\left[(8 + 9a^m)^{3/2} - (8 + 9b^m)^{3/2}\right],
+\]
+
+which is positive because \(a^m > b^m\) when \(m < 0\) and \(a < b\).
+
+Both cases (and \(m = 0\)) are covered by one formula:
+
+\[
+\boxed{L = \frac{1}{27}\left|(8 + 9b^m)^{3/2} - (8 + 9a^m)^{3/2}\right|}
+\]
+
+(For \(0 < m < 1\) and \(a = 0\), \(\vb{r}'\) is unbounded near \(t = 0\), so the integral is improper; it converges and the formula still holds, by letting the lower limit tend to \(0\). Example: \(m = 2\), \(a = 0\), \(b = 1\) gives \(\frac{17^{3/2} - 8^{3/2}}{27} = \frac{17\sqrt{17} - 16\sqrt{2}}{27} \approx 1.758\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+A curve is \(\vb{r}(t) = \ang{Ah(t),\ Bh(t)}\), \(a \le t \le b\), with constants \(A\), \(B\) and \(h'\) continuous. (a) Show that its length is \(\sqrt{A^2 + B^2}\int_a^b \norm{h'(t)}\dd t\). (b) Use (a) for \(x = 2t^3\), \(y = 5t^3\), \(0 \le t \le 4\). (c) Use (a) for \(x = \frac{4}{t}\), \(y = \frac{10}{t}\), \(1 \le t \le 8\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(\vb{r}'(t) = \ang{Ah'(t),\ Bh'(t)}\), which is continuous because \(h'\) is. Then
+
+\[
+\norm{\vb{r}'(t)} = \sqrt{A^2h'(t)^2 + B^2h'(t)^2} = \sqrt{(A^2 + B^2)\,h'(t)^2} = \sqrt{A^2 + B^2}\,\norm{h'(t)},
+\]
+
+using \(\sqrt{h'(t)^2} = \norm{h'(t)}\). The constant comes out of the integral:
+
+\[
+L = \int_a^b \sqrt{A^2 + B^2}\,\norm{h'(t)}\dd t = \sqrt{A^2 + B^2}\int_a^b \norm{h'(t)}\dd t .
+\]
+
+(All points lie on the line through the origin with direction \(\ang{A, B}\). If \(h\) is monotonic the segment is traced once; otherwise the integral is the total distance traveled, counting back-and-forth motion.)
+
+\textbf{(b)} \(A = 2\), \(B = 5\), \(h(t) = t^3\), \(h'(t) = 3t^2 \ge 0\):
+
+\[
+L = \sqrt{4 + 25}\int_0^4 3t^2\dd t = \sqrt{29}\;t^3\Big|_0^4 = 64\sqrt{29}.
+\]
+
+\textbf{(c)} \(A = 4\), \(B = 10\), \(h(t) = \frac{1}{t}\), \(h'(t) = -\frac{1}{t^2}\), \(\norm{h'(t)} = \frac{1}{t^2}\). Also \(\sqrt{16 + 100} = \sqrt{116} = 2\sqrt{29}\):
+
+\[
+L = 2\sqrt{29}\int_1^8 t^{-2}\dd t = 2\sqrt{29}\left(-\frac{1}{t}\right)\Big|_1^8 = 2\sqrt{29}\left(-\frac{1}{8} + 1\right) = 2\sqrt{29}\cdot\frac{7}{8} = \frac{7\sqrt{29}}{4}.
+\]
+
+\textbf{Checks.} (b) runs from \((0, 0)\) to \((128, 320)\), and \(\sqrt{128^2 + 320^2} = 64\sqrt{4 + 25} = 64\sqrt{29}\). (c) runs from \((4, 10)\) to \((\frac{1}{2}, \frac{5}{4})\), and \(\sqrt{(\frac{7}{2})^2 + (\frac{35}{4})^2} = \frac{7}{4}\sqrt{4 + 25} = \frac{7\sqrt{29}}{4}\).
+
+\[
+\boxed{\text{(b) } 64\sqrt{29} \approx 344.65 \qquad \text{(c) } \frac{7\sqrt{29}}{4} \approx 9.42}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+A wire is wound evenly \(k\) times around a torus (a circle of radius \(a\) centered at \((A, 0)\), \(a < A\), revolved about an axis). Its shape is \(\vb{r}(t) = \ang{(A + a\cos kt)\cos t,\ (A + a\cos kt)\sin t,\ a\sin kt}\), \(0 \le t \le 2\pi\). How much copper wire is needed if \(A = 4\) in, \(a = 1\) in and \(k = 35\)?
+\end{exercise}
+\begin{solution}
+The amount of wire is the length of the curve. Work with general \(A\), \(a\), \(k\) first and write \(\rho(t) = A + a\cos kt\), so \(\rho'(t) = -ak\sin kt\) and \(\vb{r} = \ang{\rho\cos t,\ \rho\sin t,\ a\sin kt}\).
+
+\textbf{Derivatives} (Product Rule in the first two components):
+
+\[
+x' = \rho'\cos t - \rho\sin t, \qquad y' = \rho'\sin t + \rho\cos t, \qquad z' = ak\cos kt .
+\]
+
+\textbf{Speed.} The cross terms cancel:
+
+\[
+\begin{gathered}
+(x')^2 = \rho'^2\cos^2 t - 2\rho\rho'\sin t\cos t + \rho^2\sin^2 t, \\
+(y')^2 = \rho'^2\sin^2 t + 2\rho\rho'\sin t\cos t + \rho^2\cos^2 t,
+\end{gathered}
+\]
+
+so \((x')^2 + (y')^2 = \rho'^2 + \rho^2\). Adding \((z')^2\):
+
+\[
+\norm{\vb{r}'(t)}^2 = a^2k^2\sin^2 kt + (A + a\cos kt)^2 + a^2k^2\cos^2 kt = a^2k^2 + (A + a\cos kt)^2 .
+\]
+
+\textbf{Length.} The derivatives are continuous, and the wire is traced once (the angle \(t\) around the axis increases from \(0\) to \(2\pi\)). With \(A = 4\), \(a = 1\), \(k = 35\):
+
+\[
+L = \int_0^{2\pi}\sqrt{1225 + (4 + \cos 35t)^2}\dd t .
+\]
+
+\textbf{Simplify before approximating.} Substitute \(u = 35t\), \(dt = \frac{1}{35}\dd u\), limits \(0\) and \(70\pi\). The integrand then has period \(2\pi\), and \([0, 70\pi]\) holds \(35\) periods, so
+
+\[
+L = \frac{1}{35}\int_0^{70\pi}\sqrt{1225 + (4 + \cos u)^2}\dd u = \frac{35}{35}\int_0^{2\pi}\sqrt{1225 + (4 + \cos u)^2}\dd u \approx 221.39 .
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex48}
+\end{center}
+\[
+\boxed{L \approx 221.4 \text{ in} \approx 18.4 \text{ ft}}
+\]
+
+(Sanity check: the speed is between \(\sqrt{1225 + 9} \approx 35.13\) and \(\sqrt{1225 + 25} \approx 35.36\), so \(L\) is between \(2\pi(35.13) \approx 220.7\) and \(2\pi(35.36) \approx 222.1\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+A projectile launched from the origin follows \(\vb{r}(t) = \ang{u_0t,\ -\frac{1}{2}gt^2 + v_0t}\), \(t \ge 0\), with \(g = 9.8\ \text{m/s}^2\), \(u_0 = 20\) m/s, \(v_0 = 25\) m/s, over horizontal ground. (a) When does it land? (b) Write the integral for the length of the trajectory. (c) Evaluate it, starting with \(u = -gt + v_0\). (d) How far from the launch site does it land?
+\end{exercise}
+\begin{solution}
+With the given values, \(\vb{r}(t) = \ang{20t,\ -4.9t^2 + 25t}\).
+
+\textbf{(a)} It lands when the height is \(0\) again:
+
+\[
+-4.9t^2 + 25t = t(25 - 4.9t) = 0 \quad\Longrightarrow\quad t = 0 \text{ or } t = \frac{25}{4.9} = \frac{250}{49}.
+\]
+
+\[
+\boxed{t = \frac{250}{49} \approx 5.10 \text{ s}}
+\]
+
+\textbf{(b)} \(\vb{r}'(t) = \ang{20,\ 25 - 9.8t}\); the path is traced once (\(x = 20t\) increases). So
+
+\[
+\boxed{L = \int_0^{250/49}\sqrt{400 + (25 - 9.8t)^2}\dd t}
+\]
+
+\textbf{(c)} Let \(u = -9.8t + 25\), so \(du = -9.8\dd t\) and \(dt = -\frac{1}{9.8}\dd u\). Limits: \(t = 0 \Rightarrow u = 25\); \(t = \frac{250}{49} \Rightarrow u = 25 - 9.8\cdot\frac{250}{49} = 25 - 50 = -25\).
+
+\[
+L = \int_{25}^{-25}\sqrt{400 + u^2}\left(-\frac{1}{9.8}\right)\dd u = \frac{1}{9.8}\int_{-25}^{25}\sqrt{400 + u^2}\dd u = \frac{2}{9.8}\int_0^{25}\sqrt{400 + u^2}\dd u,
+\]
+
+the last step because the integrand is even. Use the useful antiderivative with \(c = 20\):
+
+\[
+\int_0^{25}\sqrt{400 + u^2}\dd u = \left[\frac{u}{2}\sqrt{400 + u^2} + 200\ln\left(u + \sqrt{400 + u^2}\right)\right]_0^{25}.
+\]
+
+At \(u = 25\): \(\sqrt{400 + 625} = \sqrt{1025} = 5\sqrt{41}\), giving \(\frac{25}{2}\cdot 5\sqrt{41} + 200\ln\left(25 + 5\sqrt{41}\right)\). At \(u = 0\): \(0 + 200\ln 20\). Subtract:
+
+\[
+\begin{aligned}
+\int_0^{25}\sqrt{400 + u^2}\dd u &= 62.5\sqrt{41} + 200\ln\frac{25 + 5\sqrt{41}}{20} = 62.5\sqrt{41} + 200\ln\frac{5 + \sqrt{41}}{4} \\
+&\approx 400.195 + 209.519 = 609.714 .
+\end{aligned}
+\]
+
+Then
+
+\[
+L = \frac{2}{9.8}(609.714) = \frac{609.714}{4.9} \approx 124.43 .
+\]
+
+In exact form, \(L = \frac{625\sqrt{41}}{49} + \frac{2000}{49}\ln\frac{5 + \sqrt{41}}{4}\).
+
+\[
+\boxed{L \approx 124.4 \text{ m}}
+\]
+
+\textbf{(d)} The horizontal distance at landing is
+
+\[
+x\!\left(\frac{250}{49}\right) = 20\cdot\frac{250}{49} = \frac{5000}{49} \approx 102.04 .
+\]
+
+\begin{center}
+  \input{../figures/14-4-ex49}
+\end{center}
+\[
+\boxed{\frac{5000}{49} \approx 102.0 \text{ m}}
+\]
+
+(The path, \(124.4\) m, is longer than the ground distance, \(102.0\) m, as expected.)
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+A particle moves by \(\vb{r}(t) = \ang{\sin t^2,\ \cos t^2}\), starting at \((0, 1)\) when \(t = 0\). (a) Describe the path and the time to return to the start. (b) Find the length of that path. (c) Compare with the motion \(x = \sin t\), \(y = \cos t\). (d) Describe the path of \(x = \sin t^n\), \(y = \cos t^n\) (\(n\) a positive integer) and the return time. (e) Find the length of the path in (d). (f) In a race on a circular track, one runner moves by \(x = \sin t\), \(y = \cos t\) and the other by \(x = \sin t^2\), \(y = \cos t^2\). Who wins, and when does one pass the other?
+\end{exercise}
+\begin{solution}
+Throughout, \(t \ge 0\).
+
+\textbf{(a)} \(\norm{\vb{r}(t)}^2 = \sin^2 t^2 + \cos^2 t^2 = 1\), so the particle stays on the unit circle. Writing \(\theta = t^2\), the position is \(\ang{\sin\theta, \cos\theta}\): the point at angle \(\theta\) measured from the positive \(y\)-axis toward the positive \(x\)-axis. As \(\theta\) grows from \(0\), \(x\) becomes positive while \(y\) decreases, so the motion is \textbf{clockwise}, starting at \((0, 1)\). It is first back at \((0, 1)\) when \(\theta = t^2 = 2\pi\):
+
+\[
+\boxed{\text{unit circle, clockwise from } (0, 1); \text{ back at the start when } t = \sqrt{2\pi} \approx 2.51}
+\]
+
+\textbf{(b)} \(\vb{r}'(t) = \ang{2t\cos t^2,\ -2t\sin t^2}\), so \(\norm{\vb{r}'(t)} = \sqrt{4t^2(\cos^2 t^2 + \sin^2 t^2)} = 2t\). One lap, traced once:
+
+\[
+L = \int_0^{\sqrt{2\pi}} 2t\dd t = t^2\Big|_0^{\sqrt{2\pi}} = 2\pi .
+\]
+
+\[
+\boxed{L = 2\pi}
+\]
+
+\textbf{(c)} For \(x = \sin t\), \(y = \cos t\) the path is the same circle, also clockwise from \((0, 1)\), but the speed is \(\norm{\ang{\cos t, -\sin t}} = 1\), constant, and one lap takes \(2\pi \approx 6.28\). For \(\vb{r}(t) = \ang{\sin t^2, \cos t^2}\) the speed \(2t\) is not constant: the particle starts at rest and speeds up steadily. It is slower than the first motion for \(0 < t < \frac{1}{2}\) and faster for \(t > \frac{1}{2}\), and it finishes a lap sooner (\(\sqrt{2\pi} \approx 2.51\)).
+
+\textbf{(d)} Again \(\norm{\vb{r}} = 1\) and the angle is now \(\theta = t^n\), which increases from \(0\). So the path is the unit circle, clockwise from \((0, 1)\), and the particle is back when \(t^n = 2\pi\):
+
+\[
+\boxed{\text{unit circle, clockwise from } (0, 1); \text{ back at the start when } t = (2\pi)^{1/n}}
+\]
+
+\textbf{(e)} \(\vb{r}'(t) = \ang{n t^{n-1}\cos t^n,\ -n t^{n-1}\sin t^n}\), so \(\norm{\vb{r}'(t)} = n t^{n-1}\) (for \(t \ge 0\)), and
+
+\[
+L = \int_0^{(2\pi)^{1/n}} n t^{n-1}\dd t = t^n\Big|_0^{(2\pi)^{1/n}} = 2\pi .
+\]
+
+\[
+\boxed{L = 2\pi \text{ for every positive integer } n}
+\]
+
+\textbf{(f)} Both runners start at \((0, 1)\) and run clockwise on the unit circle. The distance run is \(s_1 = t\) for the first runner and \(s_2 = t^2\) for the second (by (b) and (c)). The second runner is behind while \(t^2 < t\), that is for \(0 < t < 1\); they are level at \(t = 1\) (both have run \(1\) unit); after that \(t^2 > t\) and the second runner is ahead.
+
+For a race of one lap (\(2\pi\) units), the second runner finishes at \(t = \sqrt{2\pi} \approx 2.51\) and the first at \(t = 2\pi \approx 6.28\).
+
+\begin{center}
+  \input{../figures/14-4-ex50}
+\end{center}
+\[
+\boxed{\text{The runner with } x = \sin t^2,\ y = \cos t^2 \text{ wins a one-lap race; they pass the other at } t = 1}
+\]
+
+(If the race were shorter than \(1\) unit of distance, the first runner would win, since the second has not caught up yet. The second runner would lap the first when \(t^2 - t = 2\pi\), at \(t = \frac{1 + \sqrt{1 + 8\pi}}{2} \approx 3.06\), which is after a one-lap race is over.)
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Prove that the line \(\vb{r}(t) = \ang{x_0 + at,\ y_0 + bt,\ z_0 + ct}\) is parameterized by arc length if \(a^2 + b^2 + c^2 = 1\).
+\end{exercise}
+\begin{solution}
+By the arc length function theorem, a curve is parameterized by arc length exactly when its speed is \(1\) for every \(t\).
+
+\[
+\vb{r}'(t) = \ang{a, b, c}, \qquad \norm{\vb{r}'(t)} = \sqrt{a^2 + b^2 + c^2} = \sqrt{1} = 1 .
+\]
+
+So for any \(t_1 < t_2\), the length from \(\vb{r}(t_1)\) to \(\vb{r}(t_2)\) is \(\int_{t_1}^{t_2} 1\dd t = t_2 - t_1\), the change in the parameter. (In particular, measured from \(t = 0\), \(s(t) = t\).) \(\blacksquare\)
+
+\[
+\boxed{\norm{\vb{r}'(t)} = \sqrt{a^2 + b^2 + c^2} = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Prove that \(\vb{r}(t) = \ang{a\cos t,\ b\sin t,\ c\sin t}\) is parameterized by arc length if \(a^2 = b^2 + c^2 = 1\).
+\end{exercise}
+\begin{solution}
+Again it suffices to show the speed is \(1\) for every \(t\).
+
+\[
+\vb{r}'(t) = \ang{-a\sin t,\ b\cos t,\ c\cos t},
+\]
+
+\[
+\norm{\vb{r}'(t)}^2 = a^2\sin^2 t + b^2\cos^2 t + c^2\cos^2 t = a^2\sin^2 t + (b^2 + c^2)\cos^2 t = 1\cdot\sin^2 t + 1\cdot\cos^2 t = 1 .
+\]
+
+So \(\norm{\vb{r}'(t)} = 1\), and the length between parameter values \(t_1 < t_2\) is \(t_2 - t_1\). \(\blacksquare\)
+
+\[
+\boxed{\norm{\vb{r}'(t)}^2 = a^2\sin^2 t + (b^2 + c^2)\cos^2 t = 1}
+\]
+
+(By Exercise 45 this curve is a unit circle centered at the origin.)
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+\(\vb{r}(t) = \ang{f(t), g(t)}\), with \(f'\) and \(g'\) continuous, traces a curve of length \(L\) once for \(a \le t \le b\). Prove that for any constant \(c \ne 0\), the curve \(\ang{cf(t), cg(t)}\), \(a \le t \le b\), has length \(\norm{c}L\).
+\end{exercise}
+\begin{solution}
+Call the new curve \(\vb{R}(t) = \ang{cf(t), cg(t)} = c\,\vb{r}(t)\).
+
+\emph{Hypotheses for the arc length formula.} \(\vb{R}'(t) = \ang{cf'(t), cg'(t)}\) is continuous. \(\vb{R}\) is traced once: if \(\vb{R}(t_1) = \vb{R}(t_2)\), then dividing by \(c \ne 0\) gives \(\vb{r}(t_1) = \vb{r}(t_2)\), which happens only as it does for \(\vb{r}\) (which is traced once).
+
+\emph{Speed.}
+
+\[
+\norm{\vb{R}'(t)} = \sqrt{c^2f'(t)^2 + c^2g'(t)^2} = \sqrt{c^2}\sqrt{f'(t)^2 + g'(t)^2} = \norm{c}\,\norm{\vb{r}'(t)}.
+\]
+
+\emph{Length.}
+
+\[
+\int_a^b \norm{\vb{R}'(t)}\dd t = \norm{c}\int_a^b \norm{\vb{r}'(t)}\dd t = \norm{c}\,L . \qquad \blacksquare
+\]
+
+\[
+\boxed{\text{length of } \ang{cf, cg} = \norm{c}\,L}
+\]
+
+(Geometrically, \(\vb{R}\) is \(\vb{r}\) scaled by the factor \(\norm{c}\), reflected through the origin if \(c < 0\); scaling multiplies every length by \(\norm{c}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+\(\vb{r}(t) = \ang{f(t), g(t), h(t)}\) and \(\vb{R}(t) = \ang{f(u(t)), g(u(t)), h(u(t))}\), where \(f\), \(g\), \(h\), \(u\) are continuously differentiable and \(u\) has an inverse (the parameter interval of \(\vb{R}\) is mapped onto \([a, b]\) by \(u\)). (a) Show that \(\vb{r}\) on \(a \le t \le b\) and \(\vb{R}\) on \(u^{-1}(a) \le t \le u^{-1}(b)\) (or \(u^{-1}(b) \le t \le u^{-1}(a)\)) generate the same curve. (b) Show that the two curves have the same length.
+\end{exercise}
+\begin{solution}
+Let \(I\) be the interval with endpoints \(\alpha = u^{-1}(a)\) and \(\beta = u^{-1}(b)\). Since \(u\) is continuous and one-to-one on \(I\), it is either increasing or decreasing there, and by the Intermediate Value Theorem it takes every value between \(u(\alpha) = a\) and \(u(\beta) = b\). So \(u\) maps \(I\) one-to-one onto \([a, b]\).
+
+\textbf{(a)} For \(t\) in \(I\), \(\vb{R}(t) = \vb{r}\big(u(t)\big)\), and \(u(t)\) is in \([a, b]\); so every point of the \(\vb{R}\)-curve is a point of the \(\vb{r}\)-curve. Conversely, for \(\tau\) in \([a, b]\), the number \(t = u^{-1}(\tau)\) is in \(I\) and \(\vb{R}(t) = \vb{r}(\tau)\); so every point of the \(\vb{r}\)-curve is on the \(\vb{R}\)-curve. The two sets of points are equal: the same curve. (If \(u\) is increasing it is traced in the same direction; if decreasing, in the opposite direction.) \(\blacksquare\)
+
+\textbf{(b)} By the Chain Rule, each component of \(\vb{R}\) has derivative \(f'\big(u(t)\big)u'(t)\), and so on, so
+
+\[
+\vb{R}'(t) = u'(t)\,\vb{r}'\big(u(t)\big), \qquad \norm{\vb{R}'(t)} = \norm{u'(t)}\,\norm{\vb{r}'\big(u(t)\big)}.
+\]
+
+*Case 1: \(u\) increasing.* Then \(\alpha < \beta\) and \(u'(t) \ge 0\), so \(\norm{u'(t)} = u'(t)\). Substitute \(\tau = u(t)\), \(d\tau = u'(t)\dd t\); \(t = \alpha \Rightarrow \tau = a\), \(t = \beta \Rightarrow \tau = b\):
+
+\[
+\int_\alpha^\beta \norm{\vb{R}'(t)}\dd t = \int_\alpha^\beta \norm{\vb{r}'\big(u(t)\big)}\,u'(t)\dd t = \int_a^b \norm{\vb{r}'(\tau)}\dd\tau .
+\]
+
+*Case 2: \(u\) decreasing.* Then \(\beta < \alpha\) (the interval is \(u^{-1}(b) \le t \le u^{-1}(a)\)) and \(u'(t) \le 0\), so \(\norm{u'(t)} = -u'(t)\). With the same substitution, \(t = \beta \Rightarrow \tau = b\) and \(t = \alpha \Rightarrow \tau = a\):
+
+\[
+\int_\beta^\alpha \norm{\vb{R}'(t)}\dd t = \int_\beta^\alpha \norm{\vb{r}'\big(u(t)\big)}\,\big(-u'(t)\big)\dd t = -\int_b^a \norm{\vb{r}'(\tau)}\dd\tau = \int_a^b \norm{\vb{r}'(\tau)}\dd\tau .
+\]
+
+In both cases the length of the \(\vb{R}\)-curve equals \(\int_a^b \norm{\vb{r}'(\tau)}\dd\tau\), the length of the \(\vb{r}\)-curve. \(\blacksquare\)
+
+\[
+\boxed{\int_{I}\norm{\vb{R}'(t)}\dd t = \int_a^b \norm{\vb{r}'(\tau)}\dd\tau}
+\]
+
+(This is why arc length is a property of the curve, not of the parameter chosen to describe it. Exercise 43(c) is the case \(u(t) = t^2\).)
+\end{solution}
+
+\end{document}
