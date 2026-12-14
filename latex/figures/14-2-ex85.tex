@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, trig format plots=rad, width=6.5cm, xmin=-0.5, xmax=4.8, ymin=-2.1, ymax=2.3, xtick={1,2,3,4}, ytick={-2,-1,1,2}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south}]
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0) -- (axis cs:1,0);
+  \node[font=\scriptsize, text=blue!80!black, anchor=north east, inner sep=1.5pt] at (axis cs:1,0) {$\mathbf{r}(0)$};
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,0) -- (axis cs:1,1);
+  \node[font=\scriptsize, text=red!80!black, anchor=east, inner sep=1.5pt] at (axis cs:1,1) {$\mathbf{r}'(0)$};
+  \draw[blue!80!black, semithick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0) -- (axis cs:2,1);
+  \node[font=\scriptsize, text=blue!80!black, anchor=north west, inner sep=1.5pt] at (axis cs:2,1) {$\mathbf{r}(1)$};
+  \draw[red!80!black, semithick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2,1) -- (axis cs:3.2,1.6);
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1.5pt] at (axis cs:3.2,1.6) {$\mathbf{r}'(1)$};
+  \addplot[black!55, thick, smooth, samples y=1, variable=\t, domain=-1.8:1.8, samples=100] ({\t^2+1}, {\t});
+  \draw[black!55, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2.44,-1.2) -- (axis cs:2.40565,-1.18560);
+  \draw[black!55, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2.69,1.3) -- (axis cs:2.72765,1.31440);
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,0)};
+\end{axis}
+\end{tikzpicture}

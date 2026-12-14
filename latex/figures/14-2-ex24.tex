@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.825cm,-0.675cm)}, y={(1.5cm,0cm)}, z={(0cm,1.5cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-1.9, xmax=1.9, ymin=-2, ymax=2, zmin=0, zmax=2.9, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:1.9,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.9)}, anchor=south}]
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,0,2) -- (axis cs:1,1,2);
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,1,2) -- (axis cs:-1,1,2);
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-1,0,2) -- (axis cs:-1,-1,2);
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,-1,2) -- (axis cs:1,-1,2);
+  \node[font=\scriptsize, text=green!50!black, anchor=south west, inner sep=1.5pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1,1,2) {$\mathbf{T}(0)$};
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=80] ({cos(\t)}, {sin(\t)}, {2});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.707,0.707,2) -- (axis cs:0.68911,0.72465,2.00000);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-0.707,-0.707,2) -- (axis cs:-0.68911,-0.72465,2.00000);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(1,0,2)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(1,0,2)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:1,0,2) {$(1,0,2)$};
+\end{axis}
+\end{tikzpicture}
