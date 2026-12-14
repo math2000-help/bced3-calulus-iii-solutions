@@ -1,0 +1,3224 @@
+% Compile from inside latex/sections:  pdflatex 14-5.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{14.5 Curvature and Normal Vectors}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Unit tangent vector and curvature}
+\emph{Hypotheses:} \(\vb{r}(t)\) is a smooth curve: \(\vb{r}'\) is continuous and \(\vb{v}(t) = \vb{r}'(t) \ne \vb{0}\).
+
+\emph{Unit tangent vector:}
+
+\[
+\vb{T}(t) = \frac{\vb{r}'(t)}{\norm{\vb{r}'(t)}} = \frac{\vb{v}(t)}{\norm{\vb{v}(t)}} .
+\]
+
+\emph{Curvature (definition):} if \(s\) is arc length, the curvature is the rate at which the direction of \(\vb{T}\) changes per unit length, \(\kappa = \norm{\frac{d\vb{T}}{ds}}\). It is a scalar and \(\kappa \ge 0\).
+
+\emph{Curvature formula for any parameter:} since \(\frac{ds}{dt} = \norm{\vb{v}}\), the Chain Rule gives
+
+\[
+\kappa(t) = \frac{1}{\norm{\vb{v}(t)}}\norm{\frac{d\vb{T}}{dt}} = \frac{\norm{\vb{T}'(t)}}{\norm{\vb{r}'(t)}} .
+\]
+
+\emph{Facts:} a line has \(\kappa = 0\); a circle of radius \(R\) has \(\kappa = \frac{1}{R}\) everywhere. Curvature does not depend on the orientation of the curve.
+
+\emph{When to use:} Exercises 1, 3, 11--20 and wherever a unit tangent vector is needed (27--34, 41--48).
+\end{formula}
+
+\begin{formula}{Alternative curvature formula}
+\emph{Hypotheses:} \(\vb{r}(t)\) smooth, \(\vb{v} = \vb{r}'\), \(\vb{a} = \vb{v}'\). For a curve in the \(xy\)-plane, add a third component \(0\) to form the cross product.
+
+\emph{Formula:}
+
+\[
+\kappa = \frac{\norm{\vb{v} \times \vb{a}}}{\norm{\vb{v}}^3} .
+\]
+
+\emph{Why it holds:} \(\vb{v}\times\vb{a} = \kappa\norm{\vb{v}}^3\vb{B}\) (proved in Exercise 82).
+
+\emph{When to use:} Exercises 21--26 and most later curvature questions; it avoids differentiating \(\vb{T}\).
+\end{formula}
+
+\begin{formula}{Curvature of plane curves}
+\emph{For a graph} \(y = f(x)\) with \(f\) twice differentiable (Exercise 50):
+
+\[
+\kappa(x) = \frac{\norm{f''(x)}}{\big(1 + f'(x)^2\big)^{3/2}} .
+\]
+
+\emph{For a plane curve} \(\vb{r}(t) = \ang{f(t), g(t)}\) with \(f, g\) twice differentiable (Exercise 55):
+
+\[
+\kappa(t) = \frac{\norm{f'g'' - f''g'}}{\big((f')^2 + (g')^2\big)^{3/2}} .
+\]
+
+\emph{When to use:} Exercises 51--59, 64--69, 71--73, 75, 77, 81.
+\end{formula}
+
+\begin{formula}{Principal unit normal vector}
+\emph{Hypotheses:} \(\vb{r}(t)\) smooth and \(\kappa \ne 0\) (equivalently \(\vb{T}'(t) \ne \vb{0}\)).
+
+\emph{Definition and practical formula:}
+
+\[
+\vb{N} = \frac{d\vb{T}/ds}{\norm{d\vb{T}/ds}} = \frac{1}{\kappa}\frac{d\vb{T}}{ds} = \frac{\vb{T}'(t)}{\norm{\vb{T}'(t)}} .
+\]
+
+\emph{When to use:} Exercises 4, 5, 27--34, 41--48. If \(\kappa = 0\) (a line), \(\vb{N}\) is not defined.
+\end{formula}
+
+\begin{theorem}{Properties of T and N}
+\emph{Hypotheses:} \(\vb{r}\) smooth with \(\kappa \ne 0\).
+
+\emph{Conclusions:}
+
+\begin{itemize}
+\item \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\). (A vector function of constant length is orthogonal to its derivative, so \(\vb{T} \perp \vb{T}'\), and \(\vb{N}\) is a positive multiple of \(\vb{T}'\).)
+\item \(\vb{N}\) points toward the side to which the curve is turning (the inside of the bend).
+\item Reversing the orientation changes \(\vb{T}\) to \(-\vb{T}\) but does not change \(\vb{N}\) or \(\kappa\).
+\end{itemize}
+
+\emph{When to use:} the checks in Exercises 27--34; Exercises 7, 49, 78.
+\end{theorem}
+
+\begin{theorem}{Tangential and normal components of the acceleration}
+\emph{Hypotheses:} an object moves along a smooth curve with \(\kappa \ne 0\); \(\vb{v}\) and \(\vb{a}\) are its velocity and acceleration, \(s\) is distance traveled.
+
+\emph{Conclusion:}
+
+\[
+\begin{gathered}
+\vb{a} = a_N\vb{N} + a_T\vb{T}, \qquad a_T = \frac{d^2 s}{dt^2} = \frac{d\norm{\vb{v}}}{dt} = \frac{\vb{v}\cdot\vb{a}}{\norm{\vb{v}}}, \\
+a_N = \kappa\norm{\vb{v}}^2 = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}} .
+\end{gathered}
+\]
+
+\emph{Check:} since \(\vb{T}\) and \(\vb{N}\) are orthogonal unit vectors, \(\norm{\vb{a}}^2 = a_T^2 + a_N^2\).
+
+\emph{Meaning:} \(a_T\) comes from the change of speed, \(a_N\) from the change of direction. If \(\vb{a}\) is parallel to \(\vb{v}\) (straight-line motion), \(a_N = 0\) and \(\vb{a} = a_T\vb{T}\).
+
+\emph{When to use:} Exercises 6, 35--40, 60--63, 76, 78, 82.
+\end{theorem}
+
+\begin{formula}{Binormal vector and torsion}
+\emph{Hypotheses:} \(\vb{r}\) smooth in space with \(\kappa \ne 0\), so \(\vb{T}\) and \(\vb{N}\) exist.
+
+\emph{Definitions:}
+
+\[
+\begin{gathered}
+\vb{B} = \vb{T}\times\vb{N}, \qquad \frac{d\vb{B}}{ds} = -\tau\vb{N}, \\
+\tau = -\frac{d\vb{B}}{ds}\cdot\vb{N} = -\frac{1}{\norm{\vb{v}}}\frac{d\vb{B}}{dt}\cdot\vb{N} .
+\end{gathered}
+\]
+
+\(\vb{T}\), \(\vb{N}\), \(\vb{B}\) are mutually orthogonal unit vectors forming a right-handed frame. \(\vb{T}\) and \(\vb{N}\) span the \emph{osculating plane}; \(\vb{B}\) is normal to it. The torsion \(\tau\) measures how fast the curve twists out of the osculating plane; \(\norm{\tau} = \norm{d\vb{B}/ds}\). A curve in a plane has constant \(\vb{B}\) and \(\tau = 0\).
+
+\emph{Other forms (used here only as checks):}
+
+\[
+\vb{B} = \frac{\vb{v}\times\vb{a}}{\norm{\vb{v}\times\vb{a}}}, \qquad \tau = \frac{(\vb{v}\times\vb{a})\cdot\vb{a}'}{\norm{\vb{v}\times\vb{a}}^2} .
+\]
+
+The first is proved in Exercise 83; the second is quoted by the book without proof.
+
+\emph{When to use:} Exercises 7--10, 41--48, 49(f, g), 83, 84.
+\end{formula}
+
+\begin{formula}{Circle of curvature}
+\emph{Hypotheses:} \(P = \vb{r}(t_0)\) on a smooth plane curve with \(\kappa(t_0) \ne 0\).
+
+\emph{Formula:} the circle of curvature (osculating circle) at \(P\) has
+
+\[
+\text{radius } \rho = \frac{1}{\kappa(t_0)}, \qquad \text{center } \vb{r}(t_0) + \frac{1}{\kappa(t_0)}\vb{N}(t_0) .
+\]
+
+It touches the curve at \(P\), has the same curvature there, and lies on the side of the curve that \(\vb{N}\) points to (proved in Exercise 70).
+
+\emph{When to use:} Exercises 70--74.
+\end{formula}
+
+\section*{Solutions}
+
+\subsection*{Notation in this section}
+\(\vb{v} = \vb{r}'\) is the velocity, \(\vb{a} = \vb{r}''\) the acceleration, \(\norm{\vb{v}}\) the speed. \(\vb{T}\), \(\vb{N}\), \(\vb{B}\) are the unit tangent, principal unit normal and unit binormal vectors, \(\kappa\) is the curvature and \(\tau\) the torsion. A prime means \(d/dt\). A curve is \emph{smooth} where \(\vb{v} \ne \vb{0}\); each solution checks this before dividing by \(\norm{\vb{v}}\). For plane curves, cross products are taken with a third component \(0\), and \(\vb{k} = \ang{0, 0, 1}\).
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+What is the curvature of a straight line?
+\end{exercise}
+\begin{solution}
+A line \(\vb{r}(t) = \ang{x_0 + at, y_0 + bt, z_0 + ct}\) with \(\ang{a, b, c} \ne \vb{0}\) has \(\vb{v} = \ang{a, b, c}\), a constant. So
+
+\[
+\vb{T} = \frac{\ang{a, b, c}}{\sqrt{a^2 + b^2 + c^2}}
+\]
+
+is constant, \(\vb{T}'(t) = \vb{0}\), and the curvature formula gives \(\kappa = \frac{\norm{\vb{0}}}{\norm{\vb{v}}} = 0\). A line never changes direction.
+
+\[
+\boxed{\kappa = 0 \text{ at every point of a line}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Explain in words what the curvature of a curve means. Is it a scalar function or a vector function?
+\end{exercise}
+\begin{solution}
+The curvature at a point measures how quickly the curve changes direction there: it is the rate of change of the direction of the unit tangent vector per unit of arc length, \(\kappa = \norm{d\vb{T}/ds}\). A large \(\kappa\) means a tight bend (the curve turns a lot over a short length); a small \(\kappa\) means the curve is nearly straight; \(\kappa = 0\) on a line. A circle of radius \(R\) has \(\kappa = 1/R\), so \(1/\kappa\) is the radius of the circle that best fits the curve at the point.
+
+\[
+\boxed{\text{Curvature is a scalar function, with } \kappa \ge 0.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Give a practical formula for computing curvature.
+\end{exercise}
+\begin{solution}
+With \(\vb{v} = \vb{r}'(t)\) and \(\vb{a} = \vb{r}''(t)\), the alternative curvature formula needs only two derivatives and one cross product:
+
+\[
+\boxed{\kappa = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}^3}}
+\]
+
+Another practical form is \(\kappa = \frac{\norm{\vb{T}'(t)}}{\norm{\vb{v}(t)}}\), which is convenient when \(\vb{T}\) has already been computed. For a graph \(y = f(x)\), \(\kappa = \frac{\norm{f''(x)}}{(1 + f'(x)^2)^{3/2}}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Interpret the principal unit normal vector of a curve. Is it a scalar function or a vector function?
+\end{exercise}
+\begin{solution}
+\(\vb{N}\) is the unit vector in the direction of \(d\vb{T}/ds\), the direction in which the unit tangent vector is changing. It is perpendicular to the curve (orthogonal to \(\vb{T}\)) and points toward the inside of the bend, the side to which the curve is turning. Curvature says \emph{how fast} the curve turns; \(\vb{N}\) says \emph{in which direction}. It is defined where \(\kappa \ne 0\).
+
+\[
+\boxed{\vb{N} \text{ is a vector function (a unit vector at each point).}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Give a practical formula for computing the principal unit normal vector.
+\end{exercise}
+\begin{solution}
+Compute \(\vb{T}(t) = \vb{r}'(t)/\norm{\vb{r}'(t)}\), differentiate it with respect to the parameter, and normalize:
+
+\[
+\boxed{\vb{N}(t) = \frac{\vb{T}'(t)}{\norm{\vb{T}'(t)}}} \qquad (\vb{T}'(t) \ne \vb{0}).
+\]
+
+The parameter does not have to be arc length (Exercise 80 shows why).
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Explain how to split the acceleration vector of a moving object into tangential and normal components.
+\end{exercise}
+\begin{solution}
+Write \(\vb{v} = \norm{\vb{v}}\vb{T} = \frac{ds}{dt}\vb{T}\) and differentiate with the Product Rule and the Chain Rule (\(\frac{d\vb{T}}{dt} = \frac{d\vb{T}}{ds}\frac{ds}{dt} = \kappa\frac{ds}{dt}\vb{N}\)):
+
+\[
+\vb{a} = \frac{d^2 s}{dt^2}\vb{T} + \frac{ds}{dt}\frac{d\vb{T}}{dt} = \frac{d^2 s}{dt^2}\vb{T} + \kappa\left(\frac{ds}{dt}\right)^2\vb{N} .
+\]
+
+So \(\vb{a} = a_T\vb{T} + a_N\vb{N}\) with
+
+\[
+\boxed{a_T = \frac{d^2 s}{dt^2} = \frac{\vb{v}\cdot\vb{a}}{\norm{\vb{v}}}, \qquad a_N = \kappa\norm{\vb{v}}^2 = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}}}
+\]
+
+In practice: compute \(\vb{v}\) and \(\vb{a}\), then \(a_T\) and \(a_N\) from the formulas on the right (or \(a_N = \sqrt{\norm{\vb{a}}^2 - a_T^2}\)). The tangential part comes from the change in speed, the normal part from the change in direction.
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Explain how the vectors \(\vb{T}\), \(\vb{N}\) and \(\vb{B}\) are related geometrically.
+\end{exercise}
+\begin{solution}
+At each point where \(\kappa \ne 0\) they are three mutually perpendicular unit vectors: \(\vb{T}\) points along the curve in the direction of motion, \(\vb{N}\) is perpendicular to \(\vb{T}\) and points toward the inside of the bend, and \(\vb{B} = \vb{T}\times\vb{N}\) is perpendicular to both. They form a right-handed frame, like \(\vb{i}, \vb{j}, \vb{k}\) (\(\vb{T}\times\vb{N} = \vb{B}\), \(\vb{N}\times\vb{B} = \vb{T}\), \(\vb{B}\times\vb{T} = \vb{N}\)), that moves and turns along the curve. \(\vb{T}\) and \(\vb{N}\) span the osculating plane, and \(\vb{B}\) is a unit normal of that plane.
+
+\[
+\boxed{\norm{\vb{T}} = \norm{\vb{N}} = \norm{\vb{B}} = 1, \quad \vb{T}\cdot\vb{N} = \vb{N}\cdot\vb{B} = \vb{B}\cdot\vb{T} = 0, \quad \vb{B} = \vb{T}\times\vb{N}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+How is \(\vb{B}\) computed?
+\end{exercise}
+\begin{solution}
+Find \(\vb{T}\) and \(\vb{N}\) and take their cross product. Equivalently (Exercise 83), use the velocity and acceleration directly:
+
+\[
+\boxed{\vb{B} = \vb{T}\times\vb{N} = \frac{\vb{v}\times\vb{a}}{\norm{\vb{v}\times\vb{a}}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Give a geometric interpretation of torsion.
+\end{exercise}
+\begin{solution}
+The vectors \(\vb{T}\) and \(\vb{N}\) span the osculating plane, the plane in which the curve is bending at that moment, and \(\vb{B}\) is its normal. The torsion measures how quickly the curve twists out of this plane: \(\norm{\tau} = \norm{d\vb{B}/ds}\) is the rate at which the osculating plane turns per unit length. A curve lying in a plane has \(\tau = 0\). A helix has constant torsion (it rises out of each osculating plane at a steady rate); the sign of \(\tau\) tells which way it twists (positive for a right-handed helix, negative for a left-handed one).
+
+\[
+\boxed{\tau \text{ is the rate at which the curve twists out of the plane of } \vb{T} \text{ and } \vb{N}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+How is torsion computed?
+\end{exercise}
+\begin{solution}
+From the definition \(d\vb{B}/ds = -\tau\vb{N}\): compute \(\vb{T}\), \(\vb{N}\), \(\vb{B} = \vb{T}\times\vb{N}\), differentiate \(\vb{B}\) with respect to \(t\), and use \(\frac{ds}{dt} = \norm{\vb{v}}\):
+
+\[
+\boxed{\tau = -\frac{d\vb{B}}{ds}\cdot\vb{N} = -\frac{1}{\norm{\vb{v}}}\frac{d\vb{B}}{dt}\cdot\vb{N}}
+\]
+
+A shortcut that avoids \(\vb{T}\), \(\vb{N}\), \(\vb{B}\) is \(\tau = \frac{(\vb{v}\times\vb{a})\cdot\vb{a}'}{\norm{\vb{v}\times\vb{a}}^2}\).
+\end{solution}
+
+\subsection*{Method for Exercises 11--20}
+Check that the curve is smooth (\(\vb{r}'(t) \ne \vb{0}\)), compute \(\vb{T} = \vb{r}'/\norm{\vb{r}'}\), differentiate \(\vb{T}\), and use \(\kappa = \norm{\vb{T}'(t)}/\norm{\vb{r}'(t)}\).
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{2t + 1, 4t - 5, 6t + 12}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative and speed.}
+
+\[
+\vb{r}'(t) = \ang{2, 4, 6}, \qquad \norm{\vb{r}'(t)} = \sqrt{4 + 16 + 36} = \sqrt{56} = 2\sqrt{14} \ne 0 .
+\]
+
+\textbf{Unit tangent.}
+
+\[
+\vb{T}(t) = \frac{\ang{2, 4, 6}}{2\sqrt{14}} = \frac{\ang{1, 2, 3}}{\sqrt{14}} .
+\]
+
+\textbf{Curvature.} \(\vb{T}\) is constant, so \(\vb{T}'(t) = \vb{0}\) and \(\kappa = \frac{0}{2\sqrt{14}} = 0\). (The curve is a line.)
+
+\[
+\boxed{\vb{T} = \frac{1}{\sqrt{14}}\ang{1, 2, 3}, \quad \kappa = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{2\cos t, -2\sin t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative and speed.}
+
+\[
+\vb{r}'(t) = \ang{-2\sin t, -2\cos t}, \qquad \norm{\vb{r}'(t)} = \sqrt{4\sin^2 t + 4\cos^2 t} = 2 .
+\]
+
+\textbf{Unit tangent and its derivative.}
+
+\[
+\begin{gathered}
+\vb{T}(t) = \frac{\ang{-2\sin t, -2\cos t}}{2} = \ang{-\sin t, -\cos t}, \\
+\vb{T}'(t) = \ang{-\cos t, \sin t}, \qquad \norm{\vb{T}'(t)} = \sqrt{\cos^2 t + \sin^2 t} = 1 .
+\end{gathered}
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{\norm{\vb{T}'(t)}}{\norm{\vb{r}'(t)}} = \frac{1}{2} .
+\]
+
+This is a circle of radius \(2\) (traced clockwise), and \(\kappa = 1/R\) as expected.
+
+\[
+\boxed{\vb{T} = \ang{-\sin t, -\cos t}, \quad \kappa = \tfrac{1}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{2t, 4\sin t, 4\cos t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative and speed.}
+
+\[
+\vb{r}'(t) = \ang{2, 4\cos t, -4\sin t}, \qquad \norm{\vb{r}'(t)} = \sqrt{4 + 16\cos^2 t + 16\sin^2 t} = \sqrt{20} = 2\sqrt{5} .
+\]
+
+\textbf{Unit tangent.}
+
+\[
+\vb{T}(t) = \frac{\ang{2, 4\cos t, -4\sin t}}{2\sqrt{5}} = \frac{1}{\sqrt{5}}\ang{1, 2\cos t, -2\sin t} .
+\]
+
+\textbf{Derivative of T.}
+
+\[
+\begin{gathered}
+\vb{T}'(t) = \frac{1}{\sqrt{5}}\ang{0, -2\sin t, -2\cos t}, \\
+\norm{\vb{T}'(t)} = \frac{1}{\sqrt{5}}\sqrt{4\sin^2 t + 4\cos^2 t} = \frac{2}{\sqrt{5}} .
+\end{gathered}
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{2/\sqrt{5}}{2\sqrt{5}} = \frac{1}{5} .
+\]
+
+\[
+\boxed{\vb{T} = \frac{1}{\sqrt{5}}\ang{1, 2\cos t, -2\sin t}, \quad \kappa = \tfrac{1}{5}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{\cos t^2, \sin t^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative and speed.} By the Chain Rule,
+
+\[
+\begin{gathered}
+\vb{r}'(t) = \ang{-2t\sin t^2, 2t\cos t^2} = 2t\ang{-\sin t^2, \cos t^2}, \\
+\norm{\vb{r}'(t)} = 2\norm{t}\sqrt{\sin^2 t^2 + \cos^2 t^2} = 2\norm{t} .
+\end{gathered}
+\]
+
+The curve is smooth only for \(t \ne 0\) (at \(t = 0\) the velocity is \(\vb{0}\)).
+
+\textbf{Unit tangent.} For \(t > 0\), \(\norm{t} = t\):
+
+\[
+\vb{T}(t) = \frac{2t\ang{-\sin t^2, \cos t^2}}{2t} = \ang{-\sin t^2, \cos t^2} .
+\]
+
+(For \(t < 0\), \(\norm{t} = -t\) and \(\vb{T}(t) = \ang{\sin t^2, -\cos t^2}\).)
+
+\textbf{Derivative of T} (for \(t > 0\)):
+
+\[
+\vb{T}'(t) = \ang{-2t\cos t^2, -2t\sin t^2}, \qquad \norm{\vb{T}'(t)} = 2t .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{2t}{2t} = 1 .
+\]
+
+For \(t < 0\) the same steps give \(\norm{\vb{T}'(t)} = 2\norm{t}\) and again \(\kappa = 1\). The curve is the unit circle, so \(\kappa = 1/R = 1\).
+
+\[
+\boxed{\vb{T} = \ang{-\sin t^2, \cos t^2} \ (t > 0), \quad \kappa = 1 \ (t \ne 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{\sqrt{3}\sin t, \sin t, 2\cos t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative and speed.}
+
+\[
+\begin{gathered}
+\vb{r}'(t) = \ang{\sqrt{3}\cos t, \cos t, -2\sin t}, \\
+\norm{\vb{r}'(t)} = \sqrt{3\cos^2 t + \cos^2 t + 4\sin^2 t} = \sqrt{4\cos^2 t + 4\sin^2 t} = 2 .
+\end{gathered}
+\]
+
+\textbf{Unit tangent.}
+
+\[
+\vb{T}(t) = \frac{1}{2}\ang{\sqrt{3}\cos t, \cos t, -2\sin t} = \ang{\tfrac{\sqrt{3}}{2}\cos t, \tfrac{1}{2}\cos t, -\sin t} .
+\]
+
+\textbf{Derivative of T.}
+
+\[
+\begin{gathered}
+\vb{T}'(t) = \ang{-\tfrac{\sqrt{3}}{2}\sin t, -\tfrac{1}{2}\sin t, -\cos t}, \\
+\norm{\vb{T}'(t)} = \sqrt{\tfrac{3}{4}\sin^2 t + \tfrac{1}{4}\sin^2 t + \cos^2 t} = \sqrt{\sin^2 t + \cos^2 t} = 1 .
+\end{gathered}
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{1}{2} .
+\]
+
+(Since \(\norm{\vb{r}(t)}^2 = 3\sin^2 t + \sin^2 t + 4\cos^2 t = 4\) and \(x = \sqrt{3}\,y\), the curve is a circle of radius \(2\) in the plane \(x = \sqrt{3}\,y\).)
+
+\[
+\boxed{\vb{T} = \ang{\tfrac{\sqrt{3}}{2}\cos t, \tfrac{1}{2}\cos t, -\sin t}, \quad \kappa = \tfrac{1}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{t, \ln\cos t}\).
+\end{exercise}
+\begin{solution}
+The function is defined where \(\cos t > 0\); take \(-\frac{\pi}{2} < t < \frac{\pi}{2}\).
+
+\textbf{Derivative and speed.}
+
+\[
+\vb{r}'(t) = \ang{1, \frac{-\sin t}{\cos t}} = \ang{1, -\tan t}, \qquad \norm{\vb{r}'(t)} = \sqrt{1 + \tan^2 t} = \sqrt{\sec^2 t} = \sec t ,
+\]
+
+using \(\sec t > 0\) on this interval.
+
+\textbf{Unit tangent.}
+
+\[
+\vb{T}(t) = \frac{\ang{1, -\tan t}}{\sec t} = \ang{\cos t, -\tan t\cos t} = \ang{\cos t, -\sin t} .
+\]
+
+\textbf{Derivative of T.}
+
+\[
+\vb{T}'(t) = \ang{-\sin t, -\cos t}, \qquad \norm{\vb{T}'(t)} = 1 .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{1}{\sec t} = \cos t .
+\]
+
+\[
+\boxed{\vb{T} = \ang{\cos t, -\sin t}, \quad \kappa = \cos t, \quad -\tfrac{\pi}{2} < t < \tfrac{\pi}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{t, 2t^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative and speed.}
+
+\[
+\vb{r}'(t) = \ang{1, 4t}, \qquad \norm{\vb{r}'(t)} = \sqrt{1 + 16t^2} \ne 0 .
+\]
+
+\textbf{Unit tangent.}
+
+\[
+\vb{T}(t) = \ang{(1 + 16t^2)^{-1/2}, \ 4t(1 + 16t^2)^{-1/2}} .
+\]
+
+\textbf{Derivative of T.} First component, by the Chain Rule:
+
+\[
+\frac{d}{dt}(1 + 16t^2)^{-1/2} = -\tfrac{1}{2}(1 + 16t^2)^{-3/2}(32t) = \frac{-16t}{(1 + 16t^2)^{3/2}} .
+\]
+
+Second component, by the Product Rule:
+
+\[
+\frac{d}{dt}\Big[4t(1 + 16t^2)^{-1/2}\Big] = 4(1 + 16t^2)^{-1/2} - \frac{4t\cdot 16t}{(1 + 16t^2)^{3/2}} = \frac{4(1 + 16t^2) - 64t^2}{(1 + 16t^2)^{3/2}} = \frac{4}{(1 + 16t^2)^{3/2}} .
+\]
+
+So
+
+\[
+\begin{gathered}
+\vb{T}'(t) = \frac{\ang{-16t, 4}}{(1 + 16t^2)^{3/2}}, \\
+\norm{\vb{T}'(t)} = \frac{\sqrt{256t^2 + 16}}{(1 + 16t^2)^{3/2}} = \frac{4\sqrt{16t^2 + 1}}{(1 + 16t^2)^{3/2}} = \frac{4}{1 + 16t^2} .
+\end{gathered}
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{4/(1 + 16t^2)}{\sqrt{1 + 16t^2}} = \frac{4}{(1 + 16t^2)^{3/2}} .
+\]
+
+\[
+\boxed{\vb{T} = \frac{\ang{1, 4t}}{\sqrt{1 + 16t^2}}, \quad \kappa = \frac{4}{(1 + 16t^2)^{3/2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{\cos^3 t, \sin^3 t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative and speed.}
+
+\[
+\vb{r}'(t) = \ang{-3\cos^2 t\sin t, \ 3\sin^2 t\cos t} = 3\sin t\cos t\ang{-\cos t, \sin t} ,
+\]
+
+\[
+\norm{\vb{r}'(t)} = 3\norm{\sin t\cos t}\sqrt{\cos^2 t + \sin^2 t} = 3\norm{\sin t\cos t} .
+\]
+
+The curve (an astroid) is smooth only where \(\sin t\cos t \ne 0\), that is, \(t\) not a multiple of \(\frac{\pi}{2}\) (the four cusps).
+
+\textbf{Unit tangent.} Where \(\sin t\cos t > 0\) (for example \(0 < t < \frac{\pi}{2}\)):
+
+\[
+\vb{T}(t) = \ang{-\cos t, \sin t} .
+\]
+
+Where \(\sin t\cos t < 0\): \(\vb{T}(t) = \ang{\cos t, -\sin t}\).
+
+\textbf{Derivative of T.} In the first case \(\vb{T}'(t) = \ang{\sin t, \cos t}\); in the second \(\vb{T}'(t) = \ang{-\sin t, -\cos t}\). Either way \(\norm{\vb{T}'(t)} = 1\).
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{1}{3\norm{\sin t\cos t}} = \frac{2}{3\norm{\sin 2t}} .
+\]
+
+\[
+\boxed{\vb{T} = \ang{-\cos t, \sin t} \text{ where } \sin t\cos t > 0, \quad \kappa = \frac{1}{3\norm{\sin t\cos t}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{\int_0^t \cos\frac{\pi u^2}{2}\dd u, \int_0^t \sin\frac{\pi u^2}{2}\dd u}\), \(t > 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.} By the Fundamental Theorem of Calculus (the integrands are continuous),
+
+\[
+\begin{gathered}
+\vb{r}'(t) = \ang{\cos\frac{\pi t^2}{2}, \sin\frac{\pi t^2}{2}}, \\
+\norm{\vb{r}'(t)} = \sqrt{\cos^2\frac{\pi t^2}{2} + \sin^2\frac{\pi t^2}{2}} = 1 .
+\end{gathered}
+\]
+
+\textbf{Unit tangent.} The speed is \(1\), so \(\vb{T}(t) = \vb{r}'(t)\).
+
+\textbf{Derivative of T.} By the Chain Rule (\(\frac{d}{dt}\frac{\pi t^2}{2} = \pi t\)):
+
+\[
+\vb{T}'(t) = \ang{-\pi t\sin\frac{\pi t^2}{2}, \ \pi t\cos\frac{\pi t^2}{2}}, \qquad \norm{\vb{T}'(t)} = \pi t \quad (t > 0) .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{\pi t}{1} = \pi t .
+\]
+
+The curvature grows in proportion to \(t\), which is also the arc length from the origin (speed \(1\)).
+
+\[
+\boxed{\vb{T} = \ang{\cos\frac{\pi t^2}{2}, \sin\frac{\pi t^2}{2}}, \quad \kappa = \pi t}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Find \(\vb{T}\) and \(\kappa\) for \(\vb{r}(t) = \ang{\int_0^t \cos u^2\dd u, \int_0^t \sin u^2\dd u}\), \(t > 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Derivative.} By the Fundamental Theorem of Calculus,
+
+\[
+\vb{r}'(t) = \ang{\cos t^2, \sin t^2}, \qquad \norm{\vb{r}'(t)} = 1 .
+\]
+
+\textbf{Unit tangent.} \(\vb{T}(t) = \ang{\cos t^2, \sin t^2}\).
+
+\textbf{Derivative of T.} By the Chain Rule:
+
+\[
+\vb{T}'(t) = \ang{-2t\sin t^2, 2t\cos t^2}, \qquad \norm{\vb{T}'(t)} = 2t \quad (t > 0) .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{2t}{1} = 2t .
+\]
+
+\[
+\boxed{\vb{T} = \ang{\cos t^2, \sin t^2}, \quad \kappa = 2t}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 21--26}
+Compute \(\vb{v} = \vb{r}'\) and \(\vb{a} = \vb{r}''\), the cross product \(\vb{v}\times\vb{a}\) (determinant, \(2\times 2\) determinants, result), its length, and \(\kappa = \norm{\vb{v}\times\vb{a}}/\norm{\vb{v}}^3\). The curve must be smooth (\(\vb{v} \ne \vb{0}\)).
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Use \(\kappa = \norm{\vb{v}\times\vb{a}}/\norm{\vb{v}}^3\) to find the curvature of \(\vb{r}(t) = \ang{-3\cos t, 3\sin t, 0}\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{3\sin t, 3\cos t, 0}, \qquad \vb{a} = \ang{3\cos t, -3\sin t, 0}, \qquad \norm{\vb{v}} = \sqrt{9\sin^2 t + 9\cos^2 t} = 3 .
+\]
+
+\textbf{Cross product.}
+
+\[
+\begin{aligned}
+\vb{v}\times\vb{a} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 3\sin t & 3\cos t & 0 \\ 3\cos t & -3\sin t & 0 \end{vmatrix} \\
+&= (3\cos t\cdot 0 - 0\cdot(-3\sin t))\,\vb{i} - (3\sin t\cdot 0 - 0\cdot 3\cos t)\,\vb{j} + (3\sin t(-3\sin t) - 3\cos t\cdot 3\cos t)\,\vb{k} \\
+&= 0\,\vb{i} - 0\,\vb{j} + (-9\sin^2 t - 9\cos^2 t)\,\vb{k} = -9\,\vb{k} = \ang{0, 0, -9} .
+\end{aligned}
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}^3} = \frac{9}{3^3} = \frac{1}{3} .
+\]
+
+(A circle of radius \(3\).)
+
+\[
+\boxed{\kappa = \tfrac{1}{3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Use the alternative formula to find the curvature of \(\vb{r}(t) = \ang{4t, 3\sin t, 3\cos t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{4, 3\cos t, -3\sin t}, \qquad \vb{a} = \ang{0, -3\sin t, -3\cos t}, \qquad \norm{\vb{v}} = \sqrt{16 + 9\cos^2 t + 9\sin^2 t} = 5 .
+\]
+
+\textbf{Cross product.}
+
+\[
+\begin{aligned}
+\vb{v}\times\vb{a} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 4 & 3\cos t & -3\sin t \\ 0 & -3\sin t & -3\cos t \end{vmatrix} \\
+&= \big(3\cos t(-3\cos t) - (-3\sin t)(-3\sin t)\big)\vb{i} - \big(4(-3\cos t) - (-3\sin t)\cdot 0\big)\vb{j} \\
+&\quad + \big(4(-3\sin t) - 3\cos t\cdot 0\big)\vb{k} \\
+&= (-9\cos^2 t - 9\sin^2 t)\,\vb{i} + 12\cos t\,\vb{j} - 12\sin t\,\vb{k} = \ang{-9, 12\cos t, -12\sin t} .
+\end{aligned}
+\]
+
+\[
+\norm{\vb{v}\times\vb{a}} = \sqrt{81 + 144\cos^2 t + 144\sin^2 t} = \sqrt{225} = 15 .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{15}{5^3} = \frac{15}{125} = \frac{3}{25} .
+\]
+
+(A helix with radius \(3\) and pitch factor \(4\): \(\frac{3}{3^2 + 4^2} = \frac{3}{25}\), as for the helix in the text.)
+
+\[
+\boxed{\kappa = \tfrac{3}{25}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Use the alternative formula to find the curvature of \(\vb{r}(t) = \ang{4 + t^2, t, 0}\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{2t, 1, 0}, \qquad \vb{a} = \ang{2, 0, 0}, \qquad \norm{\vb{v}} = \sqrt{4t^2 + 1} \ne 0 .
+\]
+
+\textbf{Cross product.}
+
+\[
+\begin{aligned}
+\vb{v}\times\vb{a} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 2t & 1 & 0 \\ 2 & 0 & 0 \end{vmatrix} = (1\cdot 0 - 0\cdot 0)\,\vb{i} - (2t\cdot 0 - 0\cdot 2)\,\vb{j} + (2t\cdot 0 - 1\cdot 2)\,\vb{k} \\
+&= -2\,\vb{k} = \ang{0, 0, -2}, \qquad \norm{\vb{v}\times\vb{a}} = 2 .
+\end{aligned}
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{2}{(4t^2 + 1)^{3/2}} .
+\]
+
+(The curve is the parabola \(x = 4 + y^2\); the curvature is largest, \(2\), at the vertex \(t = 0\).)
+
+\[
+\boxed{\kappa = \frac{2}{(1 + 4t^2)^{3/2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Use the alternative formula to find the curvature of \(\vb{r}(t) = \ang{\sqrt{3}\sin t, \sin t, 2\cos t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\begin{gathered}
+\vb{v} = \ang{\sqrt{3}\cos t, \cos t, -2\sin t}, \qquad \vb{a} = \ang{-\sqrt{3}\sin t, -\sin t, -2\cos t}, \\
+\norm{\vb{v}} = \sqrt{3\cos^2 t + \cos^2 t + 4\sin^2 t} = 2 .
+\end{gathered}
+\]
+
+\textbf{Cross product.}
+
+\[
+\begin{aligned}
+\vb{v}\times\vb{a} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ \sqrt{3}\cos t & \cos t & -2\sin t \\ -\sqrt{3}\sin t & -\sin t & -2\cos t \end{vmatrix} \\
+&= \big(\cos t(-2\cos t) - (-2\sin t)(-\sin t)\big)\vb{i} \\
+&\quad - \big(\sqrt{3}\cos t(-2\cos t) - (-2\sin t)(-\sqrt{3}\sin t)\big)\vb{j} \\
+&\quad + \big(\sqrt{3}\cos t(-\sin t) - \cos t(-\sqrt{3}\sin t)\big)\vb{k} \\
+&= (-2\cos^2 t - 2\sin^2 t)\,\vb{i} - (-2\sqrt{3}\cos^2 t - 2\sqrt{3}\sin^2 t)\,\vb{j} + 0\,\vb{k} \\
+&= \ang{-2, 2\sqrt{3}, 0} .
+\end{aligned}
+\]
+
+\[
+\norm{\vb{v}\times\vb{a}} = \sqrt{4 + 12} = 4 .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{4}{2^3} = \frac{1}{2} ,
+\]
+
+the same as in Exercise 15.
+
+\[
+\boxed{\kappa = \tfrac{1}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Use the alternative formula to find the curvature of \(\vb{r}(t) = \ang{4\cos t, \sin t, 2\cos t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{-4\sin t, \cos t, -2\sin t}, \qquad \vb{a} = \ang{-4\cos t, -\sin t, -2\cos t} .
+\]
+
+\[
+\norm{\vb{v}} = \sqrt{16\sin^2 t + \cos^2 t + 4\sin^2 t} = \sqrt{20\sin^2 t + \cos^2 t} = \sqrt{1 + 19\sin^2 t} \ne 0 .
+\]
+
+\textbf{Cross product.}
+
+\[
+\begin{aligned}
+\vb{v}\times\vb{a} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ -4\sin t & \cos t & -2\sin t \\ -4\cos t & -\sin t & -2\cos t \end{vmatrix} \\
+&= \big(\cos t(-2\cos t) - (-2\sin t)(-\sin t)\big)\vb{i} \\
+&\quad - \big((-4\sin t)(-2\cos t) - (-2\sin t)(-4\cos t)\big)\vb{j} \\
+&\quad + \big((-4\sin t)(-\sin t) - \cos t(-4\cos t)\big)\vb{k} \\
+&= (-2\cos^2 t - 2\sin^2 t)\,\vb{i} - (8\sin t\cos t - 8\sin t\cos t)\,\vb{j} + (4\sin^2 t + 4\cos^2 t)\,\vb{k} \\
+&= \ang{-2, 0, 4} .
+\end{aligned}
+\]
+
+\[
+\norm{\vb{v}\times\vb{a}} = \sqrt{4 + 16} = \sqrt{20} = 2\sqrt{5} .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{2\sqrt{5}}{(1 + 19\sin^2 t)^{3/2}} .
+\]
+
+(An ellipse in the plane \(x = 2z\): largest curvature \(2\sqrt{5}\) at \(t = 0, \pi\), smallest \(\frac{2\sqrt{5}}{20^{3/2}} = \frac{1}{20}\) at \(t = \pm\frac{\pi}{2}\).)
+
+\[
+\boxed{\kappa = \frac{2\sqrt{5}}{(1 + 19\sin^2 t)^{3/2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Use the alternative formula to find the curvature of \(\vb{r}(t) = \ang{e^t\cos t, e^t\sin t, e^t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity.} By the Product Rule,
+
+\[
+\vb{v} = \ang{e^t\cos t - e^t\sin t, \ e^t\sin t + e^t\cos t, \ e^t} = e^t\ang{\cos t - \sin t, \ \sin t + \cos t, \ 1} .
+\]
+
+\textbf{Acceleration.} Differentiate each component of \(\vb{v}\) with the Product Rule:
+
+\[
+\begin{aligned}
+\frac{d}{dt}\big[e^t(\cos t - \sin t)\big] &= e^t(\cos t - \sin t) + e^t(-\sin t - \cos t) = -2e^t\sin t, \\
+\frac{d}{dt}\big[e^t(\sin t + \cos t)\big] &= e^t(\sin t + \cos t) + e^t(\cos t - \sin t) = 2e^t\cos t ,
+\end{aligned}
+\]
+
+so \(\vb{a} = e^t\ang{-2\sin t, 2\cos t, 1}\).
+
+\textbf{Speed.}
+
+\[
+\norm{\vb{v}}^2 = e^{2t}\big[(\cos t - \sin t)^2 + (\sin t + \cos t)^2 + 1\big] = e^{2t}\big[(1 - 2\sin t\cos t) + (1 + 2\sin t\cos t) + 1\big] = 3e^{2t},
+\]
+
+so \(\norm{\vb{v}} = \sqrt{3}\,e^t\).
+
+\textbf{Cross product.} Factor \(e^t\) out of each vector, so \(\vb{v}\times\vb{a} = e^{2t}(\vb{p}\times\vb{q})\) with
+
+\[
+\vb{p} = \ang{\cos t - \sin t, \sin t + \cos t, 1}, \qquad \vb{q} = \ang{-2\sin t, 2\cos t, 1} :
+\]
+
+\[
+\begin{aligned}
+\vb{p}\times\vb{q} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ \cos t - \sin t & \sin t + \cos t & 1 \\ -2\sin t & 2\cos t & 1 \end{vmatrix} \\
+&= \big((\sin t + \cos t) - 2\cos t\big)\vb{i} - \big((\cos t - \sin t) + 2\sin t\big)\vb{j} \\
+&\quad + \big(2\cos t(\cos t - \sin t) + 2\sin t(\sin t + \cos t)\big)\vb{k} \\
+&= (\sin t - \cos t)\,\vb{i} - (\cos t + \sin t)\,\vb{j} + 2\,\vb{k} .
+\end{aligned}
+\]
+
+\[
+\norm{\vb{p}\times\vb{q}}^2 = (\sin t - \cos t)^2 + (\sin t + \cos t)^2 + 4 = 2 + 4 = 6, \qquad \norm{\vb{v}\times\vb{a}} = \sqrt{6}\,e^{2t} .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa = \frac{\sqrt{6}\,e^{2t}}{(\sqrt{3}\,e^t)^3} = \frac{\sqrt{6}\,e^{2t}}{3\sqrt{3}\,e^{3t}} = \frac{\sqrt{2}}{3e^t} .
+\]
+
+\[
+\boxed{\kappa = \frac{\sqrt{2}}{3}e^{-t}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 27--34}
+Compute \(\vb{T} = \vb{r}'/\norm{\vb{r}'}\), then \(\vb{N} = \vb{T}'/\norm{\vb{T}'}\), and finish with the three checks \(\norm{\vb{T}} = 1\), \(\norm{\vb{N}} = 1\), \(\vb{T}\cdot\vb{N} = 0\).
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{2\sin t, 2\cos t}\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit tangent.}
+
+\[
+\vb{r}'(t) = \ang{2\cos t, -2\sin t}, \qquad \norm{\vb{r}'(t)} = 2, \qquad \vb{T}(t) = \ang{\cos t, -\sin t} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{T}'(t) = \ang{-\sin t, -\cos t}, \qquad \norm{\vb{T}'(t)} = 1, \qquad \vb{N}(t) = \ang{-\sin t, -\cos t} .
+\]
+
+\textbf{Checks.}
+
+\[
+\begin{gathered}
+\norm{\vb{T}} = \sqrt{\cos^2 t + \sin^2 t} = 1, \qquad \norm{\vb{N}} = \sqrt{\sin^2 t + \cos^2 t} = 1, \\
+\vb{T}\cdot\vb{N} = -\sin t\cos t + \sin t\cos t = 0 .
+\end{gathered}
+\]
+
+\(\vb{N} = -\frac{1}{2}\vb{r}\) points from the point to the center of the circle, as it should.
+
+\[
+\boxed{\vb{T} = \ang{\cos t, -\sin t}, \quad \vb{N} = \ang{-\sin t, -\cos t}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{4\sin t, 4\cos t, 10t}\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit tangent.}
+
+\[
+\vb{r}'(t) = \ang{4\cos t, -4\sin t, 10}, \qquad \norm{\vb{r}'(t)} = \sqrt{16 + 100} = \sqrt{116} = 2\sqrt{29} ,
+\]
+
+\[
+\vb{T}(t) = \frac{\ang{4\cos t, -4\sin t, 10}}{2\sqrt{29}} = \frac{1}{\sqrt{29}}\ang{2\cos t, -2\sin t, 5} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\begin{gathered}
+\vb{T}'(t) = \frac{1}{\sqrt{29}}\ang{-2\sin t, -2\cos t, 0}, \\
+\norm{\vb{T}'(t)} = \frac{2}{\sqrt{29}}, \qquad \vb{N}(t) = \ang{-\sin t, -\cos t, 0} .
+\end{gathered}
+\]
+
+\textbf{Checks.}
+
+\[
+\begin{gathered}
+\norm{\vb{T}} = \frac{\sqrt{4\cos^2 t + 4\sin^2 t + 25}}{\sqrt{29}} = 1, \qquad \norm{\vb{N}} = 1, \\
+\vb{T}\cdot\vb{N} = \frac{-2\sin t\cos t + 2\sin t\cos t + 0}{\sqrt{29}} = 0 .
+\end{gathered}
+\]
+
+\(\vb{N}\) is horizontal and points toward the \(z\)-axis, the axis of the helix.
+
+\[
+\boxed{\vb{T} = \frac{\ang{2\cos t, -2\sin t, 5}}{\sqrt{29}}, \quad \vb{N} = \ang{-\sin t, -\cos t, 0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{\frac{t^2}{2}, 4 - 3t, 1}\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit tangent.}
+
+\[
+\vb{r}'(t) = \ang{t, -3, 0}, \qquad \norm{\vb{r}'(t)} = \sqrt{t^2 + 9}, \qquad \vb{T}(t) = \frac{\ang{t, -3, 0}}{\sqrt{t^2 + 9}} .
+\]
+
+\textbf{Derivative of T.} First component, Quotient Rule:
+
+\[
+\frac{d}{dt}\frac{t}{\sqrt{t^2 + 9}} = \frac{\sqrt{t^2 + 9} - t\cdot\frac{t}{\sqrt{t^2 + 9}}}{t^2 + 9} = \frac{(t^2 + 9) - t^2}{(t^2 + 9)^{3/2}} = \frac{9}{(t^2 + 9)^{3/2}} .
+\]
+
+Second component, Chain Rule:
+
+\[
+\frac{d}{dt}\Big[-3(t^2 + 9)^{-1/2}\Big] = -3\cdot\left(-\tfrac{1}{2}\right)(t^2 + 9)^{-3/2}(2t) = \frac{3t}{(t^2 + 9)^{3/2}} .
+\]
+
+So
+
+\[
+\begin{gathered}
+\vb{T}'(t) = \frac{\ang{9, 3t, 0}}{(t^2 + 9)^{3/2}}, \\
+\norm{\vb{T}'(t)} = \frac{\sqrt{81 + 9t^2}}{(t^2 + 9)^{3/2}} = \frac{3\sqrt{t^2 + 9}}{(t^2 + 9)^{3/2}} = \frac{3}{t^2 + 9} .
+\end{gathered}
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{N}(t) = \frac{\ang{9, 3t, 0}}{(t^2 + 9)^{3/2}}\cdot\frac{t^2 + 9}{3} = \frac{\ang{3, t, 0}}{\sqrt{t^2 + 9}} .
+\]
+
+\textbf{Checks.}
+
+\[
+\begin{gathered}
+\norm{\vb{T}} = \frac{\sqrt{t^2 + 9}}{\sqrt{t^2 + 9}} = 1, \\
+\norm{\vb{N}} = \frac{\sqrt{9 + t^2}}{\sqrt{t^2 + 9}} = 1, \qquad \vb{T}\cdot\vb{N} = \frac{3t - 3t + 0}{t^2 + 9} = 0 .
+\end{gathered}
+\]
+
+\[
+\boxed{\vb{T} = \frac{\ang{t, -3, 0}}{\sqrt{t^2 + 9}}, \quad \vb{N} = \frac{\ang{3, t, 0}}{\sqrt{t^2 + 9}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{\frac{t^2}{2}, \frac{t^3}{3}}\), \(t > 0\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit tangent.}
+
+\[
+\begin{gathered}
+\vb{r}'(t) = \ang{t, t^2} = t\ang{1, t}, \qquad \norm{\vb{r}'(t)} = t\sqrt{1 + t^2} \quad (t > 0), \\
+\vb{T}(t) = \frac{\ang{1, t}}{\sqrt{1 + t^2}} .
+\end{gathered}
+\]
+
+\textbf{Derivative of T.}
+
+\[
+\begin{gathered}
+\frac{d}{dt}(1 + t^2)^{-1/2} = \frac{-t}{(1 + t^2)^{3/2}}, \\
+\frac{d}{dt}\frac{t}{\sqrt{1 + t^2}} = \frac{\sqrt{1 + t^2} - \frac{t^2}{\sqrt{1 + t^2}}}{1 + t^2} = \frac{1}{(1 + t^2)^{3/2}} ,
+\end{gathered}
+\]
+
+\[
+\vb{T}'(t) = \frac{\ang{-t, 1}}{(1 + t^2)^{3/2}}, \qquad \norm{\vb{T}'(t)} = \frac{\sqrt{t^2 + 1}}{(1 + t^2)^{3/2}} = \frac{1}{1 + t^2} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{N}(t) = \frac{\ang{-t, 1}}{(1 + t^2)^{3/2}}\cdot(1 + t^2) = \frac{\ang{-t, 1}}{\sqrt{1 + t^2}} .
+\]
+
+\textbf{Checks.}
+
+\[
+\begin{gathered}
+\norm{\vb{T}} = \frac{\sqrt{1 + t^2}}{\sqrt{1 + t^2}} = 1, \\
+\norm{\vb{N}} = \frac{\sqrt{t^2 + 1}}{\sqrt{1 + t^2}} = 1, \qquad \vb{T}\cdot\vb{N} = \frac{-t + t}{1 + t^2} = 0 .
+\end{gathered}
+\]
+
+\[
+\boxed{\vb{T} = \frac{\ang{1, t}}{\sqrt{1 + t^2}}, \quad \vb{N} = \frac{\ang{-t, 1}}{\sqrt{1 + t^2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{\cos t^2, \sin t^2}\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+As in Exercise 14, \(\vb{r}'(t) = 2t\ang{-\sin t^2, \cos t^2}\) and \(\norm{\vb{r}'(t)} = 2\norm{t}\); the curve is smooth for \(t \ne 0\). Take \(t > 0\).
+
+\textbf{Unit tangent.}
+
+\[
+\vb{T}(t) = \ang{-\sin t^2, \cos t^2} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{T}'(t) = \ang{-2t\cos t^2, -2t\sin t^2}, \qquad \norm{\vb{T}'(t)} = 2t, \qquad \vb{N}(t) = \ang{-\cos t^2, -\sin t^2} .
+\]
+
+\textbf{Checks.}
+
+\[
+\norm{\vb{T}} = 1, \qquad \norm{\vb{N}} = 1, \qquad \vb{T}\cdot\vb{N} = \sin t^2\cos t^2 - \cos t^2\sin t^2 = 0 .
+\]
+
+For \(t < 0\), \(\vb{T}\) changes sign (the circle is traced clockwise), \(\vb{T}(t) = \ang{\sin t^2, -\cos t^2}\), \(\vb{T}'(t) = \ang{2t\cos t^2, 2t\sin t^2}\), and dividing by \(\norm{\vb{T}'} = -2t\) gives the same \(\vb{N} = \ang{-\cos t^2, -\sin t^2}\): it always points to the center.
+
+\[
+\boxed{\vb{T} = \ang{-\sin t^2, \cos t^2} \ (t > 0), \quad \vb{N} = \ang{-\cos t^2, -\sin t^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{\cos^3 t, \sin^3 t}\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+From Exercise 18, \(\vb{r}'(t) = 3\sin t\cos t\ang{-\cos t, \sin t}\), smooth where \(\sin t\cos t \ne 0\).
+
+\textbf{Where \(\sin t\cos t > 0\)} (for example \(0 < t < \frac{\pi}{2}\)):
+
+\[
+\vb{T} = \ang{-\cos t, \sin t}, \qquad \vb{T}' = \ang{\sin t, \cos t}, \qquad \norm{\vb{T}'} = 1, \qquad \vb{N} = \ang{\sin t, \cos t} .
+\]
+
+\textbf{Where \(\sin t\cos t < 0\):}
+
+\[
+\vb{T} = \ang{\cos t, -\sin t}, \qquad \vb{T}' = \ang{-\sin t, -\cos t}, \qquad \norm{\vb{T}'} = 1, \qquad \vb{N} = \ang{-\sin t, -\cos t} .
+\]
+
+\textbf{Checks} (both cases): \(\norm{\vb{T}} = \sqrt{\cos^2 t + \sin^2 t} = 1\), \(\norm{\vb{N}} = \sqrt{\sin^2 t + \cos^2 t} = 1\), and
+
+\[
+\vb{T}\cdot\vb{N} = \pm(-\cos t\sin t + \sin t\cos t) = 0 .
+\]
+
+(In the first quadrant \(\vb{N}\) points away from the origin: the arcs of the astroid bend outward.)
+
+\[
+\boxed{\begin{gathered} \vb{T} = \ang{-\cos t, \sin t}, \ \vb{N} = \ang{\sin t, \cos t} \text{ where } \sin t\cos t > 0 \\ \text{(both change sign where } \sin t\cos t < 0) \end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{t^2, t}\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit tangent.}
+
+\[
+\vb{r}'(t) = \ang{2t, 1}, \qquad \norm{\vb{r}'(t)} = \sqrt{4t^2 + 1}, \qquad \vb{T}(t) = \frac{\ang{2t, 1}}{\sqrt{4t^2 + 1}} .
+\]
+
+\textbf{Derivative of T.}
+
+\[
+\frac{d}{dt}\frac{2t}{\sqrt{4t^2 + 1}} = \frac{2\sqrt{4t^2 + 1} - 2t\cdot\frac{4t}{\sqrt{4t^2 + 1}}}{4t^2 + 1} = \frac{2(4t^2 + 1) - 8t^2}{(4t^2 + 1)^{3/2}} = \frac{2}{(4t^2 + 1)^{3/2}} ,
+\]
+
+\[
+\frac{d}{dt}(4t^2 + 1)^{-1/2} = -\tfrac{1}{2}(4t^2 + 1)^{-3/2}(8t) = \frac{-4t}{(4t^2 + 1)^{3/2}} .
+\]
+
+\[
+\vb{T}'(t) = \frac{\ang{2, -4t}}{(4t^2 + 1)^{3/2}}, \qquad \norm{\vb{T}'(t)} = \frac{2\sqrt{1 + 4t^2}}{(4t^2 + 1)^{3/2}} = \frac{2}{4t^2 + 1} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{N}(t) = \frac{\ang{2, -4t}}{(4t^2 + 1)^{3/2}}\cdot\frac{4t^2 + 1}{2} = \frac{\ang{1, -2t}}{\sqrt{4t^2 + 1}} .
+\]
+
+\textbf{Checks.}
+
+\[
+\begin{gathered}
+\norm{\vb{T}} = \frac{\sqrt{4t^2 + 1}}{\sqrt{4t^2 + 1}} = 1, \\
+\norm{\vb{N}} = \frac{\sqrt{1 + 4t^2}}{\sqrt{4t^2 + 1}} = 1, \qquad \vb{T}\cdot\vb{N} = \frac{2t - 2t}{4t^2 + 1} = 0 .
+\end{gathered}
+\]
+
+\[
+\boxed{\vb{T} = \frac{\ang{2t, 1}}{\sqrt{4t^2 + 1}}, \quad \vb{N} = \frac{\ang{1, -2t}}{\sqrt{4t^2 + 1}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Find \(\vb{T}\) and \(\vb{N}\) for \(\vb{r}(t) = \ang{t, \ln\cos t}\), and verify \(\norm{\vb{T}} = \norm{\vb{N}} = 1\) and \(\vb{T}\cdot\vb{N} = 0\).
+\end{exercise}
+\begin{solution}
+The domain is \(-\frac{\pi}{2} < t < \frac{\pi}{2}\) (where \(\cos t > 0\)).
+
+\textbf{Unit tangent} (from Exercise 16):
+
+\[
+\vb{r}'(t) = \ang{1, -\tan t}, \qquad \norm{\vb{r}'(t)} = \sec t, \qquad \vb{T}(t) = \ang{\cos t, -\sin t} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{T}'(t) = \ang{-\sin t, -\cos t}, \qquad \norm{\vb{T}'(t)} = 1, \qquad \vb{N}(t) = \ang{-\sin t, -\cos t} .
+\]
+
+\textbf{Checks.}
+
+\[
+\norm{\vb{T}} = 1, \qquad \norm{\vb{N}} = 1, \qquad \vb{T}\cdot\vb{N} = -\sin t\cos t + \sin t\cos t = 0 .
+\]
+
+(\(\vb{N}\) has negative \(y\)-component: the graph is concave down.)
+
+\[
+\boxed{\vb{T} = \ang{\cos t, -\sin t}, \quad \vb{N} = \ang{-\sin t, -\cos t}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 35--40}
+Compute \(\vb{v}\), \(\vb{a}\) and \(\norm{\vb{v}}\), then \(a_T = \frac{\vb{v}\cdot\vb{a}}{\norm{\vb{v}}}\) and \(a_N = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}}\). Each answer is checked with \(a_T^2 + a_N^2 = \norm{\vb{a}}^2\).
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+For \(\vb{r}(t) = \ang{t, 1 + 4t, 2 - 6t}\), find the tangential and normal components of the acceleration.
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{1, 4, -6}, \qquad \vb{a} = \ang{0, 0, 0}, \qquad \norm{\vb{v}} = \sqrt{1 + 16 + 36} = \sqrt{53} .
+\]
+
+\textbf{Components.}
+
+\[
+a_T = \frac{\vb{v}\cdot\vb{0}}{\sqrt{53}} = 0, \qquad a_N = \frac{\norm{\vb{v}\times\vb{0}}}{\sqrt{53}} = 0 .
+\]
+
+The object moves along a line at constant speed, so it does not accelerate at all. (\(\vb{N}\) is not defined here, since \(\kappa = 0\), but \(a_N = \kappa\norm{\vb{v}}^2 = 0\) anyway.)
+
+\[
+\boxed{a_T = 0, \quad a_N = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+For \(\vb{r}(t) = \ang{10\cos t, -10\sin t}\), find the tangential and normal components of the acceleration.
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{-10\sin t, -10\cos t}, \qquad \vb{a} = \ang{-10\cos t, 10\sin t}, \qquad \norm{\vb{v}} = 10 .
+\]
+
+\textbf{Tangential component.}
+
+\[
+a_T = \frac{\vb{v}\cdot\vb{a}}{\norm{\vb{v}}} = \frac{100\sin t\cos t - 100\sin t\cos t}{10} = 0 .
+\]
+
+\textbf{Normal component.} With third components \(0\),
+
+\[
+\vb{v}\times\vb{a} = \big((-10\sin t)(10\sin t) - (-10\cos t)(-10\cos t)\big)\vb{k} = (-100\sin^2 t - 100\cos^2 t)\vb{k} = -100\,\vb{k},
+\]
+
+\[
+a_N = \frac{100}{10} = 10 .
+\]
+
+\textbf{Check.} \(\norm{\vb{a}} = \sqrt{100\cos^2 t + 100\sin^2 t} = 10\) and \(0^2 + 10^2 = 10^2\). (Also \(a_N = \kappa\norm{\vb{v}}^2 = \frac{1}{10}\cdot 100\).)
+
+\[
+\boxed{a_T = 0, \quad a_N = 10}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+For \(\vb{r}(t) = \ang{e^t\cos t, e^t\sin t, e^t}\), find the tangential and normal components of the acceleration.
+\end{exercise}
+\begin{solution}
+From Exercise 26:
+
+\[
+\vb{v} = e^t\ang{\cos t - \sin t, \sin t + \cos t, 1}, \quad \vb{a} = e^t\ang{-2\sin t, 2\cos t, 1}, \quad \norm{\vb{v}} = \sqrt{3}\,e^t, \quad \norm{\vb{v}\times\vb{a}} = \sqrt{6}\,e^{2t} .
+\]
+
+\textbf{Tangential component.}
+
+\[
+\begin{aligned}
+\vb{v}\cdot\vb{a} &= e^{2t}\big[-2\sin t(\cos t - \sin t) + 2\cos t(\sin t + \cos t) + 1\big] \\
+&= e^{2t}\big[-2\sin t\cos t + 2\sin^2 t + 2\sin t\cos t + 2\cos^2 t + 1\big] = 3e^{2t},
+\end{aligned}
+\]
+
+\[
+a_T = \frac{3e^{2t}}{\sqrt{3}\,e^t} = \sqrt{3}\,e^t .
+\]
+
+(The same as \(\frac{d}{dt}\norm{\vb{v}} = \frac{d}{dt}\sqrt{3}\,e^t\).)
+
+\textbf{Normal component.}
+
+\[
+a_N = \frac{\sqrt{6}\,e^{2t}}{\sqrt{3}\,e^t} = \sqrt{2}\,e^t .
+\]
+
+\textbf{Check.} \(\norm{\vb{a}}^2 = e^{2t}(4\sin^2 t + 4\cos^2 t + 1) = 5e^{2t}\) and \(a_T^2 + a_N^2 = 3e^{2t} + 2e^{2t} = 5e^{2t}\).
+
+\[
+\boxed{a_T = \sqrt{3}\,e^t, \quad a_N = \sqrt{2}\,e^t}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+For \(\vb{r}(t) = \ang{t, t^2 + 1}\), find the tangential and normal components of the acceleration.
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{1, 2t}, \qquad \vb{a} = \ang{0, 2}, \qquad \norm{\vb{v}} = \sqrt{1 + 4t^2} .
+\]
+
+\textbf{Tangential component.}
+
+\[
+a_T = \frac{\vb{v}\cdot\vb{a}}{\norm{\vb{v}}} = \frac{1\cdot 0 + 2t\cdot 2}{\sqrt{1 + 4t^2}} = \frac{4t}{\sqrt{1 + 4t^2}} .
+\]
+
+\textbf{Normal component.}
+
+\[
+\vb{v}\times\vb{a} = (1\cdot 2 - 2t\cdot 0)\,\vb{k} = 2\,\vb{k}, \qquad a_N = \frac{2}{\sqrt{1 + 4t^2}} .
+\]
+
+\textbf{Check.}
+
+\[
+a_T^2 + a_N^2 = \frac{16t^2 + 4}{1 + 4t^2} = \frac{4(4t^2 + 1)}{1 + 4t^2} = 4 = \norm{\vb{a}}^2 .
+\]
+
+The object slows down while \(t < 0\) (\(a_T < 0\)) and speeds up while \(t > 0\); the normal part is largest at the vertex, where the path bends most. The figure shows the split at \(t = 1\), where \(\vb{T} = \frac{1}{\sqrt{5}}\ang{1, 2}\), \(\vb{N} = \frac{1}{\sqrt{5}}\ang{-2, 1}\), \(a_T = \frac{4}{\sqrt{5}}\), \(a_N = \frac{2}{\sqrt{5}}\), and indeed \(\frac{4}{\sqrt{5}}\cdot\frac{\ang{1, 2}}{\sqrt{5}} + \frac{2}{\sqrt{5}}\cdot\frac{\ang{-2, 1}}{\sqrt{5}} = \frac{\ang{4 - 4, 8 + 2}}{5} = \ang{0, 2}\).
+
+\begin{center}
+  \input{../figures/14-5-ex38}
+\end{center}
+
+\[
+\boxed{a_T = \frac{4t}{\sqrt{1 + 4t^2}}, \quad a_N = \frac{2}{\sqrt{1 + 4t^2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+For \(\vb{r}(t) = \ang{t^3, t^2}\), find the tangential and normal components of the acceleration.
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{3t^2, 2t}, \qquad \vb{a} = \ang{6t, 2}, \qquad \norm{\vb{v}} = \sqrt{9t^4 + 4t^2} = \norm{t}\sqrt{9t^2 + 4} .
+\]
+
+The path has a cusp at \(t = 0\) (\(\vb{v} = \vb{0}\)), so take \(t \ne 0\).
+
+\textbf{Tangential component.}
+
+\[
+\vb{v}\cdot\vb{a} = 18t^3 + 4t = 2t(9t^2 + 2), \qquad a_T = \frac{2t(9t^2 + 2)}{\norm{t}\sqrt{9t^2 + 4}} .
+\]
+
+For \(t > 0\) this is \(\frac{2(9t^2 + 2)}{\sqrt{9t^2 + 4}}\); for \(t < 0\) it is the negative of that.
+
+\textbf{Normal component.}
+
+\[
+\begin{gathered}
+\vb{v}\times\vb{a} = (3t^2\cdot 2 - 2t\cdot 6t)\,\vb{k} = -6t^2\,\vb{k}, \\
+a_N = \frac{6t^2}{\norm{t}\sqrt{9t^2 + 4}} = \frac{6\norm{t}}{\sqrt{9t^2 + 4}} .
+\end{gathered}
+\]
+
+\textbf{Check.}
+
+\[
+a_T^2 + a_N^2 = \frac{4(9t^2 + 2)^2 + 36t^2}{9t^2 + 4} = \frac{324t^4 + 180t^2 + 16}{9t^2 + 4} = \frac{(36t^2 + 4)(9t^2 + 4)}{9t^2 + 4} = 36t^2 + 4 = \norm{\vb{a}}^2 .
+\]
+
+\[
+\boxed{a_T = \frac{2t(9t^2 + 2)}{\norm{t}\sqrt{9t^2 + 4}} \ \Big(= \frac{2(9t^2 + 2)}{\sqrt{9t^2 + 4}} \text{ for } t > 0\Big), \quad a_N = \frac{6\norm{t}}{\sqrt{9t^2 + 4}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+For \(\vb{r}(t) = \ang{20\cos t, 20\sin t, 30t}\), find the tangential and normal components of the acceleration.
+\end{exercise}
+\begin{solution}
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{-20\sin t, 20\cos t, 30}, \qquad \vb{a} = \ang{-20\cos t, -20\sin t, 0}, \qquad \norm{\vb{v}} = \sqrt{400 + 900} = 10\sqrt{13} .
+\]
+
+\textbf{Tangential component.}
+
+\[
+a_T = \frac{\vb{v}\cdot\vb{a}}{\norm{\vb{v}}} = \frac{400\sin t\cos t - 400\sin t\cos t + 0}{10\sqrt{13}} = 0 .
+\]
+
+\textbf{Normal component.}
+
+\[
+\begin{aligned}
+\vb{v}\times\vb{a} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ -20\sin t & 20\cos t & 30 \\ -20\cos t & -20\sin t & 0 \end{vmatrix} \\
+&= (0 + 600\sin t)\,\vb{i} - (0 + 600\cos t)\,\vb{j} + (400\sin^2 t + 400\cos^2 t)\,\vb{k} = \ang{600\sin t, -600\cos t, 400} ,
+\end{aligned}
+\]
+
+\[
+\norm{\vb{v}\times\vb{a}} = \sqrt{360000 + 160000} = \sqrt{520000} = 200\sqrt{13}, \qquad a_N = \frac{200\sqrt{13}}{10\sqrt{13}} = 20 .
+\]
+
+\textbf{Check.} \(\norm{\vb{a}} = \sqrt{400\cos^2 t + 400\sin^2 t} = 20\) and \(0^2 + 20^2 = 20^2\).
+
+\[
+\boxed{a_T = 0, \quad a_N = 20}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 41--48}
+Use the definitions: \(\vb{B} = \vb{T}\times\vb{N}\) and \(\tau = -\frac{1}{\norm{\vb{v}}}\frac{d\vb{B}}{dt}\cdot\vb{N}\). Plane curves are treated as space curves with third component \(0\). Each torsion is also checked (in the check script) with \(\tau = \frac{(\vb{v}\times\vb{a})\cdot\vb{a}'}{\norm{\vb{v}\times\vb{a}}^2}\).
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+For \(\vb{r}(t) = \ang{2\sin t, 2\cos t}\) (as in Exercise 27), compute \(\vb{B}\) and \(\tau\) from the definitions.
+\end{exercise}
+\begin{solution}
+\textbf{T and N} (Exercise 27), written in space:
+
+\[
+\vb{T} = \ang{\cos t, -\sin t, 0}, \qquad \vb{N} = \ang{-\sin t, -\cos t, 0}, \qquad \norm{\vb{v}} = 2 .
+\]
+
+\textbf{Binormal.}
+
+\[
+\vb{B} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ \cos t & -\sin t & 0 \\ -\sin t & -\cos t & 0 \end{vmatrix} = 0\,\vb{i} - 0\,\vb{j} + \big(\cos t(-\cos t) - (-\sin t)(-\sin t)\big)\vb{k} = -(\cos^2 t + \sin^2 t)\,\vb{k} = -\vb{k} .
+\]
+
+\textbf{Torsion.} \(\vb{B}\) is constant, so \(\frac{d\vb{B}}{dt} = \vb{0}\) and
+
+\[
+\tau = -\frac{1}{2}\,\vb{0}\cdot\vb{N} = 0 .
+\]
+
+(The circle is traced clockwise, so \(\vb{B}\) is \(-\vb{k}\) rather than \(\vb{k}\); a plane curve has zero torsion.)
+
+\[
+\boxed{\vb{B} = \ang{0, 0, -1}, \quad \tau = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+For \(\vb{r}(t) = \ang{4\sin t, 4\cos t, 10t}\) (as in Exercise 28), compute \(\vb{B}\) and \(\tau\) from the definitions.
+\end{exercise}
+\begin{solution}
+\textbf{T and N} (Exercise 28):
+
+\[
+\vb{T} = \frac{1}{\sqrt{29}}\ang{2\cos t, -2\sin t, 5}, \qquad \vb{N} = \ang{-\sin t, -\cos t, 0}, \qquad \norm{\vb{v}} = 2\sqrt{29} .
+\]
+
+\textbf{Binormal.}
+
+\[
+\begin{aligned}
+\vb{B} &= \frac{1}{\sqrt{29}}\begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 2\cos t & -2\sin t & 5 \\ -\sin t & -\cos t & 0 \end{vmatrix} \\
+&= \frac{1}{\sqrt{29}}\Big[\big((-2\sin t)\cdot 0 - 5(-\cos t)\big)\vb{i} - \big(2\cos t\cdot 0 - 5(-\sin t)\big)\vb{j} \\
+&\qquad + \big(2\cos t(-\cos t) - (-2\sin t)(-\sin t)\big)\vb{k}\Big] \\
+&= \frac{1}{\sqrt{29}}\ang{5\cos t, -5\sin t, -2} .
+\end{aligned}
+\]
+
+\textbf{Derivative of B.}
+
+\[
+\frac{d\vb{B}}{dt} = \frac{1}{\sqrt{29}}\ang{-5\sin t, -5\cos t, 0} .
+\]
+
+\textbf{Torsion.}
+
+\[
+\begin{gathered}
+\frac{d\vb{B}}{dt}\cdot\vb{N} = \frac{5\sin^2 t + 5\cos^2 t + 0}{\sqrt{29}} = \frac{5}{\sqrt{29}}, \\
+\tau = -\frac{1}{2\sqrt{29}}\cdot\frac{5}{\sqrt{29}} = -\frac{5}{58} .
+\end{gathered}
+\]
+
+The torsion is negative because this helix turns clockwise (seen from above) as it rises: it is a left-handed helix.
+
+\begin{center}
+  \input{../figures/14-5-ex42}
+\end{center}
+
+\[
+\boxed{\vb{B} = \frac{1}{\sqrt{29}}\ang{5\cos t, -5\sin t, -2}, \quad \tau = -\frac{5}{58}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+For \(\vb{r}(t) = \ang{\frac{t^2}{2}, 4 - 3t, 1}\) (as in Exercise 29), compute \(\vb{B}\) and \(\tau\) from the definitions.
+\end{exercise}
+\begin{solution}
+\textbf{T and N} (Exercise 29):
+
+\[
+\vb{T} = \frac{\ang{t, -3, 0}}{\sqrt{t^2 + 9}}, \qquad \vb{N} = \frac{\ang{3, t, 0}}{\sqrt{t^2 + 9}} .
+\]
+
+\textbf{Binormal.}
+
+\[
+\vb{B} = \frac{1}{t^2 + 9}\begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ t & -3 & 0 \\ 3 & t & 0 \end{vmatrix} = \frac{1}{t^2 + 9}\big(0\,\vb{i} - 0\,\vb{j} + (t\cdot t - (-3)(3))\,\vb{k}\big) = \frac{t^2 + 9}{t^2 + 9}\,\vb{k} = \vb{k} .
+\]
+
+\textbf{Torsion.} \(\frac{d\vb{B}}{dt} = \vb{0}\), so \(\tau = 0\). (The curve lies in the plane \(z = 1\).)
+
+\[
+\boxed{\vb{B} = \ang{0, 0, 1}, \quad \tau = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+For \(\vb{r}(t) = \ang{\frac{t^2}{2}, \frac{t^3}{3}}\), \(t > 0\) (as in Exercise 30), compute \(\vb{B}\) and \(\tau\) from the definitions.
+\end{exercise}
+\begin{solution}
+\textbf{T and N} (Exercise 30), written in space:
+
+\[
+\vb{T} = \frac{\ang{1, t, 0}}{\sqrt{1 + t^2}}, \qquad \vb{N} = \frac{\ang{-t, 1, 0}}{\sqrt{1 + t^2}} .
+\]
+
+\textbf{Binormal.}
+
+\[
+\vb{B} = \frac{1}{1 + t^2}\begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & t & 0 \\ -t & 1 & 0 \end{vmatrix} = \frac{1}{1 + t^2}\big(0\,\vb{i} - 0\,\vb{j} + (1\cdot 1 - t(-t))\,\vb{k}\big) = \frac{1 + t^2}{1 + t^2}\,\vb{k} = \vb{k} .
+\]
+
+\textbf{Torsion.} \(\vb{B}\) is constant, so \(\tau = 0\).
+
+\[
+\boxed{\vb{B} = \ang{0, 0, 1}, \quad \tau = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Use the definitions to compute \(\vb{B}\) and \(\tau\) for \(\vb{r}(t) = \ang{2\cos t, 2\sin t, -t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit tangent.}
+
+\[
+\vb{v} = \ang{-2\sin t, 2\cos t, -1}, \qquad \norm{\vb{v}} = \sqrt{4 + 1} = \sqrt{5}, \qquad \vb{T} = \frac{1}{\sqrt{5}}\ang{-2\sin t, 2\cos t, -1} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{T}' = \frac{1}{\sqrt{5}}\ang{-2\cos t, -2\sin t, 0}, \qquad \norm{\vb{T}'} = \frac{2}{\sqrt{5}}, \qquad \vb{N} = \ang{-\cos t, -\sin t, 0} .
+\]
+
+\textbf{Binormal.}
+
+\[
+\begin{aligned}
+\vb{B} &= \frac{1}{\sqrt{5}}\begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ -2\sin t & 2\cos t & -1 \\ -\cos t & -\sin t & 0 \end{vmatrix} \\
+&= \frac{1}{\sqrt{5}}\Big[\big(2\cos t\cdot 0 - (-1)(-\sin t)\big)\vb{i} - \big((-2\sin t)\cdot 0 - (-1)(-\cos t)\big)\vb{j} \\
+&\qquad + \big((-2\sin t)(-\sin t) - 2\cos t(-\cos t)\big)\vb{k}\Big] \\
+&= \frac{1}{\sqrt{5}}\ang{-\sin t, \cos t, 2} .
+\end{aligned}
+\]
+
+\textbf{Torsion.}
+
+\[
+\begin{gathered}
+\frac{d\vb{B}}{dt} = \frac{1}{\sqrt{5}}\ang{-\cos t, -\sin t, 0}, \\
+\frac{d\vb{B}}{dt}\cdot\vb{N} = \frac{\cos^2 t + \sin^2 t}{\sqrt{5}} = \frac{1}{\sqrt{5}} ,
+\end{gathered}
+\]
+
+\[
+\tau = -\frac{1}{\sqrt{5}}\cdot\frac{1}{\sqrt{5}} = -\frac{1}{5} .
+\]
+
+(The helix winds counterclockwise while it goes down, so it is left-handed and \(\tau < 0\).)
+
+\[
+\boxed{\vb{B} = \frac{1}{\sqrt{5}}\ang{-\sin t, \cos t, 2}, \quad \tau = -\frac{1}{5}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Use the definitions to compute \(\vb{B}\) and \(\tau\) for \(\vb{r}(t) = \ang{t, \cosh t, -\sinh t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Speed.} \(\vb{v} = \ang{1, \sinh t, -\cosh t}\), and with \(1 + \sinh^2 t = \cosh^2 t\),
+
+\[
+\norm{\vb{v}} = \sqrt{1 + \sinh^2 t + \cosh^2 t} = \sqrt{2\cosh^2 t} = \sqrt{2}\cosh t .
+\]
+
+\textbf{Unit tangent.} Divide by \(\sqrt{2}\cosh t\) and write \(\operatorname{sech} t = \frac{1}{\cosh t}\), \(\tanh t = \frac{\sinh t}{\cosh t}\):
+
+\[
+\vb{T} = \frac{1}{\sqrt{2}}\ang{\operatorname{sech} t, \tanh t, -1} .
+\]
+
+\textbf{Principal unit normal.} Using \((\operatorname{sech} t)' = -\operatorname{sech} t\tanh t\) and \((\tanh t)' = \operatorname{sech}^2 t\):
+
+\[
+\vb{T}' = \frac{1}{\sqrt{2}}\ang{-\operatorname{sech} t\tanh t, \operatorname{sech}^2 t, 0} = \frac{\operatorname{sech} t}{\sqrt{2}}\ang{-\tanh t, \operatorname{sech} t, 0} .
+\]
+
+Since \(\tanh^2 t + \operatorname{sech}^2 t = 1\), \(\norm{\vb{T}'} = \frac{\operatorname{sech} t}{\sqrt{2}}\), and
+
+\[
+\vb{N} = \ang{-\tanh t, \operatorname{sech} t, 0} .
+\]
+
+\textbf{Binormal.}
+
+\[
+\begin{aligned}
+\vb{B} &= \frac{1}{\sqrt{2}}\begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ \operatorname{sech} t & \tanh t & -1 \\ -\tanh t & \operatorname{sech} t & 0 \end{vmatrix} \\
+&= \frac{1}{\sqrt{2}}\Big[\big(\tanh t\cdot 0 - (-1)\operatorname{sech} t\big)\vb{i} - \big(\operatorname{sech} t\cdot 0 - (-1)(-\tanh t)\big)\vb{j} \\
+&\qquad + \big(\operatorname{sech}^2 t + \tanh^2 t\big)\vb{k}\Big] \\
+&= \frac{1}{\sqrt{2}}\ang{\operatorname{sech} t, \tanh t, 1} .
+\end{aligned}
+\]
+
+\textbf{Torsion.}
+
+\[
+\frac{d\vb{B}}{dt} = \frac{1}{\sqrt{2}}\ang{-\operatorname{sech} t\tanh t, \operatorname{sech}^2 t, 0} ,
+\]
+
+\[
+\frac{d\vb{B}}{dt}\cdot\vb{N} = \frac{1}{\sqrt{2}}\big(\operatorname{sech} t\tanh^2 t + \operatorname{sech}^3 t\big) = \frac{\operatorname{sech} t}{\sqrt{2}}\big(\tanh^2 t + \operatorname{sech}^2 t\big) = \frac{\operatorname{sech} t}{\sqrt{2}} ,
+\]
+
+\[
+\tau = -\frac{1}{\sqrt{2}\cosh t}\cdot\frac{\operatorname{sech} t}{\sqrt{2}} = -\frac{\operatorname{sech}^2 t}{2} = -\frac{1}{2\cosh^2 t} .
+\]
+
+\[
+\boxed{\vb{B} = \frac{1}{\sqrt{2}}\ang{\operatorname{sech} t, \tanh t, 1}, \quad \tau = -\frac{1}{2}\operatorname{sech}^2 t}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Use the definitions to compute \(\vb{B}\) and \(\tau\) for \(\vb{r}(t) = \ang{12t, 5\cos t, 5\sin t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit tangent.}
+
+\[
+\vb{v} = \ang{12, -5\sin t, 5\cos t}, \qquad \norm{\vb{v}} = \sqrt{144 + 25} = 13, \qquad \vb{T} = \frac{1}{13}\ang{12, -5\sin t, 5\cos t} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{T}' = \frac{1}{13}\ang{0, -5\cos t, -5\sin t}, \qquad \norm{\vb{T}'} = \frac{5}{13}, \qquad \vb{N} = \ang{0, -\cos t, -\sin t} .
+\]
+
+\textbf{Binormal.}
+
+\[
+\begin{aligned}
+\vb{B} &= \frac{1}{13}\begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 12 & -5\sin t & 5\cos t \\ 0 & -\cos t & -\sin t \end{vmatrix} \\
+&= \frac{1}{13}\Big[\big((-5\sin t)(-\sin t) - 5\cos t(-\cos t)\big)\vb{i} - \big(12(-\sin t) - 5\cos t\cdot 0\big)\vb{j} \\
+&\qquad + \big(12(-\cos t) - (-5\sin t)\cdot 0\big)\vb{k}\Big] \\
+&= \frac{1}{13}\ang{5, 12\sin t, -12\cos t} .
+\end{aligned}
+\]
+
+\textbf{Torsion.}
+
+\[
+\begin{gathered}
+\frac{d\vb{B}}{dt} = \frac{1}{13}\ang{0, 12\cos t, 12\sin t}, \\
+\frac{d\vb{B}}{dt}\cdot\vb{N} = \frac{-12\cos^2 t - 12\sin^2 t}{13} = -\frac{12}{13} ,
+\end{gathered}
+\]
+
+\[
+\tau = -\frac{1}{13}\left(-\frac{12}{13}\right) = \frac{12}{169} .
+\]
+
+(A right-handed helix about the \(x\)-axis with radius \(5\) and rise \(12\) per radian: \(\frac{12}{5^2 + 12^2} = \frac{12}{169}\).)
+
+\[
+\boxed{\vb{B} = \frac{1}{13}\ang{5, 12\sin t, -12\cos t}, \quad \tau = \frac{12}{169}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Use the definitions to compute \(\vb{B}\) and \(\tau\) for \(\vb{r}(t) = \ang{\sin t - t\cos t, \cos t + t\sin t, t}\).
+\end{exercise}
+\begin{solution}
+\textbf{Velocity.}
+
+\[
+\vb{v} = \ang{\cos t - (\cos t - t\sin t), \ -\sin t + (\sin t + t\cos t), \ 1} = \ang{t\sin t, t\cos t, 1}, \qquad \norm{\vb{v}} = \sqrt{t^2 + 1} .
+\]
+
+\textbf{Rotating unit vectors.} To keep the algebra short, let
+
+\[
+\vb{e}_1 = \ang{\cos t, -\sin t, 0}, \qquad \vb{e}_2 = \ang{\sin t, \cos t, 0} .
+\]
+
+Then \(\vb{e}_1, \vb{e}_2, \vb{k}\) are orthonormal, \(\vb{e}_1\times\vb{e}_2 = (\cos^2 t + \sin^2 t)\vb{k} = \vb{k}\), so \(\vb{e}_2\times\vb{k} = \vb{e}_1\) and \(\vb{k}\times\vb{e}_1 = \vb{e}_2\) (a right-handed frame), and
+
+\[
+\vb{e}_1' = \ang{-\sin t, -\cos t, 0} = -\vb{e}_2, \qquad \vb{e}_2' = \ang{\cos t, -\sin t, 0} = \vb{e}_1 .
+\]
+
+\textbf{Unit tangent.} \(\vb{v} = t\,\vb{e}_2 + \vb{k}\), so
+
+\[
+\vb{T} = \frac{t\,\vb{e}_2 + \vb{k}}{\sqrt{1 + t^2}} .
+\]
+
+\textbf{Derivative of T.} By the Product Rule,
+
+\[
+\vb{T}' = \frac{\vb{e}_2 + t\,\vb{e}_1}{\sqrt{1 + t^2}} - \frac{t\,(t\,\vb{e}_2 + \vb{k})}{(1 + t^2)^{3/2}} = \frac{(1 + t^2)(\vb{e}_2 + t\,\vb{e}_1) - t^2\vb{e}_2 - t\,\vb{k}}{(1 + t^2)^{3/2}} = \frac{t(1 + t^2)\,\vb{e}_1 + \vb{e}_2 - t\,\vb{k}}{(1 + t^2)^{3/2}} .
+\]
+
+The length of the numerator \(\vb{w} = t(1 + t^2)\vb{e}_1 + \vb{e}_2 - t\vb{k}\) is
+
+\[
+\norm{\vb{w}} = \sqrt{t^2(1 + t^2)^2 + 1 + t^2} = \sqrt{(1 + t^2)(t^4 + t^2 + 1)} .
+\]
+
+\textbf{Principal unit normal.}
+
+\[
+\vb{N} = \frac{\vb{w}}{\norm{\vb{w}}} = \frac{t(1 + t^2)\,\vb{e}_1 + \vb{e}_2 - t\,\vb{k}}{\sqrt{(1 + t^2)(t^4 + t^2 + 1)}} .
+\]
+
+(Also \(\kappa = \norm{\vb{T}'}/\norm{\vb{v}} = \frac{\sqrt{t^4 + t^2 + 1}}{(1 + t^2)^{3/2}}\), which is never \(0\), so \(\vb{N}\) exists for every \(t\).)
+
+\textbf{Binormal.} Using \(\vb{e}_2\times\vb{e}_1 = -\vb{k}\), \(\vb{k}\times\vb{e}_1 = \vb{e}_2\), \(\vb{k}\times\vb{e}_2 = -\vb{e}_1\), \(\vb{e}_2\times\vb{k} = \vb{e}_1\):
+
+\[
+\begin{aligned}
+(t\,\vb{e}_2 + \vb{k})\times\vb{w} &= t^2(1 + t^2)(\vb{e}_2\times\vb{e}_1) + t(1 + t^2)(\vb{k}\times\vb{e}_1) + \vb{k}\times\vb{e}_2 - t^2(\vb{e}_2\times\vb{k}) \\
+&= -t^2(1 + t^2)\,\vb{k} + t(1 + t^2)\,\vb{e}_2 - \vb{e}_1 - t^2\,\vb{e}_1 \\
+&= (1 + t^2)\big(-\vb{e}_1 + t\,\vb{e}_2 - t^2\,\vb{k}\big) .
+\end{aligned}
+\]
+
+Dividing by \(\sqrt{1 + t^2}\,\norm{\vb{w}} = (1 + t^2)\sqrt{t^4 + t^2 + 1}\):
+
+\[
+\vb{B} = \frac{-\vb{e}_1 + t\,\vb{e}_2 - t^2\,\vb{k}}{\sqrt{t^4 + t^2 + 1}} = \frac{\ang{t\sin t - \cos t, \ t\cos t + \sin t, \ -t^2}}{\sqrt{t^4 + t^2 + 1}} .
+\]
+
+\textbf{Derivative of B.} Let \(\vb{q} = -\vb{e}_1 + t\,\vb{e}_2 - t^2\,\vb{k}\) and \(m = t^4 + t^2 + 1\), so \(\vb{B} = \vb{q}/\sqrt{m}\). Then
+
+\[
+\begin{gathered}
+\vb{q}' = \vb{e}_2 + \vb{e}_2 + t\,\vb{e}_1 - 2t\,\vb{k} = t\,\vb{e}_1 + 2\,\vb{e}_2 - 2t\,\vb{k}, \\
+\frac{d\vb{B}}{dt} = \frac{\vb{q}'}{\sqrt{m}} - \frac{m'}{2m^{3/2}}\,\vb{q} .
+\end{gathered}
+\]
+
+\textbf{Torsion.} \(\vb{q}\cdot\vb{w} = -t(1 + t^2) + t + t^3 = 0\), so the second term contributes nothing to \(\frac{d\vb{B}}{dt}\cdot\vb{N}\). The first gives
+
+\[
+\vb{q}'\cdot\vb{w} = t\cdot t(1 + t^2) + 2\cdot 1 + (-2t)(-t) = t^4 + 3t^2 + 2 = (t^2 + 1)(t^2 + 2) ,
+\]
+
+\[
+\frac{d\vb{B}}{dt}\cdot\vb{N} = \frac{(t^2 + 1)(t^2 + 2)}{\sqrt{m}\sqrt{(1 + t^2)\,m}} = \frac{\sqrt{1 + t^2}\,(t^2 + 2)}{t^4 + t^2 + 1} ,
+\]
+
+\[
+\tau = -\frac{1}{\sqrt{1 + t^2}}\cdot\frac{\sqrt{1 + t^2}\,(t^2 + 2)}{t^4 + t^2 + 1} = -\frac{t^2 + 2}{t^4 + t^2 + 1} .
+\]
+
+\[
+\boxed{\vb{B} = \frac{\ang{t\sin t - \cos t, \ t\cos t + \sin t, \ -t^2}}{\sqrt{t^4 + t^2 + 1}}, \quad \tau = -\frac{t^2 + 2}{t^4 + t^2 + 1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+True or false? Explain or give a counterexample. (a) \(\vb{r}\), \(\vb{T}\) and \(\vb{N}\) at a point lie in the same plane. (b) \(\vb{T}\) and \(\vb{N}\) at a point depend on the orientation of the curve. (c) The curvature at a point depends on the orientation. (d) An object with unit speed on a circle of radius \(R\) has acceleration \(\vb{a} = \vb{N}/R\). (e) If a car's speedometer reads a constant 60 mi/hr, the car is not accelerating. (f) A curve in the \(xy\)-plane that is concave up everywhere has positive torsion. (g) A curve with large curvature also has large torsion.
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} Take \(\vb{r}(t) = \ang{\cos t, \sin t, 1}\) (a circle in the plane \(z = 1\)). Then \(\vb{T} = \ang{-\sin t, \cos t, 0}\) and \(\vb{N} = \ang{-\cos t, -\sin t, 0}\) are horizontal, while \(\vb{r}\) has \(z\)-component \(1\). Three vectors lie in one plane only if \(\vb{r}\cdot(\vb{T}\times\vb{N}) = 0\), but \(\vb{T}\times\vb{N} = \vb{k}\) and \(\vb{r}\cdot\vb{k} = 1 \ne 0\).
+
+\textbf{(b) False.} Reversing the orientation replaces \(\vb{T}\) by \(-\vb{T}\), but \(\vb{N}\) does not change: it always points toward the inside of the bend. For example, \(\ang{\cos t, \sin t}\) and \(\ang{\cos t, -\sin t}\) trace the unit circle in opposite directions; at \(t = 0\) both pass through \((1, 0)\), with \(\vb{T} = \ang{0, 1}\) and \(\ang{0, -1}\) respectively, and both have \(\vb{N} = \ang{-1, 0}\). (Only \(\vb{T}\) depends on the orientation.)
+
+\textbf{(c) False.} \(\kappa = \norm{d\vb{T}/ds}\); reversing the orientation changes \(\vb{T}\) to \(-\vb{T}\) and the direction in which \(s\) is measured, which changes only the sign of \(d\vb{T}/ds\), not its length. Both circles in (b) have \(\kappa = 1\).
+
+\textbf{(d) True.} With \(\norm{\vb{v}} = 1\) constant, \(a_T = \frac{d}{dt}\norm{\vb{v}} = 0\), and the circle has \(\kappa = 1/R\), so
+
+\[
+\vb{a} = a_T\vb{T} + \kappa\norm{\vb{v}}^2\vb{N} = 0 + \frac{1}{R}\cdot 1\cdot\vb{N} = \frac{\vb{N}}{R} .
+\]
+
+\textbf{(e) False.} Constant speed gives only \(a_T = 0\). On a curve, \(a_N = \kappa\norm{\vb{v}}^2 \ne 0\): for example, driving around a circle of radius \(1\) mi at \(60\) mi/hr gives \(a_N = 1\cdot 60^2 = 3600\) mi/hr\(^2\).
+
+\textbf{(f) False.} For a curve in the \(xy\)-plane, \(\vb{T}\) and \(\vb{N}\) lie in the plane, so \(\vb{B} = \vb{T}\times\vb{N}\) is \(\pm\vb{k}\), a constant (it cannot jump between \(\vb{k}\) and \(-\vb{k}\) because it is continuous). Then \(d\vb{B}/ds = \vb{0}\) and \(\tau = 0\) for every plane curve, concave up or not. Example: \(y = x^2\) has \(\tau = 0\).
+
+\textbf{(g) False.} A circle of radius \(0.01\) has \(\kappa = 100\) but \(\tau = 0\).
+
+\[
+\boxed{\text{(a) F \quad (b) F \quad (c) F \quad (d) T \quad (e) F \quad (f) F \quad (g) F}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Assume \(f\) is twice differentiable. Prove that the curve \(y = f(x)\) has curvature \(\kappa(x) = \frac{\norm{f''(x)}}{(1 + f'(x)^2)^{3/2}}\). (Use \(x = t\), \(y = f(t)\).)
+\end{exercise}
+\begin{solution}
+\textbf{Parameterize.} \(\vb{r}(t) = \ang{t, f(t), 0}\). Then
+
+\[
+\vb{v} = \ang{1, f'(t), 0}, \qquad \vb{a} = \ang{0, f''(t), 0}, \qquad \norm{\vb{v}} = \sqrt{1 + f'(t)^2} .
+\]
+
+The first component of \(\vb{v}\) is \(1\), so \(\vb{v} \ne \vb{0}\): the curve is smooth wherever \(f'\) is continuous, and in any case the formula below needs only \(\vb{v} \ne \vb{0}\).
+
+\textbf{Cross product.}
+
+\[
+\vb{v}\times\vb{a} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & f'(t) & 0 \\ 0 & f''(t) & 0 \end{vmatrix} = 0\,\vb{i} - 0\,\vb{j} + \big(1\cdot f''(t) - f'(t)\cdot 0\big)\vb{k} = f''(t)\,\vb{k} .
+\]
+
+\textbf{Alternative curvature formula.}
+
+\[
+\kappa = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}^3} = \frac{\norm{f''(t)}}{\big(1 + f'(t)^2\big)^{3/2}} .
+\]
+
+Since \(t = x\), this is the claimed formula. \(\blacksquare\)
+
+\[
+\boxed{\kappa(x) = \frac{\norm{f''(x)}}{\big(1 + f'(x)^2\big)^{3/2}}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 51--54}
+Compute \(f'\) and \(f''\) and substitute into \(\kappa = \norm{f''}/(1 + (f')^2)^{3/2}\) from Exercise 50.
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Use Exercise 50 to find the curvature of \(f(x) = x^2\).
+\end{exercise}
+\begin{solution}
+Compute the two derivatives and substitute into the formula of Exercise 50:
+
+\[
+f'(x) = 2x, \qquad f''(x) = 2, \qquad \kappa(x) = \frac{2}{(1 + 4x^2)^{3/2}} .
+\]
+
+\[
+\boxed{\kappa(x) = \frac{2}{(1 + 4x^2)^{3/2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Use Exercise 50 to find the curvature of \(f(x) = \sqrt{a^2 - x^2}\).
+\end{exercise}
+\begin{solution}
+Take \(a > 0\) and \(-a < x < a\) (the derivative does not exist at \(x = \pm a\)).
+
+\textbf{Derivatives.}
+
+\[
+f'(x) = \frac{-2x}{2\sqrt{a^2 - x^2}} = \frac{-x}{\sqrt{a^2 - x^2}} .
+\]
+
+Quotient Rule for \(f''\):
+
+\[
+f''(x) = -\frac{\sqrt{a^2 - x^2} - x\cdot\frac{-x}{\sqrt{a^2 - x^2}}}{a^2 - x^2} = -\frac{(a^2 - x^2) + x^2}{(a^2 - x^2)^{3/2}} = \frac{-a^2}{(a^2 - x^2)^{3/2}} .
+\]
+
+\textbf{Denominator.}
+
+\[
+1 + f'(x)^2 = 1 + \frac{x^2}{a^2 - x^2} = \frac{a^2}{a^2 - x^2}, \qquad \big(1 + f'(x)^2\big)^{3/2} = \frac{a^3}{(a^2 - x^2)^{3/2}} .
+\]
+
+\textbf{Curvature.}
+
+\[
+\kappa(x) = \frac{a^2/(a^2 - x^2)^{3/2}}{a^3/(a^2 - x^2)^{3/2}} = \frac{1}{a} .
+\]
+
+The graph is the upper half of the circle of radius \(a\), so \(\kappa = 1/a\) is expected.
+
+\[
+\boxed{\kappa(x) = \frac{1}{a}, \quad -a < x < a}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Use Exercise 50 to find the curvature of \(f(x) = \ln x\).
+\end{exercise}
+\begin{solution}
+For \(x > 0\):
+
+\[
+f'(x) = \frac{1}{x}, \qquad f''(x) = -\frac{1}{x^2} .
+\]
+
+\[
+\kappa(x) = \frac{1/x^2}{\left(1 + \frac{1}{x^2}\right)^{3/2}} = \frac{1/x^2}{\frac{(x^2 + 1)^{3/2}}{x^3}} = \frac{x^3}{x^2(x^2 + 1)^{3/2}} = \frac{x}{(1 + x^2)^{3/2}} .
+\]
+
+(Here \((x^2)^{3/2} = x^3\) because \(x > 0\).)
+
+\[
+\boxed{\kappa(x) = \frac{x}{(1 + x^2)^{3/2}}, \quad x > 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Use Exercise 50 to find the curvature of \(f(x) = \ln\cos x\).
+\end{exercise}
+\begin{solution}
+The domain is where \(\cos x > 0\); take \(-\frac{\pi}{2} < x < \frac{\pi}{2}\).
+
+\[
+f'(x) = \frac{-\sin x}{\cos x} = -\tan x, \qquad f''(x) = -\sec^2 x .
+\]
+
+\[
+\kappa(x) = \frac{\sec^2 x}{(1 + \tan^2 x)^{3/2}} = \frac{\sec^2 x}{(\sec^2 x)^{3/2}} = \frac{\sec^2 x}{\sec^3 x} = \frac{1}{\sec x} = \cos x ,
+\]
+
+using \(\sec x > 0\) on this interval. (This matches Exercise 16, the same curve.)
+
+\[
+\boxed{\kappa(x) = \cos x, \quad -\tfrac{\pi}{2} < x < \tfrac{\pi}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Show that the plane curve \(\vb{r}(t) = \ang{f(t), g(t)}\), with \(f\) and \(g\) twice differentiable, has curvature \(\kappa(t) = \frac{\norm{f'g'' - f''g'}}{((f')^2 + (g')^2)^{3/2}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypothesis.} The curve is smooth where \(\vb{v} \ne \vb{0}\), that is, \((f')^2 + (g')^2 \ne 0\); the formula is claimed there.
+
+\textbf{Velocity and acceleration} (third component \(0\)):
+
+\[
+\vb{v} = \ang{f', g', 0}, \qquad \vb{a} = \ang{f'', g'', 0}, \qquad \norm{\vb{v}} = \sqrt{(f')^2 + (g')^2} .
+\]
+
+\textbf{Cross product.}
+
+\[
+\vb{v}\times\vb{a} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ f' & g' & 0 \\ f'' & g'' & 0 \end{vmatrix} = 0\,\vb{i} - 0\,\vb{j} + (f'g'' - g'f'')\,\vb{k} .
+\]
+
+\textbf{Alternative curvature formula.}
+
+\[
+\kappa = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}^3} = \frac{\norm{f'g'' - f''g'}}{\big((f')^2 + (g')^2\big)^{3/2}} . \qquad \blacksquare
+\]
+
+(With \(f(t) = t\) this reduces to Exercise 50.)
+
+\[
+\boxed{\kappa(t) = \frac{\norm{f'g'' - f''g'}}{\big((f')^2 + (g')^2\big)^{3/2}}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 56--59}
+Compute \(f', f'', g', g''\), then the numerator \(f'g'' - f''g'\) and the denominator \(((f')^2 + (g')^2)^{3/2}\) of the formula from Exercise 55.
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Use Exercise 55 to find the curvature of the circle \(\vb{r}(t) = \ang{a\sin t, a\cos t}\).
+\end{exercise}
+\begin{solution}
+Take \(a \ne 0\).
+
+\[
+f' = a\cos t, \quad f'' = -a\sin t, \quad g' = -a\sin t, \quad g'' = -a\cos t .
+\]
+
+\[
+f'g'' - f''g' = (a\cos t)(-a\cos t) - (-a\sin t)(-a\sin t) = -a^2\cos^2 t - a^2\sin^2 t = -a^2 ,
+\]
+
+\[
+(f')^2 + (g')^2 = a^2\cos^2 t + a^2\sin^2 t = a^2, \qquad \big(a^2\big)^{3/2} = \norm{a}^3 .
+\]
+
+\[
+\kappa = \frac{a^2}{\norm{a}^3} = \frac{1}{\norm{a}} .
+\]
+
+\[
+\boxed{\kappa = \frac{1}{\norm{a}} \ \Big(= \frac{1}{a} \text{ for } a > 0\Big)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Use Exercise 55 to find the curvature of the ellipse \(\vb{r}(t) = \ang{a\sin t, b\cos t}\).
+\end{exercise}
+\begin{solution}
+Take \(a, b \ne 0\).
+
+\[
+f' = a\cos t, \quad f'' = -a\sin t, \quad g' = -b\sin t, \quad g'' = -b\cos t .
+\]
+
+\[
+f'g'' - f''g' = (a\cos t)(-b\cos t) - (-a\sin t)(-b\sin t) = -ab\cos^2 t - ab\sin^2 t = -ab ,
+\]
+
+\[
+(f')^2 + (g')^2 = a^2\cos^2 t + b^2\sin^2 t .
+\]
+
+\[
+\kappa(t) = \frac{\norm{ab}}{(a^2\cos^2 t + b^2\sin^2 t)^{3/2}} .
+\]
+
+(For \(a = b\) this is \(1/\norm{a}\), as in Exercise 56.)
+
+\[
+\boxed{\kappa(t) = \frac{\norm{ab}}{(a^2\cos^2 t + b^2\sin^2 t)^{3/2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Use Exercise 55 to find the curvature of the astroid \(\vb{r}(t) = \ang{a\cos^3 t, a\sin^3 t}\).
+\end{exercise}
+\begin{solution}
+Take \(a \ne 0\). Write \(c = \cos t\), \(s = \sin t\).
+
+\textbf{Derivatives.}
+
+\[
+f' = -3ac^2 s, \qquad f'' = -3a\big(-2c s\cdot s + c^2\cdot c\big) = 6acs^2 - 3ac^3 ,
+\]
+
+\[
+g' = 3as^2 c, \qquad g'' = 3a\big(2sc\cdot c + s^2(-s)\big) = 6asc^2 - 3as^3 .
+\]
+
+\textbf{Numerator.}
+
+\[
+\begin{aligned}
+f'g'' &= (-3ac^2 s)(6asc^2 - 3as^3) = -18a^2 s^2 c^4 + 9a^2 s^4 c^2, \\
+f''g' &= (6acs^2 - 3ac^3)(3as^2 c) = 18a^2 c^2 s^4 - 9a^2 c^4 s^2, \\
+f'g'' - f''g' &= -18a^2 s^2 c^4 + 9a^2 s^4 c^2 - 18a^2 c^2 s^4 + 9a^2 c^4 s^2 = -9a^2 s^2 c^4 - 9a^2 s^4 c^2 \\
+&= -9a^2 s^2 c^2(c^2 + s^2) = -9a^2 s^2 c^2 .
+\end{aligned}
+\]
+
+\textbf{Denominator.}
+
+\[
+\begin{gathered}
+(f')^2 + (g')^2 = 9a^2 c^4 s^2 + 9a^2 s^4 c^2 = 9a^2 s^2 c^2(c^2 + s^2) = 9a^2 s^2 c^2, \\
+\big(9a^2 s^2 c^2\big)^{3/2} = 27\norm{a}^3\norm{sc}^3 .
+\end{gathered}
+\]
+
+\textbf{Curvature} (where \(sc \ne 0\), away from the cusps):
+
+\[
+\kappa(t) = \frac{9a^2 s^2 c^2}{27\norm{a}^3\norm{sc}^3} = \frac{1}{3\norm{a}\norm{\sin t\cos t}} = \frac{2}{3\norm{a}\norm{\sin 2t}} .
+\]
+
+(For \(a = 1\) this is Exercise 18.)
+
+\[
+\boxed{\kappa(t) = \frac{1}{3\norm{a}\,\norm{\sin t\cos t}}, \quad t \ne \tfrac{k\pi}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+Use Exercise 55 to find the curvature of the parabola \(\vb{r}(t) = \ang{t, at^2}\).
+\end{exercise}
+\begin{solution}
+Here \(f(t) = t\) and \(g(t) = at^2\):
+
+\[
+f' = 1, \quad f'' = 0, \quad g' = 2at, \quad g'' = 2a ,
+\]
+
+\[
+f'g'' - f''g' = 1\cdot 2a - 0\cdot 2at = 2a, \qquad (f')^2 + (g')^2 = 1 + 4a^2t^2 .
+\]
+
+\[
+\kappa(t) = \frac{\norm{2a}}{(1 + 4a^2t^2)^{3/2}} .
+\]
+
+The curvature is largest, \(2\norm{a}\), at the vertex \(t = 0\).
+
+\[
+\boxed{\kappa(t) = \frac{2\norm{a}}{(1 + 4a^2t^2)^{3/2}}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 60--63}
+For each object: (a) identify the common path; (b) compute \(\vb{v}\), \(\vb{a}\) and the speed; (c) compute \(a_T = \frac{d}{dt}\norm{\vb{v}}\) and \(a_N = \kappa\norm{\vb{v}}^2\) and write \(\vb{a} = a_T\vb{T} + a_N\vb{N}\). In the figures, \(A\) is red and \(B\) is blue; dots mark equal times.
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+\(A\): \(\vb{r}(t) = \ang{1 + 2t, 2 - 3t, 4t}\), \(B\): \(\vb{r}(t) = \ang{1 + 6t, 2 - 9t, 12t}\), \(t \ge 0\). (a) Sketch the common path. (b) Find and compare velocities and accelerations. (c) Write the accelerations with tangential and normal components and compare.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Path.} Both are \(\ang{1, 2, 0} + u\ang{2, -3, 4}\) with \(u = t\) for \(A\) and \(u = 3t\) for \(B\). For \(t \ge 0\) both trace the ray from \((1, 2, 0)\) in the direction \(\ang{2, -3, 4}\).
+
+\begin{center}
+  \input{../figures/14-5-ex60}
+\end{center}
+
+\textbf{(b) Velocity and acceleration.}
+
+\[
+\begin{gathered}
+A: \ \vb{v} = \ang{2, -3, 4}, \ \norm{\vb{v}} = \sqrt{4 + 9 + 16} = \sqrt{29}, \ \vb{a} = \vb{0}; \\
+B: \ \vb{v} = \ang{6, -9, 12}, \ \norm{\vb{v}} = 3\sqrt{29}, \ \vb{a} = \vb{0} .
+\end{gathered}
+\]
+
+Both move in the same direction at constant speed; \(B\) moves three times as fast (at time \(t\), \(B\) is where \(A\) is at time \(3t\)). Neither accelerates.
+
+\textbf{(c) Components.} For both, \(a_T = \frac{d}{dt}\norm{\vb{v}} = 0\) and \(a_N = \kappa\norm{\vb{v}}^2 = 0\) since a line has \(\kappa = 0\). So \(\vb{a} = 0\,\vb{T} + 0\,\vb{N} = \vb{0}\) for both (\(\vb{N}\) itself is not defined on a line). There is no difference: constant speed on a straight path needs no acceleration.
+
+\[
+\boxed{\text{Both: } \vb{a} = \vb{0}, \ a_T = a_N = 0; \quad \norm{\vb{v}_A} = \sqrt{29}, \ \norm{\vb{v}_B} = 3\sqrt{29}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+\(A\): \(\vb{r}(t) = \ang{t, 2t, 3t}\), \(B\): \(\vb{r}(t) = \ang{t^2, 2t^2, 3t^2}\), \(t \ge 0\). (a) Sketch the common path. (b) Find and compare velocities and accelerations. (c) Write the accelerations with tangential and normal components and compare.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Path.} Both are \(u\ang{1, 2, 3}\), with \(u = t\) for \(A\) and \(u = t^2\) for \(B\). As \(t\) runs over \([0, \infty)\), so does \(u\): both trace the ray from the origin in the direction \(\ang{1, 2, 3}\).
+
+\begin{center}
+  \input{../figures/14-5-ex61}
+\end{center}
+
+\textbf{(b) Velocity and acceleration.}
+
+\[
+\begin{gathered}
+A: \ \vb{v} = \ang{1, 2, 3}, \ \norm{\vb{v}} = \sqrt{14}, \ \vb{a} = \vb{0}; \\
+B: \ \vb{v} = 2t\ang{1, 2, 3}, \ \norm{\vb{v}} = 2\sqrt{14}\,t, \ \vb{a} = \ang{2, 4, 6} .
+\end{gathered}
+\]
+
+\(A\) moves at constant speed. \(B\) starts at rest and speeds up steadily; its acceleration is constant and points along the path. \(B\) is behind \(A\) for \(0 < t < 1\) and ahead after \(t = 1\).
+
+\textbf{(c) Components.} The path is a line, so \(\kappa = 0\) and \(a_N = 0\) for both. \(\vb{T} = \frac{1}{\sqrt{14}}\ang{1, 2, 3}\) (for \(B\), when \(t > 0\)).
+
+\[
+\begin{gathered}
+A: \ a_T = 0, \ \vb{a} = \vb{0}; \\
+B: \ a_T = \frac{d}{dt}\big(2\sqrt{14}\,t\big) = 2\sqrt{14}, \ a_N = 0, \ \vb{a} = 2\sqrt{14}\,\vb{T} = \ang{2, 4, 6} .
+\end{gathered}
+\]
+
+\(B\)'s acceleration is entirely tangential: it only changes speed, never direction.
+
+\[
+\boxed{A: \ a_T = a_N = 0; \qquad B: \ a_T = 2\sqrt{14}, \ a_N = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+\(A\): \(\vb{r}(t) = \ang{\cos t, \sin t}\), \(B\): \(\vb{r}(t) = \ang{\cos 3t, \sin 3t}\), \(t \ge 0\). (a) Sketch the common path. (b) Find and compare velocities and accelerations. (c) Write the accelerations with tangential and normal components and compare.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Path.} Both move counterclockwise on the unit circle \(x^2 + y^2 = 1\), starting at \((1, 0)\).
+
+\begin{center}
+  \input{../figures/14-5-ex62}
+\end{center}
+
+\textbf{(b) Velocity and acceleration.}
+
+\[
+A: \ \vb{v} = \ang{-\sin t, \cos t}, \ \norm{\vb{v}} = 1, \ \vb{a} = \ang{-\cos t, -\sin t} = -\vb{r}_A, \ \norm{\vb{a}} = 1 ;
+\]
+
+\[
+B: \ \vb{v} = \ang{-3\sin 3t, 3\cos 3t}, \ \norm{\vb{v}} = 3, \ \vb{a} = \ang{-9\cos 3t, -9\sin 3t} = -9\,\vb{r}_B, \ \norm{\vb{a}} = 9 .
+\]
+
+Both have constant speed and acceleration pointing to the center. \(B\) goes three times as fast (one lap in \(\frac{2\pi}{3}\) instead of \(2\pi\)) and its acceleration is nine times as large.
+
+\textbf{(c) Components.} For both, the speed is constant, so \(a_T = 0\), and \(\kappa = 1\) (unit circle), so \(a_N = \kappa\norm{\vb{v}}^2\):
+
+\[
+A: \ a_N = 1\cdot 1^2 = 1, \ \vb{a} = \vb{N}; \qquad B: \ a_N = 1\cdot 3^2 = 9, \ \vb{a} = 9\vb{N} ,
+\]
+
+where \(\vb{N}\) is the unit vector from the point to the center. The acceleration is purely normal and grows with the square of the speed.
+
+\[
+\boxed{A: \ a_T = 0, \ a_N = 1; \qquad B: \ a_T = 0, \ a_N = 9}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+\(A\): \(\vb{r}(t) = \ang{\cos t, \sin t}\), \(B\): \(\vb{r}(t) = \ang{\cos t^2, \sin t^2}\), \(t \ge 0\). (a) Sketch the common path. (b) Find and compare velocities and accelerations. (c) Write the accelerations with tangential and normal components and compare.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Path.} Both move counterclockwise around the unit circle from \((1, 0)\) (for \(B\) the angle is \(t^2\), which increases for \(t \ge 0\)).
+
+\begin{center}
+  \input{../figures/14-5-ex63}
+\end{center}
+
+\textbf{(b) Velocity and acceleration.} \(A\) is as in Exercise 62: \(\vb{v} = \ang{-\sin t, \cos t}\), speed \(1\), \(\vb{a} = \ang{-\cos t, -\sin t}\). For \(B\), by the Chain Rule,
+
+\[
+\vb{v} = \ang{-2t\sin t^2, 2t\cos t^2} = 2t\ang{-\sin t^2, \cos t^2}, \qquad \norm{\vb{v}} = 2t ,
+\]
+
+and by the Product Rule,
+
+\[
+\vb{a} = 2\ang{-\sin t^2, \cos t^2} + 2t\ang{-2t\cos t^2, -2t\sin t^2} = 2\ang{-\sin t^2, \cos t^2} - 4t^2\ang{\cos t^2, \sin t^2} .
+\]
+
+\(A\) moves at constant speed; \(B\) starts at rest (\(t = 0\)) and its speed \(2t\) grows without bound. \(B\)'s acceleration has a part along the circle and a part toward the center that grows like \(4t^2\).
+
+\textbf{(c) Components.} For \(t > 0\), \(B\) has \(\vb{T} = \ang{-\sin t^2, \cos t^2}\) and \(\vb{N} = \ang{-\cos t^2, -\sin t^2}\) (Exercise 31), so the formula for \(\vb{a}\) above is already the split:
+
+\[
+B: \ \vb{a} = 2\vb{T} + 4t^2\vb{N}, \qquad a_T = 2 = \frac{d}{dt}(2t), \qquad a_N = 4t^2 = \kappa\norm{\vb{v}}^2 = 1\cdot(2t)^2 .
+\]
+
+\[
+A: \ a_T = 0, \ a_N = 1, \ \vb{a} = \vb{N} .
+\]
+
+\(A\)'s acceleration is purely normal and constant in size. \(B\) has a constant tangential part (steady speeding up) and a normal part that grows with the square of the speed.
+
+\[
+\boxed{A: \ a_T = 0, \ a_N = 1; \qquad B: \ a_T = 2, \ a_N = 4t^2}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 64--67}
+Compute \(\kappa\) with Exercise 55, graph the curve and \(\kappa\) as functions of the parameter (left: the curve, right: \(\kappa\)), find the extreme values from \(\kappa'\) or from the form of \(\kappa\), and compare: \(\kappa\) should be large where the curve bends sharply and near \(0\) where it is nearly straight.
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+For the parabola \(\vb{r}(t) = \ang{t, t^2}\), \(-2 \le t \le 2\): graph the curve, compute \(\kappa\), graph \(\kappa\) against \(t\), find where \(\kappa\) is largest and smallest, and check that the two graphs agree.
+\end{exercise}
+\begin{solution}
+\textbf{(b) Curvature.} By Exercise 59 with \(a = 1\) (\(f' = 1\), \(f'' = 0\), \(g' = 2t\), \(g'' = 2\)):
+
+\[
+\kappa(t) = \frac{\norm{1\cdot 2 - 0\cdot 2t}}{(1 + 4t^2)^{3/2}} = \frac{2}{(1 + 4t^2)^{3/2}} .
+\]
+
+\textbf{(a), (c) Graphs.}
+
+\begin{center}
+  \input{../figures/14-5-ex64}
+\end{center}
+
+\textbf{(d) Extremes.} The denominator \((1 + 4t^2)^{3/2}\) is smallest at \(t = 0\) and increases with \(\norm{t}\). So \(\kappa\) has its maximum \(\kappa(0) = 2\) at the vertex \((0, 0)\), and its minimum at the endpoints \(t = \pm 2\), points \((\pm 2, 4)\):
+
+\[
+\kappa(\pm 2) = \frac{2}{17^{3/2}} \approx 0.0285 .
+\]
+
+\textbf{(e) Consistency.} The parabola bends most sharply at the vertex and flattens out as \(\norm{t}\) grows; the graph of \(\kappa\) has a single peak at \(t = 0\) and falls toward \(0\) on both sides, symmetric like the parabola.
+
+\[
+\boxed{\kappa = \frac{2}{(1 + 4t^2)^{3/2}}; \ \max \kappa = 2 \text{ at } (0, 0); \ \min \kappa = \frac{2}{17^{3/2}} \approx 0.0285 \text{ at } (\pm 2, 4)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+For the cycloid \(\vb{r}(t) = \ang{t - \sin t, 1 - \cos t}\), \(0 \le t \le 2\pi\): graph the curve, compute \(\kappa\), graph \(\kappa\) against \(t\), find where \(\kappa\) is largest and smallest, and check that the two graphs agree.
+\end{exercise}
+\begin{solution}
+\textbf{(b) Curvature.} With \(f = t - \sin t\), \(g = 1 - \cos t\):
+
+\[
+f' = 1 - \cos t, \quad f'' = \sin t, \quad g' = \sin t, \quad g'' = \cos t .
+\]
+
+\[
+f'g'' - f''g' = (1 - \cos t)\cos t - \sin^2 t = \cos t - \cos^2 t - \sin^2 t = \cos t - 1 ,
+\]
+
+\[
+(f')^2 + (g')^2 = 1 - 2\cos t + \cos^2 t + \sin^2 t = 2(1 - \cos t) .
+\]
+
+The curve is smooth where \(\cos t \ne 1\), that is, for \(0 < t < 2\pi\) (the endpoints are cusps). There
+
+\[
+\kappa(t) = \frac{1 - \cos t}{\big(2(1 - \cos t)\big)^{3/2}} = \frac{1}{2^{3/2}\sqrt{1 - \cos t}} .
+\]
+
+With \(1 - \cos t = 2\sin^2\frac{t}{2}\) and \(\sin\frac{t}{2} > 0\) on \((0, 2\pi)\), \(\sqrt{1 - \cos t} = \sqrt{2}\sin\frac{t}{2}\), so
+
+\[
+\kappa(t) = \frac{1}{2\sqrt{2}\cdot\sqrt{2}\sin\frac{t}{2}} = \frac{1}{4\sin\frac{t}{2}} .
+\]
+
+\textbf{(a), (c) Graphs.}
+
+\begin{center}
+  \input{../figures/14-5-ex65}
+\end{center}
+
+\textbf{(d) Extremes.} \(\sin\frac{t}{2}\) is largest (equal to \(1\)) at \(t = \pi\), so the minimum curvature is \(\kappa(\pi) = \frac{1}{4}\) at the top of the arch, \((\pi, 2)\). There is no maximum: \(\kappa \to \infty\) as \(t \to 0^+\) or \(t \to 2\pi^-\), the cusps, where the curvature is not defined.
+
+\textbf{(e) Consistency.} The arch is flattest at its top and turns ever more sharply as it comes down into the cusps, where it reverses direction; the curvature graph is U-shaped with its lowest point at \(t = \pi\) and vertical asymptotes at \(t = 0\) and \(t = 2\pi\).
+
+\[
+\boxed{\kappa = \frac{1}{4\sin(t/2)}; \ \min \kappa = \tfrac{1}{4} \text{ at } (\pi, 2); \ \text{no maximum } (\kappa \to \infty \text{ at the cusps})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+For the sine curve \(\vb{r}(t) = \ang{t, \sin t}\), \(0 \le t \le \pi\): graph the curve, compute \(\kappa\), graph \(\kappa\) against \(t\), find where \(\kappa\) is largest and smallest, and check that the two graphs agree.
+\end{exercise}
+\begin{solution}
+\textbf{(b) Curvature.} By Exercise 50 with \(f(x) = \sin x\) (\(f' = \cos t\), \(f'' = -\sin t\)):
+
+\[
+\kappa(t) = \frac{\norm{-\sin t}}{(1 + \cos^2 t)^{3/2}} = \frac{\sin t}{(1 + \cos^2 t)^{3/2}}, \qquad 0 \le t \le \pi ,
+\]
+
+since \(\sin t \ge 0\) there.
+
+\textbf{(a), (c) Graphs.}
+
+\begin{center}
+  \input{../figures/14-5-ex66}
+\end{center}
+
+\textbf{(d) Extremes.} By the Product Rule and Chain Rule (\(\frac{d}{dt}\cos^2 t = -2\sin t\cos t\)):
+
+\[
+\begin{aligned}
+\kappa'(t) &= \cos t\,(1 + \cos^2 t)^{-3/2} + \sin t\cdot\left(-\tfrac{3}{2}\right)(1 + \cos^2 t)^{-5/2}(-2\sin t\cos t) \\
+&= \cos t\,(1 + \cos^2 t)^{-5/2}\big[(1 + \cos^2 t) + 3\sin^2 t\big] = \frac{\cos t\,(4 - 2\cos^2 t)}{(1 + \cos^2 t)^{5/2}} .
+\end{aligned}
+\]
+
+Since \(4 - 2\cos^2 t \ge 2 > 0\), \(\kappa'(t) = 0\) only where \(\cos t = 0\), at \(t = \frac{\pi}{2}\). \(\kappa\) increases before and decreases after, so the maximum is
+
+\[
+\kappa\left(\tfrac{\pi}{2}\right) = \frac{1}{(1 + 0)^{3/2}} = 1 \quad \text{at } \left(\tfrac{\pi}{2}, 1\right) .
+\]
+
+The minimum is \(\kappa = 0\) at the endpoints \(t = 0\) and \(t = \pi\), points \((0, 0)\) and \((\pi, 0)\).
+
+\textbf{(e) Consistency.} The arch bends most at its top and is straightest where it crosses the axis (these are inflection points of the sine curve, where it changes from concave up to concave down); the curvature graph is a single hump that is \(0\) at both ends.
+
+\[
+\boxed{\kappa = \frac{\sin t}{(1 + \cos^2 t)^{3/2}}; \ \max \kappa = 1 \text{ at } (\tfrac{\pi}{2}, 1); \ \min \kappa = 0 \text{ at } (0, 0), (\pi, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+For \(\vb{r}(t) = \ang{\frac{t^2}{2}, \frac{t^3}{3}}\), \(t > 0\): graph the curve, compute \(\kappa\), graph \(\kappa\) against \(t\), find where \(\kappa\) is largest and smallest (if anywhere), and check that the two graphs agree.
+\end{exercise}
+\begin{solution}
+\textbf{(b) Curvature.}
+
+\[
+f' = t, \quad f'' = 1, \quad g' = t^2, \quad g'' = 2t ,
+\]
+
+\[
+f'g'' - f''g' = t\cdot 2t - 1\cdot t^2 = t^2, \qquad (f')^2 + (g')^2 = t^2 + t^4 = t^2(1 + t^2) .
+\]
+
+\[
+\kappa(t) = \frac{t^2}{\big(t^2(1 + t^2)\big)^{3/2}} = \frac{t^2}{t^3(1 + t^2)^{3/2}} = \frac{1}{t(1 + t^2)^{3/2}}, \qquad t > 0 .
+\]
+
+\textbf{(a), (c) Graphs} (drawn for \(0 < t \le 2\)).
+
+\begin{center}
+  \input{../figures/14-5-ex67}
+\end{center}
+
+\textbf{(d) Extremes.} Both \(t\) and \((1 + t^2)^{3/2}\) are positive and increasing for \(t > 0\), so \(\kappa\) is decreasing on \((0, \infty)\). It has no maximum (\(\kappa \to \infty\) as \(t \to 0^+\)) and no minimum (\(\kappa \to 0\) as \(t \to \infty\), but never reaches \(0\)).
+
+\textbf{(e) Consistency.} The curve leaves the origin from a cusp (the full curve for all \(t\) has a cusp at \(t = 0\), where \(\vb{v} = \vb{0}\)) and straightens out as \(t\) grows; correspondingly \(\kappa\) blows up near \(t = 0\) and decreases toward \(0\).
+
+\[
+\boxed{\kappa = \frac{1}{t(1 + t^2)^{3/2}}, \text{ decreasing; no maximum or minimum for } t > 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+Find the curvature of \(f(x) = \ln x\), \(x > 0\), the point where it is largest, and the maximum value.
+\end{exercise}
+\begin{solution}
+\textbf{Curvature} (Exercise 53):
+
+\[
+\kappa(x) = \frac{x}{(1 + x^2)^{3/2}} .
+\]
+
+\textbf{Derivative.} Quotient Rule:
+
+\[
+\kappa'(x) = \frac{(1 + x^2)^{3/2} - x\cdot\frac{3}{2}(1 + x^2)^{1/2}(2x)}{(1 + x^2)^3} = \frac{(1 + x^2)^{1/2}\big[(1 + x^2) - 3x^2\big]}{(1 + x^2)^3} = \frac{1 - 2x^2}{(1 + x^2)^{5/2}} .
+\]
+
+\textbf{Critical point.} \(\kappa'(x) = 0\) when \(1 - 2x^2 = 0\), so \(x = \frac{1}{\sqrt{2}}\) (\(x > 0\)). \(\kappa' > 0\) for \(0 < x < \frac{1}{\sqrt{2}}\) and \(\kappa' < 0\) for \(x > \frac{1}{\sqrt{2}}\), so this is the absolute maximum.
+
+\textbf{Maximum value.}
+
+\[
+\kappa\left(\tfrac{1}{\sqrt{2}}\right) = \frac{1/\sqrt{2}}{(3/2)^{3/2}} = \frac{1}{\sqrt{2}}\cdot\frac{2\sqrt{2}}{3\sqrt{3}} = \frac{2}{3\sqrt{3}} = \frac{2\sqrt{3}}{9} \approx 0.385 .
+\]
+
+The point is \(\left(\frac{1}{\sqrt{2}}, \ln\frac{1}{\sqrt{2}}\right) = \left(\frac{\sqrt{2}}{2}, -\frac{\ln 2}{2}\right) \approx (0.707, -0.347)\).
+
+\[
+\boxed{\kappa = \frac{x}{(1 + x^2)^{3/2}}; \ \text{maximum } \frac{2\sqrt{3}}{9} \approx 0.385 \text{ at } \left(\frac{\sqrt{2}}{2}, -\frac{\ln 2}{2}\right)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+Find the curvature of \(f(x) = e^x\), the point where it is largest, and the maximum value.
+\end{exercise}
+\begin{solution}
+\textbf{Curvature} (Exercise 50, \(f' = f'' = e^x\)):
+
+\[
+\kappa(x) = \frac{e^x}{(1 + e^{2x})^{3/2}} .
+\]
+
+\textbf{Derivative.} Quotient Rule:
+
+\[
+\kappa'(x) = \frac{e^x(1 + e^{2x})^{3/2} - e^x\cdot\frac{3}{2}(1 + e^{2x})^{1/2}(2e^{2x})}{(1 + e^{2x})^3} = \frac{e^x\big[(1 + e^{2x}) - 3e^{2x}\big]}{(1 + e^{2x})^{5/2}} = \frac{e^x(1 - 2e^{2x})}{(1 + e^{2x})^{5/2}} .
+\]
+
+\textbf{Critical point.} \(1 - 2e^{2x} = 0\) gives \(e^{2x} = \frac{1}{2}\), \(x = -\frac{\ln 2}{2}\). \(\kappa' > 0\) to the left and \(\kappa' < 0\) to the right, so it is the absolute maximum.
+
+\textbf{Maximum value.} At this point \(e^x = \frac{1}{\sqrt{2}}\):
+
+\[
+\kappa = \frac{1/\sqrt{2}}{(1 + \frac{1}{2})^{3/2}} = \frac{2}{3\sqrt{3}} = \frac{2\sqrt{3}}{9} \approx 0.385 .
+\]
+
+The point is \(\left(-\frac{\ln 2}{2}, \frac{\sqrt{2}}{2}\right) \approx (-0.347, 0.707)\). (The graph of \(e^x\) is the reflection of the graph of \(\ln x\) in the line \(y = x\), and reflection does not change curvature, so the answer mirrors Exercise 68.)
+
+\[
+\boxed{\kappa = \frac{e^x}{(1 + e^{2x})^{3/2}}; \ \text{maximum } \frac{2\sqrt{3}}{9} \approx 0.385 \text{ at } \left(-\frac{\ln 2}{2}, \frac{\sqrt{2}}{2}\right)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+The circle of curvature at a point \(P\) of a smooth plane curve \(C\) is the circle that touches \(C\) at \(P\) (same tangent line), has the same curvature as \(C\) at \(P\), and lies on the side of \(C\) toward which \(\vb{N}\) points. Its radius is the radius of curvature. Show that the radius of curvature is \(1/\kappa\), where \(\kappa\) is the curvature of \(C\) at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Step 1: a circle of radius \(R\) has curvature \(1/R\).} Parameterize a circle with center \((h, k)\) and radius \(R > 0\) as \(\vb{c}(t) = \ang{h + R\cos t, k + R\sin t}\). Then
+
+\[
+\begin{gathered}
+\vb{c}'(t) = \ang{-R\sin t, R\cos t}, \qquad \norm{\vb{c}'(t)} = R, \\
+\vb{T} = \ang{-\sin t, \cos t}, \qquad \vb{T}' = \ang{-\cos t, -\sin t}, \qquad \norm{\vb{T}'} = 1 ,
+\end{gathered}
+\]
+
+so \(\kappa_{\text{circle}} = \frac{\norm{\vb{T}'}}{\norm{\vb{c}'}} = \frac{1}{R}\) at every point.
+
+\textbf{Step 2: match the curvature.} Condition (b) requires \(\kappa_{\text{circle}} = \kappa\), that is, \(\frac{1}{R} = \kappa\). Since \(P\) is a point with \(\kappa > 0\) (otherwise \(\vb{N}\) and the circle are not defined),
+
+\[
+R = \frac{1}{\kappa} .
+\]
+
+\textbf{Center.} By (a) the circle's tangent line at \(P\) is the curve's, so its center lies on the line through \(P\) perpendicular to \(\vb{T}\), the line \(P + u\vb{N}\); by (c) it is on the side \(\vb{N}\) points to, at distance \(R\). So the center is \(P + \frac{1}{\kappa}\vb{N}\). \(\blacksquare\)
+
+\[
+\boxed{\text{radius of curvature} = \frac{1}{\kappa}, \qquad \text{center} = P + \frac{1}{\kappa}\vb{N}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 71--73}
+Find \(\kappa\) and \(\vb{N}\) at the point, then (Exercise 70) the radius \(\rho = 1/\kappa\) and the center \(P + \rho\vb{N}\), and write \((x - h)^2 + (y - k)^2 = \rho^2\). The figures show the curve in red and the circle of curvature dashed in blue.
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+Find the radius of curvature of the parabola \(\vb{r}(t) = \ang{t, t^2}\) at \(t = 0\), and an equation of the circle of curvature there.
+\end{exercise}
+\begin{solution}
+\textbf{Curvature.} From Exercise 64, \(\kappa(t) = \frac{2}{(1 + 4t^2)^{3/2}}\), so \(\kappa(0) = 2\) and the radius is \(\rho = \frac{1}{2}\).
+
+\textbf{Normal.} \(\vb{v} = \ang{1, 2t}\), \(\vb{T} = \frac{\ang{1, 2t}}{\sqrt{1 + 4t^2}}\), and (as in Exercise 33 with the coordinates swapped)
+
+\[
+\vb{T}'(t) = \frac{\ang{-4t, 2}}{(1 + 4t^2)^{3/2}}, \qquad \vb{T}'(0) = \ang{0, 2}, \qquad \vb{N}(0) = \ang{0, 1} .
+\]
+
+\textbf{Center.} \(P = (0, 0)\), so the center is \((0, 0) + \frac{1}{2}\ang{0, 1} = \left(0, \frac{1}{2}\right)\).
+
+\begin{center}
+  \input{../figures/14-5-ex71}
+\end{center}
+
+\[
+\boxed{\rho = \tfrac{1}{2}; \quad x^2 + \left(y - \tfrac{1}{2}\right)^2 = \tfrac{1}{4}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+Find the radius of curvature of \(y = \ln x\) at \(x = 1\), and an equation of the circle of curvature there.
+\end{exercise}
+\begin{solution}
+\textbf{Curvature.} From Exercise 53, \(\kappa(x) = \frac{x}{(1 + x^2)^{3/2}}\), so
+
+\[
+\kappa(1) = \frac{1}{2^{3/2}} = \frac{1}{2\sqrt{2}}, \qquad \rho = 2\sqrt{2} .
+\]
+
+\textbf{Normal.} Use \(x = t\), \(y = \ln t\): \(\vb{v} = \ang{1, \frac{1}{t}}\), so for \(t > 0\)
+
+\[
+\vb{T}(t) = \frac{\ang{1, 1/t}}{\sqrt{1 + 1/t^2}} = \frac{\ang{t, 1}}{\sqrt{t^2 + 1}} .
+\]
+
+Differentiating each component (Quotient Rule and Chain Rule):
+
+\[
+\begin{gathered}
+\frac{d}{dt}\frac{t}{\sqrt{t^2 + 1}} = \frac{(t^2 + 1) - t^2}{(t^2 + 1)^{3/2}} = \frac{1}{(t^2 + 1)^{3/2}}, \\
+\frac{d}{dt}(t^2 + 1)^{-1/2} = \frac{-t}{(t^2 + 1)^{3/2}} ,
+\end{gathered}
+\]
+
+\[
+\vb{T}'(1) = \frac{\ang{1, -1}}{2^{3/2}}, \qquad \vb{N}(1) = \frac{\ang{1, -1}}{\sqrt{2}} .
+\]
+
+(It points down and to the right: the graph is concave down.)
+
+\textbf{Center.} \(P = (1, 0)\):
+
+\[
+(1, 0) + 2\sqrt{2}\cdot\frac{\ang{1, -1}}{\sqrt{2}} = (1, 0) + \ang{2, -2} = (3, -2) .
+\]
+
+\begin{center}
+  \input{../figures/14-5-ex72}
+\end{center}
+
+\[
+\boxed{\rho = 2\sqrt{2}; \quad (x - 3)^2 + (y + 2)^2 = 8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+Find the radius of curvature of the cycloid \(\vb{r}(t) = \ang{t - \sin t, 1 - \cos t}\) at \(t = \pi\), and an equation of the circle of curvature there.
+\end{exercise}
+\begin{solution}
+\textbf{Curvature.} From Exercise 65, \(\kappa(t) = \frac{1}{4\sin(t/2)}\), so \(\kappa(\pi) = \frac{1}{4}\) and \(\rho = 4\).
+
+\textbf{Normal.} \(\vb{v} = \ang{1 - \cos t, \sin t}\) and \(\norm{\vb{v}} = \sqrt{2(1 - \cos t)} = 2\sin\frac{t}{2}\) for \(0 < t < 2\pi\). With the half-angle identities \(1 - \cos t = 2\sin^2\frac{t}{2}\), \(\sin t = 2\sin\frac{t}{2}\cos\frac{t}{2}\):
+
+\[
+\begin{gathered}
+\vb{T} = \frac{\ang{2\sin^2\frac{t}{2}, 2\sin\frac{t}{2}\cos\frac{t}{2}}}{2\sin\frac{t}{2}} = \ang{\sin\tfrac{t}{2}, \cos\tfrac{t}{2}}, \\
+\vb{T}' = \tfrac{1}{2}\ang{\cos\tfrac{t}{2}, -\sin\tfrac{t}{2}} ,
+\end{gathered}
+\]
+
+\[
+\vb{N} = \ang{\cos\tfrac{t}{2}, -\sin\tfrac{t}{2}}, \qquad \vb{N}(\pi) = \ang{0, -1} .
+\]
+
+\textbf{Center.} \(P = \vb{r}(\pi) = (\pi - 0, 1 - (-1)) = (\pi, 2)\), so the center is \((\pi, 2) + 4\ang{0, -1} = (\pi, -2)\).
+
+\begin{center}
+  \input{../figures/14-5-ex73}
+\end{center}
+
+\[
+\boxed{\rho = 4; \quad (x - \pi)^2 + (y + 2)^2 = 16}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+The clothoid (Euler spiral) is \(\vb{r}(t) = \ang{\int_0^t \cos\frac{u^2}{2}\dd u, \int_0^t \sin\frac{u^2}{2}\dd u}\). (a) A straight road along the negative \(x\)-axis meets, at the origin, an arc of a circle of radius \(a\) (curving upward). Explain why the curvature changes suddenly at the origin. (b) Instead, the clothoid for \(0 \le t \le 1.2\) is used as an easement curve between the straight road and a circle. Find its curvature as a function of \(t\) and explain why there is no sudden change at the origin. (c) Find the radius of the circle that joins the easement curve at the point \(A\) (where \(t = 1.2\)) with the same curvature there.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} A straight road has curvature \(0\). A circular arc of radius \(a\) has curvature \(\frac{1}{a}\) at every point (Exercise 70). So, moving from left to right, the curvature is \(0\) up to the origin and jumps to \(\frac{1}{a} > 0\) just after it. Since the steering-wheel angle needed to follow a road is tied to its curvature, the driver must turn the wheel from straight to a fixed turned position all at once.
+
+\[
+\kappa(x) = \begin{cases} 0, & x < 0 \\ \frac{1}{a}, & x > 0 \end{cases} \qquad \text{(a jump at } x = 0\text{)}
+\]
+
+\textbf{(b) Curvature of the clothoid.} By the Fundamental Theorem of Calculus,
+
+\[
+\vb{r}'(t) = \ang{\cos\frac{t^2}{2}, \sin\frac{t^2}{2}}, \qquad \norm{\vb{r}'(t)} = 1, \qquad \vb{T} = \vb{r}'(t) .
+\]
+
+By the Chain Rule (\(\frac{d}{dt}\frac{t^2}{2} = t\)),
+
+\[
+\vb{T}'(t) = \ang{-t\sin\frac{t^2}{2}, t\cos\frac{t^2}{2}}, \qquad \norm{\vb{T}'(t)} = t \quad (t \ge 0) ,
+\]
+
+\[
+\kappa(t) = \frac{t}{1} = t, \qquad 0 \le t \le 1.2 .
+\]
+
+At \(t = 0\) the clothoid starts at the origin with \(\vb{T}(0) = \ang{1, 0}\), the direction of the road, and with curvature \(0\), the curvature of the road. Its curvature then grows continuously (in proportion to the distance traveled, since the speed is \(1\)), so the driver turns the wheel gradually instead of suddenly.
+
+\textbf{(c)} At \(A\), \(\kappa(1.2) = 1.2\). A circle with curvature \(1.2\) has radius
+
+\[
+R = \frac{1}{1.2} = \frac{5}{6} \approx 0.833 .
+\]
+
+(The center is \(A + \frac{5}{6}\vb{N}(1.2)\), where \(\vb{N}(1.2) = \ang{-\sin 0.72, \cos 0.72}\).)
+
+\begin{center}
+  \input{../figures/14-5-ex74}
+\end{center}
+
+\[
+\boxed{\text{(b) } \kappa(t) = t, \ \kappa(0) = 0; \qquad \text{(c) } R = \tfrac{1}{1.2} = \tfrac{5}{6} \approx 0.833}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+\(f(x) = \sin nx\), with \(n > 0\) real, has a local maximum at \(x = \frac{\pi}{2n}\). Find the curvature there. How does it depend on \(n\)?
+\end{exercise}
+\begin{solution}
+\textbf{Derivatives.}
+
+\[
+f'(x) = n\cos nx, \qquad f''(x) = -n^2\sin nx .
+\]
+
+\textbf{At \(x = \frac{\pi}{2n}\)} (\(nx = \frac{\pi}{2}\)):
+
+\[
+f'\left(\tfrac{\pi}{2n}\right) = n\cos\tfrac{\pi}{2} = 0, \qquad f''\left(\tfrac{\pi}{2n}\right) = -n^2\sin\tfrac{\pi}{2} = -n^2 .
+\]
+
+\textbf{Curvature} (Exercise 50):
+
+\[
+\kappa = \frac{\norm{-n^2}}{(1 + 0^2)^{3/2}} = n^2 .
+\]
+
+The curvature at the peak grows like \(n^2\): larger \(n\) squeezes the waves horizontally, so the peaks become sharper (radius of curvature \(1/n^2\)). For \(0 < n < 1\) the waves are stretched and the peaks are flatter than for \(\sin x\).
+
+\[
+\boxed{\kappa = n^2 \text{ (increases with } n)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 76
+\begin{exercise}{76}
+For \(\vb{r}(t) = \ang{t, t^2}\) the text found \(\vb{a} = \ang{0, 2}\) and \(\vb{a} = \frac{2}{\sqrt{1 + 4t^2}}(\vb{N} + 2t\vb{T})\). Show that the second expression reduces to the first.
+\end{exercise}
+\begin{solution}
+\textbf{T and N for this curve.} \(\vb{v} = \ang{1, 2t}\), \(\norm{\vb{v}} = \sqrt{1 + 4t^2}\), so \(\vb{T} = \frac{\ang{1, 2t}}{\sqrt{1 + 4t^2}}\). Differentiating as in Exercise 71,
+
+\[
+\begin{gathered}
+\vb{T}' = \frac{\ang{-4t, 2}}{(1 + 4t^2)^{3/2}}, \\
+\norm{\vb{T}'} = \frac{2\sqrt{4t^2 + 1}}{(1 + 4t^2)^{3/2}}, \qquad \vb{N} = \frac{\ang{-2t, 1}}{\sqrt{1 + 4t^2}} .
+\end{gathered}
+\]
+
+\textbf{Combine.}
+
+\[
+\vb{N} + 2t\vb{T} = \frac{\ang{-2t, 1} + \ang{2t, 4t^2}}{\sqrt{1 + 4t^2}} = \frac{\ang{0, 1 + 4t^2}}{\sqrt{1 + 4t^2}} ,
+\]
+
+\[
+\frac{2}{\sqrt{1 + 4t^2}}(\vb{N} + 2t\vb{T}) = \frac{2\ang{0, 1 + 4t^2}}{1 + 4t^2} = \ang{0, 2} . \qquad \blacksquare
+\]
+
+\[
+\boxed{\frac{2}{\sqrt{1 + 4t^2}}(\vb{N} + 2t\vb{T}) = \ang{0, 2} = \vb{a}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 77
+\begin{exercise}{77}
+A projectile moves on \(x = (V_0\cos\alpha)t\), \(y = (V_0\sin\alpha)t - \frac{1}{2}gt^2\), where \(V_0\) is the launch speed, \(\alpha\) the launch angle and \(g\) the acceleration due to gravity, for the times \(0 \le t \le T\) with \(y \ge 0\). (a) Find and graph the speed. (b) Find and graph the curvature. (c) When are the speed and curvature largest and smallest?
+\end{exercise}
+\begin{solution}
+Assume \(V_0 > 0\) and \(0 < \alpha < \frac{\pi}{2}\) (a launch upward and forward). Then \(y = t\left(V_0\sin\alpha - \frac{1}{2}gt\right) \ge 0\) exactly for \(0 \le t \le T = \frac{2V_0\sin\alpha}{g}\).
+
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = \ang{V_0\cos\alpha, \ V_0\sin\alpha - gt}, \qquad \vb{a} = \ang{0, -g} .
+\]
+
+\textbf{(a) Speed.}
+
+\[
+\norm{\vb{v}} = \sqrt{V_0^2\cos^2\alpha + (V_0\sin\alpha - gt)^2} = \sqrt{V_0^2 - 2V_0 g t\sin\alpha + g^2t^2} .
+\]
+
+\textbf{(b) Curvature.}
+
+\[
+\begin{gathered}
+\vb{v}\times\vb{a} = \big(V_0\cos\alpha\cdot(-g) - (V_0\sin\alpha - gt)\cdot 0\big)\vb{k} = -gV_0\cos\alpha\,\vb{k}, \\
+\kappa(t) = \frac{gV_0\cos\alpha}{\big(V_0^2\cos^2\alpha + (V_0\sin\alpha - gt)^2\big)^{3/2}} .
+\end{gathered}
+\]
+
+\textbf{Graphs.} The figure uses \(V_0 = 20\) m/s, \(\alpha = 60^\circ\), \(g = 9.8\) m/s\(^2\), so \(T = \frac{40\sin 60^\circ}{9.8} \approx 3.53\) s. The speed falls from \(20\) to \(10\) m/s and rises back to \(20\); the curvature rises from \(\frac{9.8\cdot 0.5}{400} \approx 0.0123\) to \(\frac{9.8}{100} = 0.098\) and falls back.
+
+\begin{center}
+  \input{../figures/14-5-ex77}
+\end{center}
+
+\textbf{(c) Extremes.} The only changing quantity is \((V_0\sin\alpha - gt)^2\), which is \(0\) at \(t^* = \frac{V_0\sin\alpha}{g} = \frac{T}{2}\) (the top of the path) and largest, \(V_0^2\sin^2\alpha\), at \(t = 0\) and \(t = T\) (where \(V_0\sin\alpha - gT = -V_0\sin\alpha\)).
+
+\begin{itemize}
+\item Speed: minimum \(V_0\cos\alpha\) at \(t^* = \frac{T}{2}\); maximum \(V_0\) at \(t = 0\) and \(t = T\).
+\item Curvature (the speed cubed is in the denominator, so it does the opposite): maximum at \(t^* = \frac{T}{2}\),
+\end{itemize}
+
+\[
+\kappa(t^*) = \frac{gV_0\cos\alpha}{(V_0\cos\alpha)^3} = \frac{g}{V_0^2\cos^2\alpha} ;
+\]
+
+minimum at \(t = 0\) and \(t = T\),
+
+\[
+\kappa(0) = \kappa(T) = \frac{gV_0\cos\alpha}{V_0^3} = \frac{g\cos\alpha}{V_0^2} .
+\]
+
+The projectile is slowest where the path bends most, at the top.
+
+\[
+\boxed{\begin{gathered} \norm{\vb{v}}: \ \min V_0\cos\alpha \text{ at } t = \tfrac{V_0\sin\alpha}{g}, \ \max V_0 \text{ at } t = 0, T \\ \kappa: \ \max \tfrac{g}{V_0^2\cos^2\alpha} \text{ at } t = \tfrac{V_0\sin\alpha}{g}, \ \min \tfrac{g\cos\alpha}{V_0^2} \text{ at } t = 0, T \end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 78
+\begin{exercise}{78}
+Show that if an object speeds up (\(\frac{d^2s}{dt^2} > 0\)) and \(\kappa \ne 0\), its acceleration vector lies between \(\vb{T}\) and \(\vb{N}\) in the plane of \(\vb{T}\) and \(\vb{N}\). Show that if it slows down (\(\frac{d^2s}{dt^2} < 0\)), the acceleration lies in that plane but not between \(\vb{T}\) and \(\vb{N}\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} The motion is along a smooth curve (\(\vb{v} \ne \vb{0}\)) with \(\kappa \ne 0\), so \(\vb{T}\) and \(\vb{N}\) are defined. By the theorem on components of the acceleration,
+
+\[
+\vb{a} = a_T\vb{T} + a_N\vb{N}, \qquad a_T = \frac{d^2s}{dt^2}, \qquad a_N = \kappa\norm{\vb{v}}^2 > 0 ,
+\]
+
+since \(\kappa > 0\) and \(\norm{\vb{v}} > 0\). In every case \(\vb{a}\) is a combination of \(\vb{T}\) and \(\vb{N}\), so it lies in their plane.
+
+\textbf{Speeding up.} If \(a_T > 0\), both coefficients are positive. Measure angles in the plane from \(\vb{T}\) toward \(\vb{N}\) (they are orthogonal unit vectors, so they act like \(\vb{i}\) and \(\vb{j}\)). Then \(\vb{a}\) has positive coordinates \((a_T, a_N)\) and makes the angle \(\theta = \tan^{-1}\frac{a_N}{a_T}\) with \(\vb{T}\), where \(0 < \theta < \frac{\pi}{2}\): it lies strictly between \(\vb{T}\) and \(\vb{N}\).
+
+\textbf{Slowing down.} If \(a_T < 0\), the coordinates are \((a_T, a_N)\) with \(a_T < 0 < a_N\), so \(\vb{a}\) lies in the quarter of the plane between \(\vb{N}\) and \(-\vb{T}\), at an angle between \(\frac{\pi}{2}\) and \(\pi\) from \(\vb{T}\). It is in the plane of \(\vb{T}\) and \(\vb{N}\) but not between them. \(\blacksquare\)
+
+(If \(a_T = 0\), \(\vb{a} = a_N\vb{N}\) points along \(\vb{N}\).)
+
+\[
+\boxed{\vb{a} = a_T\vb{T} + a_N\vb{N}, \ a_N > 0: \ a_T > 0 \Rightarrow \text{between } \vb{T} \text{ and } \vb{N}; \ a_T < 0 \Rightarrow \text{between } \vb{N} \text{ and } -\vb{T}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 79
+\begin{exercise}{79}
+Prove that \(\vb{r}(t) = \ang{a + bt^p, c + dt^p, e + ft^p}\), with real \(a, \dots, f\) and a positive integer \(p\), has zero curvature. Explain why.
+\end{exercise}
+\begin{solution}
+Assume \(\ang{b, d, f} \ne \vb{0}\) (otherwise the ``curve'' is a single point).
+
+\textbf{Velocity and acceleration.}
+
+\[
+\vb{v} = pt^{p - 1}\ang{b, d, f}, \qquad \vb{a} = p(p - 1)t^{p - 2}\ang{b, d, f} \quad (p \ge 2), \qquad \vb{a} = \vb{0} \quad (p = 1) .
+\]
+
+The curve is smooth where \(\vb{v} \ne \vb{0}\): every \(t\) if \(p = 1\), every \(t \ne 0\) if \(p \ge 2\).
+
+\textbf{Cross product.} \(\vb{v}\) and \(\vb{a}\) are both multiples of the same vector \(\ang{b, d, f}\), so
+
+\[
+\vb{v}\times\vb{a} = pt^{p - 1}\cdot p(p - 1)t^{p - 2}\,\big(\ang{b, d, f}\times\ang{b, d, f}\big) = \vb{0}
+\]
+
+(for \(p = 1\), \(\vb{a} = \vb{0}\) gives \(\vb{v}\times\vb{a} = \vb{0}\) directly).
+
+\textbf{Curvature.} At every smooth point,
+
+\[
+\kappa = \frac{\norm{\vb{0}}}{\norm{\vb{v}}^3} = 0 . \qquad \blacksquare
+\]
+
+\textbf{Explanation.} \(\vb{r}(t) = \ang{a, c, e} + t^p\ang{b, d, f}\): every point is on the line through \((a, c, e)\) with direction \(\ang{b, d, f}\). Only the speed along the line changes with \(p\) (for even \(p\) the point comes in along the line and goes back out), and a line has zero curvature.
+
+\[
+\boxed{\kappa = 0 \ (\text{the curve lies on a line})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 80
+\begin{exercise}{80}
+Show that the definition \(\vb{N} = \frac{d\vb{T}/ds}{\norm{d\vb{T}/ds}}\) implies \(\vb{N} = \frac{d\vb{T}/dt}{\norm{d\vb{T}/dt}}\). (Use the Chain Rule and \(\norm{\vb{v}} = \frac{ds}{dt} > 0\).)
+\end{exercise}
+\begin{solution}
+\textbf{Chain Rule.} \(s\) is an increasing function of \(t\) with \(\frac{ds}{dt} = \norm{\vb{v}} > 0\), so
+
+\[
+\begin{gathered}
+\frac{d\vb{T}}{dt} = \frac{d\vb{T}}{ds}\,\frac{ds}{dt} = \norm{\vb{v}}\,\frac{d\vb{T}}{ds}, \\
+\text{so} \qquad \frac{d\vb{T}}{ds} = \frac{1}{\norm{\vb{v}}}\,\frac{d\vb{T}}{dt} .
+\end{gathered}
+\]
+
+\textbf{Lengths.} Because \(\frac{1}{\norm{\vb{v}}}\) is a positive scalar,
+
+\[
+\norm{\frac{d\vb{T}}{ds}} = \frac{1}{\norm{\vb{v}}}\norm{\frac{d\vb{T}}{dt}} .
+\]
+
+\textbf{Divide.} (Assume \(\kappa \ne 0\), so these are nonzero.)
+
+\[
+\begin{gathered}
+\vb{N} = \frac{d\vb{T}/ds}{\norm{d\vb{T}/ds}} = \frac{\frac{1}{\norm{\vb{v}}}\,d\vb{T}/dt}{\frac{1}{\norm{\vb{v}}}\norm{d\vb{T}/dt}} = \frac{d\vb{T}/dt}{\norm{d\vb{T}/dt}} . \\
+\blacksquare
+\end{gathered}
+\]
+
+The positive factor cancels; if \(ds/dt\) were negative, the direction would still not change, but the definition of \(s\) makes it positive.
+
+\[
+\boxed{\vb{N} = \frac{d\vb{T}/dt}{\norm{d\vb{T}/dt}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 81
+\begin{exercise}{81}
+For \(f_n(x) = x^{2n}\), \(n\) a positive integer: (a) find the curvature of \(f_n\) for \(n = 1, 2, 3\); (b) plot \(f_n\) and their curvatures and check that they agree; (c) find where the maximum curvature occurs for \(n = 1, 2, 3\); (d) if the maximum curvature of \(f_n\) occurs at \(x = \pm z_n\), find \(\lim_{n\to\infty} z_n\) and interpret it.
+\end{exercise}
+\begin{solution}
+\textbf{General curvature} (Exercise 50): \(f_n' = 2nx^{2n - 1}\), \(f_n'' = 2n(2n - 1)x^{2n - 2}\), so
+
+\[
+\kappa_n(x) = \frac{2n(2n - 1)x^{2n - 2}}{\big(1 + 4n^2x^{4n - 2}\big)^{3/2}}
+\]
+
+(\(x^{2n - 2} \ge 0\), so no absolute value is needed).
+
+\textbf{(a)}
+
+\[
+\kappa_1 = \frac{2}{(1 + 4x^2)^{3/2}}, \qquad \kappa_2 = \frac{12x^2}{(1 + 16x^6)^{3/2}}, \qquad \kappa_3 = \frac{30x^4}{(1 + 36x^{10})^{3/2}} .
+\]
+
+\textbf{(b)} The graphs (\(n = 1\) red, \(n = 2\) blue, \(n = 3\) green):
+
+\begin{center}
+  \input{../figures/14-5-ex81}
+\end{center}
+
+They agree: \(x^2\) bends most at its vertex, while \(x^4\) and \(x^6\) are very flat near \(0\) (curvature \(0\) at \(x = 0\)) and bend most a little way out, where they turn up steeply.
+
+\textbf{(c) Critical points.} Write \(X = x^{4n - 2}\). Differentiating \(x^{2n - 2}(1 + 4n^2X)^{-3/2}\) with the Product Rule and Chain Rule (\(\frac{dX}{dx} = (4n - 2)x^{4n - 3}\)):
+
+\[
+\frac{d}{dx}\Big[x^{2n - 2}(1 + 4n^2X)^{-3/2}\Big] = (2n - 2)x^{2n - 3}(1 + 4n^2X)^{-3/2} - \tfrac{3}{2}x^{2n - 2}(1 + 4n^2X)^{-5/2}\cdot 4n^2(4n - 2)x^{4n - 3} .
+\]
+
+Factor out \(x^{2n - 3}(1 + 4n^2X)^{-5/2}\) and use \(\frac{3}{2}(4n - 2) = 6n - 3\):
+
+\[
+\begin{aligned}
+\kappa_n'(x) &= 2n(2n - 1)\,\frac{x^{2n - 3}\big[(2n - 2)(1 + 4n^2X) - 4n^2(6n - 3)X\big]}{(1 + 4n^2X)^{5/2}} \\
+&= 2n(2n - 1)\,\frac{x^{2n - 3}\big[(2n - 2) - 4n^2(4n - 1)X\big]}{(1 + 4n^2X)^{5/2}} .
+\end{aligned}
+\]
+
+\begin{itemize}
+\item \(n = 1\): the bracket is \(-12X = -12x^2\) and the factor is \(x^{-1}\), so \(\kappa_1' = \frac{-24x}{(1 + 4x^2)^{5/2}}\), zero only at \(x = 0\). Maximum \(\kappa_1(0) = 2\) at \(x = 0\).
+\item \(n \ge 2\): \(\kappa_n(0) = 0\) (a minimum). The bracket is zero when \(X = x^{4n - 2} = \frac{n - 1}{2n^2(4n - 1)}\); it is positive for smaller \(\norm{x}\) and negative for larger, so \(\kappa_n\) increases then decreases on \(x > 0\), and (being even) has its maximum at
+\end{itemize}
+
+\[
+x = \pm z_n, \qquad z_n = \left(\frac{n - 1}{2n^2(4n - 1)}\right)^{1/(4n - 2)} .
+\]
+
+\begin{itemize}
+\item \(n = 2\): \(x^6 = \frac{1}{56}\), \(z_2 = 56^{-1/6} \approx 0.511\); there \(1 + 16x^6 = \frac{9}{7}\) and \(\kappa_2 = \frac{12\cdot 56^{-1/3}}{(9/7)^{3/2}} = \frac{14\cdot 7^{1/6}}{9} \approx 2.151\).
+\item \(n = 3\): \(x^{10} = \frac{1}{99}\), \(z_3 = 99^{-1/10} \approx 0.632\); there \(1 + 36x^{10} = \frac{15}{11}\) and \(\kappa_3 = \frac{30\cdot 99^{-2/5}}{(15/11)^{3/2}} \approx 2.998\).
+\end{itemize}
+
+\textbf{(d) Limit.} For \(n \ge 2\), \(n - 1 \ge \frac{n}{2}\) and \(4n - 1 < 4n\), so
+
+\[
+\frac{1}{16n^2} = \frac{n/2}{2n^2\cdot 4n} < X_n = \frac{n - 1}{2n^2(4n - 1)} < \frac{n}{2n^2\cdot 3n} < 1 .
+\]
+
+Taking logarithms and dividing by \(4n - 2 > 0\):
+
+\[
+-\frac{\ln(16n^2)}{4n - 2} < \ln z_n < 0 .
+\]
+
+By L'Hôpital's Rule, \(\lim_{n\to\infty}\frac{\ln 16 + 2\ln n}{4n - 2} = \lim_{n\to\infty}\frac{2/n}{4} = 0\), so by the Squeeze Theorem \(\ln z_n \to 0\) and
+
+\[
+\lim_{n\to\infty} z_n = e^0 = 1 .
+\]
+
+(Numerically \(z_{10} \approx 0.837\), \(z_{100} \approx 0.972\), \(z_{1000} \approx 0.996\).)
+
+\textbf{Interpretation.} As \(n\) grows, \(x^{2n}\) is nearly \(0\) on \((-1, 1)\) and climbs almost vertically for \(\norm{x} > 1\); the graphs approach a flat-bottomed U with corners at \((\pm 1, 1)\). The sharpest bend moves out toward those corners, \(x = \pm 1\).
+
+\[
+\boxed{\begin{gathered} \kappa_n = \frac{2n(2n - 1)x^{2n - 2}}{(1 + 4n^2x^{4n - 2})^{3/2}}; \quad \lim_{n\to\infty} z_n = 1 \\ \max \kappa_n \text{ at } x = 0 \ (n = 1), \ \pm 56^{-1/6} \approx \pm 0.511 \ (n = 2), \ \pm 99^{-1/10} \approx \pm 0.632 \ (n = 3) \end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 82
+\begin{exercise}{82}
+Derive the curvature formula: (a) use the tangential and normal components of the acceleration to show \(\vb{v}\times\vb{a} = \kappa\norm{\vb{v}}^3\vb{B}\) (note \(\vb{T}\times\vb{T} = \vb{0}\)); (b) solve for \(\kappa\) to get \(\kappa = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}^3}\).
+\end{exercise}
+\begin{solution}
+Assume the curve is smooth with \(\kappa \ne 0\), so \(\vb{T}\), \(\vb{N}\), \(\vb{B}\) exist.
+
+\textbf{(a)} Write \(\vb{v} = \norm{\vb{v}}\vb{T}\) and \(\vb{a} = a_T\vb{T} + \kappa\norm{\vb{v}}^2\vb{N}\). By the distributive law for cross products and scalar factors,
+
+\[
+\vb{v}\times\vb{a} = \norm{\vb{v}}\vb{T}\times\big(a_T\vb{T} + \kappa\norm{\vb{v}}^2\vb{N}\big) = \norm{\vb{v}}a_T\,(\vb{T}\times\vb{T}) + \kappa\norm{\vb{v}}^3\,(\vb{T}\times\vb{N}) .
+\]
+
+Since \(\vb{T}\times\vb{T} = \vb{0}\) and \(\vb{T}\times\vb{N} = \vb{B}\),
+
+\[
+\vb{v}\times\vb{a} = \kappa\norm{\vb{v}}^3\vb{B} . \qquad \blacksquare
+\]
+
+\textbf{(b)} Take lengths; \(\kappa \ge 0\), \(\norm{\vb{v}} > 0\) and \(\norm{\vb{B}} = 1\):
+
+\[
+\begin{gathered}
+\norm{\vb{v}\times\vb{a}} = \kappa\norm{\vb{v}}^3\norm{\vb{B}} = \kappa\norm{\vb{v}}^3, \\
+\kappa = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}^3} . \qquad \blacksquare
+\end{gathered}
+\]
+
+(Where \(\kappa = 0\), \(\vb{a} = a_T\vb{T}\) is parallel to \(\vb{v}\), so \(\vb{v}\times\vb{a} = \vb{0}\) and the formula still gives \(0\).)
+
+\[
+\boxed{\vb{v}\times\vb{a} = \kappa\norm{\vb{v}}^3\vb{B}, \qquad \kappa = \frac{\norm{\vb{v}\times\vb{a}}}{\norm{\vb{v}}^3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 83
+\begin{exercise}{83}
+Use Exercise 82(a) and the formula for \(\kappa\) to show that \(\vb{B} = \frac{\vb{v}\times\vb{a}}{\norm{\vb{v}\times\vb{a}}}\).
+\end{exercise}
+\begin{solution}
+From Exercise 82(a), \(\vb{v}\times\vb{a} = \kappa\norm{\vb{v}}^3\vb{B}\), and from 82(b), \(\kappa\norm{\vb{v}}^3 = \norm{\vb{v}\times\vb{a}}\). Substituting the second into the first:
+
+\[
+\vb{v}\times\vb{a} = \norm{\vb{v}\times\vb{a}}\,\vb{B} .
+\]
+
+Where \(\kappa \ne 0\), \(\norm{\vb{v}\times\vb{a}} = \kappa\norm{\vb{v}}^3 > 0\), so we can divide:
+
+\[
+\vb{B} = \frac{\vb{v}\times\vb{a}}{\norm{\vb{v}\times\vb{a}}} . \qquad \blacksquare
+\]
+
+Example (Exercise 45): \(\vb{v}\times\vb{a} = \ang{-2\sin t, 2\cos t, 4}\) has length \(\sqrt{4 + 16} = 2\sqrt{5}\), and
+
+\[
+\frac{\ang{-2\sin t, 2\cos t, 4}}{2\sqrt{5}} = \frac{1}{\sqrt{5}}\ang{-\sin t, \cos t, 2} ,
+\]
+
+the \(\vb{B}\) found there.
+
+\[
+\boxed{\vb{B} = \frac{\vb{v}\times\vb{a}}{\norm{\vb{v}\times\vb{a}}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 84
+\begin{exercise}{84}
+Show that the definition \(\tau = -\frac{d\vb{B}}{ds}\cdot\vb{N}\) is equivalent to \(\tau = -\frac{1}{\norm{\vb{v}}}\frac{d\vb{B}}{dt}\cdot\vb{N}\).
+\end{exercise}
+\begin{solution}
+\textbf{Chain Rule.} \(\vb{B}\) depends on \(t\), and \(t\) on \(s\); since \(\frac{ds}{dt} = \norm{\vb{v}} > 0\),
+
+\[
+\begin{gathered}
+\frac{d\vb{B}}{dt} = \frac{d\vb{B}}{ds}\,\frac{ds}{dt} = \norm{\vb{v}}\,\frac{d\vb{B}}{ds}, \\
+\frac{d\vb{B}}{ds} = \frac{1}{\norm{\vb{v}}}\,\frac{d\vb{B}}{dt} .
+\end{gathered}
+\]
+
+\textbf{Substitute} into the definition (a scalar factor comes out of a dot product):
+
+\[
+\begin{gathered}
+\tau = -\frac{d\vb{B}}{ds}\cdot\vb{N} = -\left(\frac{1}{\norm{\vb{v}}}\frac{d\vb{B}}{dt}\right)\cdot\vb{N} = -\frac{1}{\norm{\vb{v}}}\,\frac{d\vb{B}}{dt}\cdot\vb{N} . \\
+\blacksquare
+\end{gathered}
+\]
+
+The second form is easier because \(\vb{B}\) is usually known as a function of \(t\), not of arc length.
+
+\[
+\boxed{\tau = -\frac{1}{\norm{\vb{v}}}\frac{d\vb{B}}{dt}\cdot\vb{N}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 85
+\begin{exercise}{85}
+Four circles with radii \(a, b, c, d\) are mutually tangent: three of them touch each other in pairs, and the fourth, smaller one sits in the gap between them, touching all three (as in the book's figure). With curvatures \(A = \frac{1}{a}\), \(B = \frac{1}{b}\), \(C = \frac{1}{c}\), \(D = \frac{1}{d}\), prove Descartes' relation \((A + B + C + D)^2 = 2(A^2 + B^2 + C^2 + D^2)\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Let \(O_1, O_2, O_3, O_4\) be the centers of the circles with radii \(a, b, c, d\), the fourth circle being the one in the gap. Circles that touch from outside have centers at distance equal to the sum of the radii, so
+
+\[
+\begin{gathered}
+\norm{O_4O_1} = d + a, \quad \norm{O_4O_2} = d + b, \quad \norm{O_4O_3} = d + c, \\
+\norm{O_1O_2} = a + b, \quad \norm{O_2O_3} = b + c, \quad \norm{O_3O_1} = c + a .
+\end{gathered}
+\]
+
+Because the fourth circle lies in the gap enclosed by the other three, \(O_4\) is inside the triangle \(O_1O_2O_3\), and the angles \(\theta_{12}, \theta_{23}, \theta_{31}\) at \(O_4\) in the triangles \(O_1O_4O_2\), \(O_2O_4O_3\), \(O_3O_4O_1\) add up to a full turn:
+
+\[
+\theta_{12} + \theta_{23} + \theta_{31} = 2\pi .
+\]
+
+\begin{center}
+  \input{../figures/14-5-ex85}
+\end{center}
+
+\textbf{Step 1: the half-angles.} Law of Cosines in triangle \(O_1O_4O_2\):
+
+\[
+\cos\theta_{12} = \frac{(d + a)^2 + (d + b)^2 - (a + b)^2}{2(d + a)(d + b)} = \frac{2d^2 + 2ad + 2bd - 2ab}{2(d + a)(d + b)} = \frac{d^2 + ad + bd - ab}{(d + a)(d + b)} .
+\]
+
+With \((d + a)(d + b) = d^2 + ad + bd + ab\), the half-angle formulas give
+
+\[
+\begin{gathered}
+\sin^2\frac{\theta_{12}}{2} = \frac{1 - \cos\theta_{12}}{2} = \frac{ab}{(d + a)(d + b)}, \\
+\cos^2\frac{\theta_{12}}{2} = \frac{1 + \cos\theta_{12}}{2} = \frac{d(a + b + d)}{(d + a)(d + b)} .
+\end{gathered}
+\]
+
+So, with \(\alpha = \frac{\theta_{12}}{2}\) (between \(0\) and \(\frac{\pi}{2}\)),
+
+\[
+\cot^2\alpha = \frac{d(a + b + d)}{ab} .
+\]
+
+In curvatures (\(a = \frac{1}{A}\), and so on), multiply the numerator and denominator by \(ABD^2\):
+
+\[
+\cot^2\alpha = \frac{\frac{1}{D}\left(\frac{1}{A} + \frac{1}{B} + \frac{1}{D}\right)}{\frac{1}{AB}} = \frac{BD + AD + AB}{D^2} .
+\]
+
+Define \(p = \sqrt{AB + AD + BD}\), \(q = \sqrt{BC + BD + CD}\), \(r = \sqrt{CA + CD + AD}\). The same computation in the other two triangles gives, for \(\beta = \frac{\theta_{23}}{2}\) and \(\gamma = \frac{\theta_{31}}{2}\),
+
+\[
+\cot\alpha = \frac{p}{D}, \qquad \cot\beta = \frac{q}{D}, \qquad \cot\gamma = \frac{r}{D} .
+\]
+
+\textbf{Step 2: an angle identity.} \(\alpha + \beta + \gamma = \pi\), with each angle in \((0, \frac{\pi}{2})\). The addition formula \(\cot(\alpha + \beta) = \frac{\cot\alpha\cot\beta - 1}{\cot\alpha + \cot\beta}\) and \(\cot(\alpha + \beta) = \cot(\pi - \gamma) = -\cot\gamma\) give \(\cot\alpha\cot\beta - 1 = -\cot\gamma(\cot\alpha + \cot\beta)\), that is,
+
+\[
+\cot\alpha\cot\beta + \cot\beta\cot\gamma + \cot\gamma\cot\alpha = 1 .
+\]
+
+Substituting Step 1 and multiplying by \(D^2\):
+
+\[
+pq + qr + rp = D^2 .
+\]
+
+\textbf{Step 3: express the curvatures through \(p, q, r\).} Let \(x = A + D\), \(y = B + D\), \(z = C + D\). Then \(xy = AB + AD + BD + D^2 = p^2 + D^2\), and using \(D^2 = pq + qr + rp\):
+
+\[
+xy = p^2 + pq + qr + rp = (p + q)(p + r) .
+\]
+
+In the same way \(yz = q^2 + D^2 = (q + p)(q + r)\) and \(zx = r^2 + D^2 = (r + p)(r + q)\). Then
+
+\[
+y^2 = \frac{(xy)(yz)}{zx} = \frac{(p + q)(p + r)(q + p)(q + r)}{(r + p)(r + q)} = (p + q)^2 ,
+\]
+
+so \(y = p + q\) (both are positive), and then \(x = \frac{xy}{y} = p + r\), \(z = \frac{yz}{y} = q + r\).
+
+\textbf{Step 4: Descartes' relation.} With \(A = x - D\), \(B = y - D\), \(C = z - D\) and \(\sigma = x + y + z\):
+
+\[
+(A + B + C + D)^2 = (\sigma - 2D)^2 = \sigma^2 - 4D\sigma + 4D^2 ,
+\]
+
+\[
+2(A^2 + B^2 + C^2 + D^2) = 2\big(x^2 + y^2 + z^2 - 2D\sigma + 3D^2 + D^2\big) = 2(x^2 + y^2 + z^2) - 4D\sigma + 8D^2 .
+\]
+
+They are equal exactly when
+
+\[
+\sigma^2 - 2(x^2 + y^2 + z^2) = 4D^2, \qquad \text{that is,} \qquad 2(xy + yz + zx) - (x^2 + y^2 + z^2) = 4D^2 .
+\]
+
+Now let \(S = p + q + r\) and \(e = pq + qr + rp\), so \(x = S - q\), \(y = S - r\), \(z = S - p\):
+
+\[
+x^2 + y^2 + z^2 = 3S^2 - 2S(p + q + r) + (p^2 + q^2 + r^2) = S^2 + (S^2 - 2e) = 2S^2 - 2e ,
+\]
+
+\[
+(x + y + z)^2 = (3S - S)^2 = 4S^2, \qquad xy + yz + zx = \frac{4S^2 - (2S^2 - 2e)}{2} = S^2 + e ,
+\]
+
+\[
+2(xy + yz + zx) - (x^2 + y^2 + z^2) = 2S^2 + 2e - 2S^2 + 2e = 4e = 4D^2 ,
+\]
+
+by Step 2. This proves \((A + B + C + D)^2 = 2(A^2 + B^2 + C^2 + D^2)\). \(\blacksquare\)
+
+\textbf{Remark.} The proof uses the configuration in the figure (all four circles touching from outside). When one circle encloses the other three, the same relation holds if that circle's curvature is taken negative; that case is not proved here.
+
+\[
+\boxed{(A + B + C + D)^2 = 2(A^2 + B^2 + C^2 + D^2)}
+\]
+\end{solution}
+
+\end{document}
