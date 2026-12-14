@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.298cm,-0.244cm)}, y={(0.542cm,0cm)}, z={(0cm,0.542cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-6, xmax=6, ymin=-6, ymax=6, zmin=-2.5, zmax=2.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:6,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,6,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.25, draw=black!25, line width=0.1pt, samples=40, samples y=16, domain=0:6.283, y domain=0:6.283] ({(4+cos(y))*cos(x)}, {(4+cos(y))*sin(x)}, {sin(y)});
+  \addplot3[red!80!black, semithick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=1400] ({(4+cos(35*\t))*cos(\t)}, {(4+cos(35*\t))*sin(\t)}, {sin(35*\t)});
+\end{axis}
+\end{tikzpicture}

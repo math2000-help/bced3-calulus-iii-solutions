@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.5cm, y=0.5cm, xmin=-3, xmax=3.2, ymin=-5, ymax=5.2, xtick={-2,2}, ytick={-4,4}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=150] ({2*cos(\t)}, {4*sin(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1.393,2.869) -- (axis cs:1.35692,2.93855);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-1.452,-2.751) -- (axis cs:-1.41684,-2.82317);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(2,0)};
+\end{axis}
+\end{tikzpicture}

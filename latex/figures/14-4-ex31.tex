@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=4.8cm, height=5.0cm, scale only axis, xmin=-2.6, xmax=2.8, ymin=0, ymax=18, xtick={-2,-1,1,2}, ytick={4,8,12,16}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=-2:2, samples=150] ({\t}, {4*\t^2});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-1.2,5.76) -- (axis cs:-1.18400,5.60742);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1.2,5.76) -- (axis cs:1.21600,5.91462);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(-2,16)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(2,16)};
+  \node[font=\scriptsize, anchor=west, inner sep=1.5pt] at (axis cs:2,16) {$(2,16,10)$};
+\end{axis}
+\end{tikzpicture}
