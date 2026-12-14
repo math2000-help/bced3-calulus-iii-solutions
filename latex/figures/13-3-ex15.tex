@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth, scale=0.4]
+  \draw[->, gray] (-1,0) -- (12,0) node[right] {$x$};
+  \draw[->, gray] (0,-1) -- (0,12) node[above] {$y$};
+  \foreach \t in {5,10} { \draw[gray] (\t,0.2) -- (\t,-0.2) node[below] {\footnotesize $\t$}; \draw[gray] (0.2,\t) -- (-0.2,\t) node[left] {\footnotesize $\t$}; }
+  \draw[->, very thick, blue] (0,0) -- (10,0) node[above right] {$\vb{u}$};
+  \draw[->, very thick, red] (0,0) -- (10,10) node[above right] {$\vb{v}$};
+  \draw (3,0) arc (0:45:3);
+  \node at (4.2,1.6) {$\frac{\pi}{4}$};
+\end{tikzpicture}

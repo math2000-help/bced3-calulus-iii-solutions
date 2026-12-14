@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.7]
+  \draw[->, gray] (-3.6,0) -- (4.6,0) node[right] {$x$};
+  \draw[->, gray] (0,-3.2) -- (0,3.2) node[above] {$y$};
+  \foreach \n/\x/\y in {0/0/0, 1/2/0, 2/1/1.732, 3/-1/1.732, 4/-2/0, 5/-1/-1.732, 6/1/-1.732} {
+    \draw[cyan!70!black] (\x,\y) circle (1);
+    \fill[red] (\x,\y) circle (2pt);
+    \node[above right, font=\footnotesize] at (\x,\y) {$\n$};
+  }
+  \draw[cyan!70!black, dashed] (3,1.732) circle (1);
+  \fill[red] (3,1.732) circle (2pt);
+  \node[above right, font=\footnotesize] at (3,1.732) {$7$};
+  \draw[red!70, thin] (2,0) -- (1,1.732) -- (-1,1.732) -- (-2,0) -- (-1,-1.732) -- (1,-1.732) -- cycle;
+  \draw[red!70, thin] (2,0) -- (3,1.732) -- (1,1.732);
+\end{tikzpicture}

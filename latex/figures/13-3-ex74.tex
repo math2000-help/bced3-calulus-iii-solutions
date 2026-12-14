@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, scale=1.8]
+  \foreach \a in {-1.6,-0.8,0,0.8,1.6} { \draw[->, cyan!60] (\a-0.45,-1.5) -- (\a+0.45,0.3); \draw[->, cyan!60] (\a-0.2,0.3) -- (\a+0.4,1.5); }
+  \draw[->, gray] (-1.8,0) -- (1.8,0) node[right] {$x$};
+  \draw[->, gray] (0,-1.6) -- (0,1.7) node[above] {$y$};
+  \draw[thick] (0,0) circle (1);
+  \node at (0.8,-0.8) {$C$};
+  \fill[red] (0.447,0.894) circle (1.2pt) node[above left, black, font=\footnotesize] {$\left(\frac{1}{\sqrt5},\frac{2}{\sqrt5}\right)$};
+  \fill[red] (-0.447,-0.894) circle (1.2pt) node[below left, black, font=\footnotesize] {$\left(-\frac{1}{\sqrt5},-\frac{2}{\sqrt5}\right)$};
+  \fill[blue] (-0.894,0.447) circle (1.2pt) node[left, black, font=\footnotesize] {$\left(-\frac{2}{\sqrt5},\frac{1}{\sqrt5}\right)$};
+  \fill[blue] (0.894,-0.447) circle (1.2pt) node[right, black, font=\footnotesize] {$\left(\frac{2}{\sqrt5},-\frac{1}{\sqrt5}\right)$};
+  \draw[->, very thick] (-0.894,0.447) -- ++(0.3,0.6);
+  \draw[->, very thick] (0.894,-0.447) -- ++(0.3,0.6);
+  \draw[->, very thick] (0.447,0.894) -- ++(0.3,0.6);
+  \draw[->, very thick] (-0.447,-0.894) -- ++(0.3,0.6);
+  \node[font=\footnotesize, align=left] at (1.45,1.45) {flow $\vb{v} = \ang{1,2}$};
+\end{tikzpicture}

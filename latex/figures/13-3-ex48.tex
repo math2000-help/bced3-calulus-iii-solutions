@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth, scale=0.45]
+  \draw[->, gray] (-6,0) -- (7,0) node[right] {$x$};
+  \draw[->, gray] (0,-11) -- (0,4) node[above] {$y$};
+  \draw[thick, brown!70!black] (-6.5,-5.2) -- (5,4) node[right] {plane};
+  \draw (1.2,0) arc (0:38.66:1.2); \node at (2.4,0.75) {\footnotesize $\tan^{-1}\frac45$};
+  \draw[dashed] (-4.878,-3.902) -- (0,-10) -- (4.878,-6.098);
+  \draw[->, very thick, red] (0,0) -- (0,-10) node[below] {$\vb{F} = \ang{0,-10}$};
+  \draw[->, very thick, blue] (0,0) -- (-4.878,-3.902) node[below left] {parallel};
+  \draw[->, very thick, green!50!black] (0,0) -- (4.878,-6.098) node[right] {normal};
+\end{tikzpicture}

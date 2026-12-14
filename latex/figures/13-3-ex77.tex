@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=1.4]
+  \draw[->, gray] (-0.6,0) -- (2.6,0) node[right] {$x$};
+  \draw[->, gray] (0,-1.6) -- (0,1.6) node[above] {$y$};
+  \draw[thick] (0,0) -- (1.732,-1) -- (1.732,1) -- cycle;
+  \fill (0,0) circle (1.5pt) node[above left] {$O$};
+  \fill (1.732,-1) circle (1.5pt) node[below right] {$P(\sqrt3,-1,0)$};
+  \fill (1.732,1) circle (1.5pt) node[above right] {$Q(\sqrt3,1,0)$};
+  \fill[red] (1.155,0) circle (1.8pt) node[above, red, font=\footnotesize] {below $R$};
+  \node[below, font=\footnotesize, align=center] at (1.0,-1.6) {top view: $R = \left(\frac{2\sqrt3}{3}, 0, \frac{2\sqrt6}{3}\right)$};
+\end{tikzpicture}

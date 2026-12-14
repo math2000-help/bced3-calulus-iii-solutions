@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  \coordinate (O) at (0,0); \coordinate (A) at (3.5,0); \coordinate (C) at (1,2); \coordinate (B) at (4.5,2);
+  \draw[->, very thick, blue] (O) -- (A) node[midway, below] {$\vb{u}$};
+  \draw[->, very thick, red] (O) -- (C) node[midway, left] {$\vb{v}$};
+  \draw[thick, gray] (A) -- (B) -- (C);
+  \draw[->, thick, green!50!black] (O) -- (B) node[pos=0.7, above] {$\vb{u} + \vb{v}$};
+  \draw[->, thick, purple] (C) -- (A) node[pos=0.3, right] {$\vb{u} - \vb{v}$};
+  \node[below left] at (O) {$O$}; \node[below right] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[above left] at (C) {$C$};
+\end{tikzpicture}
