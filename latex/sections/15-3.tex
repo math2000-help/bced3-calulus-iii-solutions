@@ -1,0 +1,2974 @@
+% Compile from inside latex/sections:  pdflatex 15-3.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{15.3 Partial Derivatives}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Partial derivatives}
+\emph{Definition:} for a function \(f\) of \(x\) and \(y\) and a point \((a, b)\),
+
+\[
+f_x(a, b) = \lim_{h \to 0} \frac{f(a + h, b) - f(a, b)}{h}, \qquad f_y(a, b) = \lim_{h \to 0} \frac{f(a, b + h) - f(a, b)}{h},
+\]
+
+whenever these limits exist. In \(f_x\) only the first variable moves; in \(f_y\) only the second one moves.
+
+\emph{Notation:} \(f_x = \pd{f}{x}\) and \(f_y = \pd{f}{y}\). The values at a point are written \(f_x(a, b)\) or \(\pd{f}{x}(a, b)\).
+
+\emph{Meaning as a slope:} the plane \(y = b\) cuts the surface \(z = f(x, y)\) in the curve \(z = f(x, b)\). Then \(f_x(a, b)\) is the slope of that curve at \(x = a\). In the same way, \(f_y(a, b)\) is the slope at \(y = b\) of the curve \(z = f(a, y)\) cut by the plane \(x = a\).
+
+\emph{Meaning as a rate:} \(f_x(a, b)\) is the rate of change of \(f\) per unit increase of \(x\) while \(y\) is held at \(b\); \(f_y(a, b)\) is the rate per unit increase of \(y\) while \(x\) is held at \(a\). A positive value means \(f\) increases in that direction, a negative value means it decreases.
+
+\emph{When to use:} Exercises 1, 3, 10--14, 68--72, 77, 78, 81--86, 94--97.
+\end{formula}
+
+\begin{formula}{Computing partial derivatives with the one-variable rules}
+\emph{Method:} to find \(f_x\), treat every other variable as a constant and differentiate with respect to \(x\) by the usual rules (Power, Product, Quotient and Chain Rules). To find \(f_y\), treat \(x\) as a constant.
+
+\emph{Derivatives used in this section} (\(u\) is a function of the variable, \(u'\) its derivative):
+
+\[
+\frac{d}{dx} e^u = e^u u', \qquad \frac{d}{dx} \ln u = \frac{u'}{u}, \qquad \frac{d}{dx} \sqrt{u} = \frac{u'}{2\sqrt{u}}, \qquad \frac{d}{dx} \tan u = u' \sec^2 u,
+\]
+
+\[
+\frac{d}{dx} \tan^{-1} u = \frac{u'}{1 + u^2}, \qquad \frac{d}{dx} \sin^{-1} u = \frac{u'}{\sqrt{1 - u^2}}, \qquad \frac{d}{dx} a^u = a^u \ln a \cdot u' \;(a > 0) .
+\]
+
+\emph{Fundamental Theorem of Calculus:} if \(h\) is continuous and \(c\) is a constant, then \(\frac{d}{dw} \int_c^w h(s) \dd s = h(w)\), and \(\frac{d}{dw} \int_w^c h(s) \dd s = -h(w)\). With the Chain Rule, \(\frac{d}{dx} \int_c^{u(x)} h(s) \dd s = h(u(x))\, u'(x)\).
+
+\emph{When to use:} Exercises 2, 4--10, 15--63, 69--76, 79--93, 98, 99.
+\end{formula}
+
+\begin{formula}{Second partial derivatives}
+\emph{Definitions:} differentiate a first partial derivative once more.
+
+\[
+f_{xx} = (f_x)_x = \frac{\partial^2 f}{\partial x^2}, \qquad f_{yy} = (f_y)_y = \frac{\partial^2 f}{\partial y^2},
+\]
+
+\[
+f_{xy} = (f_x)_y = \frac{\partial^2 f}{\partial y \, \partial x}, \qquad f_{yx} = (f_y)_x = \frac{\partial^2 f}{\partial x \, \partial y} .
+\]
+
+\emph{Order:} in the subscript notation the derivatives are taken from left to right (\(f_{xy}\): first \(x\), then \(y\)). In the \(\partial\) notation they are taken from right to left (\(\frac{\partial^2 f}{\partial y \, \partial x}\): first \(x\), then \(y\)).
+
+\emph{Count:} a function of \(n\) variables has \(n^2\) second partial derivatives (some of them may be equal).
+
+\emph{When to use:} Exercises 2, 6--8, 38--53, 73--76, 79, 80, 87--93, 98.
+\end{formula}
+
+\begin{theorem}{Equality of mixed partial derivatives (Clairaut, Theorem 15.4)}
+\emph{Hypotheses:} \(f\) is defined on an open set \(D\) in \(\R^2\), and \(f_{xy}\) and \(f_{yx}\) are both continuous everywhere in \(D\).
+
+\emph{Conclusion:} \(f_{xy} = f_{yx}\) at every point of \(D\).
+
+\emph{Extensions:} the same holds for functions of three or more variables (for each pair of variables), and for higher derivatives when all of them are continuous; for example, \(f_{xxy} = f_{xyx} = f_{yxx}\).
+
+\emph{How to use:} polynomials, and functions built from \(e^u\), \(\sin u\), \(\cos u\), \(\ln u\), roots and quotients, have continuous partial derivatives of all orders on the open sets where they are defined, so their mixed partial derivatives agree there. Computing both mixed derivatives is still a useful check.
+
+\emph{When to use:} Exercises 7, 8, 48--53, 79, 80, 98.
+\end{theorem}
+
+\begin{formula}{Functions of three or more variables}
+\emph{Definition:} for \(f(x, y, z)\),
+
+\[
+f_z(a, b, c) = \lim_{h \to 0} \frac{f(a, b, c + h) - f(a, b, c)}{h},
+\]
+
+and \(f_x\), \(f_y\) are defined in the same way, always moving one variable and holding the others fixed.
+
+\emph{Method:} to differentiate with respect to one variable, treat all the others as constants.
+
+\emph{When to use:} Exercises 9, 54--63, 80.
+\end{formula}
+
+\begin{formula}{Estimating partial derivatives from data}
+\emph{Difference quotients:} with a step \(h > 0\) in \(x\),
+
+\[
+f_x(a, b) \approx \frac{f(a + h, b) - f(a, b)}{h} \;\text{(forward)}, \qquad f_x(a, b) \approx \frac{f(a, b) - f(a - h, b)}{h} \;\text{(backward)},
+\]
+
+\[
+f_x(a, b) \approx \frac{f(a + h, b) - f(a - h, b)}{2h} \;\text{(centered, usually the most accurate)} .
+\]
+
+For \(f_y\), step in \(y\) and keep \(x\) fixed.
+
+\emph{From level curves:} move from the point in the \(x\)-direction (for \(f_x\)) or the \(y\)-direction (for \(f_y\)) to a nearby level curve, and divide the change in level by the distance moved.
+
+\emph{When to use:} Exercises 64--68.
+\end{formula}
+
+\begin{formula}{Linear approximation in one variable at a time}
+\emph{Formula:} if only \(x\) changes, by a small amount \(\Delta x\), while the other variables are held fixed, then
+
+\[
+\Delta f \approx f_x \, \Delta x ,
+\]
+
+with \(f_x\) evaluated at the starting point. This is the one-variable approximation \(\Delta y \approx f'(a)\, \Delta x\) applied to the trace in the direction of \(x\).
+
+\emph{When to use:} Exercises 82 and 84.
+\end{formula}
+
+\begin{formula}{Differentiability}
+\emph{Definition:} \(z = f(x, y)\) is differentiable at \((a, b)\) if \(f_x(a, b)\) and \(f_y(a, b)\) exist and the change
+
+\[
+\Delta z = f(a + \Delta x, b + \Delta y) - f(a, b)
+\]
+
+can be written as
+
+\[
+\Delta z = f_x(a, b)\, \Delta x + f_y(a, b)\, \Delta y + \varepsilon_1 \Delta x + \varepsilon_2 \Delta y ,
+\]
+
+where \(\varepsilon_1\) and \(\varepsilon_2\) depend only on \(\Delta x\) and \(\Delta y\) (with \(a\), \(b\) fixed) and \((\varepsilon_1, \varepsilon_2) \to (0, 0)\) as \((\Delta x, \Delta y) \to (0, 0)\).
+
+\emph{A consequence used to disprove differentiability:} with \(\rho = \sqrt{(\Delta x)^2 + (\Delta y)^2}\), we have \(|\Delta x| \le \rho\) and \(|\Delta y| \le \rho\), so
+
+\[
+\big| \varepsilon_1 \Delta x + \varepsilon_2 \Delta y \big| \le \big( |\varepsilon_1| + |\varepsilon_2| \big) \rho .
+\]
+
+Hence, if \(f\) is differentiable at \((a, b)\), then \(\frac{\Delta z - f_x(a, b) \Delta x - f_y(a, b) \Delta y}{\rho} \to 0\) as \((\Delta x, \Delta y) \to (0, 0)\).
+
+\emph{When to use:} Exercises 77, 78, 94--97.
+\end{formula}
+
+\begin{theorem}{Conditions for differentiability (Theorem 15.5)}
+\emph{Hypotheses:} \(f_x\) and \(f_y\) are defined at every point of some open set containing \((a, b)\), and both are continuous at \((a, b)\).
+
+\emph{Conclusion:} \(f\) is differentiable at \((a, b)\).
+
+\emph{Remarks:} the conditions are sufficient, not necessary: a function can be differentiable at a point where they fail (Exercise 96). The existence of \(f_x(a, b)\) and \(f_y(a, b)\) alone is not enough for differentiability (Exercises 77, 78, 97).
+
+\emph{When to use:} Exercises 77, 78, 96, 97.
+\end{theorem}
+
+\begin{theorem}{Differentiable implies continuous (Theorem 15.6)}
+\emph{Hypothesis:} \(f\) is differentiable at \((a, b)\).
+
+\emph{Conclusion:} \(f\) is continuous at \((a, b)\).
+
+\emph{Contrapositive (the form used most):} if \(f\) is not continuous at \((a, b)\), then \(f\) is not differentiable at \((a, b)\). The converse is false: a continuous function need not be differentiable (Exercise 97).
+
+\emph{When to use:} Exercises 77, 78, 96, 97.
+\end{theorem}
+
+\section*{Solutions}
+
+\subsection*{Conventions in this section}
+Every first or second partial derivative is computed by treating the other variables as constants, and each rule used is named. Answers are stated on the open set where the formula is defined (for example, where a quantity under a square root is positive). The subscript notation \(f_{xy}\) means: first differentiate with respect to \(x\), then with respect to \(y\).
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+You stand on the surface \(z = f(x, y)\) at the point \((a, b, f(a, b))\). Explain what \(f_x(a, b)\) and \(f_y(a, b)\) mean as slopes or rates of change.
+\end{exercise}
+\begin{solution}
+\textbf{Meaning of \(f_x(a, b)\).} Hold \(y = b\) fixed. The vertical plane \(y = b\) cuts the surface in the curve \(z = f(x, b)\), which passes through your position. The number \(f_x(a, b)\) is the slope of this curve at \(x = a\): if you step in the positive \(x\)-direction (east), your height changes at the rate of \(f_x(a, b)\) units of height per unit of horizontal distance. If \(f_x(a, b) > 0\) you walk uphill, if \(f_x(a, b) < 0\) you walk downhill.
+
+\textbf{Meaning of \(f_y(a, b)\).} Hold \(x = a\) fixed. The plane \(x = a\) cuts the surface in the curve \(z = f(a, y)\). The number \(f_y(a, b)\) is its slope at \(y = b\): the rate of change of your height per unit step in the positive \(y\)-direction (north).
+
+\[
+\boxed{f_x(a, b) = \text{slope (rate of change of } z\text{) in the } x\text{-direction}, \quad f_y(a, b) = \text{slope in the } y\text{-direction}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Let \(f(x, y) = 3x^2 + y^3\). (a) Find \(f_x\) and \(f_y\). (b) Evaluate them at \((1, 3)\). (c) Find the four second partial derivatives.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Treat \(y\) as a constant and use the Power Rule:
+
+\[
+f_x = \pd{}{x}\big(3x^2\big) + \pd{}{x}\big(y^3\big) = 6x + 0 = 6x .
+\]
+
+Treat \(x\) as a constant:
+
+\[
+f_y = \pd{}{y}\big(3x^2\big) + \pd{}{y}\big(y^3\big) = 0 + 3y^2 = 3y^2 .
+\]
+
+\[
+\boxed{f_x = 6x, \quad f_y = 3y^2}
+\]
+
+\textbf{(b)} Substitute \(x = 1\), \(y = 3\):
+
+\[
+f_x(1, 3) = 6 \cdot 1 = 6, \qquad f_y(1, 3) = 3 \cdot 3^2 = 27 .
+\]
+
+\[
+\boxed{f_x(1, 3) = 6, \quad f_y(1, 3) = 27}
+\]
+
+\textbf{(c)} Differentiate the answers to (a) again:
+
+\[
+f_{xx} = \pd{}{x}(6x) = 6, \qquad f_{yy} = \pd{}{y}\big(3y^2\big) = 6y,
+\]
+
+\[
+f_{xy} = \pd{}{y}(6x) = 0, \qquad f_{yx} = \pd{}{x}\big(3y^2\big) = 0 .
+\]
+
+\[
+\boxed{f_{xx} = 6, \quad f_{yy} = 6y, \quad f_{xy} = f_{yx} = 0}
+\]
+\end{solution}
+
+\subsection*{Reading the figure for Exercise 3}
+The book's picture shows the surface \(z = f(x, y)\) (no formula is given) with three traces: two red curves in the planes \(y = 1\) and \(y = 3\), which run in the \(x\)-direction, and a green curve in the plane \(x = 4\), which runs in the \(y\)-direction. The points \((4, 1)\) and \((4, 3)\) are marked on the green curve. The \(x\)-axis points toward the reader, so walking in the positive \(x\)-direction means walking toward the front of the picture.
+
+Read from the picture (in an enlarged copy of the page):
+
+\begin{itemize}
+\item The trace in \(y = 1\) rises from the back (\(x = 0\)) to a high point near the \(z\)-axis and then falls toward the front; at \(x = 4\) it is falling.
+\item The trace in \(y = 3\) also rises from the back to a high point and then falls toward the front; at \(x = 4\) it is falling.
+\item The trace in \(x = 4\) falls from \(y = 0\) to a low point between \(y = 2\) and \(y = 3\) and then rises again up to \(y = 4\). At \(y = 1\) it is falling; at \(y = 3\) it has already passed its lowest point and is rising.
+\end{itemize}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+From the graph of a surface \(z = f(x, y)\) and its traces in the planes \(x = 4\), \(y = 1\) and \(y = 3\) (described above), decide whether each value is positive or negative: (a) \(f_x(4, 1)\), (b) \(f_y(4, 1)\), (c) \(f_x(4, 3)\), (d) \(f_y(4, 3)\).
+\end{exercise}
+\begin{solution}
+By the slope meaning of partial derivatives, \(f_x(4, b)\) is the slope of the trace in the plane \(y = b\) at \(x = 4\), and \(f_y(4, b)\) is the slope of the trace in the plane \(x = 4\) at \(y = b\).
+
+\textbf{(a)} The trace in \(y = 1\) is falling as \(x\) increases through \(4\), so its slope is negative.
+
+\[
+\boxed{f_x(4, 1) < 0}
+\]
+
+\textbf{(b)} The trace in \(x = 4\) is falling as \(y\) increases through \(1\).
+
+\[
+\boxed{f_y(4, 1) < 0}
+\]
+
+\textbf{(c)} The trace in \(y = 3\) is falling as \(x\) increases through \(4\).
+
+\[
+\boxed{f_x(4, 3) < 0}
+\]
+
+\textbf{(d)} The trace in \(x = 4\) has its lowest point before \(y = 3\) and is rising as \(y\) increases through \(3\).
+
+\[
+\boxed{f_y(4, 3) > 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Find \(f_x\) and \(f_y\) for \(f(x, y) = y^8 + 2x^6 + 2xy\).
+\end{exercise}
+\begin{solution}
+Treat \(y\) as a constant (so \(y^8\) is a constant and \(2xy = (2y)x\)):
+
+\[
+f_x = 0 + 12x^5 + 2y = 12x^5 + 2y .
+\]
+
+Treat \(x\) as a constant (so \(2x^6\) is a constant and \(2xy = (2x)y\)):
+
+\[
+f_y = 8y^7 + 0 + 2x = 8y^7 + 2x .
+\]
+
+\[
+\boxed{f_x = 12x^5 + 2y, \quad f_y = 8y^7 + 2x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Find \(f_x\) and \(f_y\) for \(f(x, y) = 3x^2 y + 2\).
+\end{exercise}
+\begin{solution}
+With \(y\) constant, \(3x^2 y = (3y)x^2\):
+
+\[
+f_x = 3y \cdot 2x + 0 = 6xy .
+\]
+
+With \(x\) constant, \(3x^2 y = (3x^2) y\):
+
+\[
+f_y = 3x^2 \cdot 1 + 0 = 3x^2 .
+\]
+
+\[
+\boxed{f_x = 6xy, \quad f_y = 3x^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Find the four second partial derivatives of \(f(x, y) = x^2 y^3\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives.}
+
+\[
+f_x = 2x \, y^3 = 2xy^3, \qquad f_y = x^2 \cdot 3y^2 = 3x^2 y^2 .
+\]
+
+\textbf{Second derivatives.}
+
+\[
+f_{xx} = \pd{}{x}\big(2xy^3\big) = 2y^3, \qquad f_{yy} = \pd{}{y}\big(3x^2 y^2\big) = 6x^2 y,
+\]
+
+\[
+f_{xy} = \pd{}{y}\big(2xy^3\big) = 6xy^2, \qquad f_{yx} = \pd{}{x}\big(3x^2 y^2\big) = 6xy^2 .
+\]
+
+\[
+\boxed{f_{xx} = 2y^3, \quad f_{yy} = 6x^2 y, \quad f_{xy} = f_{yx} = 6xy^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = 2x^3 + 3y^2 + 1\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives.}
+
+\[
+f_x = 6x^2, \qquad f_y = 6y .
+\]
+
+\textbf{Mixed derivatives.} \(6x^2\) does not contain \(y\), and \(6y\) does not contain \(x\):
+
+\[
+f_{xy} = \pd{}{y}\big(6x^2\big) = 0, \qquad f_{yx} = \pd{}{x}(6y) = 0 .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = x e^y\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives.}
+
+\[
+f_x = e^y, \qquad f_y = x e^y .
+\]
+
+\textbf{Mixed derivatives.}
+
+\[
+f_{xy} = \pd{}{y}\big(e^y\big) = e^y, \qquad f_{yx} = \pd{}{x}\big(x e^y\big) = e^y .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = e^y}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Find \(f_x\), \(f_y\) and \(f_z\) for \(f(x, y, z) = xy + xz + yz\).
+\end{exercise}
+\begin{solution}
+Hold the other two variables constant each time.
+
+\[
+f_x = y + z + 0 = y + z, \qquad f_y = x + 0 + z = x + z, \qquad f_z = 0 + x + y = x + y .
+\]
+
+\[
+\boxed{f_x = y + z, \quad f_y = x + z, \quad f_z = x + y}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+The volume of a right circular cylinder with radius \(r > 0\) and height \(h > 0\) is \(V = \pi r^2 h\). At a fixed height, is \(V\) an increasing or a decreasing function of \(r\)?
+\end{exercise}
+\begin{solution}
+Hold \(h\) constant and differentiate with respect to \(r\):
+
+\[
+V_r = \pi h \cdot 2r = 2\pi r h .
+\]
+
+Since \(r > 0\) and \(h > 0\), \(V_r > 0\), so \(V\) increases as \(r\) increases.
+
+\[
+\boxed{V_r = 2\pi r h > 0, \text{ so } V \text{ is an increasing function of } r}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Use the limit definition to find \(f_x(x, y)\) and \(f_y(x, y)\) for \(f(x, y) = 5xy\).
+\end{exercise}
+\begin{solution}
+\textbf{\(f_x\).} By the definition, with \(y\) fixed:
+
+\[
+\begin{aligned}
+f_x(x, y) &= \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h} = \lim_{h \to 0} \frac{5(x + h)y - 5xy}{h} \\
+&= \lim_{h \to 0} \frac{5xy + 5hy - 5xy}{h} = \lim_{h \to 0} \frac{5hy}{h} = \lim_{h \to 0} 5y = 5y .
+\end{aligned}
+\]
+
+\textbf{\(f_y\).} With \(x\) fixed:
+
+\[
+\begin{aligned}
+f_y(x, y) &= \lim_{h \to 0} \frac{f(x, y + h) - f(x, y)}{h} = \lim_{h \to 0} \frac{5x(y + h) - 5xy}{h} \\
+&= \lim_{h \to 0} \frac{5xh}{h} = \lim_{h \to 0} 5x = 5x .
+\end{aligned}
+\]
+
+\[
+\boxed{f_x = 5y, \quad f_y = 5x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Use the limit definition to find \(f_x(x, y)\) and \(f_y(x, y)\) for \(f(x, y) = x + y^2 + 4\).
+\end{exercise}
+\begin{solution}
+\textbf{\(f_x\).}
+
+\[
+\begin{aligned}
+f_x(x, y) &= \lim_{h \to 0} \frac{\big[(x + h) + y^2 + 4\big] - \big[x + y^2 + 4\big]}{h} = \lim_{h \to 0} \frac{h}{h} = \lim_{h \to 0} 1 = 1 .
+\end{aligned}
+\]
+
+\textbf{\(f_y\).}
+
+\[
+\begin{aligned}
+f_y(x, y) &= \lim_{h \to 0} \frac{\big[x + (y + h)^2 + 4\big] - \big[x + y^2 + 4\big]}{h} = \lim_{h \to 0} \frac{y^2 + 2yh + h^2 - y^2}{h} \\
+&= \lim_{h \to 0} \frac{h(2y + h)}{h} = \lim_{h \to 0} (2y + h) = 2y .
+\end{aligned}
+\]
+
+\[
+\boxed{f_x = 1, \quad f_y = 2y}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Use the limit definition to find \(f_x(x, y)\) and \(f_y(x, y)\) for \(f(x, y) = \frac{x}{y}\).
+\end{exercise}
+\begin{solution}
+The domain is \(y \ne 0\). Fix a point \((x, y)\) with \(y \ne 0\).
+
+\textbf{\(f_x\).}
+
+\[
+f_x(x, y) = \lim_{h \to 0} \frac{\frac{x + h}{y} - \frac{x}{y}}{h} = \lim_{h \to 0} \frac{\frac{h}{y}}{h} = \lim_{h \to 0} \frac{1}{y} = \frac{1}{y} .
+\]
+
+\textbf{\(f_y\).} For \(|h| < |y|\) we have \(y + h \ne 0\), so \(f(x, y + h)\) is defined. Put the fractions over the common denominator \(y(y + h)\):
+
+\[
+\begin{aligned}
+f_y(x, y) &= \lim_{h \to 0} \frac{\frac{x}{y + h} - \frac{x}{y}}{h} = \lim_{h \to 0} \frac{1}{h} \cdot \frac{xy - x(y + h)}{y(y + h)} = \lim_{h \to 0} \frac{1}{h} \cdot \frac{-xh}{y(y + h)} \\
+&= \lim_{h \to 0} \frac{-x}{y(y + h)} = \frac{-x}{y \cdot y} = -\frac{x}{y^2} .
+\end{aligned}
+\]
+
+\[
+\boxed{f_x = \frac{1}{y}, \quad f_y = -\frac{x}{y^2} \quad (y \ne 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Use the limit definition to find \(f_x(x, y)\) and \(f_y(x, y)\) for \(f(x, y) = \sqrt{xy}\).
+\end{exercise}
+\begin{solution}
+The domain is \(xy \ge 0\). Fix a point with \(xy > 0\). Then for \(h\) small enough, \((x + h)y > 0\) and \(x(y + h) > 0\) as well, so all the square roots below are defined and positive.
+
+\textbf{\(f_x\).} Multiply by the conjugate \(\sqrt{(x + h)y} + \sqrt{xy}\) (which is positive):
+
+\[
+\begin{aligned}
+f_x(x, y) &= \lim_{h \to 0} \frac{\sqrt{(x + h)y} - \sqrt{xy}}{h} \cdot \frac{\sqrt{(x + h)y} + \sqrt{xy}}{\sqrt{(x + h)y} + \sqrt{xy}} = \lim_{h \to 0} \frac{(x + h)y - xy}{h\big(\sqrt{(x + h)y} + \sqrt{xy}\big)} \\
+&= \lim_{h \to 0} \frac{hy}{h\big(\sqrt{(x + h)y} + \sqrt{xy}\big)} = \lim_{h \to 0} \frac{y}{\sqrt{(x + h)y} + \sqrt{xy}} = \frac{y}{\sqrt{xy} + \sqrt{xy}} = \frac{y}{2\sqrt{xy}} .
+\end{aligned}
+\]
+
+The last limit is found by substitution, since \(\sqrt{(x + h)y}\) is continuous in \(h\) and the denominator at \(h = 0\) is \(2\sqrt{xy} > 0\).
+
+\textbf{\(f_y\).} Multiply by \(\sqrt{x(y + h)} + \sqrt{xy}\):
+
+\[
+\begin{aligned}
+f_y(x, y) &= \lim_{h \to 0} \frac{\sqrt{x(y + h)} - \sqrt{xy}}{h} \cdot \frac{\sqrt{x(y + h)} + \sqrt{xy}}{\sqrt{x(y + h)} + \sqrt{xy}} = \lim_{h \to 0} \frac{x(y + h) - xy}{h\big(\sqrt{x(y + h)} + \sqrt{xy}\big)} \\
+&= \lim_{h \to 0} \frac{x}{\sqrt{x(y + h)} + \sqrt{xy}} = \frac{x}{2\sqrt{xy}} .
+\end{aligned}
+\]
+
+\[
+\boxed{f_x = \frac{y}{2\sqrt{xy}}, \quad f_y = \frac{x}{2\sqrt{xy}} \quad (xy > 0)}
+\]
+
+\emph{Remark:} at points with \(xy = 0\) these formulas do not apply (the denominators are \(0\)), and the limits must be examined separately. For example, at \((0, 0)\) both difference quotients are \(\frac{0 - 0}{h} = 0\), so \(f_x(0, 0) = f_y(0, 0) = 0\).
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find the first partial derivatives of \(f(x, y) = x e^y\).
+\end{exercise}
+\begin{solution}
+With \(y\) constant, \(e^y\) is a constant factor; with \(x\) constant, \(x\) is a constant factor.
+
+\[
+f_x = e^y \cdot \pd{}{x}(x) = e^y, \qquad f_y = x \cdot \pd{}{y}\big(e^y\big) = x e^y .
+\]
+
+\[
+\boxed{f_x = e^y, \quad f_y = x e^y}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find the first partial derivatives of \(f(x, y) = 4x^3 y^2 + 3x^2 y^3 + 10\).
+\end{exercise}
+\begin{solution}
+With \(y\) constant (Power Rule in \(x\)):
+
+\[
+f_x = 4y^2 \cdot 3x^2 + 3y^3 \cdot 2x + 0 = 12x^2 y^2 + 6x y^3 .
+\]
+
+With \(x\) constant (Power Rule in \(y\)):
+
+\[
+f_y = 4x^3 \cdot 2y + 3x^2 \cdot 3y^2 + 0 = 8x^3 y + 9x^2 y^2 .
+\]
+
+\[
+\boxed{f_x = 12x^2 y^2 + 6xy^3, \quad f_y = 8x^3 y + 9x^2 y^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Find the first partial derivatives of \(f(x, y) = e^{x^2 y}\).
+\end{exercise}
+\begin{solution}
+Chain Rule with \(u = x^2 y\): \(\pd{}{x} e^u = e^u u_x\) and \(\pd{}{y} e^u = e^u u_y\), where \(u_x = 2xy\) and \(u_y = x^2\).
+
+\[
+f_x = e^{x^2 y} \cdot 2xy = 2xy\, e^{x^2 y}, \qquad f_y = e^{x^2 y} \cdot x^2 = x^2 e^{x^2 y} .
+\]
+
+\[
+\boxed{f_x = 2xy\, e^{x^2 y}, \quad f_y = x^2 e^{x^2 y}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Find the first partial derivatives of \(f(x, y) = (3xy + 4y^2 + 1)^5\).
+\end{exercise}
+\begin{solution}
+Chain Rule with \(u = 3xy + 4y^2 + 1\): \(f = u^5\), so \(f_x = 5u^4 u_x\) and \(f_y = 5u^4 u_y\), where
+
+\[
+u_x = 3y, \qquad u_y = 3x + 8y .
+\]
+
+\[
+f_x = 5(3xy + 4y^2 + 1)^4 \cdot 3y = 15y(3xy + 4y^2 + 1)^4, \qquad f_y = 5(3x + 8y)(3xy + 4y^2 + 1)^4 .
+\]
+
+\[
+\boxed{f_x = 15y(3xy + 4y^2 + 1)^4, \quad f_y = 5(3x + 8y)(3xy + 4y^2 + 1)^4}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Find the first partial derivatives of \(f(w, z) = \frac{w}{w^2 + z^2}\).
+\end{exercise}
+\begin{solution}
+The domain is \((w, z) \ne (0, 0)\).
+
+\textbf{\(f_w\)} by the Quotient Rule, with \(z\) constant:
+
+\[
+f_w = \frac{(1)(w^2 + z^2) - w(2w)}{(w^2 + z^2)^2} = \frac{w^2 + z^2 - 2w^2}{(w^2 + z^2)^2} = \frac{z^2 - w^2}{(w^2 + z^2)^2} .
+\]
+
+\textbf{\(f_z\)}: with \(w\) constant, \(f = w (w^2 + z^2)^{-1}\), and the Chain Rule gives
+
+\[
+f_z = w \cdot (-1)(w^2 + z^2)^{-2} \cdot 2z = -\frac{2wz}{(w^2 + z^2)^2} .
+\]
+
+\[
+\boxed{f_w = \frac{z^2 - w^2}{(w^2 + z^2)^2}, \quad f_z = -\frac{2wz}{(w^2 + z^2)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Find the first partial derivatives of \(f(s, t) = \frac{s - t}{s + t}\).
+\end{exercise}
+\begin{solution}
+The domain is \(s + t \ne 0\). Quotient Rule.
+
+\textbf{\(f_s\)} (\(t\) constant; the derivative of \(s - t\) is \(1\), of \(s + t\) is \(1\)):
+
+\[
+f_s = \frac{(1)(s + t) - (s - t)(1)}{(s + t)^2} = \frac{s + t - s + t}{(s + t)^2} = \frac{2t}{(s + t)^2} .
+\]
+
+\textbf{\(f_t\)} (\(s\) constant; the derivative of \(s - t\) is \(-1\), of \(s + t\) is \(1\)):
+
+\[
+f_t = \frac{(-1)(s + t) - (s - t)(1)}{(s + t)^2} = \frac{-s - t - s + t}{(s + t)^2} = -\frac{2s}{(s + t)^2} .
+\]
+
+\[
+\boxed{f_s = \frac{2t}{(s + t)^2}, \quad f_t = -\frac{2s}{(s + t)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Find the first partial derivatives of \(f(x, y) = x \cos xy\).
+\end{exercise}
+\begin{solution}
+\textbf{\(f_x\)}: Product Rule in \(x\), and the Chain Rule \(\pd{}{x} \cos xy = -\sin xy \cdot y\):
+
+\[
+f_x = (1)\cos xy + x(-y \sin xy) = \cos xy - xy \sin xy .
+\]
+
+\textbf{\(f_y\)}: \(x\) is a constant factor, and \(\pd{}{y} \cos xy = -\sin xy \cdot x\):
+
+\[
+f_y = x(-x \sin xy) = -x^2 \sin xy .
+\]
+
+\[
+\boxed{f_x = \cos xy - xy \sin xy, \quad f_y = -x^2 \sin xy}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Find the first partial derivatives of \(f(x, y) = \tan^{-1} \frac{x^2}{y^2}\).
+\end{exercise}
+\begin{solution}
+The domain is \(y \ne 0\). Chain Rule with \(u = \frac{x^2}{y^2}\): \(f_x = \frac{u_x}{1 + u^2}\), \(f_y = \frac{u_y}{1 + u^2}\).
+
+\textbf{Pieces.}
+
+\[
+u_x = \frac{2x}{y^2}, \qquad u_y = x^2 \cdot (-2) y^{-3} = -\frac{2x^2}{y^3}, \qquad 1 + u^2 = 1 + \frac{x^4}{y^4} = \frac{y^4 + x^4}{y^4} .
+\]
+
+\textbf{Derivatives.} Dividing by \(1 + u^2\) is multiplying by \(\frac{y^4}{x^4 + y^4}\):
+
+\[
+f_x = \frac{y^4}{x^4 + y^4} \cdot \frac{2x}{y^2} = \frac{2xy^2}{x^4 + y^4}, \qquad f_y = \frac{y^4}{x^4 + y^4} \cdot \left(-\frac{2x^2}{y^3}\right) = -\frac{2x^2 y}{x^4 + y^4} .
+\]
+
+\[
+\boxed{f_x = \frac{2xy^2}{x^4 + y^4}, \quad f_y = -\frac{2x^2 y}{x^4 + y^4} \quad (y \ne 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Find the first partial derivatives of \(s(y, z) = z^2 \tan yz\).
+\end{exercise}
+\begin{solution}
+\textbf{\(s_y\)}: \(z^2\) is a constant factor, and \(\pd{}{y} \tan yz = \sec^2 yz \cdot z\):
+
+\[
+s_y = z^2 \cdot z \sec^2 yz = z^3 \sec^2 yz .
+\]
+
+\textbf{\(s_z\)}: Product Rule, with \(\pd{}{z} \tan yz = \sec^2 yz \cdot y\):
+
+\[
+s_z = 2z \tan yz + z^2 \cdot y \sec^2 yz = 2z \tan yz + y z^2 \sec^2 yz .
+\]
+
+\[
+\boxed{s_y = z^3 \sec^2 yz, \quad s_z = 2z \tan yz + yz^2 \sec^2 yz}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Find the first partial derivatives of \(g(x, z) = x \ln (z^2 + x^2)\).
+\end{exercise}
+\begin{solution}
+The domain is \((x, z) \ne (0, 0)\).
+
+\textbf{\(g_x\)}: Product Rule, with \(\pd{}{x} \ln(z^2 + x^2) = \frac{2x}{z^2 + x^2}\):
+
+\[
+g_x = (1) \ln(z^2 + x^2) + x \cdot \frac{2x}{z^2 + x^2} = \ln(x^2 + z^2) + \frac{2x^2}{x^2 + z^2} .
+\]
+
+\textbf{\(g_z\)}: \(x\) is a constant factor:
+
+\[
+g_z = x \cdot \frac{2z}{z^2 + x^2} = \frac{2xz}{x^2 + z^2} .
+\]
+
+\[
+\boxed{g_x = \ln(x^2 + z^2) + \frac{2x^2}{x^2 + z^2}, \quad g_z = \frac{2xz}{x^2 + z^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Find the first partial derivatives of \(G(s, t) = \frac{\sqrt{st}}{s + t}\).
+\end{exercise}
+\begin{solution}
+We work where \(st > 0\) (so that the square root can be differentiated); then \(s\) and \(t\) have the same sign and \(s + t \ne 0\).
+
+\textbf{Pieces.} By the Chain Rule, \(\pd{}{s}\sqrt{st} = \frac{t}{2\sqrt{st}}\) and \(\pd{}{t}\sqrt{st} = \frac{s}{2\sqrt{st}}\).
+
+\textbf{\(G_s\)} by the Quotient Rule (the derivative of \(s + t\) with respect to \(s\) is \(1\)):
+
+\[
+G_s = \frac{\frac{t}{2\sqrt{st}}(s + t) - \sqrt{st} \cdot 1}{(s + t)^2} .
+\]
+
+Multiply the numerator and the denominator by \(2\sqrt{st}\), and use \(\sqrt{st} \cdot 2\sqrt{st} = 2st\):
+
+\[
+G_s = \frac{t(s + t) - 2st}{2\sqrt{st}\,(s + t)^2} = \frac{ts + t^2 - 2st}{2\sqrt{st}\,(s + t)^2} = \frac{t^2 - st}{2\sqrt{st}\,(s + t)^2} = \frac{t(t - s)}{2\sqrt{st}\,(s + t)^2} .
+\]
+
+\textbf{\(G_t\)} by the Quotient Rule (the derivative of \(s + t\) with respect to \(t\) is \(1\)):
+
+\[
+G_t = \frac{\frac{s}{2\sqrt{st}}(s + t) - \sqrt{st} \cdot 1}{(s + t)^2} = \frac{s(s + t) - 2st}{2\sqrt{st}\,(s + t)^2} = \frac{s^2 - st}{2\sqrt{st}\,(s + t)^2} = \frac{s(s - t)}{2\sqrt{st}\,(s + t)^2} .
+\]
+
+\[
+\boxed{G_s = \frac{t(t - s)}{2\sqrt{st}\,(s + t)^2}, \quad G_t = \frac{s(s - t)}{2\sqrt{st}\,(s + t)^2} \quad (st > 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Find the first partial derivatives of \(F(p, q) = \sqrt{p^2 + pq + q^2}\).
+\end{exercise}
+\begin{solution}
+Chain Rule with \(u = p^2 + pq + q^2\): \(F = \sqrt{u}\), so \(F_p = \frac{u_p}{2\sqrt{u}}\) and \(F_q = \frac{u_q}{2\sqrt{u}}\), with \(u_p = 2p + q\) and \(u_q = p + 2q\). We need \(u > 0\), which holds for \((p, q) \ne (0, 0)\) because \(u = \left(p + \frac{q}{2}\right)^2 + \frac{3}{4}q^2\).
+
+\[
+\boxed{F_p = \frac{2p + q}{2\sqrt{p^2 + pq + q^2}}, \quad F_q = \frac{p + 2q}{2\sqrt{p^2 + pq + q^2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Find the first partial derivatives of \(f(x, y) = x^{2y}\).
+\end{exercise}
+\begin{solution}
+The variable base needs \(x > 0\).
+
+\textbf{\(f_x\)}: with \(y\) constant, \(x^{2y}\) is a power of \(x\) with constant exponent \(2y\) (Power Rule):
+
+\[
+f_x = 2y\, x^{2y - 1} .
+\]
+
+\textbf{\(f_y\)}: with \(x\) constant, \(x^{2y}\) is an exponential function of \(y\) with constant base \(x\); \(\pd{}{y} x^{u} = x^u \ln x \cdot u_y\) with \(u = 2y\):
+
+\[
+f_y = x^{2y} \ln x \cdot 2 = 2 x^{2y} \ln x .
+\]
+
+\[
+\boxed{f_x = 2y\, x^{2y - 1}, \quad f_y = 2x^{2y} \ln x \quad (x > 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Find the first partial derivatives of \(g(x, y) = \cos^5(x^2 y^3)\).
+\end{exercise}
+\begin{solution}
+Chain Rule twice: \(g = w^5\) with \(w = \cos u\) and \(u = x^2 y^3\). Then \(g_x = 5w^4 \cdot (-\sin u) \cdot u_x\) and \(g_y = 5w^4 \cdot (-\sin u) \cdot u_y\), with
+
+\[
+u_x = 2xy^3, \qquad u_y = 3x^2 y^2 .
+\]
+
+\[
+g_x = 5\cos^4(x^2 y^3) \cdot \big(-\sin(x^2 y^3)\big) \cdot 2xy^3 = -10xy^3 \cos^4(x^2 y^3) \sin(x^2 y^3),
+\]
+
+\[
+g_y = 5\cos^4(x^2 y^3) \cdot \big(-\sin(x^2 y^3)\big) \cdot 3x^2 y^2 = -15x^2 y^2 \cos^4(x^2 y^3) \sin(x^2 y^3) .
+\]
+
+\[
+\boxed{g_x = -10xy^3 \cos^4(x^2 y^3) \sin(x^2 y^3), \quad g_y = -15x^2 y^2 \cos^4(x^2 y^3) \sin(x^2 y^3)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Find the first partial derivatives of \(h(x, y) = x - \sqrt{x^2 - 4y}\).
+\end{exercise}
+\begin{solution}
+We work where \(x^2 - 4y > 0\). Chain Rule: \(\pd{}{x}\sqrt{x^2 - 4y} = \frac{2x}{2\sqrt{x^2 - 4y}} = \frac{x}{\sqrt{x^2 - 4y}}\) and \(\pd{}{y}\sqrt{x^2 - 4y} = \frac{-4}{2\sqrt{x^2 - 4y}} = -\frac{2}{\sqrt{x^2 - 4y}}\).
+
+\[
+h_x = 1 - \frac{x}{\sqrt{x^2 - 4y}}, \qquad h_y = 0 - \left(-\frac{2}{\sqrt{x^2 - 4y}}\right) = \frac{2}{\sqrt{x^2 - 4y}} .
+\]
+
+\[
+\boxed{h_x = 1 - \frac{x}{\sqrt{x^2 - 4y}}, \quad h_y = \frac{2}{\sqrt{x^2 - 4y}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Find the first partial derivatives of \(h(u, v) = \sqrt{\frac{uv}{u - v}}\).
+\end{exercise}
+\begin{solution}
+We work where \(q = \frac{uv}{u - v} > 0\). Chain Rule: \(h = \sqrt{q}\), so \(h_u = \frac{q_u}{2\sqrt{q}}\) and \(h_v = \frac{q_v}{2\sqrt{q}}\).
+
+\textbf{\(q_u\)} by the Quotient Rule (\(v\) constant; the derivative of \(uv\) is \(v\), of \(u - v\) is \(1\)):
+
+\[
+q_u = \frac{v(u - v) - uv(1)}{(u - v)^2} = \frac{uv - v^2 - uv}{(u - v)^2} = -\frac{v^2}{(u - v)^2} .
+\]
+
+\textbf{\(q_v\)} (\(u\) constant; the derivative of \(uv\) is \(u\), of \(u - v\) is \(-1\)):
+
+\[
+q_v = \frac{u(u - v) - uv(-1)}{(u - v)^2} = \frac{u^2 - uv + uv}{(u - v)^2} = \frac{u^2}{(u - v)^2} .
+\]
+
+\[
+\boxed{h_u = -\frac{v^2}{2(u - v)^2 \sqrt{\frac{uv}{u - v}}}, \quad h_v = \frac{u^2}{2(u - v)^2 \sqrt{\frac{uv}{u - v}}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Find the first partial derivatives of \(f(x, y) = \int_x^{y^3} e^{t^2} \dd t\).
+\end{exercise}
+\begin{solution}
+The integrand \(e^{t^2}\) is continuous for all \(t\). Split the integral at \(0\):
+
+\[
+f(x, y) = \int_x^0 e^{t^2} \dd t + \int_0^{y^3} e^{t^2} \dd t .
+\]
+
+\textbf{\(f_x\)}: only the first integral depends on \(x\); by the Fundamental Theorem of Calculus, \(\frac{d}{dx}\int_x^0 e^{t^2} \dd t = -e^{x^2}\).
+
+\textbf{\(f_y\)}: only the second integral depends on \(y\); by the Fundamental Theorem and the Chain Rule with upper limit \(y^3\),
+
+\[
+f_y = e^{(y^3)^2} \cdot 3y^2 = 3y^2 e^{y^6} .
+\]
+
+\[
+\boxed{f_x = -e^{x^2}, \quad f_y = 3y^2 e^{y^6}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Find the first partial derivatives of \(g(x, y) = y \sin^{-1} \sqrt{xy}\).
+\end{exercise}
+\begin{solution}
+We work where \(0 < xy < 1\), so that \(\sqrt{xy}\) and \(\sin^{-1}\) can be differentiated. Let \(w = \sqrt{xy}\). Then
+
+\[
+\frac{d}{dw} \sin^{-1} w = \frac{1}{\sqrt{1 - w^2}} = \frac{1}{\sqrt{1 - xy}}, \qquad w_x = \frac{y}{2\sqrt{xy}}, \qquad w_y = \frac{x}{2\sqrt{xy}} .
+\]
+
+\textbf{\(g_x\)}: \(y\) is a constant factor:
+
+\[
+g_x = y \cdot \frac{1}{\sqrt{1 - xy}} \cdot \frac{y}{2\sqrt{xy}} = \frac{y^2}{2\sqrt{xy}\sqrt{1 - xy}} .
+\]
+
+\textbf{\(g_y\)}: Product Rule:
+
+\[
+g_y = (1)\sin^{-1}\sqrt{xy} + y \cdot \frac{1}{\sqrt{1 - xy}} \cdot \frac{x}{2\sqrt{xy}} = \sin^{-1}\sqrt{xy} + \frac{xy}{2\sqrt{xy}\sqrt{1 - xy}} = \sin^{-1}\sqrt{xy} + \frac{\sqrt{xy}}{2\sqrt{1 - xy}},
+\]
+
+using \(\frac{xy}{\sqrt{xy}} = \sqrt{xy}\).
+
+\[
+\boxed{g_x = \frac{y^2}{2\sqrt{xy}\sqrt{1 - xy}}, \quad g_y = \sin^{-1}\sqrt{xy} + \frac{\sqrt{xy}}{2\sqrt{1 - xy}} \quad (0 < xy < 1)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Find the first partial derivatives of \(f(x, y) = 1 - \tan^{-1}(x^2 + y^2)\).
+\end{exercise}
+\begin{solution}
+Chain Rule with \(u = x^2 + y^2\), \(u_x = 2x\), \(u_y = 2y\):
+
+\[
+\pd{}{x} \tan^{-1} u = \frac{u_x}{1 + u^2} = \frac{2x}{1 + (x^2 + y^2)^2}, \qquad \pd{}{y} \tan^{-1} u = \frac{u_y}{1 + u^2} = \frac{2y}{1 + (x^2 + y^2)^2} .
+\]
+
+\[
+f_x = 0 - \frac{2x}{1 + (x^2 + y^2)^2}, \qquad f_y = 0 - \frac{2y}{1 + (x^2 + y^2)^2} .
+\]
+
+\[
+\boxed{f_x = -\frac{2x}{1 + (x^2 + y^2)^2}, \quad f_y = -\frac{2y}{1 + (x^2 + y^2)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Find the first partial derivatives of \(f(x, y) = \ln(1 + e^{-xy})\).
+\end{exercise}
+\begin{solution}
+Chain Rule with \(u = 1 + e^{-xy}\) (always positive): \(f_x = \frac{u_x}{u}\), \(f_y = \frac{u_y}{u}\), where
+
+\[
+u_x = e^{-xy} \cdot (-y) = -y e^{-xy}, \qquad u_y = e^{-xy} \cdot (-x) = -x e^{-xy} .
+\]
+
+\[
+f_x = \frac{-y e^{-xy}}{1 + e^{-xy}}, \qquad f_y = \frac{-x e^{-xy}}{1 + e^{-xy}} .
+\]
+
+Multiplying the numerator and the denominator by \(e^{xy}\) gives the simpler forms \(f_x = -\frac{y}{e^{xy} + 1}\) and \(f_y = -\frac{x}{e^{xy} + 1}\).
+
+\[
+\boxed{f_x = -\frac{y e^{-xy}}{1 + e^{-xy}} = -\frac{y}{e^{xy} + 1}, \quad f_y = -\frac{x e^{-xy}}{1 + e^{-xy}} = -\frac{x}{e^{xy} + 1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Find the first partial derivatives of \(h(x, y) = (1 + 2y)^x\).
+\end{exercise}
+\begin{solution}
+The variable base needs \(1 + 2y > 0\).
+
+\textbf{\(h_x\)}: with \(y\) constant, \((1 + 2y)^x\) is an exponential function of \(x\) with base \(1 + 2y\):
+
+\[
+h_x = (1 + 2y)^x \ln(1 + 2y) .
+\]
+
+\textbf{\(h_y\)}: with \(x\) constant, it is a power of \(1 + 2y\) with constant exponent \(x\); Power and Chain Rules:
+
+\[
+h_y = x(1 + 2y)^{x - 1} \cdot 2 = 2x(1 + 2y)^{x - 1} .
+\]
+
+\[
+\boxed{h_x = (1 + 2y)^x \ln(1 + 2y), \quad h_y = 2x(1 + 2y)^{x - 1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Find the first partial derivatives of \(f(x, y) = 1 - \cos(2(x + y)) + \cos^2(x + y)\).
+\end{exercise}
+\begin{solution}
+Let \(u = x + y\), so \(u_x = u_y = 1\).
+
+\textbf{\(f_x\)}: \(\pd{}{x}\cos 2u = -\sin 2u \cdot 2u_x = -2\sin 2u\), and \(\pd{}{x}\cos^2 u = 2\cos u \cdot (-\sin u) \cdot u_x = -2\sin u \cos u = -\sin 2u\) (double-angle formula). So
+
+\[
+f_x = 0 - (-2\sin 2u) + (-\sin 2u) = 2\sin 2u - \sin 2u = \sin 2u = \sin(2(x + y)) .
+\]
+
+\textbf{\(f_y\)}: since \(u_y = 1\) as well, \(\pd{}{y}\cos 2u = -2\sin 2u\) and \(\pd{}{y}\cos^2 u = -2\sin u\cos u = -\sin 2u\), so
+
+\[
+f_y = 0 + 2\sin 2u - \sin 2u = \sin(2(x + y)) .
+\]
+
+\emph{Check:} \(\cos 2u = 2\cos^2 u - 1\), so \(f = 1 - 2\cos^2 u + 1 + \cos^2 u = 2 - \cos^2 u\), whose derivative in \(u\) is \(2\cos u \sin u = \sin 2u\).
+
+\[
+\boxed{f_x = f_y = \sin(2(x + y))}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Find the first partial derivatives of \(f(x, y) = \int_x^y h(s) \dd s\), where \(h\) is continuous for all real numbers.
+\end{exercise}
+\begin{solution}
+Split the integral at \(0\): \(f(x, y) = \int_x^0 h(s) \dd s + \int_0^y h(s) \dd s\). The first integral depends only on \(x\), the second only on \(y\). By the Fundamental Theorem of Calculus (which needs \(h\) continuous):
+
+\[
+f_x = \frac{d}{dx}\int_x^0 h(s) \dd s = -h(x), \qquad f_y = \frac{d}{dy}\int_0^y h(s) \dd s = h(y) .
+\]
+
+\[
+\boxed{f_x = -h(x), \quad f_y = h(y)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Find the four second partial derivatives of \(f(x, y) = x^2 \sin y\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives.}
+
+\[
+f_x = 2x \sin y, \qquad f_y = x^2 \cos y .
+\]
+
+\textbf{Second derivatives.}
+
+\[
+f_{xx} = \pd{}{x}(2x \sin y) = 2\sin y, \qquad f_{yy} = \pd{}{y}\big(x^2 \cos y\big) = -x^2 \sin y,
+\]
+
+\[
+f_{xy} = \pd{}{y}(2x \sin y) = 2x \cos y, \qquad f_{yx} = \pd{}{x}\big(x^2 \cos y\big) = 2x \cos y .
+\]
+
+\[
+\boxed{f_{xx} = 2\sin y, \quad f_{yy} = -x^2 \sin y, \quad f_{xy} = f_{yx} = 2x \cos y}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Find the four second partial derivatives of \(h(x, y) = x^3 + xy^2 + 1\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives.}
+
+\[
+h_x = 3x^2 + y^2, \qquad h_y = 2xy .
+\]
+
+\textbf{Second derivatives.}
+
+\[
+h_{xx} = 6x, \qquad h_{yy} = 2x, \qquad h_{xy} = \pd{}{y}\big(3x^2 + y^2\big) = 2y, \qquad h_{yx} = \pd{}{x}(2xy) = 2y .
+\]
+
+\[
+\boxed{h_{xx} = 6x, \quad h_{yy} = 2x, \quad h_{xy} = h_{yx} = 2y}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Find the four second partial derivatives of \(f(x, y) = 2x^5 y^2 + x^2 y\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives.}
+
+\[
+f_x = 10x^4 y^2 + 2xy, \qquad f_y = 4x^5 y + x^2 .
+\]
+
+\textbf{Second derivatives.}
+
+\[
+f_{xx} = 40x^3 y^2 + 2y, \qquad f_{yy} = 4x^5,
+\]
+
+\[
+f_{xy} = \pd{}{y}\big(10x^4 y^2 + 2xy\big) = 20x^4 y + 2x, \qquad f_{yx} = \pd{}{x}\big(4x^5 y + x^2\big) = 20x^4 y + 2x .
+\]
+
+\[
+\boxed{f_{xx} = 40x^3 y^2 + 2y, \quad f_{yy} = 4x^5, \quad f_{xy} = f_{yx} = 20x^4 y + 2x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Find the four second partial derivatives of \(f(x, y) = y^3 \sin 4x\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives} (Chain Rule: \(\pd{}{x}\sin 4x = 4\cos 4x\)):
+
+\[
+f_x = 4y^3 \cos 4x, \qquad f_y = 3y^2 \sin 4x .
+\]
+
+\textbf{Second derivatives} (\(\pd{}{x}\cos 4x = -4\sin 4x\)):
+
+\[
+f_{xx} = 4y^3(-4\sin 4x) = -16y^3 \sin 4x, \qquad f_{yy} = 6y \sin 4x,
+\]
+
+\[
+f_{xy} = \pd{}{y}\big(4y^3 \cos 4x\big) = 12y^2 \cos 4x, \qquad f_{yx} = \pd{}{x}\big(3y^2 \sin 4x\big) = 3y^2 \cdot 4\cos 4x = 12y^2 \cos 4x .
+\]
+
+\[
+\boxed{f_{xx} = -16y^3 \sin 4x, \quad f_{yy} = 6y \sin 4x, \quad f_{xy} = f_{yx} = 12y^2 \cos 4x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Find the four second partial derivatives of \(f(x, y) = \sin^2(x^3 y)\).
+\end{exercise}
+\begin{solution}
+Let \(u = x^3 y\), so \(u_x = 3x^2 y\) and \(u_y = x^3\).
+
+\textbf{First derivatives.} Chain Rule, then the double-angle formula \(2\sin u \cos u = \sin 2u\):
+
+\[
+f_x = 2\sin u \cos u \cdot u_x = 3x^2 y \sin(2x^3 y), \qquad f_y = 2\sin u \cos u \cdot u_y = x^3 \sin(2x^3 y) .
+\]
+
+\textbf{Second derivatives.} We use \(\pd{}{x}\sin(2x^3 y) = 6x^2 y \cos(2x^3 y)\) and \(\pd{}{y}\sin(2x^3 y) = 2x^3 \cos(2x^3 y)\).
+
+\(f_{xx}\), Product Rule in \(x\):
+
+\[
+f_{xx} = 6xy \sin(2x^3 y) + 3x^2 y \cdot 6x^2 y \cos(2x^3 y) = 6xy \sin(2x^3 y) + 18x^4 y^2 \cos(2x^3 y) .
+\]
+
+\(f_{yy}\), with \(x^3\) a constant factor:
+
+\[
+f_{yy} = x^3 \cdot 2x^3 \cos(2x^3 y) = 2x^6 \cos(2x^3 y) .
+\]
+
+\(f_{xy}\), Product Rule in \(y\):
+
+\[
+f_{xy} = 3x^2 \sin(2x^3 y) + 3x^2 y \cdot 2x^3 \cos(2x^3 y) = 3x^2 \sin(2x^3 y) + 6x^5 y \cos(2x^3 y) .
+\]
+
+\(f_{yx}\), Product Rule in \(x\):
+
+\[
+f_{yx} = 3x^2 \sin(2x^3 y) + x^3 \cdot 6x^2 y \cos(2x^3 y) = 3x^2 \sin(2x^3 y) + 6x^5 y \cos(2x^3 y) .
+\]
+
+\[
+\boxed{\begin{gathered} f_{xx} = 6xy \sin(2x^3 y) + 18x^4 y^2 \cos(2x^3 y), \quad f_{yy} = 2x^6 \cos(2x^3 y), \\ f_{xy} = f_{yx} = 3x^2 \sin(2x^3 y) + 6x^5 y \cos(2x^3 y) \end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Find the four second partial derivatives of \(p(u, v) = \ln(u^2 + v^2 + 4)\).
+\end{exercise}
+\begin{solution}
+Write \(D = u^2 + v^2 + 4\) (always positive), so \(D_u = 2u\) and \(D_v = 2v\).
+
+\textbf{First derivatives.}
+
+\[
+p_u = \frac{2u}{D}, \qquad p_v = \frac{2v}{D} .
+\]
+
+\textbf{Second derivatives.} Quotient Rule for \(p_{uu}\):
+
+\[
+p_{uu} = \frac{2 \cdot D - 2u \cdot 2u}{D^2} = \frac{2u^2 + 2v^2 + 8 - 4u^2}{D^2} = \frac{2v^2 - 2u^2 + 8}{(u^2 + v^2 + 4)^2} .
+\]
+
+Quotient Rule for \(p_{vv}\):
+
+\[
+p_{vv} = \frac{2 \cdot D - 2v \cdot 2v}{D^2} = \frac{2u^2 + 2v^2 + 8 - 4v^2}{D^2} = \frac{2u^2 - 2v^2 + 8}{(u^2 + v^2 + 4)^2} .
+\]
+
+Mixed derivatives (\(2u\) is constant in \(v\), and \(\pd{}{v} D^{-1} = -D^{-2} \cdot 2v\)):
+
+\[
+p_{uv} = 2u \cdot \big(-D^{-2} \cdot 2v\big) = -\frac{4uv}{D^2}, \qquad p_{vu} = 2v \cdot \big(-D^{-2} \cdot 2u\big) = -\frac{4uv}{D^2} .
+\]
+
+\[
+\boxed{p_{uu} = \frac{2v^2 - 2u^2 + 8}{(u^2 + v^2 + 4)^2}, \quad p_{vv} = \frac{2u^2 - 2v^2 + 8}{(u^2 + v^2 + 4)^2}, \quad p_{uv} = p_{vu} = -\frac{4uv}{(u^2 + v^2 + 4)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Find the four second partial derivatives of \(Q(r, s) = \frac{e^{r^3 s}}{s}\).
+\end{exercise}
+\begin{solution}
+The domain is \(s \ne 0\). Write \(E = e^{r^3 s}\), so \(\pd{E}{r} = 3r^2 s E\) and \(\pd{E}{s} = r^3 E\).
+
+\textbf{First derivatives.} With \(s\) constant, \(\frac{1}{s}\) is a constant factor:
+
+\[
+Q_r = \frac{1}{s} \cdot 3r^2 s E = 3r^2 E .
+\]
+
+With \(r\) constant, write \(Q = E s^{-1}\) and use the Product Rule:
+
+\[
+Q_s = r^3 E \cdot s^{-1} + E \cdot (-s^{-2}) = E\left(\frac{r^3}{s} - \frac{1}{s^2}\right) .
+\]
+
+\textbf{\(Q_{rr}\)} (Product Rule in \(r\)):
+
+\[
+Q_{rr} = 6r E + 3r^2 \cdot 3r^2 s E = (6r + 9r^4 s) E .
+\]
+
+\textbf{\(Q_{rs}\)} (\(3r^2\) is constant in \(s\)):
+
+\[
+Q_{rs} = 3r^2 \cdot r^3 E = 3r^5 E .
+\]
+
+\textbf{\(Q_{sr}\)} (Product Rule in \(r\)):
+
+\[
+Q_{sr} = 3r^2 s E\left(\frac{r^3}{s} - \frac{1}{s^2}\right) + E \cdot \frac{3r^2}{s} = E\left(3r^5 - \frac{3r^2}{s} + \frac{3r^2}{s}\right) = 3r^5 E .
+\]
+
+\textbf{\(Q_{ss}\)} (Product Rule in \(s\)):
+
+\[
+Q_{ss} = r^3 E\left(\frac{r^3}{s} - \frac{1}{s^2}\right) + E\left(-\frac{r^3}{s^2} + \frac{2}{s^3}\right) = E\left(\frac{r^6}{s} - \frac{2r^3}{s^2} + \frac{2}{s^3}\right) = \frac{(r^6 s^2 - 2r^3 s + 2)E}{s^3} .
+\]
+
+\[
+\boxed{Q_{rr} = (6r + 9r^4 s)e^{r^3 s}, \quad Q_{ss} = \frac{(r^6 s^2 - 2r^3 s + 2)e^{r^3 s}}{s^3}, \quad Q_{rs} = Q_{sr} = 3r^5 e^{r^3 s}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Find the four second partial derivatives of \(F(r, s) = r e^s\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives.}
+
+\[
+F_r = e^s, \qquad F_s = r e^s .
+\]
+
+\textbf{Second derivatives.}
+
+\[
+F_{rr} = \pd{}{r}\big(e^s\big) = 0, \qquad F_{ss} = \pd{}{s}\big(r e^s\big) = r e^s, \qquad F_{rs} = \pd{}{s}\big(e^s\big) = e^s, \qquad F_{sr} = \pd{}{r}\big(r e^s\big) = e^s .
+\]
+
+\[
+\boxed{F_{rr} = 0, \quad F_{ss} = r e^s, \quad F_{rs} = F_{sr} = e^s}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Find the four second partial derivatives of \(H(x, y) = \sqrt{4 + x^2 + y^2}\).
+\end{exercise}
+\begin{solution}
+Write \(S = \sqrt{4 + x^2 + y^2}\) (always at least \(2\)), so \(S_x = \frac{x}{S}\) and \(S_y = \frac{y}{S}\) by the Chain Rule.
+
+\textbf{First derivatives.}
+
+\[
+H_x = \frac{2x}{2S} = \frac{x}{S}, \qquad H_y = \frac{y}{S} .
+\]
+
+\textbf{\(H_{xx}\)} (Quotient Rule):
+
+\[
+H_{xx} = \frac{1 \cdot S - x \cdot \frac{x}{S}}{S^2} = \frac{S^2 - x^2}{S^3} = \frac{4 + y^2}{(4 + x^2 + y^2)^{3/2}} .
+\]
+
+\textbf{\(H_{yy}\)} (Quotient Rule):
+
+\[
+H_{yy} = \frac{1 \cdot S - y \cdot \frac{y}{S}}{S^2} = \frac{S^2 - y^2}{S^3} = \frac{4 + x^2}{(4 + x^2 + y^2)^{3/2}} .
+\]
+
+\textbf{Mixed derivatives} (\(\pd{}{y} S^{-1} = -S^{-2} \cdot \frac{y}{S}\), \(\pd{}{x} S^{-1} = -S^{-2} \cdot \frac{x}{S}\)):
+
+\[
+H_{xy} = x \cdot \left(-\frac{y}{S^3}\right) = -\frac{xy}{S^3}, \qquad H_{yx} = y \cdot \left(-\frac{x}{S^3}\right) = -\frac{xy}{S^3} .
+\]
+
+\[
+\boxed{H_{xx} = \frac{4 + y^2}{(4 + x^2 + y^2)^{3/2}}, \quad H_{yy} = \frac{4 + x^2}{(4 + x^2 + y^2)^{3/2}}, \quad H_{xy} = H_{yx} = -\frac{xy}{(4 + x^2 + y^2)^{3/2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Find the four second partial derivatives of \(f(x, y) = \tan^{-1}(x^3 y^2)\).
+\end{exercise}
+\begin{solution}
+Let \(D = 1 + (x^3 y^2)^2 = 1 + x^6 y^4\), so \(D_x = 6x^5 y^4\) and \(D_y = 4x^6 y^3\).
+
+\textbf{First derivatives} (Chain Rule for \(\tan^{-1}\)):
+
+\[
+f_x = \frac{3x^2 y^2}{D}, \qquad f_y = \frac{2x^3 y}{D} .
+\]
+
+\textbf{\(f_{xx}\)} (Quotient Rule):
+
+\[
+f_{xx} = \frac{6xy^2 \cdot D - 3x^2 y^2 \cdot 6x^5 y^4}{D^2} = \frac{6xy^2 + 6x^7 y^6 - 18x^7 y^6}{D^2} = \frac{6xy^2 - 12x^7 y^6}{(1 + x^6 y^4)^2} .
+\]
+
+\textbf{\(f_{yy}\)}:
+
+\[
+f_{yy} = \frac{2x^3 \cdot D - 2x^3 y \cdot 4x^6 y^3}{D^2} = \frac{2x^3 + 2x^9 y^4 - 8x^9 y^4}{D^2} = \frac{2x^3 - 6x^9 y^4}{(1 + x^6 y^4)^2} .
+\]
+
+\textbf{\(f_{xy}\)} (differentiate \(f_x\) with respect to \(y\)):
+
+\[
+f_{xy} = \frac{6x^2 y \cdot D - 3x^2 y^2 \cdot 4x^6 y^3}{D^2} = \frac{6x^2 y + 6x^8 y^5 - 12x^8 y^5}{D^2} = \frac{6x^2 y - 6x^8 y^5}{(1 + x^6 y^4)^2} .
+\]
+
+\textbf{\(f_{yx}\)} (differentiate \(f_y\) with respect to \(x\)):
+
+\[
+f_{yx} = \frac{6x^2 y \cdot D - 2x^3 y \cdot 6x^5 y^4}{D^2} = \frac{6x^2 y + 6x^8 y^5 - 12x^8 y^5}{D^2} = \frac{6x^2 y - 6x^8 y^5}{(1 + x^6 y^4)^2} .
+\]
+
+\[
+\boxed{f_{xx} = \frac{6xy^2 - 12x^7 y^6}{(1 + x^6 y^4)^2}, \quad f_{yy} = \frac{2x^3 - 6x^9 y^4}{(1 + x^6 y^4)^2}, \quad f_{xy} = f_{yx} = \frac{6x^2 y - 6x^8 y^5}{(1 + x^6 y^4)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = 3x^2 y^{-1} - 2x^{-1} y^2\).
+\end{exercise}
+\begin{solution}
+The domain is \(x \ne 0\), \(y \ne 0\).
+
+\textbf{First derivatives} (Power Rule):
+
+\[
+f_x = 6x y^{-1} - 2(-1)x^{-2} y^2 = 6x y^{-1} + 2x^{-2} y^2, \qquad f_y = 3x^2(-1)y^{-2} - 2x^{-1} \cdot 2y = -3x^2 y^{-2} - 4x^{-1} y .
+\]
+
+\textbf{Mixed derivatives.}
+
+\[
+f_{xy} = \pd{}{y}\big(6x y^{-1} + 2x^{-2} y^2\big) = -6x y^{-2} + 4x^{-2} y, \qquad f_{yx} = \pd{}{x}\big(-3x^2 y^{-2} - 4x^{-1} y\big) = -6x y^{-2} + 4x^{-2} y .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = -\frac{6x}{y^2} + \frac{4y}{x^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = e^{x + y}\).
+\end{exercise}
+\begin{solution}
+By the Chain Rule, \(\pd{}{x} e^{x + y} = e^{x + y} \cdot 1\) and \(\pd{}{y} e^{x + y} = e^{x + y} \cdot 1\). So
+
+\[
+f_x = e^{x + y}, \quad f_y = e^{x + y}, \quad f_{xy} = \pd{}{y} e^{x + y} = e^{x + y}, \quad f_{yx} = \pd{}{x} e^{x + y} = e^{x + y} .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = e^{x + y}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = \sqrt{xy}\).
+\end{exercise}
+\begin{solution}
+We work where \(xy > 0\), and write \(f = (xy)^{1/2}\).
+
+\textbf{First derivatives} (Chain Rule):
+
+\[
+f_x = \tfrac12 (xy)^{-1/2} \cdot y = \tfrac12 y (xy)^{-1/2}, \qquad f_y = \tfrac12 (xy)^{-1/2} \cdot x = \tfrac12 x (xy)^{-1/2} .
+\]
+
+\textbf{\(f_{xy}\)}: Product Rule in \(y\), with \(\pd{}{y}(xy)^{-1/2} = -\tfrac12 (xy)^{-3/2} \cdot x\):
+
+\[
+\begin{aligned}
+f_{xy} &= \tfrac12 (xy)^{-1/2} + \tfrac12 y \cdot \left(-\tfrac12 x (xy)^{-3/2}\right) = \tfrac12 (xy)^{-1/2} - \tfrac14 (xy)(xy)^{-3/2} \\
+&= \tfrac12 (xy)^{-1/2} - \tfrac14 (xy)^{-1/2} = \tfrac14 (xy)^{-1/2} .
+\end{aligned}
+\]
+
+\textbf{\(f_{yx}\)}: Product Rule in \(x\), with \(\pd{}{x}(xy)^{-1/2} = -\tfrac12 (xy)^{-3/2} \cdot y\):
+
+\[
+f_{yx} = \tfrac12 (xy)^{-1/2} + \tfrac12 x \cdot \left(-\tfrac12 y (xy)^{-3/2}\right) = \tfrac12 (xy)^{-1/2} - \tfrac14 (xy)^{-1/2} = \tfrac14 (xy)^{-1/2} .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = \frac{1}{4\sqrt{xy}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = \cos xy\).
+\end{exercise}
+\begin{solution}
+\textbf{First derivatives} (Chain Rule):
+
+\[
+f_x = -y \sin xy, \qquad f_y = -x \sin xy .
+\]
+
+\textbf{\(f_{xy}\)}: Product Rule in \(y\), with \(\pd{}{y}\sin xy = x\cos xy\):
+
+\[
+f_{xy} = -\sin xy - y \cdot x \cos xy = -\sin xy - xy \cos xy .
+\]
+
+\textbf{\(f_{yx}\)}: Product Rule in \(x\), with \(\pd{}{x}\sin xy = y\cos xy\):
+
+\[
+f_{yx} = -\sin xy - x \cdot y \cos xy = -\sin xy - xy \cos xy .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = -\sin xy - xy\cos xy}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = e^{\sin xy}\).
+\end{exercise}
+\begin{solution}
+Write \(E = e^{\sin xy}\), so \(E_x = y\cos xy \, E\) and \(E_y = x\cos xy \, E\) (Chain Rule).
+
+\textbf{First derivatives.}
+
+\[
+f_x = y\cos xy \, E, \qquad f_y = x\cos xy \, E .
+\]
+
+\textbf{\(f_{xy}\)}: Product Rule in \(y\) for the three factors \(y\), \(\cos xy\), \(E\):
+
+\[
+f_{xy} = (1)\cos xy \, E + y(-x\sin xy)E + y\cos xy \cdot x\cos xy \, E = E\big(\cos xy - xy\sin xy + xy\cos^2 xy\big) .
+\]
+
+\textbf{\(f_{yx}\)}: Product Rule in \(x\) for \(x\), \(\cos xy\), \(E\):
+
+\[
+f_{yx} = (1)\cos xy \, E + x(-y\sin xy)E + x\cos xy \cdot y\cos xy \, E = E\big(\cos xy - xy\sin xy + xy\cos^2 xy\big) .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = e^{\sin xy}\big(\cos xy - xy\sin xy + xy\cos^2 xy\big)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Verify that \(f_{xy} = f_{yx}\) for \(f(x, y) = (2x - y^3)^4\).
+\end{exercise}
+\begin{solution}
+Let \(u = 2x - y^3\), so \(u_x = 2\) and \(u_y = -3y^2\).
+
+\textbf{First derivatives} (Chain Rule):
+
+\[
+f_x = 4u^3 \cdot 2 = 8(2x - y^3)^3, \qquad f_y = 4u^3 \cdot (-3y^2) = -12y^2(2x - y^3)^3 .
+\]
+
+\textbf{Mixed derivatives.}
+
+\[
+f_{xy} = 8 \cdot 3(2x - y^3)^2 \cdot (-3y^2) = -72y^2(2x - y^3)^2,
+\]
+
+\[
+f_{yx} = -12y^2 \cdot 3(2x - y^3)^2 \cdot 2 = -72y^2(2x - y^3)^2 .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = -72y^2(2x - y^3)^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Find the first partial derivatives of \(G(r, s, t) = \sqrt{rs + rt + st}\).
+\end{exercise}
+\begin{solution}
+We work where \(u = rs + rt + st > 0\). Chain Rule: \(G = \sqrt{u}\), so each derivative is \(\frac{1}{2\sqrt{u}}\) times the derivative of \(u\), and
+
+\[
+u_r = s + t, \qquad u_s = r + t, \qquad u_t = r + s .
+\]
+
+\[
+\boxed{G_r = \frac{s + t}{2\sqrt{rs + rt + st}}, \quad G_s = \frac{r + t}{2\sqrt{rs + rt + st}}, \quad G_t = \frac{r + s}{2\sqrt{rs + rt + st}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Find the first partial derivatives of \(h(x, y, z) = \cos(x + y + z)\).
+\end{exercise}
+\begin{solution}
+Chain Rule with \(u = x + y + z\), where \(u_x = u_y = u_z = 1\):
+
+\[
+h_x = -\sin u \cdot 1, \qquad h_y = -\sin u \cdot 1, \qquad h_z = -\sin u \cdot 1 .
+\]
+
+\[
+\boxed{h_x = h_y = h_z = -\sin(x + y + z)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Find the first partial derivatives of \(g(x, y, z) = 2x^2 y - 3xz^4 + 10y^2 z^2\).
+\end{exercise}
+\begin{solution}
+Hold the other two variables constant each time (Power Rule):
+
+\[
+g_x = 4xy - 3z^4 + 0, \qquad g_y = 2x^2 - 0 + 20y z^2, \qquad g_z = 0 - 12xz^3 + 20y^2 z .
+\]
+
+\[
+\boxed{g_x = 4xy - 3z^4, \quad g_y = 2x^2 + 20yz^2, \quad g_z = -12xz^3 + 20y^2 z}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Find the first partial derivatives of \(F(u, v, w) = \frac{u}{v + w}\).
+\end{exercise}
+\begin{solution}
+The domain is \(v + w \ne 0\). With \(v, w\) fixed, \(\frac{1}{v + w}\) is a constant factor. With \(u\) fixed, \(F = u(v + w)^{-1}\) and the Chain Rule gives \(-u(v + w)^{-2}\) times the derivative of \(v + w\), which is \(1\) for both \(v\) and \(w\).
+
+\[
+\boxed{F_u = \frac{1}{v + w}, \quad F_v = -\frac{u}{(v + w)^2}, \quad F_w = -\frac{u}{(v + w)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Find the first partial derivatives of \(Q(x, y, z) = \tan xyz\).
+\end{exercise}
+\begin{solution}
+Chain Rule with \(u = xyz\): each derivative is \(\sec^2 u\) times the derivative of \(u\), and \(u_x = yz\), \(u_y = xz\), \(u_z = xy\).
+
+\[
+\boxed{Q_x = yz\sec^2 xyz, \quad Q_y = xz\sec^2 xyz, \quad Q_z = xy\sec^2 xyz}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+Find the first partial derivatives of \(G(r, s, t) = \sqrt{r s^3 t^5}\).
+\end{exercise}
+\begin{solution}
+We work where \(u = r s^3 t^5 > 0\). Chain Rule: each derivative is \(\frac{1}{2\sqrt{u}}\) times the derivative of \(u\), and
+
+\[
+u_r = s^3 t^5, \qquad u_s = 3r s^2 t^5, \qquad u_t = 5r s^3 t^4 .
+\]
+
+\[
+\boxed{G_r = \frac{s^3 t^5}{2\sqrt{r s^3 t^5}}, \quad G_s = \frac{3r s^2 t^5}{2\sqrt{r s^3 t^5}}, \quad G_t = \frac{5r s^3 t^4}{2\sqrt{r s^3 t^5}}}
+\]
+
+\emph{Simpler forms:} dividing by \(\sqrt{u}\) and using \(\frac{u}{\sqrt{u}} = \sqrt{u}\): \(G_r = \frac{G}{2r}\), \(G_s = \frac{3G}{2s}\), \(G_t = \frac{5G}{2t}\). (For example, \(\frac{s^3 t^5}{2\sqrt{u}} = \frac{u}{2r\sqrt{u}} = \frac{\sqrt{u}}{2r}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Find the first partial derivatives of \(g(w, x, y, z) = \cos(w + x)\sin(y - z)\).
+\end{exercise}
+\begin{solution}
+The first factor depends only on \(w, x\), the second only on \(y, z\). By the Chain Rule, \(\pd{}{w}\cos(w + x) = \pd{}{x}\cos(w + x) = -\sin(w + x)\), \(\pd{}{y}\sin(y - z) = \cos(y - z)\), and \(\pd{}{z}\sin(y - z) = \cos(y - z) \cdot (-1)\).
+
+\[
+\boxed{\begin{gathered} g_w = -\sin(w + x)\sin(y - z), \quad g_x = -\sin(w + x)\sin(y - z), \\ g_y = \cos(w + x)\cos(y - z), \quad g_z = -\cos(w + x)\cos(y - z) \end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+Find the first partial derivatives of \(h(w, x, y, z) = \frac{wz}{xy}\).
+\end{exercise}
+\begin{solution}
+The domain is \(x \ne 0\), \(y \ne 0\). Write \(h = w z x^{-1} y^{-1}\) and use the Power Rule in one variable at a time:
+
+\[
+h_w = z x^{-1} y^{-1}, \qquad h_x = wz(-x^{-2})y^{-1}, \qquad h_y = wz x^{-1}(-y^{-2}), \qquad h_z = w x^{-1} y^{-1} .
+\]
+
+\[
+\boxed{h_w = \frac{z}{xy}, \quad h_x = -\frac{wz}{x^2 y}, \quad h_y = -\frac{wz}{x y^2}, \quad h_z = \frac{w}{xy}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+Find the first partial derivatives of \(F(w, x, y, z) = w\sqrt{x + 2y + 3z}\).
+\end{exercise}
+\begin{solution}
+We work where \(u = x + 2y + 3z > 0\). With \(x, y, z\) fixed, \(\sqrt{u}\) is a constant factor, so \(F_w = \sqrt{u}\). With \(w\) fixed, the Chain Rule gives \(w \cdot \frac{1}{2\sqrt{u}}\) times \(u_x = 1\), \(u_y = 2\), \(u_z = 3\).
+
+\[
+\boxed{F_w = \sqrt{x + 2y + 3z}, \quad F_x = \frac{w}{2\sqrt{x + 2y + 3z}}, \quad F_y = \frac{w}{\sqrt{x + 2y + 3z}}, \quad F_z = \frac{3w}{2\sqrt{x + 2y + 3z}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Let \(R(t) = \frac{at + b}{ct + d}\) and \(g(x, y, z) = \frac{4x - 2y - 2z}{-6x + 3y - 3z}\). (a) Verify that \(R'(t) = \frac{ad - bc}{(ct + d)^2}\). (b) Use \(R'(t)\) to find the first partial derivatives of \(g\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Quotient Rule (the derivative of \(at + b\) is \(a\), of \(ct + d\) is \(c\)):
+
+\[
+R'(t) = \frac{a(ct + d) - (at + b)c}{(ct + d)^2} = \frac{act + ad - act - bc}{(ct + d)^2} = \frac{ad - bc}{(ct + d)^2} .
+\]
+
+\[
+\boxed{R'(t) = \frac{ad - bc}{(ct + d)^2}}
+\]
+
+\textbf{(b)} When two of the variables are held fixed, \(g\) has the form \(R(t)\), with \(t\) the remaining variable. Write \(D = -6x + 3y - 3z\).
+
+\textbf{\(g_x\)}: \(t = x\), \(a = 4\), \(b = -2y - 2z\), \(c = -6\), \(d = 3y - 3z\).
+
+\[
+ad - bc = 4(3y - 3z) - (-2y - 2z)(-6) = 12y - 12z - 12y - 12z = -24z, \qquad g_x = \frac{-24z}{D^2} .
+\]
+
+\textbf{\(g_y\)}: \(t = y\), \(a = -2\), \(b = 4x - 2z\), \(c = 3\), \(d = -6x - 3z\).
+
+\[
+ad - bc = -2(-6x - 3z) - (4x - 2z)(3) = 12x + 6z - 12x + 6z = 12z, \qquad g_y = \frac{12z}{D^2} .
+\]
+
+\textbf{\(g_z\)}: \(t = z\), \(a = -2\), \(b = 4x - 2y\), \(c = -3\), \(d = -6x + 3y\).
+
+\[
+ad - bc = -2(-6x + 3y) - (4x - 2y)(-3) = 12x - 6y + 12x - 6y = 24x - 12y, \qquad g_z = \frac{24x - 12y}{D^2} .
+\]
+
+\[
+\boxed{g_x = -\frac{24z}{(-6x + 3y - 3z)^2}, \quad g_y = \frac{12z}{(-6x + 3y - 3z)^2}, \quad g_z = \frac{24x - 12y}{(-6x + 3y - 3z)^2}}
+\]
+
+Since \((-6x + 3y - 3z)^2 = 9(2x - y + z)^2\), these are also \(g_x = -\frac{8z}{3(2x - y + z)^2}\), \(g_y = \frac{4z}{3(2x - y + z)^2}\), \(g_z = \frac{4(2x - y)}{3(2x - y + z)^2}\).
+\end{solution}
+
+\subsection*{The table for Exercises 64--67}
+The book gives values of \(f(x, y)\) for \(x = 2, 2.1, \ldots, 2.5\) and \(y = 3, 3.1, \ldots, 3.5\). The values used below are:
+
+\begin{itemize}
+\item \(f(2, 3) = 4.243\), \(f(2.1, 3) = 4.347\), \(f(2, 3.1) = 4.384\);
+\item \(f(2.1, 3.4) = 4.930\), \(f(2.2, 3.4) = 5.043\), \(f(2.3, 3.4) = 5.156\);
+\item \(f(2.4, 3.2) = 4.957\), \(f(2.4, 3.3) = 5.112\), \(f(2.4, 3.4) = 5.267\).
+\end{itemize}
+
+The step is \(h = 0.1\) in both directions. Where the table has values on both sides of the point, the centered difference quotient is used; at the edge of the table only a one-sided quotient is possible.
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Estimate \(f_x(2, 3)\) from the table.
+\end{exercise}
+\begin{solution}
+The point is at the left edge of the table (no value for \(x = 1.9\)), so use the forward difference quotient in \(x\) with \(y = 3\) fixed:
+
+\[
+f_x(2, 3) \approx \frac{f(2.1, 3) - f(2, 3)}{0.1} = \frac{4.347 - 4.243}{0.1} = \frac{0.104}{0.1} = 1.04 .
+\]
+
+\[
+\boxed{f_x(2, 3) \approx 1.04}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Estimate \(f_y(2, 3)\) from the table.
+\end{exercise}
+\begin{solution}
+The point is at the top edge of the table (no value for \(y = 2.9\)), so use the forward difference quotient in \(y\) with \(x = 2\) fixed:
+
+\[
+f_y(2, 3) \approx \frac{f(2, 3.1) - f(2, 3)}{0.1} = \frac{4.384 - 4.243}{0.1} = \frac{0.141}{0.1} = 1.41 .
+\]
+
+\[
+\boxed{f_y(2, 3) \approx 1.41}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+Estimate \(f_x(2.2, 3.4)\) from the table.
+\end{exercise}
+\begin{solution}
+Centered difference quotient in \(x\) with \(y = 3.4\) fixed:
+
+\[
+f_x(2.2, 3.4) \approx \frac{f(2.3, 3.4) - f(2.1, 3.4)}{2(0.1)} = \frac{5.156 - 4.930}{0.2} = \frac{0.226}{0.2} = 1.13 .
+\]
+
+The one-sided quotients agree: \(\frac{5.156 - 5.043}{0.1} = 1.13\) and \(\frac{5.043 - 4.930}{0.1} = 1.13\).
+
+\[
+\boxed{f_x(2.2, 3.4) \approx 1.13}
+\]
+
+\emph{Possible misprint in the table:} every entry of the table except one agrees, to the three decimals shown, with \(y\sqrt{x}\). The exception is \(f(2.1, 3.4) = 4.930\), where \(3.4\sqrt{2.1} \approx 4.927\). With \(4.927\) the centered estimate would be \(\frac{5.156 - 4.927}{0.2} \approx 1.15\), and for \(y\sqrt{x}\) the exact value is \(f_x(2.2, 3.4) = \frac{3.4}{2\sqrt{2.2}} \approx 1.146\). The answer above uses the table as printed.
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+Estimate \(f_y(2.4, 3.3)\) from the table.
+\end{exercise}
+\begin{solution}
+Centered difference quotient in \(y\) with \(x = 2.4\) fixed:
+
+\[
+f_y(2.4, 3.3) \approx \frac{f(2.4, 3.4) - f(2.4, 3.2)}{2(0.1)} = \frac{5.267 - 4.957}{0.2} = \frac{0.310}{0.2} = 1.55 .
+\]
+
+The one-sided quotients agree: \(\frac{5.267 - 5.112}{0.1} = 1.55\) and \(\frac{5.112 - 4.957}{0.1} = 1.55\).
+
+\[
+\boxed{f_y(2.4, 3.3) \approx 1.55}
+\]
+\end{solution}
+
+\subsection*{Reading the figure for Exercise 68}
+The book shows level curves of an unknown function \(f\) on a grid with spacing \(0.1\), and the point \(A(0.42, 0.5)\). The tick labels show that the vertical axis of the picture is drawn at \(x = 0.2\), not at \(x = 0\). The curves are labeled \(1\), \(1.5\), \(1.75\), \(2.25\), \(2.5\) (from left to right); they fall steeply from upper left to lower right. Measured in an enlarged copy of the page:
+
+\begin{itemize}
+\item \(A\) lies on the level curve \(f = 1.5\).
+\item Along the horizontal line \(y = 0.5\), the curve \(f = 1\) crosses at \(x \approx 0.25\) and the curve \(f = 1.75\) at \(x \approx 0.50\).
+\item Along the vertical line \(x = 0.42\), the curve \(f = 1.75\) crosses at \(y \approx 0.70\). Below \(A\) this vertical line meets no labeled curve inside the picture.
+\end{itemize}
+
+These readings are accurate to about \(\pm 0.01\), so the estimates below are rough. (In the book's drawing, \(A\) sits at about \(x = 0.415\), slightly left of \(0.42\).)
+
+\begin{center}
+  \input{../figures/15-3-ex68}
+\end{center}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+Use the level curves of \(f\) (described above) to estimate \(f_x\) and \(f_y\) at \(A(0.42, 0.5)\).
+\end{exercise}
+\begin{solution}
+\textbf{\(f_x\).} Move from \(A\) horizontally (\(y = 0.5\) fixed). To the left, \(f\) drops from \(1.5\) to \(1\) at \(x \approx 0.25\); to the right, \(f\) rises to \(1.75\) at \(x \approx 0.50\). Using the two neighboring curves (a centered estimate):
+
+\[
+f_x(A) \approx \frac{1.75 - 1}{0.50 - 0.25} = \frac{0.75}{0.25} = 3 .
+\]
+
+The one-sided estimates are \(\frac{1.75 - 1.5}{0.50 - 0.42} = \frac{0.25}{0.08} \approx 3.1\) and \(\frac{1.5 - 1}{0.42 - 0.25} = \frac{0.5}{0.17} \approx 2.9\), close to \(3\).
+
+\textbf{\(f_y\).} Move from \(A\) vertically (\(x = 0.42\) fixed). Going up, \(f\) rises from \(1.5\) to \(1.75\) at \(y \approx 0.70\):
+
+\[
+f_y(A) \approx \frac{1.75 - 1.5}{0.70 - 0.5} = \frac{0.25}{0.20} = 1.25 .
+\]
+
+\[
+\boxed{f_x(0.42, 0.5) \approx 3, \quad f_y(0.42, 0.5) \approx 1.25}
+\]
+
+Because the crossing point is read from a drawing, any value from about \(1.2\) to \(1.3\) is equally reasonable for \(f_y\).
+
+Both are positive: \(f\) increases to the right and upward, which matches the labels increasing from left to right and the curves leaning to the left as they go up.
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+The Ideal Gas Law is \(PV = kT\) with a constant \(k > 0\) (and \(P, V, T > 0\)). Solve for \(V\). (a) Find the rate of change of \(V\) with respect to \(P\) at constant \(T\) and interpret it. (b) Find the rate of change of \(V\) with respect to \(T\) at constant \(P\) and interpret it. (c) With \(k = 1\), draw several level curves of \(V\) and interpret them.
+\end{exercise}
+\begin{solution}
+Divide by \(P\):
+
+\[
+V = \frac{kT}{P} .
+\]
+
+\textbf{(a)} Hold \(T\) constant; \(V = kT P^{-1}\):
+
+\[
+\pd{V}{P} = kT \cdot (-1) P^{-2} = -\frac{kT}{P^2} .
+\]
+
+Since \(k, T, P > 0\), this is negative: at constant temperature, the volume decreases as the pressure increases.
+
+\[
+\boxed{\pd{V}{P} = -\frac{kT}{P^2} < 0}
+\]
+
+\textbf{(b)} Hold \(P\) constant; \(\frac{k}{P}\) is a constant factor:
+
+\[
+\pd{V}{T} = \frac{k}{P} .
+\]
+
+This is positive: at constant pressure, the volume increases as the temperature increases (at the constant rate \(\frac{k}{P}\)).
+
+\[
+\boxed{\pd{V}{T} = \frac{k}{P} > 0}
+\]
+
+\textbf{(c)} With \(k = 1\), a level curve \(V = V_0\) (a constant \(V_0 > 0\)) is
+
+\[
+\frac{T}{P} = V_0, \quad\text{that is,}\quad T = V_0 P, \quad P > 0 .
+\]
+
+These are rays from the origin in the first quadrant of the \(PT\)-plane with slope \(V_0\): a larger volume gives a steeper ray.
+
+\begin{itemize}
+\item Moving to the right on a horizontal line (\(T\) fixed, \(P\) increasing), we cross rays of smaller and smaller slope, that is, smaller volumes. This agrees with \(\pd{V}{P} < 0\).
+\item Moving up on a vertical line (\(P\) fixed, \(T\) increasing), we cross rays of larger slope, that is, larger volumes. This agrees with \(\pd{V}{T} > 0\).
+\end{itemize}
+
+\begin{center}
+  \input{../figures/15-3-ex69}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+The body mass index is \(B = \frac{w}{h^2}\), with weight \(w > 0\) in kilograms and height \(h > 0\) in meters. (a) Find the rate of change of \(B\) with respect to \(w\) at constant \(h\). (b) For fixed \(h\), is \(B\) increasing or decreasing in \(w\)? (c) Find the rate of change of \(B\) with respect to \(h\) at constant \(w\). (d) For fixed \(w\), is \(B\) increasing or decreasing in \(h\)?
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(\frac{1}{h^2}\) is a constant factor:
+
+\[
+\boxed{\pd{B}{w} = \frac{1}{h^2}}
+\]
+
+\textbf{(b)} \(\pd{B}{w} = \frac{1}{h^2} > 0\), so for a fixed height \(B\) is an \textbf{increasing} function of \(w\): a heavier person of the same height has a larger BMI.
+
+\textbf{(c)} Write \(B = w h^{-2}\):
+
+\[
+\boxed{\pd{B}{h} = w \cdot (-2) h^{-3} = -\frac{2w}{h^3}}
+\]
+
+\textbf{(d)} Since \(w > 0\) and \(h > 0\), \(\pd{B}{h} < 0\), so for a fixed weight \(B\) is a \textbf{decreasing} function of \(h\): a taller person of the same weight has a smaller BMI.
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+Two resistors with resistances \(R_1, R_2 > 0\) in parallel have effective resistance \(R\), where \(\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}\). (a) Find \(\pd{R}{R_1}\) and \(\pd{R}{R_2}\) by solving for \(R\). (b) Find them by implicit differentiation. (c) How does an increase in \(R_1\) (with \(R_2\) fixed) affect \(R\)? (d) How does a decrease in \(R_2\) (with \(R_1\) fixed) affect \(R\)?
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Add the fractions and take reciprocals:
+
+\[
+\frac{1}{R} = \frac{R_2 + R_1}{R_1 R_2}, \qquad R = \frac{R_1 R_2}{R_1 + R_2} .
+\]
+
+Quotient Rule with \(R_2\) fixed (the derivative of \(R_1 R_2\) is \(R_2\), of \(R_1 + R_2\) is \(1\)):
+
+\[
+\pd{R}{R_1} = \frac{R_2(R_1 + R_2) - R_1 R_2 \cdot 1}{(R_1 + R_2)^2} = \frac{R_1 R_2 + R_2^2 - R_1 R_2}{(R_1 + R_2)^2} = \frac{R_2^2}{(R_1 + R_2)^2} .
+\]
+
+Quotient Rule with \(R_1\) fixed (the derivative of \(R_1 R_2\) is \(R_1\), of \(R_1 + R_2\) is \(1\)):
+
+\[
+\pd{R}{R_2} = \frac{R_1(R_1 + R_2) - R_1 R_2 \cdot 1}{(R_1 + R_2)^2} = \frac{R_1^2}{(R_1 + R_2)^2} .
+\]
+
+\[
+\boxed{\pd{R}{R_1} = \frac{R_2^2}{(R_1 + R_2)^2}, \quad \pd{R}{R_2} = \frac{R_1^2}{(R_1 + R_2)^2}}
+\]
+
+\textbf{(b)} Differentiate \(R^{-1} = R_1^{-1} + R_2^{-1}\) with respect to \(R_1\), holding \(R_2\) fixed (\(R\) depends on \(R_1\), so the Chain Rule applies on the left):
+
+\[
+-R^{-2} \pd{R}{R_1} = -R_1^{-2} + 0, \qquad \pd{R}{R_1} = \frac{R^2}{R_1^2} .
+\]
+
+With respect to \(R_2\), holding \(R_1\) fixed:
+
+\[
+-R^{-2} \pd{R}{R_2} = 0 - R_2^{-2}, \qquad \pd{R}{R_2} = \frac{R^2}{R_2^2} .
+\]
+
+Substituting \(R = \frac{R_1 R_2}{R_1 + R_2}\) gives \(\frac{R^2}{R_1^2} = \frac{R_1^2 R_2^2}{R_1^2 (R_1 + R_2)^2} = \frac{R_2^2}{(R_1 + R_2)^2}\) and \(\frac{R^2}{R_2^2} = \frac{R_1^2}{(R_1 + R_2)^2}\), the same as in (a).
+
+\[
+\boxed{\pd{R}{R_1} = \frac{R^2}{R_1^2}, \quad \pd{R}{R_2} = \frac{R^2}{R_2^2}}
+\]
+
+\textbf{(c)} \(\pd{R}{R_1} > 0\), so increasing \(R_1\) (with \(R_2\) fixed) \textbf{increases} \(R\).
+
+\textbf{(d)} \(\pd{R}{R_2} > 0\), so decreasing \(R_2\) (with \(R_1\) fixed) \textbf{decreases} \(R\).
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+A cap of thickness \(h\) of a sphere of radius \(r\) has volume \(V = \frac{\pi}{3} h^2 (3r - h)\), for \(0 \le h \le 2r\). (a) Find \(V_h\) and \(V_r\). (b) For any sphere, is \(V_r\) greater when \(h = 0.2r\) or when \(h = 0.8r\)? (c) For which \(h\) is \(V_r = 1\)? (d) For a fixed \(r\), for which \(h\) in \([0, 2r]\) is \(V_h\) greatest?
+\end{exercise}
+\begin{solution}
+Multiply out: \(V = \pi r h^2 - \frac{\pi}{3} h^3\).
+
+\textbf{(a)}
+
+\[
+V_h = 2\pi r h - \pi h^2 = \pi h(2r - h), \qquad V_r = \pi h^2 .
+\]
+
+\[
+\boxed{V_h = \pi h(2r - h), \quad V_r = \pi h^2}
+\]
+
+\textbf{(b)} Substitute into \(V_r = \pi h^2\):
+
+\[
+h = 0.2r: \; V_r = \pi(0.2r)^2 = 0.04\pi r^2, \qquad h = 0.8r: \; V_r = \pi(0.8r)^2 = 0.64\pi r^2 .
+\]
+
+\[
+\boxed{V_r \text{ is greater when } h = 0.8r \text{ (16 times greater)}}
+\]
+
+\textbf{(c)} Solve \(\pi h^2 = 1\) with \(h \ge 0\):
+
+\[
+h^2 = \frac{1}{\pi}, \qquad h = \frac{1}{\sqrt{\pi}} \approx 0.564 .
+\]
+
+This value does not depend on \(r\); it is an allowed thickness when \(\frac{1}{\sqrt{\pi}} \le 2r\), that is, \(r \ge \frac{1}{2\sqrt{\pi}} \approx 0.282\).
+
+\[
+\boxed{h = \frac{1}{\sqrt{\pi}} \approx 0.564}
+\]
+
+\textbf{(d)} For fixed \(r\), \(V_h = g(h) = \pi(2rh - h^2)\) is a function of \(h\) on \([0, 2r]\). Its derivative is \(g'(h) = \pi(2r - 2h)\), which is zero at \(h = r\). Compare the values at the critical point and the endpoints:
+
+\[
+g(0) = 0, \qquad g(r) = \pi(2r^2 - r^2) = \pi r^2, \qquad g(2r) = \pi(4r^2 - 4r^2) = 0 .
+\]
+
+\[
+\boxed{V_h \text{ is greatest at } h = r, \text{ where } V_h = \pi r^2}
+\]
+
+(At \(h = r\) the cut passes through the center, where the cross section is largest.)
+\end{solution}
+
+\subsection*{The heat equation in Exercises 73--76}
+With \(k = 1\) the heat equation is \(u_t = u_{xx}\). For each function we compute \(u_t\), then \(u_x\) and \(u_{xx}\), and compare.
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+Show that \(u(x, t) = 4e^{-4t}\cos 2x\) satisfies \(u_t = u_{xx}\).
+\end{exercise}
+\begin{solution}
+\[
+u_t = 4\cos 2x \cdot (-4)e^{-4t} = -16e^{-4t}\cos 2x .
+\]
+
+\[
+u_x = 4e^{-4t} \cdot (-2\sin 2x) = -8e^{-4t}\sin 2x, \qquad u_{xx} = -8e^{-4t} \cdot 2\cos 2x = -16e^{-4t}\cos 2x .
+\]
+
+\[
+\boxed{u_t = u_{xx} = -16e^{-4t}\cos 2x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+Show that \(u(x, t) = 10e^{-t}\sin x\) satisfies \(u_t = u_{xx}\).
+\end{exercise}
+\begin{solution}
+\[
+u_t = 10\sin x \cdot (-e^{-t}) = -10e^{-t}\sin x .
+\]
+
+\[
+u_x = 10e^{-t}\cos x, \qquad u_{xx} = -10e^{-t}\sin x .
+\]
+
+\[
+\boxed{u_t = u_{xx} = -10e^{-t}\sin x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+Show that \(u(x, t) = Ae^{-a^2 t}\cos ax\) satisfies \(u_t = u_{xx}\) for all real numbers \(a\) and \(A\).
+\end{exercise}
+\begin{solution}
+\[
+u_t = A\cos ax \cdot (-a^2)e^{-a^2 t} = -a^2 A e^{-a^2 t}\cos ax .
+\]
+
+\[
+u_x = Ae^{-a^2 t} \cdot (-a\sin ax) = -aAe^{-a^2 t}\sin ax, \qquad u_{xx} = -aAe^{-a^2 t} \cdot a\cos ax = -a^2 A e^{-a^2 t}\cos ax .
+\]
+
+\[
+\boxed{u_t = u_{xx} = -a^2 A e^{-a^2 t}\cos ax}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 76
+\begin{exercise}{76}
+Show that \(u(x, t) = e^{-t}(2\sin x + 3\cos x)\) satisfies \(u_t = u_{xx}\).
+\end{exercise}
+\begin{solution}
+\[
+u_t = -e^{-t}(2\sin x + 3\cos x) .
+\]
+
+\[
+u_x = e^{-t}(2\cos x - 3\sin x), \qquad u_{xx} = e^{-t}(-2\sin x - 3\cos x) = -e^{-t}(2\sin x + 3\cos x) .
+\]
+
+\[
+\boxed{u_t = u_{xx} = -e^{-t}(2\sin x + 3\cos x)}
+\]
+\end{solution}
+
+\subsection*{Questions (a)--(e) in Exercises 77, 78, 96 and 97}
+Each of these exercises asks: (a) Is \(f\) continuous at \((0, 0)\)? (b) Is \(f\) differentiable at \((0, 0)\)? (c) If possible, find \(f_x(0, 0)\) and \(f_y(0, 0)\). (d) Are \(f_x\) and \(f_y\) continuous at \((0, 0)\)? (e) Explain why Theorems 15.5 and 15.6 are consistent with (a)--(d).
+
+% ---------------------------------------------------------------- 77
+\begin{exercise}{77}
+Answer questions (a)--(e) for \(f(x, y) = -\frac{xy}{x^2 + y^2}\) if \((x, y) \ne (0, 0)\), and \(f(0, 0) = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Use the Two-Path Test. Along \(y = 0\) (\(x \ne 0\)): \(f(x, 0) = -\frac{0}{x^2} = 0\), so the limit along this path is \(0\). Along \(y = x\) (\(x \ne 0\)):
+
+\[
+f(x, x) = -\frac{x^2}{x^2 + x^2} = -\frac12, \qquad \lim_{\substack{(x, y) \to (0, 0) \\ y = x}} f(x, y) = -\frac12 .
+\]
+
+The two limits differ, so \(\lim_{(x, y) \to (0, 0)} f(x, y)\) does not exist.
+
+\[
+\boxed{\text{(a) } f \text{ is not continuous at } (0, 0)}
+\]
+
+\textbf{(b)} By Theorem 15.6 (in contrapositive form), a function that is not continuous at a point is not differentiable there.
+
+\[
+\boxed{\text{(b) } f \text{ is not differentiable at } (0, 0)}
+\]
+
+\textbf{(c)} By the definition, using \(f(h, 0) = 0\) and \(f(0, h) = 0\) for \(h \ne 0\):
+
+\[
+f_x(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = \lim_{h \to 0} \frac{0 - 0}{h} = 0,
+\]
+
+\[
+f_y(0, 0) = \lim_{h \to 0} \frac{f(0, h) - f(0, 0)}{h} = \lim_{h \to 0} \frac{0 - 0}{h} = 0 .
+\]
+
+\[
+\boxed{\text{(c) } f_x(0, 0) = 0, \quad f_y(0, 0) = 0}
+\]
+
+\textbf{(d)} For \((x, y) \ne (0, 0)\), the Quotient Rule gives
+
+\[
+f_x = -\frac{y(x^2 + y^2) - xy \cdot 2x}{(x^2 + y^2)^2} = -\frac{y^3 - x^2 y}{(x^2 + y^2)^2} = \frac{x^2 y - y^3}{(x^2 + y^2)^2},
+\]
+
+\[
+f_y = -\frac{x(x^2 + y^2) - xy \cdot 2y}{(x^2 + y^2)^2} = -\frac{x^3 - xy^2}{(x^2 + y^2)^2} = \frac{xy^2 - x^3}{(x^2 + y^2)^2} .
+\]
+
+Along the \(y\)-axis (\(x = 0\), \(y \ne 0\)): \(f_x(0, y) = \frac{-y^3}{y^4} = -\frac{1}{y}\), which is unbounded as \(y \to 0\). So \(f_x(x, y)\) has no limit at \((0, 0)\) and \(f_x\) is not continuous there. Along the \(x\)-axis (\(y = 0\), \(x \ne 0\)): \(f_y(x, 0) = \frac{-x^3}{x^4} = -\frac{1}{x}\), also unbounded, so \(f_y\) is not continuous at \((0, 0)\).
+
+\[
+\boxed{\text{(d) neither } f_x \text{ nor } f_y \text{ is continuous at } (0, 0)}
+\]
+
+\textbf{(e)} Theorem 15.6 says differentiable implies continuous; since \(f\) is not continuous, it cannot be differentiable, which matches (a) and (b). Theorem 15.5 needs \(f_x\) and \(f_y\) to be continuous at \((0, 0)\); by (d) they are not, so the theorem makes no claim here. The existence of \(f_x(0, 0)\) and \(f_y(0, 0)\) in (c) does not contradict anything: existence of the partial derivatives alone does not give differentiability.
+\end{solution}
+
+% ---------------------------------------------------------------- 78
+\begin{exercise}{78}
+Answer questions (a)--(e) for \(f(x, y) = \frac{2xy^2}{x^2 + y^4}\) if \((x, y) \ne (0, 0)\), and \(f(0, 0) = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Along every line \(y = mx\) (\(x \ne 0\)):
+
+\[
+f(x, mx) = \frac{2m^2 x^3}{x^2 + m^4 x^4} = \frac{2m^2 x}{1 + m^4 x^2} \to \frac{0}{1} = 0 \quad (x \to 0),
+\]
+
+and along \(x = 0\), \(f(0, y) = 0\). But along the parabola \(x = y^2\) (\(y \ne 0\)):
+
+\[
+f(y^2, y) = \frac{2y^2 \cdot y^2}{y^4 + y^4} = \frac{2y^4}{2y^4} = 1 \to 1 .
+\]
+
+Two paths give \(0\) and \(1\), so the limit at \((0, 0)\) does not exist.
+
+\[
+\boxed{\text{(a) } f \text{ is not continuous at } (0, 0)}
+\]
+
+\textbf{(b)} By Theorem 15.6, \(f\) is not differentiable at \((0, 0)\).
+
+\[
+\boxed{\text{(b) } f \text{ is not differentiable at } (0, 0)}
+\]
+
+\textbf{(c)} For \(h \ne 0\), \(f(h, 0) = \frac{0}{h^2} = 0\) and \(f(0, h) = \frac{0}{h^4} = 0\). So
+
+\[
+f_x(0, 0) = \lim_{h \to 0} \frac{0 - 0}{h} = 0, \qquad f_y(0, 0) = \lim_{h \to 0} \frac{0 - 0}{h} = 0 .
+\]
+
+\[
+\boxed{\text{(c) } f_x(0, 0) = 0, \quad f_y(0, 0) = 0}
+\]
+
+\textbf{(d)} For \((x, y) \ne (0, 0)\), the Quotient Rule gives
+
+\[
+f_x = \frac{2y^2(x^2 + y^4) - 2xy^2 \cdot 2x}{(x^2 + y^4)^2} = \frac{2x^2 y^2 + 2y^6 - 4x^2 y^2}{(x^2 + y^4)^2} = \frac{2y^6 - 2x^2 y^2}{(x^2 + y^4)^2},
+\]
+
+\[
+f_y = \frac{4xy(x^2 + y^4) - 2xy^2 \cdot 4y^3}{(x^2 + y^4)^2} = \frac{4x^3 y + 4xy^5 - 8xy^5}{(x^2 + y^4)^2} = \frac{4x^3 y - 4xy^5}{(x^2 + y^4)^2} .
+\]
+
+Along \(x = 0\) (\(y \ne 0\)): \(f_x(0, y) = \frac{2y^6}{y^8} = \frac{2}{y^2} \to \infty\), so \(f_x\) is not continuous at \((0, 0)\). Along \(y = x\) (\(x \ne 0\)):
+
+\[
+f_y(x, x) = \frac{4x^4 - 4x^6}{(x^2 + x^4)^2} = \frac{4x^4(1 - x^2)}{x^4(1 + x^2)^2} = \frac{4(1 - x^2)}{(1 + x^2)^2} \to 4 \ne 0 = f_y(0, 0),
+\]
+
+so \(f_y\) is not continuous at \((0, 0)\).
+
+\[
+\boxed{\text{(d) neither } f_x \text{ nor } f_y \text{ is continuous at } (0, 0)}
+\]
+
+\textbf{(e)} As in Exercise 77: Theorem 15.6 (differentiable implies continuous) and (a) give (b). Theorem 15.5 does not apply because \(f_x\) and \(f_y\) are not continuous at the origin, so nothing contradicts (b) even though both partial derivatives exist there.
+\end{solution}
+
+% ---------------------------------------------------------------- 79
+\begin{exercise}{79}
+True or false? Explain or give a counterexample. (a) \(\pd{}{x}\big(y^{10}\big) = 10y^9\). (b) \(\frac{\partial^2}{\partial x \, \partial y}\big(\sqrt{xy}\big) = \frac{1}{\sqrt{xy}}\). (c) If \(f\) has continuous partial derivatives of all orders, then \(f_{xxy} = f_{yxx}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} When differentiating with respect to \(x\), \(y\) is a constant, so \(y^{10}\) is a constant and \(\pd{}{x}\big(y^{10}\big) = 0\). (The value \(10y^9\) is \(\pd{}{y}\big(y^{10}\big)\).)
+
+\textbf{(b) False.} By Exercise 50 (for \(xy > 0\)), both mixed derivatives of \(\sqrt{xy}\) equal \(\frac{1}{4\sqrt{xy}}\), not \(\frac{1}{\sqrt{xy}}\). For example, at \((1, 1)\) the correct value is \(\frac14\), not \(1\).
+
+\textbf{(c) True.} Assume \(f\) and all its partial derivatives are continuous on an open set. Clairaut's Theorem applied to \(f\) gives \(f_{xy} = f_{yx}\); differentiating both sides with respect to \(x\) gives
+
+\[
+f_{xyx} = f_{yxx} .
+\]
+
+Clairaut's Theorem applied to the function \(g = f_x\) (whose mixed derivatives \(g_{xy} = f_{xxy}\) and \(g_{yx} = f_{xyx}\) are continuous) gives
+
+\[
+f_{xxy} = f_{xyx} .
+\]
+
+Together, \(f_{xxy} = f_{xyx} = f_{yxx}\).
+
+\[
+\boxed{\text{(a) False,} \quad \text{(b) False,} \quad \text{(c) True}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 80
+\begin{exercise}{80}
+(a) List all possible second partial derivatives of \(w = f(x, y, z)\). (b) For \(f(x, y, z) = x^2 y + 2xz^2 - 3y^2 z\), find which second partial derivatives are equal. (c) How many second partial derivatives does \(p = g(w, x, y, z)\) have?
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The first derivative may be taken with respect to any of the \(3\) variables, and so may the second, so there are \(3 \times 3 = 9\):
+
+\[
+\boxed{f_{xx}, \; f_{xy}, \; f_{xz}, \; f_{yx}, \; f_{yy}, \; f_{yz}, \; f_{zx}, \; f_{zy}, \; f_{zz}}
+\]
+
+\textbf{(b)} First derivatives:
+
+\[
+f_x = 2xy + 2z^2, \qquad f_y = x^2 - 6yz, \qquad f_z = 4xz - 3y^2 .
+\]
+
+Second derivatives:
+
+\[
+f_{xx} = 2y, \quad f_{xy} = 2x, \quad f_{xz} = 4z,
+\]
+
+\[
+f_{yx} = 2x, \quad f_{yy} = -6z, \quad f_{yz} = -6y,
+\]
+
+\[
+f_{zx} = 4z, \quad f_{zy} = -6y, \quad f_{zz} = 4x .
+\]
+
+\[
+\boxed{f_{xy} = f_{yx} = 2x, \quad f_{xz} = f_{zx} = 4z, \quad f_{yz} = f_{zy} = -6y}
+\]
+
+The three pure derivatives \(f_{xx} = 2y\), \(f_{yy} = -6z\), \(f_{zz} = 4x\) are different from each other and from the mixed ones (as functions). The equalities are those predicted by Clairaut's Theorem, since \(f\) is a polynomial.
+
+\textbf{(c)} With \(4\) variables, each of the two differentiations has \(4\) choices:
+
+\[
+\boxed{4 \times 4 = 16 \text{ second partial derivatives}}
+\]
+
+When the mixed derivatives are continuous, the \(6\) pairs of mixed derivatives agree, so at most \(16 - 6 = 10\) of them are different.
+\end{solution}
+
+% ---------------------------------------------------------------- 81
+\begin{exercise}{81}
+Let \(z = \frac{x}{y^2}\). (a) Find \(z_x\) and \(z_y\). (b) Sketch the level curves \(z = 1, 2, 3, 4\). (c) Describe how \(z\) changes along the line \(y = 1\), and relate it to \(z_x\). (d) Describe how \(z\) changes along the line \(x = 1\), and relate it to \(z_y\).
+\end{exercise}
+\begin{solution}
+The domain is \(y \ne 0\).
+
+\textbf{(a)}
+
+\[
+z_x = \frac{1}{y^2}, \qquad z_y = x \cdot (-2)y^{-3} = -\frac{2x}{y^3} .
+\]
+
+\[
+\boxed{z_x = \frac{1}{y^2}, \quad z_y = -\frac{2x}{y^3}}
+\]
+
+\textbf{(b)} The level curve \(z = c\) is \(\frac{x}{y^2} = c\), that is,
+
+\[
+x = c\, y^2, \quad y \ne 0 :
+\]
+
+parabolas opening to the right with vertex at the origin, which is removed (it is not in the domain). Larger \(c\) gives a wider parabola that lies closer to the \(x\)-axis.
+
+\[
+\boxed{z = c: \; x = c\,y^2 \;(y \ne 0), \; c = 1, 2, 3, 4}
+\]
+
+\begin{center}
+  \input{../figures/15-3-ex81}
+\end{center}
+
+\textbf{(c)} On \(y = 1\), \(z = \frac{x}{1} = x\): as \(x\) increases, \(z\) increases at a constant rate \(1\), and the line crosses the level curves \(z = 1, 2, 3, 4\) at the equally spaced points \(x = 1, 2, 3, 4\). This agrees with \(z_x(x, 1) = \frac{1}{1^2} = 1 > 0\).
+
+\textbf{(d)} On \(x = 1\), \(z = \frac{1}{y^2}\). For \(y > 0\), as \(y\) increases, \(z\) decreases: the line crosses \(z = 4, 3, 2, 1\) at \(y = \frac12, \frac{1}{\sqrt3}, \frac{1}{\sqrt2}, 1\) in this order. For \(y < 0\), as \(y\) increases toward \(0\), \(z\) increases. This agrees with \(z_y(1, y) = -\frac{2}{y^3}\), which is negative for \(y > 0\) and positive for \(y < 0\). The crossings get closer together as \(y \to 0\), matching \(|z_y| = \frac{2}{|y|^3}\) growing without bound.
+\end{solution}
+
+% ---------------------------------------------------------------- 82
+\begin{exercise}{82}
+A box with a square base of side \(x\) and height \(h\) has volume \(V = x^2 h\). (a) Find \(V_x\) and \(V_h\). (b) With \(h = 1.5\) m, estimate the change in \(V\) when \(x\) increases from \(0.5\) m to \(0.51\) m. (c) With \(x = 0.5\) m, estimate the change in \(V\) when \(h\) decreases from \(1.5\) m to \(1.49\) m. (d) For a fixed height, does a 10 percent change in \(x\) always give (about) a 10 percent change in \(V\)? (e) For a fixed base, does a 10 percent change in \(h\) always give (about) a 10 percent change in \(V\)?
+\end{exercise}
+\begin{solution}
+\textbf{(a)}
+
+\[
+\boxed{V_x = 2xh, \quad V_h = x^2}
+\]
+
+\textbf{(b)} Linear approximation in \(x\) with \(\Delta x = 0.51 - 0.5 = 0.01\) m, at \(x = 0.5\), \(h = 1.5\):
+
+\[
+\Delta V \approx V_x \, \Delta x = 2(0.5)(1.5)(0.01) = 0.015 .
+\]
+
+\[
+\boxed{\Delta V \approx 0.015 \text{ m}^3}
+\]
+
+(The exact change is \((0.51^2 - 0.5^2)(1.5) = 0.01515\) m\(^3\).)
+
+\textbf{(c)} Linear approximation in \(h\) with \(\Delta h = 1.49 - 1.5 = -0.01\) m, at \(x = 0.5\):
+
+\[
+\Delta V \approx V_h \, \Delta h = (0.5)^2(-0.01) = -0.0025 .
+\]
+
+\[
+\boxed{\Delta V \approx -0.0025 \text{ m}^3}
+\]
+
+(Here the approximation is exact, because \(V\) is linear in \(h\).)
+
+\textbf{(d)} A 10 percent change in \(x\) means \(\Delta x = 0.1x\). Then
+
+\[
+\Delta V \approx V_x \, \Delta x = 2xh(0.1x) = 0.2\, x^2 h = 0.2\, V .
+\]
+
+\[
+\boxed{\text{No: a 10 percent change in } x \text{ gives about a 20 percent change in } V}
+\]
+
+\textbf{(e)} A 10 percent change in \(h\) means \(\Delta h = 0.1h\). Then
+
+\[
+\Delta V \approx V_h \, \Delta h = x^2 (0.1h) = 0.1\, V .
+\]
+
+\[
+\boxed{\text{Yes: a 10 percent change in } h \text{ gives a 10 percent change in } V}
+\]
+
+Since \(V\) is proportional to \(h\), this is even exact for every size of change.
+\end{solution}
+
+% ---------------------------------------------------------------- 83
+\begin{exercise}{83}
+The electric potential of two positive charges, one at \((0, 1)\) twice as strong as one at \((0, -1)\), is \(\varphi(x, y) = \frac{2}{\sqrt{x^2 + (y - 1)^2}} + \frac{1}{\sqrt{x^2 + (y + 1)^2}}\). (a) Find \(\varphi_x\) and \(\varphi_y\). (b) Describe their behavior as \(x, y \to \pm\infty\). (c) Find \(\varphi_x(0, y)\) for \(y \ne \pm 1\) and interpret it. (d) Find \(\varphi_y(x, 0)\) and interpret it.
+\end{exercise}
+\begin{solution}
+Write \(d_1 = \sqrt{x^2 + (y - 1)^2}\) and \(d_2 = \sqrt{x^2 + (y + 1)^2}\), the distances to the two charges, so \(\varphi = 2d_1^{-1} + d_2^{-1}\) (defined away from \((0, \pm 1)\)).
+
+\textbf{(a)} Chain Rule on \(d_1^{-1} = \big(x^2 + (y - 1)^2\big)^{-1/2}\) and \(d_2^{-1} = \big(x^2 + (y + 1)^2\big)^{-1/2}\):
+
+\[
+\pd{}{x} d_1^{-1} = -\tfrac12 d_1^{-3} \cdot 2x = -\frac{x}{d_1^3}, \qquad \pd{}{y} d_1^{-1} = -\tfrac12 d_1^{-3} \cdot 2(y - 1) = -\frac{y - 1}{d_1^3},
+\]
+
+\[
+\pd{}{x} d_2^{-1} = -\tfrac12 d_2^{-3} \cdot 2x = -\frac{x}{d_2^3}, \qquad \pd{}{y} d_2^{-1} = -\tfrac12 d_2^{-3} \cdot 2(y + 1) = -\frac{y + 1}{d_2^3} .
+\]
+
+Then \(\varphi_x = 2 \pd{}{x} d_1^{-1} + \pd{}{x} d_2^{-1}\) and \(\varphi_y = 2 \pd{}{y} d_1^{-1} + \pd{}{y} d_2^{-1}\):
+
+\[
+\boxed{\begin{gathered} \varphi_x = -\frac{2x}{\big(x^2 + (y - 1)^2\big)^{3/2}} - \frac{x}{\big(x^2 + (y + 1)^2\big)^{3/2}}, \\ \varphi_y = -\frac{2(y - 1)}{\big(x^2 + (y - 1)^2\big)^{3/2}} - \frac{y + 1}{\big(x^2 + (y + 1)^2\big)^{3/2}} \end{gathered}}
+\]
+
+\textbf{(b)} We read "\(x, y \to \pm\infty\)" as moving far from the origin, so that \(d_1 \to \infty\) and \(d_2 \to \infty\). Since \(|x| \le d_1\) and \(|y - 1| \le d_1\) (a leg of a right triangle is at most its hypotenuse), and also \(|x| \le d_2\), \(|y + 1| \le d_2\):
+
+\[
+|\varphi_x| \le \frac{2|x|}{d_1^3} + \frac{|x|}{d_2^3} \le \frac{2}{d_1^2} + \frac{1}{d_2^2}, \qquad |\varphi_y| \le \frac{2|y - 1|}{d_1^3} + \frac{|y + 1|}{d_2^3} \le \frac{2}{d_1^2} + \frac{1}{d_2^2} .
+\]
+
+Both bounds tend to \(0\).
+
+\[
+\boxed{\varphi_x \to 0 \text{ and } \varphi_y \to 0 \text{ far from the charges}}
+\]
+
+The potential flattens out far away (it tends to \(0\) like \(\frac{3}{\text{distance}}\)).
+
+\textbf{(c)} Substitute \(x = 0\) into \(\varphi_x\): both terms contain the factor \(x\), so
+
+\[
+\boxed{\varphi_x(0, y) = 0 \quad (y \ne \pm 1)}
+\]
+
+Interpretation: both charges lie on the \(y\)-axis, and \(\varphi(-x, y) = \varphi(x, y)\), so the potential is symmetric about the \(y\)-axis. On that axis, moving a little left or right changes the potential equally, so the rate of change in the \(x\)-direction is \(0\). (In physics terms, the electric field \(-(\varphi_x, \varphi_y)\) has no horizontal component on the \(y\)-axis.)
+
+\textbf{(d)} Substitute \(y = 0\): \(y - 1 = -1\), \(y + 1 = 1\), and both distances become \(\sqrt{x^2 + 1}\):
+
+\[
+\varphi_y(x, 0) = -\frac{2(-1)}{(x^2 + 1)^{3/2}} - \frac{1}{(x^2 + 1)^{3/2}} = \frac{2 - 1}{(x^2 + 1)^{3/2}} = \frac{1}{(x^2 + 1)^{3/2}} .
+\]
+
+\[
+\boxed{\varphi_y(x, 0) = \frac{1}{(x^2 + 1)^{3/2}} > 0}
+\]
+
+Interpretation: every point of the \(x\)-axis is equally far from the two charges, so the stronger charge at \((0, 1)\) dominates: moving up (toward it) increases the potential. The rate is largest, \(1\), at the origin and tends to \(0\) far out on the \(x\)-axis.
+\end{solution}
+
+% ---------------------------------------------------------------- 84
+\begin{exercise}{84}
+A Cobb-Douglas production function is \(Q(L, K) = c L^a K^b\); take \(a = \frac13\), \(b = \frac23\), \(c = 1\), with \(L, K > 0\). (a) Find \(Q_L\) and \(Q_K\). (b) With \(L = 10\) fixed, estimate the change in \(Q\) when \(K\) increases from \(20\) to \(20.5\). (c) With \(K = 20\) fixed, estimate the change in \(Q\) when \(L\) decreases from \(10\) to \(9.5\). (d) Graph the level curves \(Q = 1, 2, 3\) in the first quadrant of the \(LK\)-plane. (e) Along the line \(L = 2\) in the positive \(K\)-direction, how does \(Q\) change? Is this consistent with \(Q_K\)? (f) Along the line \(K = 2\) in the positive \(L\)-direction, how does \(Q\) change? Is this consistent with \(Q_L\)?
+\end{exercise}
+\begin{solution}
+Here \(Q = L^{1/3} K^{2/3}\).
+
+\textbf{(a)} Power Rule in one variable at a time:
+
+\[
+Q_L = \tfrac13 L^{-2/3} K^{2/3}, \qquad Q_K = \tfrac23 L^{1/3} K^{-1/3} .
+\]
+
+\[
+\boxed{Q_L = \frac{K^{2/3}}{3L^{2/3}}, \quad Q_K = \frac{2L^{1/3}}{3K^{1/3}}}
+\]
+
+\textbf{(b)} \(\Delta K = 0.5\). At \((10, 20)\):
+
+\[
+Q_K(10, 20) = \frac23 \left(\frac{10}{20}\right)^{1/3} = \frac23 \cdot 2^{-1/3}, \qquad \Delta Q \approx Q_K \, \Delta K = \frac23 \cdot 2^{-1/3} \cdot \frac12 = \frac{1}{3 \cdot 2^{1/3}} \approx 0.265 .
+\]
+
+\[
+\boxed{\Delta Q \approx \frac{1}{3\sqrt[3]{2}} \approx 0.265}
+\]
+
+\textbf{(c)} \(\Delta L = -0.5\). At \((10, 20)\):
+
+\[
+Q_L(10, 20) = \frac13 \left(\frac{20}{10}\right)^{2/3} = \frac13 \cdot 2^{2/3}, \qquad \Delta Q \approx Q_L \, \Delta L = \frac13 \cdot 2^{2/3} \cdot \left(-\frac12\right) = -\frac{2^{2/3}}{6} \approx -0.265 .
+\]
+
+\[
+\boxed{\Delta Q \approx -\frac{\sqrt[3]{4}}{6} \approx -0.265}
+\]
+
+(The two estimates have the same size, because \(\frac{2^{2/3}}{6} = \frac{2^{2/3}}{3 \cdot 2} = \frac{1}{3 \cdot 2^{1/3}}\).)
+
+\textbf{(d)} Solve \(L^{1/3} K^{2/3} = Q\) for \(K\): raise both sides to the power \(\frac32\) to get \(L^{1/2} K = Q^{3/2}\), so
+
+\[
+K = \frac{Q^{3/2}}{\sqrt{L}} : \qquad Q = 1: \; K = \frac{1}{\sqrt{L}}, \qquad Q = 2: \; K = \frac{2\sqrt2}{\sqrt{L}}, \qquad Q = 3: \; K = \frac{3\sqrt3}{\sqrt{L}} .
+\]
+
+These are decreasing curves in the first quadrant, approaching both axes; higher levels lie farther from the origin.
+
+\begin{center}
+  \input{../figures/15-3-ex84}
+\end{center}
+
+\textbf{(e)} On \(L = 2\), \(Q = 2^{1/3} K^{2/3}\) increases as \(K\) increases: the line crosses \(Q = 1\) at \(K = \frac{1}{\sqrt2} \approx 0.71\), \(Q = 2\) at \(K = 2\), and \(Q = 3\) at \(K = \frac{3\sqrt3}{\sqrt2} \approx 3.67\). This agrees with \(Q_K = \frac{2L^{1/3}}{3K^{1/3}} > 0\). The crossings get farther apart, which agrees with \(Q_K\) decreasing as \(K\) grows.
+
+\textbf{(f)} On \(K = 2\), \(Q = 2^{2/3} L^{1/3}\) increases as \(L\) increases: solving \(K = \frac{Q^{3/2}}{\sqrt{L}}\) for \(L\) gives \(L = \frac{Q^3}{K^2} = \frac{Q^3}{4}\), so the crossings are at \(L = \frac14\), \(2\), \(\frac{27}{4} = 6.75\). This agrees with \(Q_L = \frac{K^{2/3}}{3L^{2/3}} > 0\), and the growing gaps agree with \(Q_L\) decreasing as \(L\) grows.
+\end{solution}
+
+% ---------------------------------------------------------------- 85
+\begin{exercise}{85}
+Let \(f(x, y) = \frac{ax + by}{cx + dy}\) with real numbers \(a, b, c, d\) such that \(ad - bc = 0\). Show that \(f_x = f_y = 0\) at every point of the domain, and explain why.
+\end{exercise}
+\begin{solution}
+The domain is \(cx + dy \ne 0\) (it is not empty only when \((c, d) \ne (0, 0)\)).
+
+\textbf{\(f_x\)} by the Quotient Rule (the derivative of \(ax + by\) is \(a\), of \(cx + dy\) is \(c\)):
+
+\[
+f_x = \frac{a(cx + dy) - (ax + by)c}{(cx + dy)^2} = \frac{acx + ady - acx - bcy}{(cx + dy)^2} = \frac{(ad - bc)y}{(cx + dy)^2} = 0 .
+\]
+
+\textbf{\(f_y\)} (the derivative of \(ax + by\) is \(b\), of \(cx + dy\) is \(d\)):
+
+\[
+f_y = \frac{b(cx + dy) - (ax + by)d}{(cx + dy)^2} = \frac{bcx + bdy - adx - bdy}{(cx + dy)^2} = \frac{(bc - ad)x}{(cx + dy)^2} = 0 .
+\]
+
+\[
+\boxed{f_x = f_y = 0 \text{ on the domain of } f}
+\]
+
+\textbf{Explanation.} When \(ad = bc\) and \((c, d) \ne (0, 0)\), the pair \((a, b)\) is a multiple \(\lambda (c, d)\) of \((c, d)\):
+
+\begin{itemize}
+\item if \(c \ne 0\), let \(\lambda = \frac{a}{c}\); then \(a = \lambda c\) and \(b = \frac{bc}{c} = \frac{ad}{c} = \lambda d\);
+\item if \(c = 0\), then \(d \ne 0\) and \(ad = bc = 0\) gives \(a = 0\); let \(\lambda = \frac{b}{d}\), so \(a = 0 = \lambda c\) and \(b = \lambda d\).
+\end{itemize}
+
+Then \(ax + by = \lambda(cx + dy)\), so \(f(x, y) = \lambda\) at every point of the domain. A constant function has zero partial derivatives.
+\end{solution}
+
+% ---------------------------------------------------------------- 86
+\begin{exercise}{86}
+A string fixed at both ends vibrates with displacement \(u = f(x, t) = 2\sin(\pi x)\sin\left(\frac{\pi t}{2}\right)\), for \(0 \le x \le 1\), \(t \ge 0\). (a) Find the period of the motion in time. (b) Find the rate of change of \(u\) with respect to \(t\) at a fixed position (the vertical velocity). (c) At a fixed time, which point of the string moves fastest? (d) At a fixed position, when is the string moving fastest? (e) Find the rate of change of \(u\) with respect to \(x\) at a fixed time (the slope of the string). (f) At a fixed time, where is the slope greatest?
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Only the factor \(\sin\frac{\pi t}{2}\) depends on \(t\). A function \(\sin(\omega t)\) has period \(\frac{2\pi}{\omega}\); here \(\omega = \frac{\pi}{2}\):
+
+\[
+\text{period} = \frac{2\pi}{\pi/2} = 4 .
+\]
+
+\[
+\boxed{\text{period } 4}
+\]
+
+\textbf{(b)} Hold \(x\) fixed; Chain Rule on \(\sin\frac{\pi t}{2}\):
+
+\[
+f_t = 2\sin(\pi x) \cdot \frac{\pi}{2}\cos\left(\frac{\pi t}{2}\right) = \pi \sin(\pi x)\cos\left(\frac{\pi t}{2}\right) .
+\]
+
+\[
+\boxed{f_t = \pi\sin(\pi x)\cos\left(\frac{\pi t}{2}\right)}
+\]
+
+\textbf{(c)} At a fixed time \(t\), the speed is \(|f_t| = \pi\left|\cos\frac{\pi t}{2}\right| \cdot |\sin \pi x|\). If \(\cos\frac{\pi t}{2} \ne 0\), this is largest where \(|\sin \pi x|\) is largest on \([0, 1]\), which is \(\sin \pi x = 1\) at \(x = \frac12\). (At the times \(t = 1, 3, 5, \ldots\), where \(\cos\frac{\pi t}{2} = 0\), every point is momentarily at rest.)
+
+\[
+\boxed{x = \tfrac12 \text{ (the middle of the string)}}
+\]
+
+\textbf{(d)} At a fixed position \(0 < x < 1\), \(|f_t| = \pi \sin(\pi x)\left|\cos\frac{\pi t}{2}\right|\) is largest when \(\left|\cos\frac{\pi t}{2}\right| = 1\), that is, \(\frac{\pi t}{2} = n\pi\):
+
+\[
+\boxed{t = 0, 2, 4, 6, \ldots \;(t = 2n)}
+\]
+
+At these times \(\sin\frac{\pi t}{2} = 0\), so the string is passing through its flat position \(u = 0\). (The ends \(x = 0\) and \(x = 1\) never move.)
+
+\textbf{(e)} Hold \(t\) fixed; Chain Rule on \(\sin \pi x\):
+
+\[
+\boxed{f_x = 2\pi\cos(\pi x)\sin\left(\frac{\pi t}{2}\right)}
+\]
+
+\textbf{(f)} At a fixed time with \(\sin\frac{\pi t}{2} \ne 0\), the steepness \(|f_x| = 2\pi\left|\sin\frac{\pi t}{2}\right| \cdot |\cos \pi x|\) is largest where \(|\cos \pi x| = 1\) on \([0, 1]\), that is, at the ends:
+
+\[
+\boxed{x = 0 \text{ and } x = 1}
+\]
+
+If ``greatest'' means the largest signed slope: when \(\sin\frac{\pi t}{2} > 0\) it is at \(x = 0\) (slope \(2\pi\sin\frac{\pi t}{2}\)); when \(\sin\frac{\pi t}{2} < 0\) it is at \(x = 1\). At the times \(t = 0, 2, 4, \ldots\) the string is flat and the slope is \(0\) everywhere.
+
+\begin{center}
+  \input{../figures/15-3-ex86}
+\end{center}
+\end{solution}
+
+\subsection*{The wave equation in Exercises 87--89}
+The wave equation is \(u_{tt} = c^2 u_{xx}\), where \(c\) is a constant. For each function we compute \(u_t\), \(u_{tt}\), \(u_x\), \(u_{xx}\) and compare.
+
+% ---------------------------------------------------------------- 87
+\begin{exercise}{87}
+Show that \(u(x, t) = \cos(2(x + ct))\) satisfies \(u_{tt} = c^2 u_{xx}\).
+\end{exercise}
+\begin{solution}
+Let \(w = 2(x + ct)\), so \(w_t = 2c\) and \(w_x = 2\).
+
+\[
+u_t = -\sin w \cdot 2c = -2c\sin w, \qquad u_{tt} = -2c\cos w \cdot 2c = -4c^2\cos w .
+\]
+
+\[
+u_x = -\sin w \cdot 2 = -2\sin w, \qquad u_{xx} = -2\cos w \cdot 2 = -4\cos w .
+\]
+
+So \(c^2 u_{xx} = -4c^2\cos w = u_{tt}\).
+
+\[
+\boxed{u_{tt} = c^2 u_{xx} = -4c^2\cos(2(x + ct))}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 88
+\begin{exercise}{88}
+Show that \(u(x, t) = 5\cos(2(x + ct)) + 3\sin(x - ct)\) satisfies \(u_{tt} = c^2 u_{xx}\).
+\end{exercise}
+\begin{solution}
+Let \(w = 2(x + ct)\) (\(w_t = 2c\), \(w_x = 2\)) and \(v = x - ct\) (\(v_t = -c\), \(v_x = 1\)).
+
+\[
+u_t = -5\sin w \cdot 2c + 3\cos v \cdot (-c) = -10c\sin w - 3c\cos v,
+\]
+
+\[
+u_{tt} = -10c\cos w \cdot 2c - 3c(-\sin v)(-c) = -20c^2\cos w - 3c^2\sin v .
+\]
+
+\[
+u_x = -10\sin w + 3\cos v, \qquad u_{xx} = -20\cos w - 3\sin v .
+\]
+
+So \(c^2 u_{xx} = -20c^2\cos w - 3c^2\sin v = u_{tt}\).
+
+\[
+\boxed{u_{tt} = c^2 u_{xx} = -20c^2\cos(2(x + ct)) - 3c^2\sin(x - ct)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 89
+\begin{exercise}{89}
+Show that \(u(x, t) = A f(x + ct) + B g(x - ct)\) satisfies \(u_{tt} = c^2 u_{xx}\), where \(A, B\) are constants and \(f, g\) are twice differentiable functions of one variable.
+\end{exercise}
+\begin{solution}
+Chain Rule, with \(\pd{}{t}(x + ct) = c\), \(\pd{}{t}(x - ct) = -c\), and \(\pd{}{x}(x \pm ct) = 1\):
+
+\[
+u_t = A c f'(x + ct) - B c g'(x - ct), \qquad u_{tt} = A c^2 f''(x + ct) + B c^2 g''(x - ct),
+\]
+
+where the second term uses \((-c)(-c) = c^2\).
+
+\[
+u_x = A f'(x + ct) + B g'(x - ct), \qquad u_{xx} = A f''(x + ct) + B g''(x - ct) .
+\]
+
+So \(c^2 u_{xx} = A c^2 f''(x + ct) + B c^2 g''(x - ct) = u_{tt}\).
+
+\[
+\boxed{u_{tt} = c^2 u_{xx} = c^2\big(A f''(x + ct) + B g''(x - ct)\big)}
+\]
+\end{solution}
+
+\subsection*{Laplace's equation in Exercises 90--93}
+A function is harmonic if \(u_{xx} + u_{yy} = 0\). For each function we compute \(u_{xx}\) and \(u_{yy}\) and add.
+
+% ---------------------------------------------------------------- 90
+\begin{exercise}{90}
+Show that \(u(x, y) = e^{-x}\sin y\) is harmonic.
+\end{exercise}
+\begin{solution}
+\[
+u_x = -e^{-x}\sin y, \qquad u_{xx} = e^{-x}\sin y, \qquad u_y = e^{-x}\cos y, \qquad u_{yy} = -e^{-x}\sin y .
+\]
+
+\[
+\boxed{u_{xx} + u_{yy} = e^{-x}\sin y - e^{-x}\sin y = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 91
+\begin{exercise}{91}
+Show that \(u(x, y) = x(x^2 - 3y^2)\) is harmonic.
+\end{exercise}
+\begin{solution}
+Multiply out: \(u = x^3 - 3xy^2\).
+
+\[
+u_x = 3x^2 - 3y^2, \qquad u_{xx} = 6x, \qquad u_y = -6xy, \qquad u_{yy} = -6x .
+\]
+
+\[
+\boxed{u_{xx} + u_{yy} = 6x - 6x = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 92
+\begin{exercise}{92}
+Show that \(u(x, y) = e^{ax}\cos ay\) is harmonic for every real number \(a\).
+\end{exercise}
+\begin{solution}
+\[
+u_x = a e^{ax}\cos ay, \qquad u_{xx} = a^2 e^{ax}\cos ay,
+\]
+
+\[
+u_y = e^{ax}(-a\sin ay) = -a e^{ax}\sin ay, \qquad u_{yy} = -a e^{ax} \cdot a\cos ay = -a^2 e^{ax}\cos ay .
+\]
+
+\[
+\boxed{u_{xx} + u_{yy} = a^2 e^{ax}\cos ay - a^2 e^{ax}\cos ay = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 93
+\begin{exercise}{93}
+Show that \(u(x, y) = \tan^{-1}\left(\frac{y}{x - 1}\right) - \tan^{-1}\left(\frac{y}{x + 1}\right)\) is harmonic.
+\end{exercise}
+\begin{solution}
+The domain is \(x \ne \pm 1\). Both terms have the form \(v_p(x, y) = \tan^{-1}\left(\frac{y}{x - p}\right)\), with \(p = 1\) and \(p = -1\). We show that \(v_p\) is harmonic for every constant \(p\) (where \(x \ne p\)). Write \(D = (x - p)^2 + y^2\).
+
+\textbf{First derivatives} (Chain Rule; \(1 + \frac{y^2}{(x - p)^2} = \frac{D}{(x - p)^2}\)):
+
+\[
+(v_p)_x = \frac{(x - p)^2}{D} \cdot \left(-\frac{y}{(x - p)^2}\right) = -\frac{y}{D}, \qquad (v_p)_y = \frac{(x - p)^2}{D} \cdot \frac{1}{x - p} = \frac{x - p}{D} .
+\]
+
+\textbf{Second derivatives} (\(D_x = 2(x - p)\), \(D_y = 2y\)):
+
+\[
+(v_p)_{xx} = -y \cdot \left(-\frac{D_x}{D^2}\right) = \frac{2y(x - p)}{D^2}, \qquad (v_p)_{yy} = (x - p)\left(-\frac{D_y}{D^2}\right) = -\frac{2y(x - p)}{D^2} .
+\]
+
+So \((v_p)_{xx} + (v_p)_{yy} = 0\). Since \(u = v_1 - v_{-1}\) and second derivatives of a difference are differences of second derivatives,
+
+\[
+u_{xx} + u_{yy} = \big[(v_1)_{xx} + (v_1)_{yy}\big] - \big[(v_{-1})_{xx} + (v_{-1})_{yy}\big] = 0 - 0 = 0 .
+\]
+
+\[
+\boxed{u_{xx} + u_{yy} = 0 \text{ for } x \ne \pm 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 94
+\begin{exercise}{94}
+Use the definition of differentiability (find \(\varepsilon_1\) and \(\varepsilon_2\)) to prove that \(f(x, y) = x + y\) is differentiable at \((0, 0)\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives at the origin.}
+
+\[
+f_x(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = \lim_{h \to 0} \frac{h - 0}{h} = 1, \qquad f_y(0, 0) = \lim_{h \to 0} \frac{f(0, h) - f(0, 0)}{h} = \lim_{h \to 0} \frac{h}{h} = 1 .
+\]
+
+\textbf{The change in \(f\).}
+
+\[
+\Delta z = f(\Delta x, \Delta y) - f(0, 0) = \Delta x + \Delta y = 1 \cdot \Delta x + 1 \cdot \Delta y + 0 \cdot \Delta x + 0 \cdot \Delta y .
+\]
+
+This is the required form \(\Delta z = f_x(0, 0)\Delta x + f_y(0, 0)\Delta y + \varepsilon_1 \Delta x + \varepsilon_2 \Delta y\) with \(\varepsilon_1 = 0\) and \(\varepsilon_2 = 0\), and these tend to \((0, 0)\) (they are \(0\)).
+
+\[
+\boxed{\varepsilon_1 = \varepsilon_2 = 0, \text{ so } f \text{ is differentiable at } (0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 95
+\begin{exercise}{95}
+Use the definition of differentiability (find \(\varepsilon_1\) and \(\varepsilon_2\)) to prove that \(f(x, y) = xy\) is differentiable at \((0, 0)\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives at the origin.} \(f(h, 0) = 0\) and \(f(0, h) = 0\), so
+
+\[
+f_x(0, 0) = \lim_{h \to 0} \frac{0 - 0}{h} = 0, \qquad f_y(0, 0) = \lim_{h \to 0} \frac{0 - 0}{h} = 0 .
+\]
+
+\textbf{The change in \(f\).}
+
+\[
+\Delta z = f(\Delta x, \Delta y) - f(0, 0) = \Delta x \, \Delta y = 0 \cdot \Delta x + 0 \cdot \Delta y + (\Delta y)\Delta x + 0 \cdot \Delta y .
+\]
+
+So \(\varepsilon_1 = \Delta y\) and \(\varepsilon_2 = 0\). As \((\Delta x, \Delta y) \to (0, 0)\), \(\varepsilon_1 = \Delta y \to 0\) and \(\varepsilon_2 = 0\).
+
+\[
+\boxed{\varepsilon_1 = \Delta y, \; \varepsilon_2 = 0, \text{ so } f \text{ is differentiable at } (0, 0)}
+\]
+
+(Another valid choice is \(\varepsilon_1 = 0\), \(\varepsilon_2 = \Delta x\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 96
+\begin{exercise}{96}
+Answer questions (a)--(e) for \(f(x, y) = 1 - |xy|\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(f\) is built from the continuous functions \(xy\), \(|u|\) and \(1 - w\), so it is continuous everywhere; in particular \(\lim_{(x, y) \to (0, 0)} f(x, y) = 1 - 0 = 1 = f(0, 0)\).
+
+\[
+\boxed{\text{(a) } f \text{ is continuous at } (0, 0)}
+\]
+
+\textbf{(c)} (Needed for (b).) With \(f(h, 0) = 1\) and \(f(0, h) = 1\):
+
+\[
+f_x(0, 0) = \lim_{h \to 0} \frac{1 - 1}{h} = 0, \qquad f_y(0, 0) = \lim_{h \to 0} \frac{1 - 1}{h} = 0 .
+\]
+
+\[
+\boxed{\text{(c) } f_x(0, 0) = 0, \quad f_y(0, 0) = 0}
+\]
+
+\textbf{(b)} Use the definition. The change is
+
+\[
+\Delta z = f(\Delta x, \Delta y) - f(0, 0) = 1 - |\Delta x \, \Delta y| - 1 = -|\Delta x|\,|\Delta y| .
+\]
+
+Let \(\operatorname{sgn}(\Delta x)\) be \(1\), \(-1\) or \(0\) as \(\Delta x\) is positive, negative or zero, so that \(|\Delta x| = \operatorname{sgn}(\Delta x)\,\Delta x\). Then
+
+\[
+\Delta z = 0 \cdot \Delta x + 0 \cdot \Delta y + \big(-\operatorname{sgn}(\Delta x)\,|\Delta y|\big)\Delta x + 0 \cdot \Delta y,
+\]
+
+so \(\varepsilon_1 = -\operatorname{sgn}(\Delta x)\,|\Delta y|\) and \(\varepsilon_2 = 0\). Since \(|\varepsilon_1| \le |\Delta y| \to 0\), both tend to \(0\).
+
+\[
+\boxed{\text{(b) } f \text{ is differentiable at } (0, 0)}
+\]
+
+\textbf{(d)} Where \(x \ne 0\) and \(y \ne 0\), \(f = 1 - |x|\,|y|\) and \(\frac{d}{dx}|x| = \operatorname{sgn}(x)\), so
+
+\[
+f_x = -\operatorname{sgn}(x)\,|y|, \qquad f_y = -\operatorname{sgn}(y)\,|x| .
+\]
+
+On the \(y\)-axis at a point \((0, b)\) with \(b \ne 0\), the difference quotient is \(\frac{f(h, b) - f(0, b)}{h} = -\frac{|h|\,|b|}{h}\), which is \(-|b|\) for \(h > 0\) and \(|b|\) for \(h < 0\); so \(f_x(0, b)\) does not exist. On the \(x\)-axis at a point \((a, 0)\) with \(a \ne 0\), the quotient \(\frac{f(a, h) - f(a, 0)}{h} = -\frac{|a|\,|h|}{h}\) is \(-|a|\) for \(h > 0\) and \(|a|\) for \(h < 0\), so \(f_y(a, 0)\) does not exist. Hence \(f_x\) and \(f_y\) are not defined on any disk around the origin.
+
+Where they are defined, \(|f_x| \le |y|\) and \(|f_y| \le |x|\), which tend to \(0 = f_x(0, 0) = f_y(0, 0)\). So, taking the limit only over the points where they exist, \(f_x\) and \(f_y\) do have the limit \(0\) at the origin.
+
+\[
+\boxed{\begin{gathered} \text{(d) } f_x, f_y \text{ tend to } 0 \text{ where they exist, but they are undefined} \\ \text{on the axes near } (0, 0) \text{, so they are not continuous on any open set around } (0, 0) \end{gathered}}
+\]
+
+\textbf{(e)} Theorem 15.6: \(f\) is differentiable, so it must be continuous; it is, as found in (a). Theorem 15.5 needs \(f_x\) and \(f_y\) to be defined on an open set containing \((0, 0)\) and continuous at \((0, 0)\); the first condition fails, so the theorem cannot be used. That is consistent with (b): Theorem 15.5 gives sufficient conditions, not necessary ones, and here differentiability was proved directly from the definition.
+\end{solution}
+
+% ---------------------------------------------------------------- 97
+\begin{exercise}{97}
+Answer questions (a)--(e) for \(f(x, y) = \sqrt{|xy|}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(f\) is a composition of continuous functions (\(xy\), \(|u|\), \(\sqrt{w}\) for \(w \ge 0\)), so it is continuous everywhere; \(\lim_{(x, y) \to (0, 0)} f(x, y) = \sqrt{0} = 0 = f(0, 0)\).
+
+\[
+\boxed{\text{(a) } f \text{ is continuous at } (0, 0)}
+\]
+
+\textbf{(c)} With \(f(h, 0) = 0\) and \(f(0, h) = 0\):
+
+\[
+f_x(0, 0) = \lim_{h \to 0} \frac{0 - 0}{h} = 0, \qquad f_y(0, 0) = \lim_{h \to 0} \frac{0 - 0}{h} = 0 .
+\]
+
+\[
+\boxed{\text{(c) } f_x(0, 0) = 0, \quad f_y(0, 0) = 0}
+\]
+
+\textbf{(b)} Suppose \(f\) were differentiable at \((0, 0)\). By (c) and the definition,
+
+\[
+\Delta z = \sqrt{|\Delta x \, \Delta y|} = \varepsilon_1 \Delta x + \varepsilon_2 \Delta y \quad \text{with } (\varepsilon_1, \varepsilon_2) \to (0, 0),
+\]
+
+and by the consequence in the Differentiability box, with \(\rho = \sqrt{(\Delta x)^2 + (\Delta y)^2}\),
+
+\[
+\frac{\Delta z}{\rho} \le |\varepsilon_1| + |\varepsilon_2| \to 0 .
+\]
+
+Now take \(\Delta x = \Delta y = s > 0\):
+
+\[
+\frac{\Delta z}{\rho} = \frac{\sqrt{s \cdot s}}{\sqrt{s^2 + s^2}} = \frac{s}{\sqrt2\, s} = \frac{1}{\sqrt2},
+\]
+
+which does not tend to \(0\) as \(s \to 0^+\). This contradiction shows that \(f\) is not differentiable at \((0, 0)\).
+
+\[
+\boxed{\text{(b) } f \text{ is not differentiable at } (0, 0)}
+\]
+
+\textbf{(d)} Where \(x \ne 0\) and \(y \ne 0\), \(f = |x|^{1/2}|y|^{1/2}\), and the Chain Rule with \(\frac{d}{dx}|x| = \operatorname{sgn}(x)\) gives
+
+\[
+f_x = \frac{\operatorname{sgn}(x)\,|y|^{1/2}}{2|x|^{1/2}}, \qquad f_y = \frac{\operatorname{sgn}(y)\,|x|^{1/2}}{2|y|^{1/2}} .
+\]
+
+Along the line \(y = x\) with \(x > 0\): \(f_x(x, x) = \frac{\sqrt{x}}{2\sqrt{x}} = \frac12\) and \(f_y(x, x) = \frac12\) for every \(x > 0\). These do not tend to \(f_x(0, 0) = f_y(0, 0) = 0\), so neither \(f_x\) nor \(f_y\) is continuous at \((0, 0)\).
+
+\[
+\boxed{\text{(d) } f_x \text{ and } f_y \text{ are not continuous at } (0, 0)}
+\]
+
+\textbf{(e)} Theorem 15.6 only says that differentiability implies continuity, not the reverse; here \(f\) is continuous but not differentiable, which is allowed. Theorem 15.5 does not apply because \(f_x\) and \(f_y\) are not continuous at \((0, 0)\), so it does not predict differentiability, consistent with (b).
+
+\begin{center}
+  \input{../figures/15-3-ex97}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 98
+\begin{exercise}{98}
+A complex function \(f(x, y) = u(x, y) + i v(x, y)\) is analytic if \(u_x = v_y\) and \(u_y = -v_x\) (the Cauchy-Riemann equations). (a) Show that \(f(x, y) = (x^2 - y^2) + i(2xy)\) is analytic. (b) Show that \(f(x, y) = x(x^2 - 3y^2) + i y(3x^2 - y^2)\) is analytic. (c) Show that if \(f = u + iv\) is analytic, then \(u_{xx} + u_{yy} = 0\) and \(v_{xx} + v_{yy} = 0\), assuming \(u\) and \(v\) satisfy the conditions of Clairaut's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(u = x^2 - y^2\), \(v = 2xy\).
+
+\[
+u_x = 2x, \quad v_y = 2x, \quad u_y = -2y, \quad v_x = 2y, \quad -v_x = -2y .
+\]
+
+So \(u_x = v_y\) and \(u_y = -v_x\).
+
+\[
+\boxed{\text{analytic: } u_x = v_y = 2x, \; u_y = -v_x = -2y}
+\]
+
+\textbf{(b)} \(u = x^3 - 3xy^2\), \(v = 3x^2 y - y^3\).
+
+\[
+u_x = 3x^2 - 3y^2, \quad v_y = 3x^2 - 3y^2, \quad u_y = -6xy, \quad v_x = 6xy, \quad -v_x = -6xy .
+\]
+
+\[
+\boxed{\text{analytic: } u_x = v_y = 3x^2 - 3y^2, \; u_y = -v_x = -6xy}
+\]
+
+\textbf{(c)} Assume \(u\) and \(v\) have continuous second partial derivatives on an open set, so Clairaut's Theorem gives \(u_{xy} = u_{yx}\) and \(v_{xy} = v_{yx}\).
+
+\textbf{For \(u\).} Differentiate \(u_x = v_y\) with respect to \(x\), and \(u_y = -v_x\) with respect to \(y\):
+
+\[
+u_{xx} = v_{yx}, \qquad u_{yy} = -v_{xy} .
+\]
+
+Adding: \(u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0\).
+
+\textbf{For \(v\).} Differentiate \(v_y = u_x\) with respect to \(y\), and \(v_x = -u_y\) with respect to \(x\):
+
+\[
+v_{yy} = u_{xy}, \qquad v_{xx} = -u_{yx} .
+\]
+
+Adding: \(v_{xx} + v_{yy} = -u_{yx} + u_{xy} = 0\).
+
+\[
+\boxed{u_{xx} + u_{yy} = 0 \text{ and } v_{xx} + v_{yy} = 0}
+\]
+
+So the real and imaginary parts of an analytic function are harmonic; for example, \(u = x(x^2 - 3y^2)\) in (b) is the function of Exercise 91.
+\end{solution}
+
+% ---------------------------------------------------------------- 99
+\begin{exercise}{99}
+Let \(h\) be continuous for all real numbers. Find \(f_x\) and \(f_y\) for \(f(x, y) = \int_1^{xy} h(s) \dd s\).
+\end{exercise}
+\begin{solution}
+Let \(H(w) = \int_1^w h(s) \dd s\). By the Fundamental Theorem of Calculus (\(h\) is continuous), \(H'(w) = h(w)\). Then \(f(x, y) = H(xy)\), and the Chain Rule with \(\pd{}{x}(xy) = y\), \(\pd{}{y}(xy) = x\) gives
+
+\[
+f_x = H'(xy) \cdot y = y\,h(xy), \qquad f_y = H'(xy) \cdot x = x\,h(xy) .
+\]
+
+\[
+\boxed{f_x = y\,h(xy), \quad f_y = x\,h(xy)}
+\]
+\end{solution}
+
+\end{document}
