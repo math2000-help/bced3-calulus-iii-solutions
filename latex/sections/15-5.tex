@@ -1,0 +1,2770 @@
+% Compile from inside latex/sections:  pdflatex 15-5.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{15.5 Directional Derivatives and the Gradient}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Directional derivative (definition)}
+\emph{Setting:} \(f\) is a function of \(x\) and \(y\), \((a, b)\) is a point, and \(\vb{u} = \ang{u_1, u_2}\) is a \emph{unit} vector (\(u_1^2 + u_2^2 = 1\)).
+
+\emph{Definition:} the directional derivative of \(f\) at \((a, b)\) in the direction of \(\vb{u}\) is
+
+\[
+D_{\vb{u}} f(a, b) = \lim_{h \to 0} \frac{f(a + h u_1, b + h u_2) - f(a, b)}{h},
+\]
+
+when this limit exists.
+
+\emph{Meaning:} move away from \((a, b)\) along the line through \((a, b)\) with direction \(\vb{u}\). Because \(\vb{u}\) has length \(1\), a step \(h\) along that line has length \(\norm{h}\), so \(D_{\vb{u}} f(a, b)\) is the rate of change of \(f\) per unit distance in that direction. On the graph \(z = f(x, y)\) it is the slope of the surface in that direction.
+
+\emph{Special cases:} \(\vb{u} = \ang{1, 0}\) gives \(f_x(a, b)\); \(\vb{u} = \ang{0, 1}\) gives \(f_y(a, b)\).
+
+\emph{When to use:} Exercises 1, 9.
+\end{formula}
+
+\begin{formula}{Gradient (two variables)}
+\emph{Definition:} for \(f\) with first partial derivatives at \((x, y)\),
+
+\[
+\nabla f(x, y) = \ang{f_x(x, y), f_y(x, y)} = f_x(x, y)\,\vb{i} + f_y(x, y)\,\vb{j} .
+\]
+
+\emph{How to compute:} find \(f_x\) (hold \(y\) constant) and \(f_y\) (hold \(x\) constant), then put the coordinates of the point into both.
+
+\emph{When to use:} Exercises 2, 13--42, 47--58, 69--72, 79, 80, 83, 84, 86--88.
+\end{formula}
+
+\begin{theorem}{Directional derivative from the gradient (Theorem 15.10)}
+\emph{Hypotheses:} \(f\) is differentiable at \((a, b)\), and \(\vb{u} = \ang{u_1, u_2}\) is a unit vector.
+
+\emph{Conclusion:}
+
+\[
+D_{\vb{u}} f(a, b) = \nabla f(a, b) \cdot \vb{u} = f_x(a, b)\, u_1 + f_y(a, b)\, u_2 .
+\]
+
+\emph{Checking the hypothesis:} by Theorem 15.5, \(f\) is differentiable at \((a, b)\) when \(f_x\) and \(f_y\) exist near \((a, b)\) and are continuous at \((a, b)\). This holds for polynomials everywhere, and for sums, products, quotients and compositions of the elementary functions at every point inside their domain where the partial derivatives are given by continuous formulas.
+
+\emph{A direction given by a non-unit vector} \(\vb{v} \ne \vb{0}\): first divide by its length, \(\vb{u} = \frac{\vb{v}}{\norm{\vb{v}}}\).
+
+\emph{Angle form:} if \(\vb{u} = \ang{\cos\theta, \sin\theta}\), then \(D_{\vb{u}} f(a, b) = f_x(a, b)\cos\theta + f_y(a, b)\sin\theta\). Also, with \(\varphi\) the angle between \(\nabla f(a, b)\) and \(\vb{u}\),
+
+\[
+D_{\vb{u}} f(a, b) = \norm{\nabla f(a, b)} \cos\varphi .
+\]
+
+\emph{When to use:} Exercises 7--9, 11, 12, 21--30, 37--42, 59--66.
+\end{theorem}
+
+\begin{theorem}{Directions of change (Theorem 15.11)}
+\emph{Hypotheses:} \(f\) is differentiable at \((a, b)\) and \(\nabla f(a, b) \ne \vb{0}\).
+
+\emph{Conclusion:}
+
+\begin{itemize}
+\item \(f\) increases fastest at \((a, b)\) in the direction of \(\nabla f(a, b)\); the rate of change in that direction is \(\norm{\nabla f(a, b)}\).
+\item \(f\) decreases fastest in the direction of \(-\nabla f(a, b)\); the rate of change in that direction is \(-\norm{\nabla f(a, b)}\).
+\item The rate of change is \(0\) in the two directions orthogonal to \(\nabla f(a, b)\).
+\end{itemize}
+
+\emph{Why:} \(D_{\vb{u}} f = \norm{\nabla f}\cos\varphi\) is largest when \(\varphi = 0\), smallest when \(\varphi = \pi\), and \(0\) when \(\varphi = \frac{\pi}{2}\).
+
+\emph{Unit vectors:} steepest ascent \(\frac{\nabla f(a, b)}{\norm{\nabla f(a, b)}}\); steepest descent \(-\frac{\nabla f(a, b)}{\norm{\nabla f(a, b)}}\); if \(\nabla f(a, b) = \ang{p, q}\), the directions of no change are \(\pm \frac{\ang{-q, p}}{\sqrt{p^2 + q^2}}\) (check: \(\ang{p, q} \cdot \ang{-q, p} = 0\)).
+
+\emph{When to use:} Exercises 3, 4, 31--46, 69--72, 79, 80.
+\end{theorem}
+
+\begin{theorem}{Gradient and level curves (Theorem 15.12)}
+\emph{Hypotheses:} \(f\) is differentiable at \((a, b)\) and \(\nabla f(a, b) \ne \vb{0}\).
+
+\emph{Conclusion:} the line tangent at \((a, b)\) to the level curve of \(f\) through \((a, b)\) is orthogonal to \(\nabla f(a, b)\).
+
+\emph{Tangent line:} a point \((x, y)\) is on it exactly when \(\nabla f(a, b) \cdot \ang{x - a, y - b} = 0\), that is
+
+\[
+f_x(a, b)(x - a) + f_y(a, b)(y - b) = 0 .
+\]
+
+\emph{Slope:} when \(f_y(a, b) \ne 0\) the slope of the tangent line is \(-\frac{f_x(a, b)}{f_y(a, b)}\) (the same as implicit differentiation, Theorem 15.9); when \(f_y(a, b) = 0\) and \(f_x(a, b) \ne 0\) the tangent line is vertical.
+
+\emph{When to use:} Exercises 5, 6, 10, 43--54.
+\end{theorem}
+
+\begin{formula}{Directional derivative and gradient in three dimensions (Theorem 15.13)}
+\emph{Definitions:} for \(f(x, y, z)\) and a unit vector \(\vb{u} = \ang{u_1, u_2, u_3}\),
+
+\[
+D_{\vb{u}} f(a, b, c) = \lim_{h \to 0} \frac{f(a + hu_1, b + hu_2, c + hu_3) - f(a, b, c)}{h}, \qquad \nabla f = \ang{f_x, f_y, f_z} .
+\]
+
+*Theorem (hypothesis: \(f\) differentiable at \((a, b, c)\)):* \(D_{\vb{u}} f(a, b, c) = \nabla f(a, b, c) \cdot \vb{u}\).
+
+*If also \(\nabla f(a, b, c) \ne \vb{0}\):* the fastest increase is in the direction of \(\nabla f(a, b, c)\) at rate \(\norm{\nabla f(a, b, c)}\), the fastest decrease is in the direction of \(-\nabla f(a, b, c)\) at rate \(-\norm{\nabla f(a, b, c)}\), and the rate is \(0\) in every direction orthogonal to \(\nabla f(a, b, c)\) (a whole plane of directions).
+
+\emph{Level surfaces:} \(\nabla f(a, b, c)\) is orthogonal to the level surface \(f(x, y, z) = f(a, b, c)\) at \((a, b, c)\); the plane through \((a, b, c)\) orthogonal to it is
+
+\[
+f_x(a, b, c)(x - a) + f_y(a, b, c)(y - b) + f_z(a, b, c)(z - c) = 0 .
+\]
+
+\emph{When to use:} Exercises 2, 59--68, 75--78, 81, 82, 89--91.
+\end{formula}
+
+\begin{formula}{Path of steepest descent or ascent}
+\emph{Idea:} a path that always moves in the direction of steepest descent has its projection \(C\) in the \(xy\)-plane tangent at every point to \(-\nabla f(x, y)\) (for steepest ascent, to \(\nabla f(x, y)\)). Both vectors give the same slope.
+
+*Equation of \(C\):* where \(f_x \ne 0\), the slope of \(C\) is
+
+\[
+\frac{dy}{dx} = \frac{f_y(x, y)}{f_x(x, y)} .
+\]
+
+Solve this differential equation (it is separable in Exercises 55--58), and choose the constant so that \(C\) passes through the starting point. If \(f_y\) is identically \(0\), the path is the horizontal line through the start.
+
+\emph{The path on the surface:} with \(x = t\) as the parameter, \(C'\) is \(\ang{t, y(t), f(t, y(t))}\); the sign of the \(x\)-component of \(-\nabla f\) tells whether \(t\) increases or decreases during the descent.
+
+\emph{When to use:} Exercises 55--58, 73.
+\end{formula}
+
+\begin{formula}{Rules for gradients (proved in Exercise 85)}
+\emph{Hypotheses:} \(f\) and \(g\) are differentiable, \(c\) is a constant, and in the Chain Rule \(F\) is a differentiable function of one variable.
+
+\[
+\nabla(cf) = c\nabla f, \qquad \nabla(f + g) = \nabla f + \nabla g, \qquad \nabla(fg) = (\nabla f)\,g + f\,\nabla g,
+\]
+
+\[
+\nabla\!\left(\frac{f}{g}\right) = \frac{g\nabla f - f\nabla g}{g^2} \ (g \ne 0), \qquad \nabla\big(F(g)\big) = F'(g)\,\nabla g .
+\]
+
+\emph{When to use:} Exercises 68, 81, 82, 85--91.
+\end{formula}
+
+\section*{Solutions}
+
+\subsection*{Conventions in this section}
+Every directional derivative is computed with Theorem 15.10 (or 15.13). Each solution first says why \(f\) is differentiable at the point (Theorem 15.5: the partial derivatives are given by formulas that are continuous on an open set containing the point), then computes the gradient, then the unit vector, then the dot product. Angles \(\theta\) are measured counterclockwise from the positive \(x\)-axis and given in \([0, 2\pi)\). Exact answers are boxed, with a decimal value after \(\approx\) where it helps.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Explain how a directional derivative is built from the two partial derivatives \(f_x\) and \(f_y\).
+\end{exercise}
+\begin{solution}
+For a differentiable \(f\) and a unit vector \(\vb{u} = \ang{u_1, u_2}\), Theorem 15.10 gives
+
+\[
+\boxed{D_{\vb{u}} f(a, b) = f_x(a, b)\,u_1 + f_y(a, b)\,u_2}
+\]
+
+So the directional derivative is a weighted sum of the two partial derivatives: the rate of change in the \(x\)-direction is weighted by how much the direction \(\vb{u}\) points along \(x\) (the number \(u_1\)), and the rate in the \(y\)-direction by how much \(\vb{u}\) points along \(y\) (the number \(u_2\)). In vector language it is the dot product \(\nabla f(a, b) \cdot \vb{u}\). The two special directions \(\vb{u} = \ang{1, 0}\) and \(\vb{u} = \ang{0, 1}\) give back \(f_x(a, b)\) and \(f_y(a, b)\).
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Explain how to compute the gradient of \(f(x, y)\) and of \(f(x, y, z)\).
+\end{exercise}
+\begin{solution}
+Compute each first partial derivative, holding the other variables constant, and list them as the components of a vector:
+
+\[
+\boxed{\nabla f(x, y) = \ang{f_x, f_y}, \qquad \nabla f(x, y, z) = \ang{f_x, f_y, f_z}}
+\]
+
+To get the gradient at a particular point, substitute the coordinates of the point into each component. For example, for \(f(x, y) = x^2 y\) we get \(f_x = 2xy\), \(f_y = x^2\), so \(\nabla f = \ang{2xy, x^2}\) and \(\nabla f(1, 3) = \ang{6, 1}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Interpret the direction of the gradient vector at a point.
+\end{exercise}
+\begin{solution}
+By Theorem 15.11 (assuming \(f\) is differentiable and \(\nabla f \ne \vb{0}\) at the point), the gradient points in the direction in which \(f\) increases fastest.
+
+\[
+\boxed{\nabla f(a, b) \text{ points in the direction of steepest ascent}}
+\]
+
+On the graph \(z = f(x, y)\), walking in the direction of \(\nabla f(a, b)\) climbs the surface most steeply. The opposite direction \(-\nabla f(a, b)\) is the direction of steepest descent, and the directions at right angles to \(\nabla f(a, b)\) are the directions of zero change (along the level curve).
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Interpret the magnitude of the gradient vector at a point.
+\end{exercise}
+\begin{solution}
+By Theorem 15.11, \(\norm{\nabla f(a, b)}\) is the largest rate of change of \(f\) at \((a, b)\), the one reached in the direction of the gradient:
+
+\[
+\boxed{\norm{\nabla f(a, b)} = \max_{\norm{\vb{u}} = 1} D_{\vb{u}} f(a, b)}
+\]
+
+Reason: \(D_{\vb{u}} f(a, b) = \norm{\nabla f(a, b)}\cos\varphi\) with \(\varphi\) the angle between \(\nabla f(a, b)\) and \(\vb{u}\), and \(\cos\varphi \le 1\) with equality at \(\varphi = 0\). On the graph of \(f\), the magnitude is the slope of the surface in its steepest direction: a large gradient means a steep surface and closely spaced level curves, a small one a nearly flat surface.
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Explain how the gradient of \(f\) is related to the level curves of \(f\).
+\end{exercise}
+\begin{solution}
+By Theorem 15.12, at a point where \(f\) is differentiable and \(\nabla f(a, b) \ne \vb{0}\), the gradient is orthogonal to the level curve through that point:
+
+\[
+\boxed{\nabla f(a, b) \perp \text{(tangent line of the level curve through } (a, b))}
+\]
+
+Reason: along the level curve, \(f\) is constant, so the rate of change in the tangent direction is \(0\); by Theorem 15.10 that rate is \(\nabla f(a, b) \cdot \vb{u}\), so \(\nabla f(a, b) \cdot \vb{u} = 0\). Moreover, the gradient points toward level curves with larger values of \(f\).
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+The level curves of \(z = x^2 + y^2\) are circles centered at the origin. Without computing the gradient, give its direction (up to a scalar multiple) at \((1, 1)\) and at \((-1, -1)\).
+\end{exercise}
+\begin{solution}
+\textbf{Orthogonal to the level curve.} By Theorem 15.12 the gradient is orthogonal to the circle through the point, so it lies along the radius, that is, along the line through the origin and the point.
+
+\textbf{Which way along the radius.} The value \(x^2 + y^2\) is the squared distance from the origin, so it grows as we move away from the origin. The gradient points toward larger values (Theorem 15.11), so it points away from the origin.
+
+At \((1, 1)\) the outward radial direction is \(\ang{1, 1}\); at \((-1, -1)\) it is \(\ang{-1, -1}\).
+
+\[
+\boxed{\text{at } (1, 1): \text{ a positive multiple of } \ang{1, 1}; \qquad \text{at } (-1, -1): \text{ a positive multiple of } \ang{-1, -1}}
+\]
+
+(For comparison, \(\nabla(x^2 + y^2) = \ang{2x, 2y}\) gives \(\ang{2, 2}\) and \(\ang{-2, -2}\), as predicted.)
+
+\begin{center}
+  \input{../figures/15-5-ex06}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+\(f\) is differentiable at \((3, 4)\) with \(\nabla f(3, 4) = \ang{-\sqrt{3}, 1}\), and \(\vb{u} = \ang{\frac{\sqrt{3}}{2}, -\frac{1}{2}}\). Find \(D_{\vb{u}} f(3, 4)\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit vector.} \(\norm{\vb{u}}^2 = \frac{3}{4} + \frac{1}{4} = 1\), so \(\vb{u}\) is a unit vector, and \(f\) is differentiable at \((3, 4)\) by assumption. Theorem 15.10 applies:
+
+\[
+D_{\vb{u}} f(3, 4) = \nabla f(3, 4) \cdot \vb{u} = (-\sqrt{3})\left(\frac{\sqrt{3}}{2}\right) + (1)\left(-\frac{1}{2}\right) = -\frac{3}{2} - \frac{1}{2} = -2 .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(3, 4) = -2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+\(f\) is differentiable at \((9, 9)\) with \(\nabla f(9, 9) = \ang{3, 1}\), and \(\vb{w} = \ang{1, -1}\). Find the directional derivative of \(f\) at \((9, 9)\) in the direction of \(\vb{w}\).
+\end{exercise}
+\begin{solution}
+\textbf{Unit vector.} \(\norm{\vb{w}} = \sqrt{1^2 + (-1)^2} = \sqrt{2}\), so the unit vector in the direction of \(\vb{w}\) is
+
+\[
+\vb{u} = \frac{\vb{w}}{\norm{\vb{w}}} = \ang{\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}} .
+\]
+
+\textbf{Theorem 15.10} (\(f\) is differentiable at \((9, 9)\) by assumption):
+
+\[
+D_{\vb{u}} f(9, 9) = \ang{3, 1} \cdot \ang{\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}} = \frac{3}{\sqrt{2}} - \frac{1}{\sqrt{2}} = \frac{2}{\sqrt{2}} = \sqrt{2} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(9, 9) = \sqrt{2} \approx 1.41}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+\(f\) is differentiable at \((3, 4)\); \(\vb{u}\), \(\vb{v}\), \(\vb{w}\) are unit vectors with \(\vb{v} = -\vb{u}\), \(\vb{w} \cdot \nabla f(3, 4) = 0\) and \(D_{\vb{u}} f(3, 4) = 7\). Find \(D_{\vb{v}} f(3, 4)\) and \(D_{\vb{w}} f(3, 4)\).
+\end{exercise}
+\begin{solution}
+\(f\) is differentiable at \((3, 4)\), so Theorem 15.10 applies to every unit vector.
+
+\textbf{\(D_{\vb{v}}\).} Using \(\vb{v} = -\vb{u}\) and the rule \(\vb{a} \cdot (-\vb{b}) = -(\vb{a} \cdot \vb{b})\):
+
+\[
+D_{\vb{v}} f(3, 4) = \nabla f(3, 4) \cdot \vb{v} = \nabla f(3, 4) \cdot (-\vb{u}) = -\nabla f(3, 4) \cdot \vb{u} = -D_{\vb{u}} f(3, 4) = -7 .
+\]
+
+\textbf{\(D_{\vb{w}}\).} The dot product is symmetric, so
+
+\[
+D_{\vb{w}} f(3, 4) = \nabla f(3, 4) \cdot \vb{w} = \vb{w} \cdot \nabla f(3, 4) = 0 .
+\]
+
+\[
+\boxed{D_{\vb{v}} f(3, 4) = -7, \qquad D_{\vb{w}} f(3, 4) = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+\(f\) is differentiable at \((1, 2)\) with \(\nabla f(1, 2) = \ang{3, 4}\). Find the slope of the line tangent to the level curve of \(f\) at \((1, 2)\).
+\end{exercise}
+\begin{solution}
+\textbf{Theorem 15.12} (\(f\) differentiable, \(\nabla f(1, 2) \ne \vb{0}\)): the tangent line is orthogonal to \(\ang{3, 4}\), so its equation is
+
+\[
+3(x - 1) + 4(y - 2) = 0 .
+\]
+
+\textbf{Slope.} Solve for \(y\):
+
+\[
+4(y - 2) = -3(x - 1) \quad\Longrightarrow\quad y - 2 = -\frac{3}{4}(x - 1) .
+\]
+
+Check: a direction vector of this line is \(\ang{4, -3}\), and \(\ang{3, 4} \cdot \ang{4, -3} = 12 - 12 = 0\).
+
+\[
+\boxed{\text{slope} = -\frac{3}{4}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 11 and 12}
+Theorem 15.10 gives each entry of the table as \(\nabla f(a, b) \cdot \vb{u}\). The gradient is computed once at each point, then dotted with each of the three unit vectors. Each given vector is checked to be a unit vector. The figure after each exercise shows level curves of \(f\) near the point used in part (b) with the three directions drawn there.
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+\(f(x, y) = 8 - \frac{x^2}{2} - y^2\) (a paraboloid opening down). (a) Fill in a table of the directional derivatives at \((a, b) = (2, 0), (0, 2), (1, 1)\) in the directions of the unit vectors \(\vb{u} = \ang{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}}\), \(\vb{v} = \ang{-\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}}\), \(\vb{w} = \ang{-\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}}\). (b) Interpret the three values at \((2, 0)\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} \(f\) is a polynomial, so \(f_x\) and \(f_y\) are polynomials, continuous everywhere; \(f\) is differentiable everywhere (Theorem 15.5).
+
+\textbf{Unit vectors.} Each of \(\vb{u}\), \(\vb{v}\), \(\vb{w}\) has squared length \(\frac{2}{4} + \frac{2}{4} = 1\).
+
+\textbf{Gradient.}
+
+\[
+f_x = -\frac{2x}{2} = -x, \qquad f_y = -2y, \qquad \nabla f(x, y) = \ang{-x, -2y} .
+\]
+
+\[
+\nabla f(2, 0) = \ang{-2, 0}, \qquad \nabla f(0, 2) = \ang{0, -4}, \qquad \nabla f(1, 1) = \ang{-1, -2} .
+\]
+
+\textbf{(a) At \((2, 0)\).}
+
+\[
+D_{\vb{u}} f = (-2)\tfrac{\sqrt{2}}{2} + 0 = -\sqrt{2}, \qquad D_{\vb{v}} f = (-2)\left(-\tfrac{\sqrt{2}}{2}\right) + 0 = \sqrt{2}, \qquad D_{\vb{w}} f = (-2)\left(-\tfrac{\sqrt{2}}{2}\right) + 0 = \sqrt{2} .
+\]
+
+\textbf{At \((0, 2)\).}
+
+\[
+D_{\vb{u}} f = 0 + (-4)\tfrac{\sqrt{2}}{2} = -2\sqrt{2}, \qquad D_{\vb{v}} f = 0 + (-4)\tfrac{\sqrt{2}}{2} = -2\sqrt{2}, \qquad D_{\vb{w}} f = 0 + (-4)\left(-\tfrac{\sqrt{2}}{2}\right) = 2\sqrt{2} .
+\]
+
+\textbf{At \((1, 1)\).}
+
+\[
+D_{\vb{u}} f = (-1)\tfrac{\sqrt{2}}{2} + (-2)\tfrac{\sqrt{2}}{2} = -\tfrac{3\sqrt{2}}{2}, \qquad D_{\vb{v}} f = (-1)\left(-\tfrac{\sqrt{2}}{2}\right) + (-2)\tfrac{\sqrt{2}}{2} = \tfrac{\sqrt{2}}{2} - \sqrt{2} = -\tfrac{\sqrt{2}}{2},
+\]
+
+\[
+D_{\vb{w}} f = (-1)\left(-\tfrac{\sqrt{2}}{2}\right) + (-2)\left(-\tfrac{\sqrt{2}}{2}\right) = \tfrac{3\sqrt{2}}{2} .
+\]
+
+\[
+\boxed{\begin{array}{c|ccc} & (2, 0) & (0, 2) & (1, 1) \\ \hline \vb{u} & -\sqrt{2} & -2\sqrt{2} & -\frac{3\sqrt{2}}{2} \\ \vb{v} & \sqrt{2} & -2\sqrt{2} & -\frac{\sqrt{2}}{2} \\ \vb{w} & \sqrt{2} & 2\sqrt{2} & \frac{3\sqrt{2}}{2} \end{array}}
+\]
+
+\textbf{(b) Interpretation at \((2, 0)\)} (the point \((2, 0, 6)\) on the surface, since \(f(2, 0) = 8 - 2 - 0 = 6\)):
+
+\begin{itemize}
+\item In the direction \(\vb{u}\) (northeast, away from the \(z\)-axis) the surface goes down, with slope \(-\sqrt{2} \approx -1.41\): height drops about \(1.41\) units per unit of horizontal distance.
+\item In the direction \(\vb{v}\) (northwest) the surface goes up with slope \(\sqrt{2}\).
+\item In the direction \(\vb{w}\) (southwest, toward the \(z\)-axis side) the surface also goes up with slope \(\sqrt{2}\).
+\end{itemize}
+
+\begin{center}
+  \input{../figures/15-5-ex11}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+\(f(x, y) = 2x^2 + y^2\) (a paraboloid opening up). (a) Fill in a table of the directional derivatives at \((a, b) = (1, 0), (1, 1), (1, 2)\) in the directions of the unit vectors \(\vb{u} = \ang{1, 0}\), \(\vb{v} = \ang{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}}\), \(\vb{w} = \ang{0, 1}\). (b) Interpret the three values at \((1, 0)\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} \(f\) is a polynomial, differentiable everywhere (Theorem 15.5).
+
+\textbf{Unit vectors.} \(\norm{\vb{u}} = \norm{\vb{w}} = 1\) and \(\norm{\vb{v}}^2 = \frac{2}{4} + \frac{2}{4} = 1\).
+
+\textbf{Gradient.}
+
+\[
+f_x = 4x, \qquad f_y = 2y, \qquad \nabla f(x, y) = \ang{4x, 2y} .
+\]
+
+\[
+\nabla f(1, 0) = \ang{4, 0}, \qquad \nabla f(1, 1) = \ang{4, 2}, \qquad \nabla f(1, 2) = \ang{4, 4} .
+\]
+
+\textbf{(a) Direction \(\vb{u} = \ang{1, 0}\)} (this is \(f_x\)):
+
+\[
+\ang{4, 0} \cdot \ang{1, 0} = 4, \qquad \ang{4, 2} \cdot \ang{1, 0} = 4, \qquad \ang{4, 4} \cdot \ang{1, 0} = 4 .
+\]
+
+\textbf{Direction \(\vb{v}\).}
+
+\[
+\ang{4, 0} \cdot \vb{v} = 4 \cdot \tfrac{\sqrt{2}}{2} = 2\sqrt{2}, \qquad \ang{4, 2} \cdot \vb{v} = (4 + 2)\tfrac{\sqrt{2}}{2} = 3\sqrt{2}, \qquad \ang{4, 4} \cdot \vb{v} = (4 + 4)\tfrac{\sqrt{2}}{2} = 4\sqrt{2} .
+\]
+
+\textbf{Direction \(\vb{w} = \ang{0, 1}\)} (this is \(f_y\)):
+
+\[
+\ang{4, 0} \cdot \ang{0, 1} = 0, \qquad \ang{4, 2} \cdot \ang{0, 1} = 2, \qquad \ang{4, 4} \cdot \ang{0, 1} = 4 .
+\]
+
+\[
+\boxed{\begin{array}{c|ccc} & (1, 0) & (1, 1) & (1, 2) \\ \hline \vb{u} & 4 & 4 & 4 \\ \vb{v} & 2\sqrt{2} & 3\sqrt{2} & 4\sqrt{2} \\ \vb{w} & 0 & 2 & 4 \end{array}}
+\]
+
+\textbf{(b) Interpretation at \((1, 0)\)} (the point \((1, 0, 2)\) on the surface):
+
+\begin{itemize}
+\item In the direction \(\vb{u}\) (positive \(x\)-direction) the surface rises with slope \(4\).
+\item In the direction \(\vb{v}\) (halfway between the positive \(x\)- and \(y\)-axes) it rises with slope \(2\sqrt{2} \approx 2.83\), less steeply.
+\item In the direction \(\vb{w}\) (positive \(y\)-direction) the slope is \(0\): \(\vb{w}\) is tangent to the level curve \(2x^2 + y^2 = 2\) at \((1, 0)\) (the ellipse has a vertical tangent there), so to first order the height does not change.
+\end{itemize}
+
+\begin{center}
+  \input{../figures/15-5-ex12}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 13--20}
+Compute \(f_x\) (holding \(y\) constant) and \(f_y\) (holding \(x\) constant), write \(\nabla f = \ang{f_x, f_y}\), then substitute the point. Each solution names the one-variable rule used and states where the formula is valid.
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Find \(\nabla f\) for \(f(x, y) = 2 + 3x^2 - 5y^2\) and evaluate it at \(P(2, -1)\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives} (Power Rule; the constant \(2\) and the term in the other variable have derivative \(0\)):
+
+\[
+f_x = 6x, \qquad f_y = -10y .
+\]
+
+\textbf{Gradient and value at \(P\).}
+
+\[
+\nabla f(x, y) = \ang{6x, -10y}, \qquad \nabla f(2, -1) = \ang{6 \cdot 2, -10 \cdot (-1)} = \ang{12, 10} .
+\]
+
+\[
+\boxed{\nabla f = \ang{6x, -10y}, \qquad \nabla f(2, -1) = \ang{12, 10}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Find \(\nabla f\) for \(f(x, y) = 4x^2 - 2xy + y^2\) and evaluate it at \(P(-1, -5)\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives} (Power Rule; in \(-2xy\) the other variable is a constant factor):
+
+\[
+f_x = 8x - 2y, \qquad f_y = -2x + 2y .
+\]
+
+\textbf{Value at \(P\).}
+
+\[
+f_x(-1, -5) = -8 + 10 = 2, \qquad f_y(-1, -5) = 2 - 10 = -8 .
+\]
+
+\[
+\boxed{\nabla f = \ang{8x - 2y, -2x + 2y}, \qquad \nabla f(-1, -5) = \ang{2, -8}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find \(\nabla g\) for \(g(x, y) = x^2 - 4x^2 y - 8xy^2\) and evaluate it at \(P(-1, 2)\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives} (Power Rule, with the other variable as a constant factor):
+
+\[
+g_x = 2x - 8xy - 8y^2, \qquad g_y = -4x^2 - 16xy .
+\]
+
+\textbf{Value at \(P\).}
+
+\[
+g_x(-1, 2) = -2 - 8(-1)(2) - 8(4) = -2 + 16 - 32 = -18,
+\]
+
+\[
+g_y(-1, 2) = -4(1) - 16(-1)(2) = -4 + 32 = 28 .
+\]
+
+\[
+\boxed{\nabla g = \ang{2x - 8xy - 8y^2, -4x^2 - 16xy}, \qquad \nabla g(-1, 2) = \ang{-18, 28}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find \(\nabla p\) for \(p(x, y) = \sqrt{12 - 4x^2 - y^2}\) and evaluate it at \(P(-1, -1)\).
+\end{exercise}
+\begin{solution}
+\textbf{Where the formula holds.} The derivative of \(\sqrt{u}\) is \(\frac{1}{2\sqrt{u}}\), which needs \(u > 0\): \(4x^2 + y^2 < 12\). At \(P\), \(12 - 4 - 1 = 7 > 0\).
+
+\textbf{Partial derivatives} (Chain Rule with \(u = 12 - 4x^2 - y^2\), \(u_x = -8x\), \(u_y = -2y\)):
+
+\[
+p_x = \frac{-8x}{2\sqrt{12 - 4x^2 - y^2}} = -\frac{4x}{\sqrt{12 - 4x^2 - y^2}}, \qquad p_y = \frac{-2y}{2\sqrt{12 - 4x^2 - y^2}} = -\frac{y}{\sqrt{12 - 4x^2 - y^2}} .
+\]
+
+\textbf{Value at \(P\)} (\(\sqrt{7}\) in each denominator):
+
+\[
+p_x(-1, -1) = -\frac{4(-1)}{\sqrt{7}} = \frac{4}{\sqrt{7}}, \qquad p_y(-1, -1) = -\frac{-1}{\sqrt{7}} = \frac{1}{\sqrt{7}} .
+\]
+
+\[
+\boxed{\nabla p = \ang{-\frac{4x}{\sqrt{12 - 4x^2 - y^2}}, -\frac{y}{\sqrt{12 - 4x^2 - y^2}}}, \qquad \nabla p(-1, -1) = \ang{\frac{4}{\sqrt{7}}, \frac{1}{\sqrt{7}}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Find \(\nabla f\) for \(f(x, y) = x e^{2xy}\) and evaluate it at \(P(1, 0)\).
+\end{exercise}
+\begin{solution}
+\textbf{\(f_x\)} (Product Rule in \(x\), with \(\frac{\partial}{\partial x} e^{2xy} = 2y e^{2xy}\) by the Chain Rule):
+
+\[
+f_x = 1 \cdot e^{2xy} + x \cdot 2y e^{2xy} = (1 + 2xy)e^{2xy} .
+\]
+
+\textbf{\(f_y\)} (\(x\) is a constant factor; \(\frac{\partial}{\partial y} e^{2xy} = 2x e^{2xy}\)):
+
+\[
+f_y = x \cdot 2x e^{2xy} = 2x^2 e^{2xy} .
+\]
+
+\textbf{Value at \(P\)} (\(e^{0} = 1\)):
+
+\[
+f_x(1, 0) = (1 + 0)\cdot 1 = 1, \qquad f_y(1, 0) = 2 \cdot 1 \cdot 1 = 2 .
+\]
+
+\[
+\boxed{\nabla f = \ang{(1 + 2xy)e^{2xy}, 2x^2 e^{2xy}}, \qquad \nabla f(1, 0) = \ang{1, 2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Find \(\nabla f\) for \(f(x, y) = \sin(3x + 2y)\) and evaluate it at \(P(\pi, \frac{3\pi}{2})\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives} (Chain Rule, inner function \(3x + 2y\)):
+
+\[
+f_x = 3\cos(3x + 2y), \qquad f_y = 2\cos(3x + 2y) .
+\]
+
+\textbf{Value at \(P\).} \(3\pi + 2 \cdot \frac{3\pi}{2} = 3\pi + 3\pi = 6\pi\), and \(\cos 6\pi = 1\):
+
+\[
+\nabla f\left(\pi, \tfrac{3\pi}{2}\right) = \ang{3 \cdot 1, 2 \cdot 1} = \ang{3, 2} .
+\]
+
+\[
+\boxed{\nabla f = \ang{3\cos(3x + 2y), 2\cos(3x + 2y)}, \qquad \nabla f\left(\pi, \tfrac{3\pi}{2}\right) = \ang{3, 2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Find \(\nabla F\) for \(F(x, y) = e^{-x^2 - 2y^2}\) and evaluate it at \(P(-1, 2)\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives} (Chain Rule, inner function \(-x^2 - 2y^2\)):
+
+\[
+F_x = -2x e^{-x^2 - 2y^2}, \qquad F_y = -4y e^{-x^2 - 2y^2} .
+\]
+
+\textbf{Value at \(P\).} \(-x^2 - 2y^2 = -1 - 8 = -9\):
+
+\[
+F_x(-1, 2) = -2(-1)e^{-9} = 2e^{-9}, \qquad F_y(-1, 2) = -4(2)e^{-9} = -8e^{-9} .
+\]
+
+\[
+\boxed{\nabla F = e^{-x^2 - 2y^2}\ang{-2x, -4y}, \qquad \nabla F(-1, 2) = \ang{2e^{-9}, -8e^{-9}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Find \(\nabla h\) for \(h(x, y) = \ln(1 + x^2 + 2y^2)\) and evaluate it at \(P(2, -3)\).
+\end{exercise}
+\begin{solution}
+\textbf{Where the formula holds.} \(1 + x^2 + 2y^2 \ge 1 > 0\) everywhere, so \(h\) and its partial derivatives are defined on all of \(\R^2\).
+
+\textbf{Partial derivatives} (Chain Rule, \(\frac{d}{du}\ln u = \frac{1}{u}\)):
+
+\[
+h_x = \frac{2x}{1 + x^2 + 2y^2}, \qquad h_y = \frac{4y}{1 + x^2 + 2y^2} .
+\]
+
+\textbf{Value at \(P\).} \(1 + 4 + 18 = 23\):
+
+\[
+h_x(2, -3) = \frac{4}{23}, \qquad h_y(2, -3) = \frac{-12}{23} .
+\]
+
+\[
+\boxed{\nabla h = \ang{\frac{2x}{1 + x^2 + 2y^2}, \frac{4y}{1 + x^2 + 2y^2}}, \qquad \nabla h(2, -3) = \ang{\frac{4}{23}, -\frac{12}{23}}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 21--30}
+(1) Check that \(f\) is differentiable at \(P\) (Theorem 15.5). (2) Compute \(\nabla f\) and evaluate it at \(P\). (3) Turn the given vector into a unit vector \(\vb{u}\) (or check that it already is one). (4) Theorem 15.10: \(D_{\vb{u}} f(P) = \nabla f(P) \cdot \vb{u}\).
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Find the directional derivative of \(f(x, y) = x^2 - y^2\) at \(P(-1, -3)\) in the direction of \(\ang{\frac{3}{5}, -\frac{4}{5}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} \(f\) is a polynomial, differentiable everywhere.
+
+\textbf{Gradient.} \(\nabla f = \ang{2x, -2y}\), so \(\nabla f(-1, -3) = \ang{-2, 6}\).
+
+\textbf{Unit vector.} \(\left(\frac{3}{5}\right)^2 + \left(-\frac{4}{5}\right)^2 = \frac{9 + 16}{25} = 1\), so \(\vb{u} = \ang{\frac{3}{5}, -\frac{4}{5}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} f(-1, -3) = (-2)\left(\frac{3}{5}\right) + 6\left(-\frac{4}{5}\right) = -\frac{6}{5} - \frac{24}{5} = -\frac{30}{5} = -6 .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(-1, -3) = -6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Find the directional derivative of \(f(x, y) = 3x^2 + y^3\) at \(P(3, 2)\) in the direction of \(\ang{\frac{5}{13}, \frac{12}{13}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Polynomial, differentiable everywhere.
+
+\textbf{Gradient.} \(\nabla f = \ang{6x, 3y^2}\), so \(\nabla f(3, 2) = \ang{18, 12}\).
+
+\textbf{Unit vector.} \(\frac{25 + 144}{169} = 1\), so \(\vb{u} = \ang{\frac{5}{13}, \frac{12}{13}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} f(3, 2) = 18 \cdot \frac{5}{13} + 12 \cdot \frac{12}{13} = \frac{90 + 144}{13} = \frac{234}{13} = 18 .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(3, 2) = 18}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Find the directional derivative of \(f(x, y) = 10 - 3x^2 + \frac{y^4}{4}\) at \(P(2, -3)\) in the direction of \(\ang{\frac{\sqrt{3}}{2}, -\frac{1}{2}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Polynomial, differentiable everywhere.
+
+\textbf{Gradient.} \(f_x = -6x\), \(f_y = \frac{4y^3}{4} = y^3\), so
+
+\[
+\nabla f(2, -3) = \ang{-12, (-3)^3} = \ang{-12, -27} .
+\]
+
+\textbf{Unit vector.} \(\frac{3}{4} + \frac{1}{4} = 1\), so \(\vb{u} = \ang{\frac{\sqrt{3}}{2}, -\frac{1}{2}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} f(2, -3) = -12 \cdot \frac{\sqrt{3}}{2} + (-27)\left(-\frac{1}{2}\right) = -6\sqrt{3} + \frac{27}{2} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(2, -3) = \frac{27}{2} - 6\sqrt{3} \approx 3.11}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Find the directional derivative of \(g(x, y) = \sin \pi(2x - y)\) at \(P(-1, -1)\) in the direction of \(\ang{\frac{5}{13}, -\frac{12}{13}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} A composition of sine with a polynomial; its partial derivatives below are continuous everywhere.
+
+\textbf{Gradient} (Chain Rule, inner function \(\pi(2x - y)\), with \(\pd{}{x} = 2\pi\), \(\pd{}{y} = -\pi\)):
+
+\[
+g_x = 2\pi\cos \pi(2x - y), \qquad g_y = -\pi\cos\pi(2x - y) .
+\]
+
+At \(P\): \(\pi(2(-1) - (-1)) = -\pi\) and \(\cos(-\pi) = -1\), so
+
+\[
+\nabla g(-1, -1) = \ang{-2\pi, \pi} .
+\]
+
+\textbf{Unit vector.} \(\frac{25 + 144}{169} = 1\), so \(\vb{u} = \ang{\frac{5}{13}, -\frac{12}{13}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} g(-1, -1) = -2\pi \cdot \frac{5}{13} + \pi\left(-\frac{12}{13}\right) = \frac{-10\pi - 12\pi}{13} = -\frac{22\pi}{13} .
+\]
+
+\[
+\boxed{D_{\vb{u}} g(-1, -1) = -\frac{22\pi}{13} \approx -5.32}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Find the directional derivative of \(f(x, y) = \sqrt{4 - x^2 - 2y}\) at \(P(2, -2)\) in the direction of \(\ang{\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} The partial derivatives below are continuous where \(4 - x^2 - 2y > 0\). At \(P\): \(4 - 4 + 4 = 4 > 0\), so this holds on an open set containing \(P\).
+
+\textbf{Gradient} (Chain Rule, \(u = 4 - x^2 - 2y\)):
+
+\[
+f_x = \frac{-2x}{2\sqrt{4 - x^2 - 2y}} = -\frac{x}{\sqrt{4 - x^2 - 2y}}, \qquad f_y = \frac{-2}{2\sqrt{4 - x^2 - 2y}} = -\frac{1}{\sqrt{4 - x^2 - 2y}} .
+\]
+
+At \(P\) the root is \(\sqrt{4} = 2\):
+
+\[
+\nabla f(2, -2) = \ang{-\frac{2}{2}, -\frac{1}{2}} = \ang{-1, -\frac{1}{2}} .
+\]
+
+\textbf{Unit vector.} \(\frac{1}{5} + \frac{4}{5} = 1\), so \(\vb{u} = \ang{\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} f(2, -2) = -1 \cdot \frac{1}{\sqrt{5}} - \frac{1}{2}\cdot\frac{2}{\sqrt{5}} = -\frac{1}{\sqrt{5}} - \frac{1}{\sqrt{5}} = -\frac{2}{\sqrt{5}} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(2, -2) = -\frac{2}{\sqrt{5}} = -\frac{2\sqrt{5}}{5} \approx -0.89}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Find the directional derivative of \(f(x, y) = 13e^{xy}\) at \(P(1, 0)\) in the direction of \(\ang{5, 12}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} The partial derivatives below are continuous everywhere.
+
+\textbf{Gradient} (Chain Rule):
+
+\[
+f_x = 13y e^{xy}, \qquad f_y = 13x e^{xy}, \qquad \nabla f(1, 0) = \ang{0, 13} .
+\]
+
+\textbf{Unit vector.} \(\norm{\ang{5, 12}} = \sqrt{25 + 144} = 13\), so \(\vb{u} = \ang{\frac{5}{13}, \frac{12}{13}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} f(1, 0) = 0 \cdot \frac{5}{13} + 13 \cdot \frac{12}{13} = 12 .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(1, 0) = 12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Find the directional derivative of \(f(x, y) = 3x^2 + 2y + 5\) at \(P(1, 2)\) in the direction of \(\ang{-3, 4}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Polynomial, differentiable everywhere.
+
+\textbf{Gradient.} \(\nabla f = \ang{6x, 2}\), so \(\nabla f(1, 2) = \ang{6, 2}\).
+
+\textbf{Unit vector.} \(\norm{\ang{-3, 4}} = \sqrt{9 + 16} = 5\), so \(\vb{u} = \ang{-\frac{3}{5}, \frac{4}{5}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} f(1, 2) = 6\left(-\frac{3}{5}\right) + 2 \cdot \frac{4}{5} = -\frac{18}{5} + \frac{8}{5} = -\frac{10}{5} = -2 .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(1, 2) = -2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Find the directional derivative of \(h(x, y) = e^{-x - y}\) at \(P(\ln 2, \ln 3)\) in the direction of \(\ang{1, 1}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} The partial derivatives below are continuous everywhere.
+
+\textbf{Gradient} (Chain Rule, inner function \(-x - y\)):
+
+\[
+h_x = -e^{-x - y}, \qquad h_y = -e^{-x - y} .
+\]
+
+At \(P\): \(e^{-\ln 2 - \ln 3} = e^{-\ln 6} = \frac{1}{6}\), so \(\nabla h(\ln 2, \ln 3) = \ang{-\frac{1}{6}, -\frac{1}{6}}\).
+
+\textbf{Unit vector.} \(\norm{\ang{1, 1}} = \sqrt{2}\), so \(\vb{u} = \ang{\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} h(\ln 2, \ln 3) = -\frac{1}{6}\cdot\frac{1}{\sqrt{2}} - \frac{1}{6}\cdot\frac{1}{\sqrt{2}} = -\frac{2}{6\sqrt{2}} = -\frac{1}{3\sqrt{2}} .
+\]
+
+\[
+\boxed{D_{\vb{u}} h(\ln 2, \ln 3) = -\frac{1}{3\sqrt{2}} = -\frac{\sqrt{2}}{6} \approx -0.24}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Find the directional derivative of \(g(x, y) = \ln(4 + x^2 + y^2)\) at the point \((-1, 2)\) in the direction of \(\ang{2, 1}\). (The book prints the point as \(g(-1, 2)\); it is read as \(P(-1, 2)\).)
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} \(4 + x^2 + y^2 \ge 4 > 0\), so the partial derivatives below are continuous everywhere.
+
+\textbf{Gradient} (Chain Rule):
+
+\[
+g_x = \frac{2x}{4 + x^2 + y^2}, \qquad g_y = \frac{2y}{4 + x^2 + y^2} .
+\]
+
+At \(P\): \(4 + 1 + 4 = 9\), so \(\nabla g(-1, 2) = \ang{-\frac{2}{9}, \frac{4}{9}}\).
+
+\textbf{Unit vector.} \(\norm{\ang{2, 1}} = \sqrt{5}\), so \(\vb{u} = \ang{\frac{2}{\sqrt{5}}, \frac{1}{\sqrt{5}}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} g(-1, 2) = -\frac{2}{9}\cdot\frac{2}{\sqrt{5}} + \frac{4}{9}\cdot\frac{1}{\sqrt{5}} = \frac{-4 + 4}{9\sqrt{5}} = 0 .
+\]
+
+\[
+\boxed{D_{\vb{u}} g(-1, 2) = 0}
+\]
+
+The direction \(\ang{2, 1}\) is orthogonal to \(\nabla g(-1, 2)\), so it is tangent to the level curve (a circle about the origin) through \((-1, 2)\).
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Find the directional derivative of \(f(x, y) = \frac{x}{x - y}\) at \(P(4, 1)\) in the direction of \(\ang{-1, 2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} The partial derivatives below are continuous where \(x \ne y\), an open set containing \(P(4, 1)\).
+
+\textbf{Gradient} (Quotient Rule):
+
+\[
+f_x = \frac{1 \cdot (x - y) - x \cdot 1}{(x - y)^2} = \frac{-y}{(x - y)^2}, \qquad f_y = \frac{0 \cdot (x - y) - x \cdot (-1)}{(x - y)^2} = \frac{x}{(x - y)^2} .
+\]
+
+At \(P\): \((4 - 1)^2 = 9\), so \(\nabla f(4, 1) = \ang{-\frac{1}{9}, \frac{4}{9}}\).
+
+\textbf{Unit vector.} \(\norm{\ang{-1, 2}} = \sqrt{5}\), so \(\vb{u} = \ang{-\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}}\).
+
+\textbf{Theorem 15.10.}
+
+\[
+D_{\vb{u}} f(4, 1) = -\frac{1}{9}\left(-\frac{1}{\sqrt{5}}\right) + \frac{4}{9}\cdot\frac{2}{\sqrt{5}} = \frac{1 + 8}{9\sqrt{5}} = \frac{1}{\sqrt{5}} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(4, 1) = \frac{1}{\sqrt{5}} = \frac{\sqrt{5}}{5} \approx 0.45}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 31--36}
+By Theorem 15.11 (with \(f\) differentiable at \(P\) and \(\nabla f(P) \ne \vb{0}\)): (a) steepest ascent is along \(\frac{\nabla f(P)}{\norm{\nabla f(P)}}\) and steepest descent along the negative of that vector; (b) if \(\nabla f(P) = \ang{p, q}\), the vector \(\ang{q, -p}\) is orthogonal to it (check: \(pq - qp = 0\)), so it points in a direction of no change (its negative does too). A common positive factor of the gradient is removed before normalizing, since it does not change the direction.
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+\(f(x, y) = x^2 - 4y^2 - 9\), \(P(1, -2)\). (a) Unit vectors of steepest ascent and descent at \(P\). (b) A vector pointing in a direction of no change at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Polynomial, differentiable everywhere.
+
+\textbf{Gradient.} \(\nabla f = \ang{2x, -8y}\), so \(\nabla f(1, -2) = \ang{2, 16} = 2\ang{1, 8}\).
+
+\textbf{(a)} \(\norm{\ang{1, 8}} = \sqrt{1 + 64} = \sqrt{65}\).
+
+\[
+\boxed{\text{ascent: } \ang{\frac{1}{\sqrt{65}}, \frac{8}{\sqrt{65}}}, \qquad \text{descent: } \ang{-\frac{1}{\sqrt{65}}, -\frac{8}{\sqrt{65}}}}
+\]
+
+\textbf{(b)} With \(\ang{p, q} = \ang{2, 16}\), the vector \(\ang{q, -p} = \ang{16, -2}\), or more simply \(\ang{8, -1}\). Check: \(\ang{2, 16} \cdot \ang{8, -1} = 16 - 16 = 0\).
+
+\[
+\boxed{\ang{8, -1} \ \text{(or } \ang{-8, 1}\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+\(f(x, y) = x^2 + 4xy - y^2\), \(P(2, 1)\). (a) Unit vectors of steepest ascent and descent at \(P\). (b) A vector pointing in a direction of no change at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Polynomial, differentiable everywhere.
+
+\textbf{Gradient.} \(f_x = 2x + 4y\), \(f_y = 4x - 2y\), so \(\nabla f(2, 1) = \ang{4 + 4, 8 - 2} = \ang{8, 6}\).
+
+\textbf{(a)} \(\norm{\ang{8, 6}} = \sqrt{64 + 36} = 10\).
+
+\[
+\boxed{\text{ascent: } \ang{\frac{4}{5}, \frac{3}{5}}, \qquad \text{descent: } \ang{-\frac{4}{5}, -\frac{3}{5}}}
+\]
+
+\textbf{(b)} \(\ang{6, -8}\), or more simply \(\ang{3, -4}\). Check: \(\ang{8, 6} \cdot \ang{3, -4} = 24 - 24 = 0\).
+
+\[
+\boxed{\ang{3, -4} \ \text{(or } \ang{-3, 4}\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+\(f(x, y) = x^4 - x^2 y + y^2 + 6\), \(P(-1, 1)\). (a) Unit vectors of steepest ascent and descent at \(P\). (b) A vector pointing in a direction of no change at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Polynomial, differentiable everywhere.
+
+\textbf{Gradient.} \(f_x = 4x^3 - 2xy\), \(f_y = -x^2 + 2y\).
+
+\[
+f_x(-1, 1) = 4(-1) - 2(-1)(1) = -4 + 2 = -2, \qquad f_y(-1, 1) = -1 + 2 = 1 .
+\]
+
+So \(\nabla f(-1, 1) = \ang{-2, 1}\) and \(\norm{\nabla f(-1, 1)} = \sqrt{5}\).
+
+\textbf{(a)}
+
+\[
+\boxed{\text{ascent: } \ang{-\frac{2}{\sqrt{5}}, \frac{1}{\sqrt{5}}}, \qquad \text{descent: } \ang{\frac{2}{\sqrt{5}}, -\frac{1}{\sqrt{5}}}}
+\]
+
+\textbf{(b)} \(\ang{q, -p} = \ang{1, 2}\). Check: \(\ang{-2, 1} \cdot \ang{1, 2} = -2 + 2 = 0\).
+
+\[
+\boxed{\ang{1, 2} \ \text{(or } \ang{-1, -2}\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+\(p(x, y) = \sqrt{20 + x^2 + 2xy - y^2}\), \(P(1, 2)\). (a) Unit vectors of steepest ascent and descent at \(P\). (b) A vector pointing in a direction of no change at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} The partial derivatives below are continuous where \(20 + x^2 + 2xy - y^2 > 0\); at \(P\) this is \(20 + 1 + 4 - 4 = 21 > 0\).
+
+\textbf{Gradient} (Chain Rule, \(u = 20 + x^2 + 2xy - y^2\), \(u_x = 2x + 2y\), \(u_y = 2x - 2y\)):
+
+\[
+p_x = \frac{2x + 2y}{2\sqrt{u}} = \frac{x + y}{\sqrt{u}}, \qquad p_y = \frac{2x - 2y}{2\sqrt{u}} = \frac{x - y}{\sqrt{u}} .
+\]
+
+At \(P\): \(\nabla p(1, 2) = \ang{\frac{3}{\sqrt{21}}, -\frac{1}{\sqrt{21}}} = \frac{1}{\sqrt{21}}\ang{3, -1}\).
+
+\textbf{(a)} The positive factor \(\frac{1}{\sqrt{21}}\) does not change the direction; \(\norm{\ang{3, -1}} = \sqrt{10}\).
+
+\[
+\boxed{\text{ascent: } \ang{\frac{3}{\sqrt{10}}, -\frac{1}{\sqrt{10}}}, \qquad \text{descent: } \ang{-\frac{3}{\sqrt{10}}, \frac{1}{\sqrt{10}}}}
+\]
+
+\textbf{(b)} \(\ang{-1, -3}\), or \(\ang{1, 3}\). Check: \(\ang{3, -1} \cdot \ang{1, 3} = 3 - 3 = 0\).
+
+\[
+\boxed{\ang{1, 3} \ \text{(or } \ang{-1, -3}\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+\(F(x, y) = e^{-x^2/2 - y^2/2}\), \(P(-1, 1)\). (a) Unit vectors of steepest ascent and descent at \(P\). (b) A vector pointing in a direction of no change at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} The partial derivatives below are continuous everywhere.
+
+\textbf{Gradient} (Chain Rule, inner function \(-\frac{x^2}{2} - \frac{y^2}{2}\)):
+
+\[
+F_x = -x e^{-x^2/2 - y^2/2}, \qquad F_y = -y e^{-x^2/2 - y^2/2} .
+\]
+
+At \(P\): \(-\frac{1}{2} - \frac{1}{2} = -1\), so \(\nabla F(-1, 1) = \ang{e^{-1}, -e^{-1}} = e^{-1}\ang{1, -1}\).
+
+\textbf{(a)} \(\norm{\ang{1, -1}} = \sqrt{2}\).
+
+\[
+\boxed{\text{ascent: } \ang{\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}}, \qquad \text{descent: } \ang{-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}}}
+\]
+
+\textbf{(b)} \(\ang{1, 1}\). Check: \(\ang{1, -1} \cdot \ang{1, 1} = 0\).
+
+\[
+\boxed{\ang{1, 1} \ \text{(or } \ang{-1, -1}\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+\(f(x, y) = 2\sin(2x - 3y)\), \(P(0, \pi)\). (a) Unit vectors of steepest ascent and descent at \(P\). (b) A vector pointing in a direction of no change at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} The partial derivatives below are continuous everywhere.
+
+\textbf{Gradient} (Chain Rule, inner function \(2x - 3y\)):
+
+\[
+f_x = 4\cos(2x - 3y), \qquad f_y = -6\cos(2x - 3y) .
+\]
+
+At \(P\): \(2 \cdot 0 - 3\pi = -3\pi\), \(\cos(-3\pi) = -1\), so \(\nabla f(0, \pi) = \ang{-4, 6} = 2\ang{-2, 3}\).
+
+\textbf{(a)} \(\norm{\ang{-2, 3}} = \sqrt{13}\).
+
+\[
+\boxed{\text{ascent: } \ang{-\frac{2}{\sqrt{13}}, \frac{3}{\sqrt{13}}}, \qquad \text{descent: } \ang{\frac{2}{\sqrt{13}}, -\frac{3}{\sqrt{13}}}}
+\]
+
+\textbf{(b)} \(\ang{3, 2}\). Check: \(\ang{-2, 3} \cdot \ang{3, 2} = -6 + 6 = 0\).
+
+\[
+\boxed{\ang{3, 2} \ \text{(or } \ang{-3, -2}\text{)}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 37--42}
+(a) Compute \(\nabla f(P)\). (b) By Theorem 15.11 the angle of maximum increase is the angle of \(\nabla f(P)\), maximum decrease is that angle plus \(\pi\), and zero change is that angle plus \(\frac{\pi}{2}\) and plus \(\frac{3\pi}{2}\) (all reduced to \([0, 2\pi)\)). (c) With \(\vb{u} = \ang{\cos\theta, \sin\theta}\), Theorem 15.10 gives \(g(\theta) = f_x(P)\cos\theta + f_y(P)\sin\theta\). (d) Maximize \(g\) on \([0, 2\pi)\): solve \(g'(\theta) = 0\) and compare the values. (e) Compare with (a) and (b).
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+\(f(x, y) = 10 - 2x^2 - 3y^2\), \(P(3, 2)\). (a) Gradient at \(P\). (b) Angles of maximum increase, maximum decrease, zero change. (c) \(g(\theta) = D_{\vb{u}} f(P)\) for \(\vb{u} = \ang{\cos\theta, \sin\theta}\). (d) Maximize \(g\). (e) Check against the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(f\) is a polynomial (differentiable everywhere); \(\nabla f = \ang{-4x, -6y}\), so
+
+\[
+\boxed{\nabla f(3, 2) = \ang{-12, -12}}
+\]
+
+\textbf{(b)} \(\ang{-12, -12}\) points into the third quadrant along the line \(y = x\), so its angle is \(\frac{5\pi}{4}\).
+
+\[
+\boxed{\text{max increase } \theta = \frac{5\pi}{4}, \quad \text{max decrease } \theta = \frac{\pi}{4}, \quad \text{zero change } \theta = \frac{3\pi}{4}, \ \frac{7\pi}{4}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{g(\theta) = -12\cos\theta - 12\sin\theta}
+\]
+
+\textbf{(d)} \(g'(\theta) = 12\sin\theta - 12\cos\theta = 0\) gives \(\tan\theta = 1\), so \(\theta = \frac{\pi}{4}\) or \(\theta = \frac{5\pi}{4}\).
+
+\[
+g\left(\tfrac{\pi}{4}\right) = -12\cdot\tfrac{\sqrt{2}}{2} - 12\cdot\tfrac{\sqrt{2}}{2} = -12\sqrt{2}, \qquad g\left(\tfrac{5\pi}{4}\right) = -12\left(-\tfrac{\sqrt{2}}{2}\right) - 12\left(-\tfrac{\sqrt{2}}{2}\right) = 12\sqrt{2} .
+\]
+
+\[
+\boxed{\text{maximum at } \theta = \frac{5\pi}{4}, \quad g_{\max} = 12\sqrt{2} \approx 16.97}
+\]
+
+\textbf{(e)} \(\ang{\cos\frac{5\pi}{4}, \sin\frac{5\pi}{4}} = \ang{-\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}}\) and \(\frac{\nabla f(3, 2)}{\norm{\nabla f(3, 2)}} = \frac{\ang{-12, -12}}{12\sqrt{2}} = \ang{-\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}}\): the same vector. Also \(\norm{\nabla f(3, 2)} = \sqrt{144 + 144} = 12\sqrt{2} = g_{\max}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+\(f(x, y) = 8 + x^2 + 3y^2\), \(P(-3, -1)\). (a) Gradient at \(P\). (b) Angles of maximum increase, maximum decrease, zero change. (c) \(g(\theta)\). (d) Maximize \(g\). (e) Check against the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Polynomial; \(\nabla f = \ang{2x, 6y}\), so
+
+\[
+\boxed{\nabla f(-3, -1) = \ang{-6, -6}}
+\]
+
+\textbf{(b)} Same direction as in Exercise 37 (third quadrant, along \(y = x\)):
+
+\[
+\boxed{\text{max increase } \theta = \frac{5\pi}{4}, \quad \text{max decrease } \theta = \frac{\pi}{4}, \quad \text{zero change } \theta = \frac{3\pi}{4}, \ \frac{7\pi}{4}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{g(\theta) = -6\cos\theta - 6\sin\theta}
+\]
+
+\textbf{(d)} \(g'(\theta) = 6\sin\theta - 6\cos\theta = 0\) gives \(\tan\theta = 1\): \(\theta = \frac{\pi}{4}\) or \(\frac{5\pi}{4}\).
+
+\[
+g\left(\tfrac{\pi}{4}\right) = -6\sqrt{2}, \qquad g\left(\tfrac{5\pi}{4}\right) = -6\left(-\tfrac{\sqrt{2}}{2}\right) - 6\left(-\tfrac{\sqrt{2}}{2}\right) = 6\sqrt{2} .
+\]
+
+\[
+\boxed{\text{maximum at } \theta = \frac{5\pi}{4}, \quad g_{\max} = 6\sqrt{2} \approx 8.49}
+\]
+
+\textbf{(e)} \(\frac{\ang{-6, -6}}{6\sqrt{2}} = \ang{-\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}} = \ang{\cos\frac{5\pi}{4}, \sin\frac{5\pi}{4}}\), and \(\norm{\nabla f(-3, -1)} = \sqrt{72} = 6\sqrt{2} = g_{\max}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+\(f(x, y) = \sqrt{2 + x^2 + y^2}\), \(P(\sqrt{3}, 1)\). (a) Gradient at \(P\). (b) Angles of maximum increase, maximum decrease, zero change. (c) \(g(\theta)\). (d) Maximize \(g\). (e) Check against the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(2 + x^2 + y^2 \ge 2 > 0\), so the partial derivatives below are continuous everywhere (Chain Rule):
+
+\[
+f_x = \frac{2x}{2\sqrt{2 + x^2 + y^2}} = \frac{x}{\sqrt{2 + x^2 + y^2}}, \qquad f_y = \frac{y}{\sqrt{2 + x^2 + y^2}} .
+\]
+
+At \(P\): \(\sqrt{2 + 3 + 1} = \sqrt{6}\), so \(\nabla f = \ang{\frac{\sqrt{3}}{\sqrt{6}}, \frac{1}{\sqrt{6}}}\).
+
+\[
+\boxed{\nabla f(\sqrt{3}, 1) = \ang{\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{6}}}}
+\]
+
+\textbf{(b)} Both components are positive and \(\tan\theta = \frac{1/\sqrt{6}}{1/\sqrt{2}} = \frac{\sqrt{2}}{\sqrt{6}} = \frac{1}{\sqrt{3}}\), so the gradient's angle is \(\frac{\pi}{6}\).
+
+\[
+\boxed{\text{max increase } \theta = \frac{\pi}{6}, \quad \text{max decrease } \theta = \frac{7\pi}{6}, \quad \text{zero change } \theta = \frac{2\pi}{3}, \ \frac{5\pi}{3}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{g(\theta) = \frac{1}{\sqrt{2}}\cos\theta + \frac{1}{\sqrt{6}}\sin\theta}
+\]
+
+\textbf{(d)} \(g'(\theta) = -\frac{1}{\sqrt{2}}\sin\theta + \frac{1}{\sqrt{6}}\cos\theta = 0\) gives \(\tan\theta = \frac{1}{\sqrt{3}}\): \(\theta = \frac{\pi}{6}\) or \(\frac{7\pi}{6}\).
+
+\[
+g\left(\tfrac{\pi}{6}\right) = \frac{1}{\sqrt{2}}\cdot\frac{\sqrt{3}}{2} + \frac{1}{\sqrt{6}}\cdot\frac{1}{2} = \frac{3}{2\sqrt{6}} + \frac{1}{2\sqrt{6}} = \frac{2}{\sqrt{6}} = \frac{\sqrt{6}}{3}, \qquad g\left(\tfrac{7\pi}{6}\right) = -\frac{\sqrt{6}}{3} .
+\]
+
+(Here \(\frac{\sqrt{3}}{2\sqrt{2}} = \frac{\sqrt{3}\sqrt{3}}{2\sqrt{2}\sqrt{3}} = \frac{3}{2\sqrt{6}}\).)
+
+\[
+\boxed{\text{maximum at } \theta = \frac{\pi}{6}, \quad g_{\max} = \frac{\sqrt{6}}{3} \approx 0.82}
+\]
+
+\textbf{(e)} \(\norm{\nabla f(P)} = \sqrt{\frac{1}{2} + \frac{1}{6}} = \sqrt{\frac{2}{3}} = \frac{\sqrt{6}}{3} = g_{\max}\), and \(\frac{\nabla f(P)}{\norm{\nabla f(P)}} = \frac{3}{\sqrt{6}}\ang{\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{6}}} = \ang{\frac{\sqrt{3}}{2}, \frac{1}{2}} = \ang{\cos\frac{\pi}{6}, \sin\frac{\pi}{6}}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+\(f(x, y) = \sqrt{12 - x^2 - y^2}\), \(P(-1, -\frac{1}{\sqrt{3}})\). (a) Gradient at \(P\). (b) Angles of maximum increase, maximum decrease, zero change. (c) \(g(\theta)\). (d) Maximize \(g\). (e) Check against the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The partial derivatives are continuous where \(x^2 + y^2 < 12\); at \(P\), \(x^2 + y^2 = 1 + \frac{1}{3} = \frac{4}{3}\). Chain Rule:
+
+\[
+f_x = -\frac{x}{\sqrt{12 - x^2 - y^2}}, \qquad f_y = -\frac{y}{\sqrt{12 - x^2 - y^2}} .
+\]
+
+At \(P\): \(\sqrt{12 - \frac{4}{3}} = \sqrt{\frac{32}{3}} = \frac{4\sqrt{2}}{\sqrt{3}}\), so
+
+\[
+f_x = \frac{1}{4\sqrt{2}/\sqrt{3}} = \frac{\sqrt{3}}{4\sqrt{2}} = \frac{\sqrt{6}}{8}, \qquad f_y = \frac{1/\sqrt{3}}{4\sqrt{2}/\sqrt{3}} = \frac{1}{4\sqrt{2}} = \frac{\sqrt{2}}{8} .
+\]
+
+\[
+\boxed{\nabla f\left(-1, -\tfrac{1}{\sqrt{3}}\right) = \ang{\frac{\sqrt{6}}{8}, \frac{\sqrt{2}}{8}}}
+\]
+
+\textbf{(b)} Both components positive, \(\tan\theta = \frac{\sqrt{2}}{\sqrt{6}} = \frac{1}{\sqrt{3}}\), so the angle is \(\frac{\pi}{6}\).
+
+\[
+\boxed{\text{max increase } \theta = \frac{\pi}{6}, \quad \text{max decrease } \theta = \frac{7\pi}{6}, \quad \text{zero change } \theta = \frac{2\pi}{3}, \ \frac{5\pi}{3}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{g(\theta) = \frac{\sqrt{6}}{8}\cos\theta + \frac{\sqrt{2}}{8}\sin\theta}
+\]
+
+\textbf{(d)} \(g'(\theta) = -\frac{\sqrt{6}}{8}\sin\theta + \frac{\sqrt{2}}{8}\cos\theta = 0\) gives \(\tan\theta = \frac{\sqrt{2}}{\sqrt{6}} = \frac{1}{\sqrt{3}}\): \(\theta = \frac{\pi}{6}\) or \(\frac{7\pi}{6}\).
+
+\[
+g\left(\tfrac{\pi}{6}\right) = \frac{\sqrt{6}}{8}\cdot\frac{\sqrt{3}}{2} + \frac{\sqrt{2}}{8}\cdot\frac{1}{2} = \frac{\sqrt{18} + \sqrt{2}}{16} = \frac{3\sqrt{2} + \sqrt{2}}{16} = \frac{\sqrt{2}}{4}, \qquad g\left(\tfrac{7\pi}{6}\right) = -\frac{\sqrt{2}}{4} .
+\]
+
+\[
+\boxed{\text{maximum at } \theta = \frac{\pi}{6}, \quad g_{\max} = \frac{\sqrt{2}}{4} \approx 0.35}
+\]
+
+\textbf{(e)} \(\norm{\nabla f(P)} = \sqrt{\frac{6}{64} + \frac{2}{64}} = \frac{\sqrt{8}}{8} = \frac{\sqrt{2}}{4} = g_{\max}\), and \(\frac{\nabla f(P)}{\norm{\nabla f(P)}} = \frac{4}{\sqrt{2}}\ang{\frac{\sqrt{6}}{8}, \frac{\sqrt{2}}{8}} = \ang{\frac{\sqrt{3}}{2}, \frac{1}{2}} = \ang{\cos\frac{\pi}{6}, \sin\frac{\pi}{6}}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+\(f(x, y) = e^{-x^2 - 2y^2}\), \(P(-1, 0)\). (a) Gradient at \(P\). (b) Angles of maximum increase, maximum decrease, zero change. (c) \(g(\theta)\). (d) Maximize \(g\). (e) Check against the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Partial derivatives (Chain Rule), continuous everywhere:
+
+\[
+f_x = -2x e^{-x^2 - 2y^2}, \qquad f_y = -4y e^{-x^2 - 2y^2} .
+\]
+
+At \(P\): \(e^{-1 - 0} = e^{-1}\).
+
+\[
+\boxed{\nabla f(-1, 0) = \ang{\frac{2}{e}, 0}}
+\]
+
+\textbf{(b)} The gradient points along the positive \(x\)-axis (angle \(0\)).
+
+\[
+\boxed{\text{max increase } \theta = 0, \quad \text{max decrease } \theta = \pi, \quad \text{zero change } \theta = \frac{\pi}{2}, \ \frac{3\pi}{2}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{g(\theta) = \frac{2}{e}\cos\theta}
+\]
+
+\textbf{(d)} \(g'(\theta) = -\frac{2}{e}\sin\theta = 0\) gives \(\theta = 0\) or \(\pi\); \(g(0) = \frac{2}{e}\), \(g(\pi) = -\frac{2}{e}\).
+
+\[
+\boxed{\text{maximum at } \theta = 0, \quad g_{\max} = \frac{2}{e} \approx 0.74}
+\]
+
+\textbf{(e)} \(\ang{\cos 0, \sin 0} = \ang{1, 0} = \frac{\nabla f(P)}{\norm{\nabla f(P)}}\), and \(\norm{\nabla f(P)} = \frac{2}{e} = g_{\max}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+\(f(x, y) = \ln(1 + 2x^2 + 3y^2)\), \(P(\frac{3}{4}, -\sqrt{3})\). (a) Gradient at \(P\). (b) Angles of maximum increase, maximum decrease, zero change. (c) \(g(\theta)\). (d) Maximize \(g\). (e) Check against the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(1 + 2x^2 + 3y^2 \ge 1 > 0\), so the partial derivatives below are continuous everywhere (Chain Rule):
+
+\[
+f_x = \frac{4x}{1 + 2x^2 + 3y^2}, \qquad f_y = \frac{6y}{1 + 2x^2 + 3y^2} .
+\]
+
+At \(P\): \(1 + 2\cdot\frac{9}{16} + 3\cdot 3 = 1 + \frac{9}{8} + 9 = \frac{89}{8}\); \(4x = 3\), \(6y = -6\sqrt{3}\). So
+
+\[
+f_x = \frac{3}{89/8} = \frac{24}{89}, \qquad f_y = \frac{-6\sqrt{3}}{89/8} = -\frac{48\sqrt{3}}{89} .
+\]
+
+\[
+\boxed{\nabla f\left(\tfrac{3}{4}, -\sqrt{3}\right) = \ang{\frac{24}{89}, -\frac{48\sqrt{3}}{89}} = \frac{24}{89}\ang{1, -2\sqrt{3}}}
+\]
+
+\textbf{(b)} The gradient lies in the fourth quadrant with \(\tan\theta = -2\sqrt{3}\). Its angle is \(\theta_1 = 2\pi - \arctan(2\sqrt{3})\). Numerically, \(\arctan(2\sqrt{3}) \approx 1.2898\) rad (\(73.90^\circ\)).
+
+\[
+\boxed{\begin{gathered} \text{max increase } \theta = 2\pi - \arctan(2\sqrt{3}) \approx 4.993 \ (286.10^\circ) \\ \text{max decrease } \theta = \pi - \arctan(2\sqrt{3}) \approx 1.852 \ (106.10^\circ) \\ \text{zero change } \theta = \arctan\tfrac{1}{2\sqrt{3}} \approx 0.281 \ (16.10^\circ) \text{ and } \pi + \arctan\tfrac{1}{2\sqrt{3}} \approx 3.423 \ (196.10^\circ) \end{gathered}}
+\]
+
+(Zero change: \(g(\theta) = 0\) in part (c) means \(\cos\theta = 2\sqrt{3}\sin\theta\), so \(\tan\theta = \frac{1}{2\sqrt{3}}\); these are the gradient's angle plus \(\frac{\pi}{2}\) and plus \(\frac{3\pi}{2}\), reduced to \([0, 2\pi)\).)
+
+\textbf{(c)}
+
+\[
+\boxed{g(\theta) = \frac{24}{89}\left(\cos\theta - 2\sqrt{3}\sin\theta\right)}
+\]
+
+\textbf{(d)} \(g'(\theta) = \frac{24}{89}\left(-\sin\theta - 2\sqrt{3}\cos\theta\right) = 0\) gives \(\tan\theta = -2\sqrt{3}\): \(\theta = \pi - \arctan(2\sqrt{3})\) (second quadrant, \(\cos\theta = -\frac{1}{\sqrt{13}}\), \(\sin\theta = \frac{2\sqrt{3}}{\sqrt{13}}\)) or \(\theta = 2\pi - \arctan(2\sqrt{3})\) (fourth quadrant, \(\cos\theta = \frac{1}{\sqrt{13}}\), \(\sin\theta = -\frac{2\sqrt{3}}{\sqrt{13}}\)). (Here \(\sqrt{1 + 12} = \sqrt{13}\).) At the fourth-quadrant angle,
+
+\[
+g = \frac{24}{89}\left(\frac{1}{\sqrt{13}} + \frac{2\sqrt{3}\cdot 2\sqrt{3}}{\sqrt{13}}\right) = \frac{24}{89}\cdot\frac{13}{\sqrt{13}} = \frac{24\sqrt{13}}{89},
+\]
+
+and at the second-quadrant angle \(g = -\frac{24\sqrt{13}}{89}\).
+
+\[
+\boxed{\text{maximum at } \theta = 2\pi - \arctan(2\sqrt{3}) \approx 4.993, \quad g_{\max} = \frac{24\sqrt{13}}{89} \approx 0.972}
+\]
+
+\textbf{(e)} \(\norm{\nabla f(P)} = \frac{24}{89}\sqrt{1 + 12} = \frac{24\sqrt{13}}{89} = g_{\max}\), and \(\frac{\nabla f(P)}{\norm{\nabla f(P)}} = \ang{\frac{1}{\sqrt{13}}, -\frac{2\sqrt{3}}{\sqrt{13}}}\), the unit vector at the maximizing angle.
+\end{solution}
+
+\subsection*{Method for Exercises 43--46}
+Find the value \(f(P)\) and the level curve \(f(x, y) = f(P)\). Compute \(\nabla f(P)\). By Theorems 15.11 and 15.12: maximum increase along \(\nabla f(P)\), maximum decrease along \(-\nabla f(P)\), no change along the two unit vectors orthogonal to \(\nabla f(P)\), which are tangent to the level curve. In the figures the level curve is red, the arrow of maximum increase green, maximum decrease blue, and the two directions of no change black.
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+\(f(x, y) = 8 + 4x^2 + 2y^2\), \(P(2, -4)\). Sketch the level curve through \(P\) and show the directions of maximum increase, maximum decrease and no change.
+\end{exercise}
+\begin{solution}
+\textbf{Level curve.} \(f(2, -4) = 8 + 16 + 32 = 56\), so the curve is
+
+\[
+8 + 4x^2 + 2y^2 = 56 \iff 4x^2 + 2y^2 = 48 \iff \frac{x^2}{12} + \frac{y^2}{24} = 1,
+\]
+
+an ellipse with semi-axes \(\sqrt{12} \approx 3.46\) (along \(x\)) and \(\sqrt{24} \approx 4.90\) (along \(y\)).
+
+\textbf{Gradient.} \(\nabla f = \ang{8x, 4y}\), so \(\nabla f(2, -4) = \ang{16, -16} = 16\ang{1, -1}\).
+
+\[
+\boxed{\text{increase: } \ang{\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}}}, \quad \text{decrease: } \ang{-\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}}}, \quad \text{no change: } \pm\ang{\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}}}}
+\]
+
+Check: \(\ang{1, -1}\cdot\ang{1, 1} = 0\). Maximum increase points outward from the ellipse (toward larger values of \(f\)).
+
+\begin{center}
+  \input{../figures/15-5-ex43}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+\(f(x, y) = -4 + 6x^2 + 3y^2\), \(P(-1, -2)\). Sketch the level curve through \(P\) and show the directions of maximum increase, maximum decrease and no change.
+\end{exercise}
+\begin{solution}
+\textbf{Level curve.} \(f(-1, -2) = -4 + 6 + 12 = 14\), so
+
+\[
+-4 + 6x^2 + 3y^2 = 14 \iff 6x^2 + 3y^2 = 18 \iff \frac{x^2}{3} + \frac{y^2}{6} = 1,
+\]
+
+an ellipse with semi-axes \(\sqrt{3} \approx 1.73\) and \(\sqrt{6} \approx 2.45\).
+
+\textbf{Gradient.} \(\nabla f = \ang{12x, 6y}\), so \(\nabla f(-1, -2) = \ang{-12, -12} = 12\ang{-1, -1}\).
+
+\[
+\boxed{\text{increase: } \ang{-\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}}}, \quad \text{decrease: } \ang{\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}}}, \quad \text{no change: } \pm\ang{\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}}}}
+\]
+
+Check: \(\ang{-1, -1}\cdot\ang{1, -1} = -1 + 1 = 0\).
+
+\begin{center}
+  \input{../figures/15-5-ex44}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+\(f(x, y) = x^2 + xy + y^2 + 7\), \(P(-3, 3)\). Sketch the level curve through \(P\) and show the directions of maximum increase, maximum decrease and no change.
+\end{exercise}
+\begin{solution}
+\textbf{Level curve.} \(f(-3, 3) = 9 - 9 + 9 + 7 = 16\), so the curve is \(x^2 + xy + y^2 = 9\). This is an ellipse tilted at \(45^\circ\): with \(x = \frac{X - Y}{\sqrt{2}}\), \(y = \frac{X + Y}{\sqrt{2}}\) (a rotation by \(\frac{\pi}{4}\)),
+
+\[
+x^2 + y^2 = X^2 + Y^2, \qquad xy = \frac{X^2 - Y^2}{2}, \qquad x^2 + xy + y^2 = \frac{3}{2}X^2 + \frac{1}{2}Y^2,
+\]
+
+so the curve is \(\frac{X^2}{6} + \frac{Y^2}{18} = 1\): semi-axis \(\sqrt{6} \approx 2.45\) along the line \(y = x\) and \(\sqrt{18} \approx 4.24\) along the line \(y = -x\). The point \(P(-3, 3)\) is on the line \(y = -x\) at distance \(\sqrt{18}\) from the origin: it is an end of the long axis.
+
+\textbf{Gradient.} \(\nabla f = \ang{2x + y, x + 2y}\), so \(\nabla f(-3, 3) = \ang{-6 + 3, -3 + 6} = \ang{-3, 3} = 3\ang{-1, 1}\).
+
+\[
+\boxed{\text{increase: } \ang{-\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}}}, \quad \text{decrease: } \ang{\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}}}, \quad \text{no change: } \pm\ang{\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}}}}
+\]
+
+The gradient points straight away from the origin, as it should at the end of an axis of the ellipse.
+
+\begin{center}
+  \input{../figures/15-5-ex45}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+\(f(x, y) = \tan(2x + 2y)\), \(P(\frac{\pi}{16}, \frac{\pi}{16})\). Sketch the level curve through \(P\) and show the directions of maximum increase, maximum decrease and no change.
+\end{exercise}
+\begin{solution}
+\textbf{Level curve.} At \(P\): \(2x + 2y = \frac{\pi}{8} + \frac{\pi}{8} = \frac{\pi}{4}\), so \(f(P) = \tan\frac{\pi}{4} = 1\). The level set \(\tan(2x + 2y) = 1\) is \(2x + 2y = \frac{\pi}{4} + k\pi\) for integers \(k\): a family of parallel lines. The one through \(P\) (\(k = 0\)) is
+
+\[
+x + y = \frac{\pi}{8} .
+\]
+
+\textbf{Gradient} (Chain Rule, \(\frac{d}{du}\tan u = \sec^2 u\); continuous where \(\cos(2x + 2y) \ne 0\), which holds near \(P\)):
+
+\[
+\nabla f = \ang{2\sec^2(2x + 2y), 2\sec^2(2x + 2y)}, \qquad \nabla f(P) = \ang{2\sec^2\tfrac{\pi}{4}, 2\sec^2\tfrac{\pi}{4}} = \ang{4, 4},
+\]
+
+since \(\sec^2\frac{\pi}{4} = \frac{1}{(\sqrt{2}/2)^2} = 2\).
+
+\[
+\boxed{\begin{gathered} \text{increase: } \ang{\tfrac{1}{\sqrt{2}}, \tfrac{1}{\sqrt{2}}}, \quad \text{decrease: } \ang{-\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}}} \\ \text{no change: } \pm\ang{\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}}} \text{ (along the line } x + y = \tfrac{\pi}{8}) \end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/15-5-ex46}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 47--54}
+The slope of the tangent line comes from Theorem 15.12: where \(f_y(P) \ne 0\), slope \(= -\frac{f_x(P)}{f_y(P)}\); where \(f_y(P) = 0\) and \(f_x(P) \ne 0\), the tangent line is vertical. A direction vector of the tangent line (\(\ang{1, m}\) for slope \(m\), \(\ang{0, 1}\) for a vertical line) is then dotted with \(\nabla f(P)\) to verify orthogonality. Each point is first checked to lie on the stated level curve. The figures after Exercises 50 and 54 show all four points of each group.
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+\(f(x, y) = 16 - \frac{x^2}{4} - \frac{y^2}{16}\), level curve \(f(x, y) = 0\), \(P(0, 16)\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(f(0, 16) = 16 - 0 - \frac{256}{16} = 0\). The level curve is \(\frac{x^2}{4} + \frac{y^2}{16} = 16\), that is \(\frac{x^2}{64} + \frac{y^2}{256} = 1\).
+
+\textbf{Gradient} (polynomial, differentiable everywhere):
+
+\[
+\nabla f = \ang{-\frac{x}{2}, -\frac{y}{8}}, \qquad \nabla f(0, 16) = \ang{0, -2} .
+\]
+
+\textbf{Slope.} \(f_y(P) = -2 \ne 0\), so slope \(= -\frac{f_x}{f_y} = -\frac{0}{-2} = 0\).
+
+\textbf{Orthogonality.} Direction of the tangent line: \(\ang{1, 0}\). \(\ang{0, -2} \cdot \ang{1, 0} = 0\).
+
+\[
+\boxed{\text{slope } 0 \text{ (horizontal tangent)}; \quad \nabla f(0, 16) \cdot \ang{1, 0} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Same \(f\) as in Exercise 47, level curve \(f(x, y) = 0\), \(P(8, 0)\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(f(8, 0) = 16 - \frac{64}{4} - 0 = 0\).
+
+\textbf{Gradient.} \(\nabla f(8, 0) = \ang{-\frac{8}{2}, 0} = \ang{-4, 0}\).
+
+\textbf{Slope.} \(f_y(P) = 0\) and \(f_x(P) = -4 \ne 0\): the tangent line is vertical, \(x = 8\); its slope is undefined.
+
+\textbf{Orthogonality.} Direction of the tangent line: \(\ang{0, 1}\). \(\ang{-4, 0} \cdot \ang{0, 1} = 0\).
+
+\[
+\boxed{\text{vertical tangent } x = 8 \text{ (slope undefined)}; \quad \nabla f(8, 0) \cdot \ang{0, 1} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Same \(f\) as in Exercise 47, level curve \(f(x, y) = 12\), \(P(4, 0)\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(f(4, 0) = 16 - \frac{16}{4} - 0 = 12\). The level curve is \(\frac{x^2}{4} + \frac{y^2}{16} = 4\), that is \(\frac{x^2}{16} + \frac{y^2}{64} = 1\).
+
+\textbf{Gradient.} \(\nabla f(4, 0) = \ang{-2, 0}\).
+
+\textbf{Slope.} \(f_y(P) = 0\), \(f_x(P) = -2 \ne 0\): vertical tangent \(x = 4\); slope undefined.
+
+\textbf{Orthogonality.} \(\ang{-2, 0} \cdot \ang{0, 1} = 0\).
+
+\[
+\boxed{\text{vertical tangent } x = 4 \text{ (slope undefined)}; \quad \nabla f(4, 0) \cdot \ang{0, 1} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Same \(f\) as in Exercise 47, level curve \(f(x, y) = 12\), \(P(2\sqrt{3}, 4)\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(f(2\sqrt{3}, 4) = 16 - \frac{12}{4} - \frac{16}{16} = 16 - 3 - 1 = 12\).
+
+\textbf{Gradient.} \(\nabla f(2\sqrt{3}, 4) = \ang{-\frac{2\sqrt{3}}{2}, -\frac{4}{8}} = \ang{-\sqrt{3}, -\frac{1}{2}}\).
+
+\textbf{Slope.}
+
+\[
+m = -\frac{f_x}{f_y} = -\frac{-\sqrt{3}}{-1/2} = -2\sqrt{3} .
+\]
+
+\textbf{Orthogonality.} Direction \(\ang{1, -2\sqrt{3}}\):
+
+\[
+\ang{-\sqrt{3}, -\tfrac{1}{2}} \cdot \ang{1, -2\sqrt{3}} = -\sqrt{3} + \sqrt{3} = 0 .
+\]
+
+\[
+\boxed{\text{slope } -2\sqrt{3} \approx -3.46; \quad \nabla f \cdot \ang{1, -2\sqrt{3}} = 0}
+\]
+
+\begin{center}
+  \input{../figures/15-5-ex50}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+\(f(x, y) = \sqrt{1 - \frac{x^2}{4} - \frac{y^2}{16}}\) (upper half of an ellipsoid), level curve \(f(x, y) = \frac{\sqrt{3}}{2}\), \(P(\frac{1}{2}, \sqrt{3})\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(1 - \frac{1/4}{4} - \frac{3}{16} = 1 - \frac{1}{16} - \frac{3}{16} = \frac{12}{16} = \frac{3}{4}\), and \(\sqrt{3/4} = \frac{\sqrt{3}}{2}\). Squaring \(f = \frac{\sqrt{3}}{2}\) gives the level curve \(\frac{x^2}{4} + \frac{y^2}{16} = \frac{1}{4}\), that is \(x^2 + \frac{y^2}{4} = 1\).
+
+\textbf{Gradient} (Chain Rule; continuous where \(\frac{x^2}{4} + \frac{y^2}{16} < 1\), which holds at \(P\)):
+
+\[
+f_x = \frac{-x/2}{2f} = -\frac{x}{4f}, \qquad f_y = \frac{-y/8}{2f} = -\frac{y}{16f} .
+\]
+
+At \(P\), \(f = \frac{\sqrt{3}}{2}\):
+
+\[
+f_x = -\frac{1/2}{2\sqrt{3}} = -\frac{1}{4\sqrt{3}}, \qquad f_y = -\frac{\sqrt{3}}{8\sqrt{3}} = -\frac{1}{8} .
+\]
+
+\textbf{Slope.}
+
+\[
+m = -\frac{f_x}{f_y} = -\frac{-1/(4\sqrt{3})}{-1/8} = -\frac{8}{4\sqrt{3}} = -\frac{2}{\sqrt{3}} .
+\]
+
+\textbf{Orthogonality.} Direction \(\ang{\sqrt{3}, -2}\) (slope \(-\frac{2}{\sqrt{3}}\)):
+
+\[
+\ang{-\tfrac{1}{4\sqrt{3}}, -\tfrac{1}{8}} \cdot \ang{\sqrt{3}, -2} = -\frac{1}{4} + \frac{1}{4} = 0 .
+\]
+
+\[
+\boxed{\text{slope } -\frac{2}{\sqrt{3}} = -\frac{2\sqrt{3}}{3} \approx -1.15; \quad \nabla f \cdot \ang{\sqrt{3}, -2} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Same \(f\) as in Exercise 51, level curve \(f(x, y) = \frac{1}{\sqrt{2}}\), \(P(0, \sqrt{8})\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(1 - 0 - \frac{8}{16} = \frac{1}{2}\), and \(\sqrt{1/2} = \frac{1}{\sqrt{2}}\). The level curve is \(\frac{x^2}{4} + \frac{y^2}{16} = \frac{1}{2}\), that is \(\frac{x^2}{2} + \frac{y^2}{8} = 1\).
+
+\textbf{Gradient} (formulas from Exercise 51, \(f = \frac{1}{\sqrt{2}}\)):
+
+\[
+f_x = 0, \qquad f_y = -\frac{\sqrt{8}}{16/\sqrt{2}} = -\frac{\sqrt{16}}{16} = -\frac{1}{4} .
+\]
+
+\textbf{Slope.} \(m = -\frac{0}{-1/4} = 0\).
+
+\textbf{Orthogonality.} \(\ang{0, -\tfrac{1}{4}} \cdot \ang{1, 0} = 0\).
+
+\[
+\boxed{\text{slope } 0 \text{ (horizontal tangent)}; \quad \nabla f(0, \sqrt{8}) = \ang{0, -\tfrac{1}{4}} \perp \ang{1, 0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Same \(f\) as in Exercise 51, level curve \(f(x, y) = \frac{1}{\sqrt{2}}\), \(P(\sqrt{2}, 0)\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(1 - \frac{2}{4} - 0 = \frac{1}{2}\), so \(f(P) = \frac{1}{\sqrt{2}}\).
+
+\textbf{Gradient} (\(f = \frac{1}{\sqrt{2}}\)):
+
+\[
+f_x = -\frac{\sqrt{2}}{4/\sqrt{2}} = -\frac{2}{4} = -\frac{1}{2}, \qquad f_y = 0 .
+\]
+
+\textbf{Slope.} \(f_y(P) = 0\), \(f_x(P) \ne 0\): vertical tangent \(x = \sqrt{2}\); slope undefined.
+
+\textbf{Orthogonality.} \(\ang{-\tfrac{1}{2}, 0} \cdot \ang{0, 1} = 0\).
+
+\[
+\boxed{\text{vertical tangent } x = \sqrt{2} \text{ (slope undefined)}; \quad \nabla f(\sqrt{2}, 0) = \ang{-\tfrac{1}{2}, 0} \perp \ang{0, 1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Same \(f\) as in Exercise 51, level curve \(f(x, y) = \frac{1}{\sqrt{2}}\), \(P(1, 2)\). Find the slope of the tangent line at \(P\) and verify that it is orthogonal to the gradient.
+\end{exercise}
+\begin{solution}
+\textbf{On the curve.} \(1 - \frac{1}{4} - \frac{4}{16} = \frac{1}{2}\), so \(f(P) = \frac{1}{\sqrt{2}}\).
+
+\textbf{Gradient} (\(f = \frac{1}{\sqrt{2}}\), so \(\frac{1}{f} = \sqrt{2}\)):
+
+\[
+f_x = -\frac{1 \cdot \sqrt{2}}{4} = -\frac{\sqrt{2}}{4}, \qquad f_y = -\frac{2\sqrt{2}}{16} = -\frac{\sqrt{2}}{8} .
+\]
+
+\textbf{Slope.}
+
+\[
+m = -\frac{-\sqrt{2}/4}{-\sqrt{2}/8} = -2 .
+\]
+
+\textbf{Orthogonality.} Direction \(\ang{1, -2}\):
+
+\[
+\ang{-\tfrac{\sqrt{2}}{4}, -\tfrac{\sqrt{2}}{8}} \cdot \ang{1, -2} = -\frac{\sqrt{2}}{4} + \frac{\sqrt{2}}{4} = 0 .
+\]
+
+\[
+\boxed{\text{slope } -2; \quad \nabla f(1, 2) \cdot \ang{1, -2} = 0}
+\]
+
+\begin{center}
+  \input{../figures/15-5-ex54}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 55--58}
+(a) Compute \(\nabla f\). (b) The projection \(C\) of the steepest-descent path moves in the direction of \(-\nabla f\), so where \(f_x \ne 0\) its slope is \(\frac{dy}{dx} = \frac{-f_y}{-f_x} = \frac{f_y}{f_x}\). Solve this differential equation with the starting point as initial condition. The sign of the \(x\)-component of \(-\nabla f\) tells whether \(x\) increases or decreases along the descent. (c) Use \(x\) (or a shifted copy of it) as the parameter and put \(z = f(x, y)\).
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Surface \(z = f(x, y) = 4 + x\) (a plane), \(P(4, 4, 8)\). (a) \(\nabla f\). (b) An equation of the projection \(C\) in the \(xy\)-plane of the path \(C'\) of steepest descent from \(P\). (c) Parametric equations of \(C'\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(f(4, 4) = 4 + 4 = 8\).
+
+\textbf{(a)}
+
+\[
+\boxed{\nabla f(x, y) = \ang{1, 0}}
+\]
+
+\textbf{(b)} The direction of steepest descent is \(-\nabla f = \ang{-1, 0}\) at every point: straight in the negative \(x\)-direction, with no change in \(y\) (the slope \(\frac{f_y}{f_x} = \frac{0}{1} = 0\)). Starting at \((4, 4)\), the projection stays on the horizontal line through that point, with \(x\) decreasing.
+
+\[
+\boxed{C: \ y = 4, \quad x \le 4 \ (\text{traversed with } x \text{ decreasing})}
+\]
+
+\textbf{(c)} Let \(t \ge 0\) be the distance moved in the \(xy\)-plane: \(x = 4 - t\), \(y = 4\), and \(z = 4 + x = 8 - t\).
+
+\[
+\boxed{C': \ x = 4 - t, \quad y = 4, \quad z = 8 - t, \qquad t \ge 0}
+\]
+
+The plane has no lowest point, so the descent never ends.
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Surface \(z = f(x, y) = y + x\) (a plane), \(P(2, 2, 4)\). (a) \(\nabla f\). (b) An equation of the projection \(C\) of the path of steepest descent from \(P\). (c) Parametric equations of the path \(C'\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(f(2, 2) = 2 + 2 = 4\).
+
+\textbf{(a)}
+
+\[
+\boxed{\nabla f(x, y) = \ang{1, 1}}
+\]
+
+\textbf{(b)} Slope \(\frac{dy}{dx} = \frac{f_y}{f_x} = \frac{1}{1} = 1\), so \(y = x + K\). Through \((2, 2)\): \(2 = 2 + K\), \(K = 0\). Since \(-\nabla f = \ang{-1, -1}\), \(x\) decreases during the descent.
+
+\[
+\boxed{C: \ y = x, \quad x \le 2 \ (\text{traversed with } x \text{ decreasing})}
+\]
+
+\textbf{(c)} \(x = 2 - t\), \(y = 2 - t\), \(z = x + y = 4 - 2t\).
+
+\[
+\boxed{C': \ x = 2 - t, \quad y = 2 - t, \quad z = 4 - 2t, \qquad t \ge 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Surface \(z = f(x, y) = 4 - x^2 - 2y^2\) (a paraboloid), \(P(1, 1, 1)\). (a) \(\nabla f\). (b) An equation of the projection \(C\) of the path of steepest descent from \(P\). (c) Parametric equations of the path \(C'\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(f(1, 1) = 4 - 1 - 2 = 1\).
+
+\textbf{(a)}
+
+\[
+\boxed{\nabla f(x, y) = \ang{-2x, -4y}}
+\]
+
+\textbf{(b)} The descent direction is \(-\nabla f = \ang{2x, 4y}\). Where \(x \ne 0\):
+
+\[
+\frac{dy}{dx} = \frac{f_y}{f_x} = \frac{-4y}{-2x} = \frac{2y}{x} .
+\]
+
+\textbf{Separate the variables} (with \(x > 0\), \(y > 0\) near the start):
+
+\[
+\int \frac{dy}{y} = \int \frac{2}{x}\,dx \quad\Longrightarrow\quad \ln y = 2\ln x + c \quad\Longrightarrow\quad y = e^{c}x^2 = Kx^2 .
+\]
+
+\textbf{Initial condition.} \(1 = K \cdot 1^2\), so \(K = 1\) and \(y = x^2\). Check: on \(y = x^2\), \(\frac{dy}{dx} = 2x\) and \(\frac{2y}{x} = \frac{2x^2}{x} = 2x\).
+
+\textbf{Direction of travel.} At \((x, x^2)\) with \(x > 0\), \(-\nabla f = \ang{2x, 4x^2}\) has positive \(x\)-component, so \(x\) increases from \(1\) (the ball rolls away from the top of the paraboloid, and stays in \(x > 0, y > 0\)).
+
+\[
+\boxed{C: \ y = x^2, \quad x \ge 1 \ (\text{traversed with } x \text{ increasing})}
+\]
+
+\textbf{(c)} With \(x = t\): \(y = t^2\), \(z = 4 - t^2 - 2(t^2)^2 = 4 - t^2 - 2t^4\).
+
+\[
+\boxed{C': \ x = t, \quad y = t^2, \quad z = 4 - t^2 - 2t^4, \qquad t \ge 1}
+\]
+
+At \(t = 1\) this is \((1, 1, 1) = P\).
+
+\begin{center}
+  \input{../figures/15-5-ex57}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Surface \(z = f(x, y) = y + x^{-1}\), \(P(1, 2, 3)\). (a) \(\nabla f\). (b) An equation of the projection \(C\) of the path of steepest descent from \(P\). (c) Parametric equations of the path \(C'\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(f(1, 2) = 2 + 1 = 3\). The function is defined for \(x \ne 0\); the path starts in the half-plane \(x > 0\).
+
+\textbf{(a)}
+
+\[
+\boxed{\nabla f(x, y) = \ang{-\frac{1}{x^2}, 1}}
+\]
+
+\textbf{(b)} Slope (note \(f_x = -\frac{1}{x^2} \ne 0\)):
+
+\[
+\frac{dy}{dx} = \frac{f_y}{f_x} = \frac{1}{-1/x^2} = -x^2 .
+\]
+
+\textbf{Integrate:} \(y = -\frac{x^3}{3} + K\). \textbf{Initial condition:} \(2 = -\frac{1}{3} + K\), so \(K = \frac{7}{3}\):
+
+\[
+y = \frac{7 - x^3}{3} .
+\]
+
+\textbf{Direction of travel.} \(-\nabla f = \ang{\frac{1}{x^2}, -1}\) has positive \(x\)-component, so \(x\) increases from \(1\) (and \(y\) decreases).
+
+\[
+\boxed{C: \ y = \frac{7 - x^3}{3}, \quad x \ge 1 \ (\text{traversed with } x \text{ increasing})}
+\]
+
+\textbf{(c)} With \(x = t\): \(y = \frac{7 - t^3}{3}\), \(z = y + \frac{1}{x} = \frac{7 - t^3}{3} + \frac{1}{t}\).
+
+\[
+\boxed{C': \ x = t, \quad y = \frac{7 - t^3}{3}, \quad z = \frac{7 - t^3}{3} + \frac{1}{t}, \qquad t \ge 1}
+\]
+
+At \(t = 1\): \(\left(1, 2, 2 + 1\right) = P\).
+
+\begin{center}
+  \input{../figures/15-5-ex58}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 59--66}
+(a) Compute \(\nabla f = \ang{f_x, f_y, f_z}\) and evaluate it at \(P\). (b) By Theorem 15.13, the unit vector of maximum increase is \(\frac{\nabla f(P)}{\norm{\nabla f(P)}}\). (c) The maximum rate is \(\norm{\nabla f(P)}\). (d) \(D_{\vb{u}} f(P) = \nabla f(P) \cdot \vb{u}\); each given \(\vb{u}\) is checked to be a unit vector. Differentiability at \(P\) holds because each partial derivative is continuous on an open set containing \(P\) (stated in each solution).
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+\(f(x, y, z) = x^2 + 2y^2 + 4z^2 + 10\), \(P(1, 0, 4)\), \(\vb{u} = \ang{\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+Polynomial: differentiable everywhere.
+
+\textbf{(a)} \(\nabla f = \ang{2x, 4y, 8z}\).
+
+\[
+\boxed{\nabla f(1, 0, 4) = \ang{2, 0, 32}}
+\]
+
+\textbf{(b)} \(\norm{\ang{2, 0, 32}} = \sqrt{4 + 1024} = \sqrt{1028} = 2\sqrt{257}\).
+
+\[
+\boxed{\frac{\ang{2, 0, 32}}{2\sqrt{257}} = \ang{\frac{1}{\sqrt{257}}, 0, \frac{16}{\sqrt{257}}}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{\norm{\nabla f(P)} = 2\sqrt{257} \approx 32.06}
+\]
+
+\textbf{(d)} \(\frac{1}{2} + 0 + \frac{1}{2} = 1\), so \(\vb{u}\) is a unit vector.
+
+\[
+D_{\vb{u}} f(P) = 2\cdot\frac{1}{\sqrt{2}} + 0 + 32\cdot\frac{1}{\sqrt{2}} = \frac{34}{\sqrt{2}} = 17\sqrt{2} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(P) = 17\sqrt{2} \approx 24.04}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+\(f(x, y, z) = 4 - x^2 + 3y^2 + \frac{z^2}{2}\), \(P(0, 2, -1)\), \(\vb{u} = \ang{0, \frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+Polynomial: differentiable everywhere.
+
+\textbf{(a)} \(\nabla f = \ang{-2x, 6y, z}\).
+
+\[
+\boxed{\nabla f(0, 2, -1) = \ang{0, 12, -1}}
+\]
+
+\textbf{(b)} \(\norm{\ang{0, 12, -1}} = \sqrt{144 + 1} = \sqrt{145}\).
+
+\[
+\boxed{\ang{0, \frac{12}{\sqrt{145}}, -\frac{1}{\sqrt{145}}}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{\sqrt{145} \approx 12.04}
+\]
+
+\textbf{(d)} \(0 + \frac{1}{2} + \frac{1}{2} = 1\).
+
+\[
+D_{\vb{u}} f(P) = 0 + 12\cdot\frac{1}{\sqrt{2}} + (-1)\left(-\frac{1}{\sqrt{2}}\right) = \frac{13}{\sqrt{2}} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(P) = \frac{13}{\sqrt{2}} = \frac{13\sqrt{2}}{2} \approx 9.19}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+\(f(x, y, z) = 1 + 4xyz\), \(P(1, -1, -1)\), \(\vb{u} = \ang{\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+Polynomial: differentiable everywhere.
+
+\textbf{(a)} \(\nabla f = \ang{4yz, 4xz, 4xy}\). At \(P\): \(4(-1)(-1) = 4\), \(4(1)(-1) = -4\), \(4(1)(-1) = -4\).
+
+\[
+\boxed{\nabla f(1, -1, -1) = \ang{4, -4, -4}}
+\]
+
+\textbf{(b)} \(\norm{\ang{4, -4, -4}} = \sqrt{48} = 4\sqrt{3}\).
+
+\[
+\boxed{\ang{\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{4\sqrt{3} \approx 6.93}
+\]
+
+\textbf{(d)} \(\frac{1}{3} \cdot 3 = 1\).
+
+\[
+D_{\vb{u}} f(P) = \frac{4 - 4 + 4}{\sqrt{3}} = \frac{4}{\sqrt{3}} .
+\]
+
+(The three products are \(4 \cdot 1\), \((-4)\cdot 1\), \((-4)(-1)\), each over \(\sqrt{3}\).)
+
+\[
+\boxed{D_{\vb{u}} f(P) = \frac{4}{\sqrt{3}} = \frac{4\sqrt{3}}{3} \approx 2.31}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+\(f(x, y, z) = xy + yz + xz + 4\), \(P(2, -2, 1)\), \(\vb{u} = \ang{0, -\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+Polynomial: differentiable everywhere.
+
+\textbf{(a)} \(\nabla f = \ang{y + z, x + z, x + y}\). At \(P\): \(-2 + 1 = -1\), \(2 + 1 = 3\), \(2 - 2 = 0\).
+
+\[
+\boxed{\nabla f(2, -2, 1) = \ang{-1, 3, 0}}
+\]
+
+\textbf{(b)} \(\norm{\ang{-1, 3, 0}} = \sqrt{10}\).
+
+\[
+\boxed{\ang{-\frac{1}{\sqrt{10}}, \frac{3}{\sqrt{10}}, 0}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{\sqrt{10} \approx 3.16}
+\]
+
+\textbf{(d)} \(0 + \frac{1}{2} + \frac{1}{2} = 1\).
+
+\[
+D_{\vb{u}} f(P) = 0 + 3\left(-\frac{1}{\sqrt{2}}\right) + 0 = -\frac{3}{\sqrt{2}} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(P) = -\frac{3}{\sqrt{2}} = -\frac{3\sqrt{2}}{2} \approx -2.12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+\(f(x, y, z) = 1 + \sin(x + 2y - z)\), \(P(\frac{\pi}{6}, \frac{\pi}{6}, -\frac{\pi}{6})\), \(\vb{u} = \ang{\frac{1}{3}, \frac{2}{3}, \frac{2}{3}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+The partial derivatives below are continuous everywhere.
+
+\textbf{(a)} Chain Rule, inner function \(x + 2y - z\):
+
+\[
+\nabla f = \ang{\cos(x + 2y - z), 2\cos(x + 2y - z), -\cos(x + 2y - z)} .
+\]
+
+At \(P\): \(\frac{\pi}{6} + \frac{2\pi}{6} + \frac{\pi}{6} = \frac{4\pi}{6} = \frac{2\pi}{3}\), and \(\cos\frac{2\pi}{3} = -\frac{1}{2}\).
+
+\[
+\boxed{\nabla f(P) = \ang{-\frac{1}{2}, -1, \frac{1}{2}}}
+\]
+
+\textbf{(b)} \(\norm{\nabla f(P)} = \sqrt{\frac{1}{4} + 1 + \frac{1}{4}} = \sqrt{\frac{3}{2}} = \frac{\sqrt{6}}{2}\). Since \(\nabla f(P) = \frac{1}{2}\ang{-1, -2, 1}\) and \(\norm{\ang{-1, -2, 1}} = \sqrt{6}\):
+
+\[
+\boxed{\ang{-\frac{1}{\sqrt{6}}, -\frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}}}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{\frac{\sqrt{6}}{2} \approx 1.22}
+\]
+
+\textbf{(d)} \(\frac{1 + 4 + 4}{9} = 1\).
+
+\[
+D_{\vb{u}} f(P) = -\frac{1}{2}\cdot\frac{1}{3} - 1\cdot\frac{2}{3} + \frac{1}{2}\cdot\frac{2}{3} = -\frac{1}{6} - \frac{4}{6} + \frac{2}{6} = -\frac{3}{6} = -\frac{1}{2} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(P) = -\frac{1}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+\(f(x, y, z) = e^{xyz - 1}\), \(P(0, 1, -1)\), \(\vb{u} = \ang{-\frac{2}{3}, \frac{2}{3}, -\frac{1}{3}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+The partial derivatives below are continuous everywhere.
+
+\textbf{(a)} Chain Rule, inner function \(xyz - 1\):
+
+\[
+\nabla f = e^{xyz - 1}\ang{yz, xz, xy} .
+\]
+
+At \(P\): \(xyz - 1 = 0 - 1 = -1\); \(yz = -1\), \(xz = 0\), \(xy = 0\).
+
+\[
+\boxed{\nabla f(0, 1, -1) = \ang{-\frac{1}{e}, 0, 0}}
+\]
+
+\textbf{(b)} The gradient points in the negative \(x\)-direction.
+
+\[
+\boxed{\ang{-1, 0, 0}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{\frac{1}{e} \approx 0.37}
+\]
+
+\textbf{(d)} \(\frac{4 + 4 + 1}{9} = 1\).
+
+\[
+D_{\vb{u}} f(P) = -\frac{1}{e}\left(-\frac{2}{3}\right) + 0 + 0 = \frac{2}{3e} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(P) = \frac{2}{3e} \approx 0.25}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+\(f(x, y, z) = \ln(1 + x^2 + y^2 + z^2)\), \(P(1, 1, -1)\), \(\vb{u} = \ang{\frac{2}{3}, \frac{2}{3}, -\frac{1}{3}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+\(1 + x^2 + y^2 + z^2 \ge 1\), so the partial derivatives below are continuous everywhere.
+
+\textbf{(a)} Chain Rule:
+
+\[
+\nabla f = \frac{\ang{2x, 2y, 2z}}{1 + x^2 + y^2 + z^2} .
+\]
+
+At \(P\): denominator \(1 + 1 + 1 + 1 = 4\).
+
+\[
+\boxed{\nabla f(1, 1, -1) = \ang{\frac{1}{2}, \frac{1}{2}, -\frac{1}{2}}}
+\]
+
+\textbf{(b)} \(\norm{\nabla f(P)} = \sqrt{\frac{3}{4}} = \frac{\sqrt{3}}{2}\).
+
+\[
+\boxed{\ang{\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{\frac{\sqrt{3}}{2} \approx 0.87}
+\]
+
+\textbf{(d)} \(\frac{4 + 4 + 1}{9} = 1\).
+
+\[
+D_{\vb{u}} f(P) = \frac{1}{2}\cdot\frac{2}{3} + \frac{1}{2}\cdot\frac{2}{3} + \left(-\frac{1}{2}\right)\left(-\frac{1}{3}\right) = \frac{2}{6} + \frac{2}{6} + \frac{1}{6} = \frac{5}{6} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(P) = \frac{5}{6}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+\(f(x, y, z) = \frac{x - z}{y - z}\), \(P(3, 2, -1)\), \(\vb{u} = \ang{\frac{1}{3}, \frac{2}{3}, -\frac{2}{3}}\). (a) \(\nabla f(P)\). (b) Unit vector of maximum increase. (c) Maximum rate of change. (d) \(D_{\vb{u}} f(P)\).
+\end{exercise}
+\begin{solution}
+The partial derivatives below are continuous where \(y \ne z\), an open set containing \(P\) (\(2 \ne -1\)).
+
+\textbf{(a)} Quotient Rule in each variable:
+
+\[
+f_x = \frac{1}{y - z}, \qquad f_y = \frac{0 \cdot (y - z) - (x - z)\cdot 1}{(y - z)^2} = -\frac{x - z}{(y - z)^2},
+\]
+
+\[
+f_z = \frac{(-1)(y - z) - (x - z)(-1)}{(y - z)^2} = \frac{-y + z + x - z}{(y - z)^2} = \frac{x - y}{(y - z)^2} .
+\]
+
+At \(P\): \(y - z = 3\), \(x - z = 4\), \(x - y = 1\).
+
+\[
+\boxed{\nabla f(3, 2, -1) = \ang{\frac{1}{3}, -\frac{4}{9}, \frac{1}{9}} = \frac{1}{9}\ang{3, -4, 1}}
+\]
+
+\textbf{(b)} \(\norm{\ang{3, -4, 1}} = \sqrt{9 + 16 + 1} = \sqrt{26}\).
+
+\[
+\boxed{\ang{\frac{3}{\sqrt{26}}, -\frac{4}{\sqrt{26}}, \frac{1}{\sqrt{26}}}}
+\]
+
+\textbf{(c)}
+
+\[
+\boxed{\frac{\sqrt{26}}{9} \approx 0.57}
+\]
+
+\textbf{(d)} \(\frac{1 + 4 + 4}{9} = 1\).
+
+\[
+D_{\vb{u}} f(P) = \frac{1}{9}\left(3\cdot\frac{1}{3} - 4\cdot\frac{2}{3} + 1\cdot\left(-\frac{2}{3}\right)\right) = \frac{1}{9}\left(\frac{3 - 8 - 2}{3}\right) = -\frac{7}{27} .
+\]
+
+\[
+\boxed{D_{\vb{u}} f(P) = -\frac{7}{27} \approx -0.26}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+True or false? Explain or give a counterexample. (a) If \(f(x, y) = x^2 + y^2 - 10\), then \(\nabla f(x, y) = 2x + 2y\). (b) Because the gradient gives the direction of maximum increase, the gradient is always positive. (c) The gradient of \(f(x, y, z) = 1 + xyz\) has four components. (d) If \(f(x, y, z) = 4\), then \(\nabla f = \vb{0}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} The gradient is a vector, not a number: \(\nabla f(x, y) = \ang{2x, 2y}\). The expression \(2x + 2y\) is the sum of its components.
+
+\[
+\boxed{\nabla f(x, y) = \ang{2x, 2y}}
+\]
+
+\textbf{(b) False.} The gradient is a vector, and ``positive'' does not apply to a vector; its components can have any sign. Example: \(f(x, y) = -x\) has \(\nabla f = \ang{-1, 0}\). It still points in the direction of maximum increase (the negative \(x\)-direction), and what is always nonnegative is its length, the maximum rate of increase.
+
+\textbf{(c) False.} \(f\) has three independent variables, so its gradient has three components:
+
+\[
+\boxed{\nabla f = \ang{yz, xz, xy}}
+\]
+
+\textbf{(d) True} (reading \(f\) as the constant function \(4\) on \(\R^3\)). Every partial derivative of a constant is \(0\), so \(\nabla f = \ang{0, 0, 0} = \vb{0}\). (If instead "\(f(x, y, z) = 4\)" meant only the level surface of some other function, the gradient on that surface need not be \(\vb{0}\): for \(f = x^2 + y^2 + z^2\) on \(f = 4\), \(\nabla f = \ang{2x, 2y, 2z} \ne \vb{0}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+\(F(x, y, z) = e^{xyz}\). (a) Write \(F = f \circ g\) with \(f\) a function of one variable and \(g\) a function of three variables. (b) Relate \(\nabla F\) to \(\nabla g\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Take the inner function \(g(x, y, z) = xyz\) and the outer function \(f(u) = e^u\). Then \(f(g(x, y, z)) = e^{xyz} = F(x, y, z)\).
+
+\[
+\boxed{g(x, y, z) = xyz, \quad f(u) = e^u, \quad F = f \circ g}
+\]
+
+\textbf{(b)} By the Chain Rule in each variable, \(F_x = f'(g)\,g_x\), \(F_y = f'(g)\,g_y\), \(F_z = f'(g)\,g_z\), so \(\nabla F = f'(g)\nabla g\). Here \(f'(u) = e^u\), so \(f'(g) = e^{xyz}\), and \(\nabla g = \ang{yz, xz, xy}\):
+
+\[
+\boxed{\nabla F = e^{xyz}\,\nabla g = e^{xyz}\ang{yz, xz, xy}}
+\]
+
+So \(\nabla F\) is a positive multiple of \(\nabla g\) at every point: \(F\) and \(g\) increase fastest in the same direction (since \(e^u\) is increasing).
+\end{solution}
+
+\subsection*{Method for Exercises 69--72}
+The point \(P\) is given on the graph as \((a, b, f(a, b))\); its first two coordinates \((a, b)\) are where the gradient is evaluated. By Theorem 15.11, \(f\) has zero change in the directions orthogonal to \(\nabla f(a, b) = \ang{p, q}\), namely \(\pm\frac{\ang{q, -p}}{\sqrt{p^2 + q^2}}\).
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+Find the directions in the \(xy\)-plane of zero change of \(f(x, y) = 12 - 4x^2 - y^2\) at \(P(1, 2, 4)\), as unit vectors.
+\end{exercise}
+\begin{solution}
+\textbf{On the graph.} \(f(1, 2) = 12 - 4 - 4 = 4\).
+
+\textbf{Gradient} (polynomial): \(\nabla f = \ang{-8x, -2y}\), so \(\nabla f(1, 2) = \ang{-8, -4} = -4\ang{2, 1}\).
+
+\textbf{Orthogonal unit vectors.} \(\ang{1, -2}\) is orthogonal to \(\ang{2, 1}\) (\(2 - 2 = 0\)), and \(\norm{\ang{1, -2}} = \sqrt{5}\).
+
+\[
+\boxed{\pm\ang{\frac{1}{\sqrt{5}}, -\frac{2}{\sqrt{5}}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+Find the directions in the \(xy\)-plane of zero change of \(f(x, y) = x^2 - 4y^2 - 8\) at \(P(4, 1, 4)\), as unit vectors.
+\end{exercise}
+\begin{solution}
+\textbf{On the graph.} \(f(4, 1) = 16 - 4 - 8 = 4\).
+
+\textbf{Gradient:} \(\nabla f = \ang{2x, -8y}\), so \(\nabla f(4, 1) = \ang{8, -8} = 8\ang{1, -1}\).
+
+\textbf{Orthogonal unit vectors.} \(\ang{1, 1}\cdot\ang{1, -1} = 0\).
+
+\[
+\boxed{\pm\ang{\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+Find the directions in the \(xy\)-plane of zero change of \(f(x, y) = \sqrt{3 + 2x^2 + y^2}\) at \(P(1, -2, 3)\), as unit vectors.
+\end{exercise}
+\begin{solution}
+\textbf{On the graph.} \(f(1, -2) = \sqrt{3 + 2 + 4} = 3\).
+
+\textbf{Gradient} (Chain Rule; \(3 + 2x^2 + y^2 \ge 3 > 0\), so continuous everywhere):
+
+\[
+\nabla f = \frac{\ang{2x, y}}{\sqrt{3 + 2x^2 + y^2}}, \qquad \nabla f(1, -2) = \frac{\ang{2, -2}}{3} = \frac{2}{3}\ang{1, -1} .
+\]
+
+\textbf{Orthogonal unit vectors.} \(\ang{1, 1}\cdot\ang{1, -1} = 0\).
+
+\[
+\boxed{\pm\ang{\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+Find the directions in the \(xy\)-plane of zero change of \(f(x, y) = e^{1 - xy}\) at \(P(1, 0, e)\), as unit vectors.
+\end{exercise}
+\begin{solution}
+\textbf{On the graph.} \(f(1, 0) = e^{1 - 0} = e\).
+
+\textbf{Gradient} (Chain Rule, inner function \(1 - xy\)):
+
+\[
+\nabla f = e^{1 - xy}\ang{-y, -x}, \qquad \nabla f(1, 0) = e\ang{0, -1} = \ang{0, -e} .
+\]
+
+\textbf{Orthogonal unit vectors.} \(\ang{1, 0}\cdot\ang{0, -1} = 0\).
+
+\[
+\boxed{\pm\ang{1, 0}}
+\]
+
+So \(f\) does not change, to first order, when moving parallel to the \(x\)-axis from \((1, 0)\). (Indeed \(f(x, 0) = e\) for every \(x\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+A hillside is the plane \(z = ax + by + c\) (\(a\), \(b\), \(c\) constants). Find the path in the \(xy\)-plane, starting at \((x_0, y_0)\), that corresponds to steepest ascent on the hillside.
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} \(f(x, y) = ax + by + c\) has \(\nabla f = \ang{a, b}\) at every point.
+
+\textbf{Case \((a, b) \ne (0, 0)\).} By Theorem 15.11 the steepest ascent at every point is in the direction of the same vector \(\ang{a, b}\). A path whose direction is always \(\ang{a, b}\) is a ray in that direction:
+
+\[
+\boxed{x = x_0 + at, \quad y = y_0 + bt, \qquad t \ge 0}
+\]
+
+Equivalently, it is the part of the line \(b(x - x_0) - a(y - y_0) = 0\) on the side \(\ang{x - x_0, y - y_0} \cdot \ang{a, b} \ge 0\). (With the slope equation: if \(a \ne 0\), \(\frac{dy}{dx} = \frac{f_y}{f_x} = \frac{b}{a}\), so \(y - y_0 = \frac{b}{a}(x - x_0)\), the same line. If \(a = 0\), the path is the vertical line \(x = x_0\), moving in the direction of the sign of \(b\).)
+
+\textbf{Case \(a = b = 0\).} The hillside is flat (\(z = c\)); the gradient is \(\vb{0}\) and there is no direction of steepest ascent.
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+For a fixed point \((a, b)\), let \(d = f(x, y) = \sqrt{(x - a)^2 + (y - b)^2}\), the distance from \((a, b)\) to \((x, y)\). (a) Show that the graph of \(f\) is a cone. (b) Show that \(\nabla f\) is a unit vector at every point other than \((a, b)\). (c) Interpret the direction and magnitude of \(\nabla f\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} On the graph, \(z = \sqrt{(x - a)^2 + (y - b)^2}\), which is equivalent to
+
+\[
+z \ge 0 \quad\text{and}\quad z^2 = (x - a)^2 + (y - b)^2 .
+\]
+
+This is the equation \(z^2 = X^2 + Y^2\) of a circular cone, with \(X = x - a\), \(Y = y - b\) (the cone \(z^2 = x^2 + y^2\) shifted so that its vertex is at \((a, b, 0)\)), and \(z \ge 0\) keeps the upper half. Its level curves \(f = c > 0\) are circles of radius \(c\) about \((a, b)\), and its trace in any vertical plane through the axis is a pair of half-lines of slope \(\pm 1\).
+
+\[
+\boxed{\text{the upper half of the cone } z^2 = (x - a)^2 + (y - b)^2, \text{ vertex } (a, b, 0)}
+\]
+
+\begin{center}
+  \input{../figures/15-5-ex74}
+\end{center}
+
+\textbf{(b)} For \((x, y) \ne (a, b)\), \(d > 0\) and the Chain Rule gives
+
+\[
+f_x = \frac{2(x - a)}{2\sqrt{(x - a)^2 + (y - b)^2}} = \frac{x - a}{d}, \qquad f_y = \frac{y - b}{d} .
+\]
+
+\[
+\norm{\nabla f}^2 = \frac{(x - a)^2 + (y - b)^2}{d^2} = \frac{d^2}{d^2} = 1 .
+\]
+
+\[
+\boxed{\nabla f(x, y) = \ang{\frac{x - a}{d}, \frac{y - b}{d}}, \qquad \norm{\nabla f} = 1}
+\]
+
+(At \((a, b)\) itself \(f\) has a corner, the vertex of the cone, and is not differentiable.)
+
+\textbf{(c)} \(\nabla f = \frac{\ang{x - a, y - b}}{d}\) is the unit vector pointing from \((a, b)\) toward \((x, y)\): the distance grows fastest when moving directly away from \((a, b)\). Its magnitude \(1\) says that this fastest rate is \(1\): moving a small distance \(\Delta s\) directly away from \((a, b)\) increases the distance by \(\Delta s\). Moving directly toward \((a, b)\) decreases it at rate \(1\), and moving along the circle about \((a, b)\) leaves it unchanged.
+\end{solution}
+
+\subsection*{Method for Exercises 75--78}
+(a) Compute \(\nabla f(a, b, c)\) (three components). (b) A vector \(\ang{x - a, y - b, z - c}\) with tail at \(P\) is orthogonal to \(\nabla f(P) = \ang{n_1, n_2, n_3}\) exactly when \(n_1(x - a) + n_2(y - b) + n_3(z - c) = 0\): the plane through \(P\) with normal vector \(\nabla f(P)\) (point-normal form, as in 13.5). Each point is first checked to lie on the surface.
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+Surface \(f(x, y, z) = x^2 + y^2 + z^2 - 3 = 0\), \(P(1, 1, 1)\). (a) \(\nabla f(P)\). (b) An equation of the plane of vectors orthogonal to the gradient at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(1 + 1 + 1 - 3 = 0\).
+
+\textbf{(a)} \(\nabla f = \ang{2x, 2y, 2z}\).
+
+\[
+\boxed{\nabla f(1, 1, 1) = \ang{2, 2, 2}}
+\]
+
+\textbf{(b)}
+
+\[
+2(x - 1) + 2(y - 1) + 2(z - 1) = 0 \quad\Longrightarrow\quad 2x + 2y + 2z = 6 \quad\Longrightarrow\quad x + y + z = 3 .
+\]
+
+Check: \(1 + 1 + 1 = 3\).
+
+\[
+\boxed{x + y + z = 3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 76
+\begin{exercise}{76}
+Surface \(f(x, y, z) = 8 - xyz = 0\), \(P(2, 2, 2)\). (a) \(\nabla f(P)\). (b) An equation of the plane of vectors orthogonal to the gradient at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(8 - 8 = 0\).
+
+\textbf{(a)} \(\nabla f = \ang{-yz, -xz, -xy}\).
+
+\[
+\boxed{\nabla f(2, 2, 2) = \ang{-4, -4, -4}}
+\]
+
+\textbf{(b)}
+
+\[
+-4(x - 2) - 4(y - 2) - 4(z - 2) = 0 \quad\Longrightarrow\quad x - 2 + y - 2 + z - 2 = 0 \quad\Longrightarrow\quad x + y + z = 6 .
+\]
+
+Check: \(2 + 2 + 2 = 6\).
+
+\[
+\boxed{x + y + z = 6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 77
+\begin{exercise}{77}
+Surface \(f(x, y, z) = e^{x + y - z} - 1 = 0\), \(P(1, 1, 2)\). (a) \(\nabla f(P)\). (b) An equation of the plane of vectors orthogonal to the gradient at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(e^{1 + 1 - 2} - 1 = e^0 - 1 = 0\).
+
+\textbf{(a)} Chain Rule: \(\nabla f = e^{x + y - z}\ang{1, 1, -1}\); at \(P\), \(e^0 = 1\).
+
+\[
+\boxed{\nabla f(1, 1, 2) = \ang{1, 1, -1}}
+\]
+
+\textbf{(b)}
+
+\[
+1(x - 1) + 1(y - 1) - 1(z - 2) = 0 \quad\Longrightarrow\quad x + y - z - 1 - 1 + 2 = 0 \quad\Longrightarrow\quad x + y - z = 0 .
+\]
+
+Check: \(1 + 1 - 2 = 0\). (The surface itself is \(x + y - z = 0\), since \(e^u = 1\) only for \(u = 0\); a plane is its own tangent plane.)
+
+\[
+\boxed{x + y - z = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 78
+\begin{exercise}{78}
+Surface \(f(x, y, z) = xy + xz - yz - 1 = 0\), \(P(1, 1, 1)\). (a) \(\nabla f(P)\). (b) An equation of the plane of vectors orthogonal to the gradient at \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{On the surface.} \(1 + 1 - 1 - 1 = 0\).
+
+\textbf{(a)} \(\nabla f = \ang{y + z, x - z, x - y}\). At \(P\): \(1 + 1 = 2\), \(1 - 1 = 0\), \(1 - 1 = 0\).
+
+\[
+\boxed{\nabla f(1, 1, 1) = \ang{2, 0, 0}}
+\]
+
+\textbf{(b)}
+
+\[
+2(x - 1) + 0(y - 1) + 0(z - 1) = 0 \quad\Longrightarrow\quad x = 1 .
+\]
+
+\[
+\boxed{x = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 79
+\begin{exercise}{79}
+Water waves: \(z = 1 + \sin(x - y)\) gives the height above the point \((x, y)\). (a) Graph the surface. (b) Crests and troughs lie along the direction of zero change of the height; find that direction. (c) Give, as a unit vector in the \(xy\)-plane, the direction of steepest descent from a crest to a trough (the direction to point a surfboard). (d) Check (b) and (c) against the graph.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The graph is drawn below. The height depends only on \(u = x - y\), so the surface is constant along each line \(x - y = \text{const}\): long straight ridges parallel to the line \(y = x\). Crests (height \(2\)) are where \(\sin(x - y) = 1\), that is \(x - y = \frac{\pi}{2} + 2k\pi\); troughs (height \(0\)) where \(x - y = -\frac{\pi}{2} + 2k\pi\).
+
+\begin{center}
+  \input{../figures/15-5-ex79}
+\end{center}
+
+\textbf{Gradient} (Chain Rule, continuous everywhere):
+
+\[
+\nabla z = \ang{\cos(x - y), -\cos(x - y)} = \cos(x - y)\ang{1, -1} .
+\]
+
+\textbf{(b)} Where \(\cos(x - y) \ne 0\), the directions of zero change are orthogonal to \(\ang{1, -1}\), that is along \(\ang{1, 1}\) (\(\ang{1, -1}\cdot\ang{1, 1} = 0\)). This is also the direction of the crest and trough lines \(x - y = \text{const}\) themselves (on them the gradient is \(\vb{0}\), and the height is exactly constant along them).
+
+\[
+\boxed{\pm\ang{\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}}}
+\]
+
+\textbf{(c)} The steepest descent direction is \(-\nabla z = -\cos(x - y)\ang{1, -1}\), which is always parallel to \(\ang{1, -1}\), at right angles to the crests. Which sign depends on the side of the crest:
+
+\begin{itemize}
+\item Between a crest \(x - y = \frac{\pi}{2}\) and the trough \(x - y = \frac{3\pi}{2}\), \(\cos(x - y) < 0\), so \(-\nabla z\) is a positive multiple of \(\ang{1, -1}\); moving along \(\ang{1, -1}\) increases \(x - y\) toward the trough.
+\item Between the crest \(x - y = \frac{\pi}{2}\) and the trough \(x - y = -\frac{\pi}{2}\), \(\cos(x - y) > 0\), so the descent is along \(\ang{-1, 1}\).
+\end{itemize}
+
+\[
+\boxed{\ang{\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}} \text{ or } \ang{-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}} \text{ (perpendicular to the crests, toward the chosen trough)}}
+\]
+
+(At a crest point itself the gradient is \(\vb{0}\); the direction comes from the points just off the crest.)
+
+\textbf{(d)} In the graph the ridges run parallel to \(y = x\), the direction \(\ang{1, 1}\) of part (b), and the surface falls fastest when walking across the ridges, along \(\pm\ang{1, -1}\), as in part (c). Along \(\ang{1, -1}\) the height is \(1 + \sin(2s/\sqrt{2})\) (with \(s\) the distance walked, from a point with \(x - y = 0\)): a sine wave, crest to trough in half a period.
+\end{solution}
+
+% ---------------------------------------------------------------- 80
+\begin{exercise}{80}
+Generalize Exercise 79 to \(z = A + \sin(ax - by)\) with real numbers \(a\), \(b\), \(A\). (a) Find the direction of the crests and troughs as a unit vector in terms of \(a\) and \(b\). (b) Find the surfer's direction (steepest descent from a crest to a trough) as a unit vector.
+\end{exercise}
+\begin{solution}
+Assume \((a, b) \ne (0, 0)\); otherwise \(z = A\) is flat and there are no waves.
+
+\textbf{Gradient} (Chain Rule, inner function \(ax - by\)):
+
+\[
+\nabla z = \ang{a\cos(ax - by), -b\cos(ax - by)} = \cos(ax - by)\ang{a, -b} .
+\]
+
+\textbf{(a)} The height is constant along each line \(ax - by = \text{const}\); such a line has direction \(\ang{b, a}\), since moving by \(t\ang{b, a}\) changes \(ax - by\) by \(t(ab - ba) = 0\). Equivalently, \(\ang{b, a}\) is orthogonal to \(\ang{a, -b}\) (\(ab - ab = 0\)).
+
+\[
+\boxed{\pm\frac{\ang{b, a}}{\sqrt{a^2 + b^2}}}
+\]
+
+\textbf{(b)} \(-\nabla z = -\cos(ax - by)\ang{a, -b}\) is always parallel to \(\ang{a, -b}\); the sign depends on which neighboring trough the surfer heads for (as in Exercise 79).
+
+\[
+\boxed{\pm\frac{\ang{a, -b}}{\sqrt{a^2 + b^2}}}
+\]
+
+With \(a = b = 1\) these are \(\pm\frac{\ang{1, 1}}{\sqrt{2}}\) and \(\pm\frac{\ang{1, -1}}{\sqrt{2}}\), the answers of Exercise 79.
+\end{solution}
+
+\subsection*{Potential functions in Exercises 81--83}
+All three use \(r = \sqrt{x^2 + y^2 + z^2}\) (in 81 and 82). By the Chain Rule, for \((x, y, z) \ne (0, 0, 0)\):
+
+\[
+\pd{}{x}\left(\frac{1}{r}\right) = \pd{}{x}(x^2 + y^2 + z^2)^{-1/2} = -\frac{1}{2}(x^2 + y^2 + z^2)^{-3/2}(2x) = -\frac{x}{r^3},
+\]
+
+and in the same way (with \(2y\) or \(2z\) as the inner derivative) \(\pd{}{y}\left(\frac{1}{r}\right) = -\frac{y}{r^3}\), \(\pd{}{z}\left(\frac{1}{r}\right) = -\frac{z}{r^3}\). Hence
+
+\[
+\nabla\left(\frac{1}{r}\right) = -\frac{\ang{x, y, z}}{r^3}, \qquad \norm{\ang{x, y, z}} = r .
+\]
+
+% ---------------------------------------------------------------- 81
+\begin{exercise}{81}
+A point charge \(Q\) at the origin has potential \(\varphi = \frac{kQ}{r}\) (\(k > 0\), \(r^2 = x^2 + y^2 + z^2\)), and its electric field is \(\vb{E} = -\nabla\varphi\). (a) Show that \(\vb{E} = kQ\ang{\frac{x}{r^3}, \frac{y}{r^3}, \frac{z}{r^3}}\). (b) Show that \(\norm{\vb{E}} = \frac{kQ}{r^2}\), and explain why this is called an inverse square law.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} By the Constants Rule and the formula in the heading (\((x, y, z) \ne \vb{0}\)):
+
+\[
+\nabla\varphi = kQ\,\nabla\left(\frac{1}{r}\right) = -kQ\frac{\ang{x, y, z}}{r^3}, \qquad \vb{E} = -\nabla\varphi = kQ\ang{\frac{x}{r^3}, \frac{y}{r^3}, \frac{z}{r^3}} .
+\]
+
+\[
+\boxed{\vb{E}(x, y, z) = kQ\ang{\frac{x}{r^3}, \frac{y}{r^3}, \frac{z}{r^3}}}
+\]
+
+\textbf{(b)}
+
+\[
+\norm{\vb{E}} = \frac{k\norm{Q}}{r^3}\norm{\ang{x, y, z}} = \frac{k\norm{Q}}{r^3}\, r = \frac{k\norm{Q}}{r^2} .
+\]
+
+For a positive charge \(Q > 0\) (as the formula in the book assumes), \(\norm{Q} = Q\):
+
+\[
+\boxed{\norm{\vb{E}} = \frac{kQ}{r^2}}
+\]
+
+The strength of the field is inversely proportional to the \emph{square} of the distance from the charge: doubling the distance divides the field strength by \(4\), tripling it divides by \(9\). Hence ``inverse square law''. (The field points straight away from a positive charge, along \(\ang{x, y, z}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 82
+\begin{exercise}{82}
+The gravitational potential of masses \(M\) (at the origin) and \(m\) (at \(P(x, y, z)\)) is \(\varphi = -\frac{GMm}{r}\), and the gravitational field is \(\vb{F} = -\nabla\varphi\). Show that \(\norm{\vb{F}} = \frac{GMm}{r^2}\) and explain the name inverse square law.
+\end{exercise}
+\begin{solution}
+\textbf{Gradient} (Constants Rule with the constant \(-GMm\), and the heading's formula):
+
+\[
+\nabla\varphi = -GMm\,\nabla\left(\frac{1}{r}\right) = -GMm\left(-\frac{\ang{x, y, z}}{r^3}\right) = GMm\frac{\ang{x, y, z}}{r^3} .
+\]
+
+\[
+\vb{F} = -\nabla\varphi = -\frac{GMm}{r^3}\ang{x, y, z} .
+\]
+
+\textbf{Magnitude} (\(G, M, m > 0\)):
+
+\[
+\norm{\vb{F}} = \frac{GMm}{r^3}\norm{\ang{x, y, z}} = \frac{GMm}{r^3}\, r = \frac{GMm}{r^2} .
+\]
+
+\[
+\boxed{\vb{F} = -\frac{GMm}{r^3}\ang{x, y, z}, \qquad \norm{\vb{F}} = \frac{GMm}{r^2}}
+\]
+
+The force points from \(P\) toward the origin (attraction), and its size is inversely proportional to the square of the distance between the masses: twice as far apart means one quarter of the force. That is the inverse square law.
+\end{solution}
+
+% ---------------------------------------------------------------- 83
+\begin{exercise}{83}
+For an ideal two-dimensional flow with velocity potential \(\varphi\), the velocity is \(\ang{u, v} = \nabla\varphi\). Find \(u\) and \(v\) for \(\varphi(x, y) = \sin\pi x \sin 2\pi y\).
+\end{exercise}
+\begin{solution}
+\textbf{\(u = \varphi_x\)} (\(\sin 2\pi y\) is constant in \(x\); Chain Rule on \(\sin\pi x\)):
+
+\[
+u = \pi\cos\pi x\,\sin 2\pi y .
+\]
+
+\textbf{\(v = \varphi_y\)} (\(\sin\pi x\) is constant in \(y\); Chain Rule on \(\sin 2\pi y\)):
+
+\[
+v = 2\pi\sin\pi x\,\cos 2\pi y .
+\]
+
+\[
+\boxed{\ang{u, v} = \ang{\pi\cos\pi x\,\sin 2\pi y, \ 2\pi\sin\pi x\,\cos 2\pi y}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 84
+\begin{exercise}{84}
+For the plane \(f(x, y) = Ax + By\) (\(A\), \(B\) nonzero constants), prove that the gradient is constant, and interpret this.
+\end{exercise}
+\begin{solution}
+\textbf{Proof.} Holding \(y\) constant, \(f_x = A\); holding \(x\) constant, \(f_y = B\). Neither depends on \((x, y)\):
+
+\[
+\boxed{\nabla f(x, y) = \ang{A, B} \text{ for every } (x, y)}
+\]
+
+\textbf{Interpretation.}
+
+\begin{itemize}
+\item The direction of steepest ascent is the same, \(\ang{A, B}\), at every point of the plane, and the steepest slope \(\norm{\nabla f} = \sqrt{A^2 + B^2}\) is the same everywhere: a plane is equally steep everywhere.
+\item For any unit vector \(\vb{u}\), \(D_{\vb{u}} f = \ang{A, B}\cdot\vb{u}\) does not depend on the point: the slope in a given direction is the same everywhere.
+\item The level curves \(Ax + By = c\) are parallel lines, all orthogonal to \(\ang{A, B}\) (Theorem 15.12), and equally spaced for equally spaced values of \(c\).
+\end{itemize}
+\end{solution}
+
+% ---------------------------------------------------------------- 85
+\begin{exercise}{85}
+Using the definition of the gradient (in \(\R^2\) or \(\R^3\)), with \(f\), \(g\) differentiable and \(c\) a constant, prove: (a) \(\nabla(cf) = c\nabla f\); (b) \(\nabla(f + g) = \nabla f + \nabla g\); (c) \(\nabla(fg) = (\nabla f)g + f\nabla g\); (d) \(\nabla\left(\frac{f}{g}\right) = \frac{g\nabla f - f\nabla g}{g^2}\); (e) \(\nabla(F \circ g) = F'(g)\nabla g\) for \(F\) a differentiable function of one variable.
+\end{exercise}
+\begin{solution}
+\textbf{Idea.} The gradient lists the partial derivatives, and a partial derivative with respect to one variable \(v\) (\(v\) is \(x\), \(y\), or in \(\R^3\) also \(z\)) is an ordinary derivative in \(v\) with the other variables held constant. So each one-variable rule applies to each component. Two vectors are equal when their components are equal, so it is enough to prove the \(v\)-component of each identity for an arbitrary variable \(v\); this covers \(\R^2\) and \(\R^3\) at once.
+
+\textbf{(a)} By the Constant Multiple Rule in \(v\):
+
+\[
+\pd{(cf)}{v} = c\pd{f}{v} .
+\]
+
+The \(v\)-component of \(\nabla(cf)\) equals the \(v\)-component of \(c\nabla f\), for every \(v\).
+
+\[
+\boxed{\nabla(cf) = c\nabla f}
+\]
+
+\textbf{(b)} By the Sum Rule in \(v\):
+
+\[
+\pd{(f + g)}{v} = \pd{f}{v} + \pd{g}{v},
+\]
+
+which is the \(v\)-component of \(\nabla f + \nabla g\).
+
+\[
+\boxed{\nabla(f + g) = \nabla f + \nabla g}
+\]
+
+\textbf{(c)} By the Product Rule in \(v\):
+
+\[
+\pd{(fg)}{v} = \pd{f}{v}\,g + f\,\pd{g}{v},
+\]
+
+which is the \(v\)-component of \((\nabla f)g + f\nabla g\) (a vector times the number \(g\), plus the number \(f\) times a vector).
+
+\[
+\boxed{\nabla(fg) = (\nabla f)g + f\nabla g}
+\]
+
+\textbf{(d)} Where \(g \ne 0\), by the Quotient Rule in \(v\):
+
+\[
+\pd{}{v}\left(\frac{f}{g}\right) = \frac{g\,\pd{f}{v} - f\,\pd{g}{v}}{g^2},
+\]
+
+which is the \(v\)-component of \(\frac{g\nabla f - f\nabla g}{g^2}\).
+
+\[
+\boxed{\nabla\left(\frac{f}{g}\right) = \frac{g\nabla f - f\nabla g}{g^2} \quad (g \ne 0)}
+\]
+
+\textbf{(e)} By the one-variable Chain Rule in \(v\) (outer function \(F\), inner function \(g\)):
+
+\[
+\pd{}{v}F(g) = F'(g)\,\pd{g}{v},
+\]
+
+which is the \(v\)-component of \(F'(g)\nabla g\).
+
+\[
+\boxed{\nabla(F \circ g) = F'(g)\,\nabla g}
+\]
+
+(The book writes the one-variable function in (e) as \(f\); it is called \(F\) here to keep it apart from the \(f\) of parts (a)--(d).)
+\end{solution}
+
+\subsection*{Method for Exercises 86--91}
+Each gradient is built from the rules of Exercise 85, starting from simple gradients: \(\nabla x = \ang{1, 0}\), \(\nabla y = \ang{0, 1}\) in the plane, \(\nabla x = \ang{1, 0, 0}\), \(\nabla y = \ang{0, 1, 0}\), \(\nabla z = \ang{0, 0, 1}\) in space, and the Product Rule for \(\nabla(xy)\), \(\nabla(xyz)\).
+
+% ---------------------------------------------------------------- 86
+\begin{exercise}{86}
+Use the gradient rules to find \(\nabla f\) for \(f(x, y) = xy\cos(xy)\).
+\end{exercise}
+\begin{solution}
+\textbf{Simple gradient.} Product Rule: \(\nabla(xy) = (\nabla x)\,y + x\,\nabla y = \ang{y, 0} + \ang{0, x} = \ang{y, x}\).
+
+\textbf{Chain Rule} with \(F = \cos\), \(F' = -\sin\): \(\nabla\cos(xy) = -\sin(xy)\,\nabla(xy) = -\sin(xy)\ang{y, x}\).
+
+\textbf{Product Rule} with the factors \(xy\) and \(\cos(xy)\):
+
+\[
+\nabla f = \nabla(xy)\cos(xy) + xy\,\nabla\cos(xy) = \cos(xy)\ang{y, x} - xy\sin(xy)\ang{y, x} .
+\]
+
+\[
+\boxed{\nabla f = \big(\cos(xy) - xy\sin(xy)\big)\ang{y, x}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 87
+\begin{exercise}{87}
+Use the gradient rules to find \(\nabla f\) for \(f(x, y) = \frac{x + y}{x^2 + y^2}\).
+\end{exercise}
+\begin{solution}
+Defined for \((x, y) \ne (0, 0)\).
+
+\textbf{Pieces.} \(\nabla(x + y) = \ang{1, 1}\) (Sum Rule). \(\nabla(x^2 + y^2) = \nabla(x^2) + \nabla(y^2) = 2x\ang{1, 0} + 2y\ang{0, 1} = \ang{2x, 2y}\) (Sum Rule and Chain Rule with \(F(u) = u^2\)).
+
+\textbf{Quotient Rule} with \(N = x + y\), \(D = x^2 + y^2\):
+
+\[
+\nabla f = \frac{D\nabla N - N\nabla D}{D^2} = \frac{(x^2 + y^2)\ang{1, 1} - (x + y)\ang{2x, 2y}}{(x^2 + y^2)^2} .
+\]
+
+\textbf{Components of the numerator.}
+
+\[
+x^2 + y^2 - 2x(x + y) = x^2 + y^2 - 2x^2 - 2xy = y^2 - x^2 - 2xy,
+\]
+
+\[
+x^2 + y^2 - 2y(x + y) = x^2 + y^2 - 2xy - 2y^2 = x^2 - y^2 - 2xy .
+\]
+
+\[
+\boxed{\nabla f = \frac{\ang{y^2 - x^2 - 2xy, \ x^2 - y^2 - 2xy}}{(x^2 + y^2)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 88
+\begin{exercise}{88}
+Use the gradient rules to find \(\nabla f\) for \(f(x, y) = \ln(1 + x^2 + y^2)\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner function.} \(g = 1 + x^2 + y^2\), \(\nabla g = \ang{2x, 2y}\) (Sum Rule; the constant has gradient \(\vb{0}\)). \(g \ge 1 > 0\) everywhere.
+
+\textbf{Chain Rule} with \(F = \ln\), \(F'(u) = \frac{1}{u}\):
+
+\[
+\nabla f = F'(g)\nabla g = \frac{1}{1 + x^2 + y^2}\ang{2x, 2y} .
+\]
+
+\[
+\boxed{\nabla f = \frac{\ang{2x, 2y}}{1 + x^2 + y^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 89
+\begin{exercise}{89}
+Use the gradient rules to find \(\nabla f\) for \(f(x, y, z) = \sqrt{25 - x^2 - y^2 - z^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner function.} \(g = 25 - x^2 - y^2 - z^2\), \(\nabla g = \ang{-2x, -2y, -2z}\).
+
+\textbf{Chain Rule} with \(F(u) = \sqrt{u}\), \(F'(u) = \frac{1}{2\sqrt{u}}\) (needs \(u > 0\), that is \(x^2 + y^2 + z^2 < 25\)):
+
+\[
+\nabla f = \frac{1}{2\sqrt{25 - x^2 - y^2 - z^2}}\ang{-2x, -2y, -2z} .
+\]
+
+\[
+\boxed{\nabla f = -\frac{\ang{x, y, z}}{\sqrt{25 - x^2 - y^2 - z^2}}, \quad x^2 + y^2 + z^2 < 25}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 90
+\begin{exercise}{90}
+Use the gradient rules to find \(\nabla f\) for \(f(x, y, z) = (x + y + z)e^{xyz}\).
+\end{exercise}
+\begin{solution}
+\textbf{Pieces.} \(\nabla(x + y + z) = \ang{1, 1, 1}\). \(\nabla(xyz) = \ang{yz, xz, xy}\) (Product Rule twice). Chain Rule with \(F = \exp\): \(\nabla e^{xyz} = e^{xyz}\ang{yz, xz, xy}\).
+
+\textbf{Product Rule:}
+
+\[
+\nabla f = \nabla(x + y + z)\,e^{xyz} + (x + y + z)\nabla e^{xyz} = e^{xyz}\ang{1, 1, 1} + (x + y + z)e^{xyz}\ang{yz, xz, xy} .
+\]
+
+\[
+\boxed{\nabla f = e^{xyz}\ang{1 + yz(x + y + z), \ 1 + xz(x + y + z), \ 1 + xy(x + y + z)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 91
+\begin{exercise}{91}
+Use the gradient rules to find \(\nabla f\) for \(f(x, y, z) = \frac{x + yz}{y + xz}\).
+\end{exercise}
+\begin{solution}
+Defined where \(y + xz \ne 0\).
+
+\textbf{Pieces.} \(N = x + yz\), \(\nabla N = \ang{1, z, y}\); \(D = y + xz\), \(\nabla D = \ang{z, 1, x}\) (Sum and Product Rules).
+
+\textbf{Quotient Rule:} \(\nabla f = \frac{D\nabla N - N\nabla D}{D^2}\). Components of the numerator:
+
+\[
+x: \ (y + xz)\cdot 1 - (x + yz)z = y + xz - xz - yz^2 = y(1 - z^2),
+\]
+
+\[
+y: \ (y + xz)z - (x + yz)\cdot 1 = yz + xz^2 - x - yz = x(z^2 - 1),
+\]
+
+\[
+z: \ (y + xz)y - (x + yz)x = y^2 + xyz - x^2 - xyz = y^2 - x^2 .
+\]
+
+\[
+\boxed{\nabla f = \frac{\ang{y(1 - z^2), \ x(z^2 - 1), \ y^2 - x^2}}{(y + xz)^2}}
+\]
+\end{solution}
+
+\end{document}
