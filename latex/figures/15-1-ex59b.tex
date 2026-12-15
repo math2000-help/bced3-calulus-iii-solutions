@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=5.6cm, height=4.4cm, scale only axis, xmin=0, xmax=0.53, ymin=0, ymax=950, xtick={0.1,0.2,0.3,0.4,0.5}, ytick={300,600,900}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$V$ (m$^3$)}, ylabel={$T$ (K)}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black!60, thick, variable=\t, domain=0:0.5, samples=2, smooth] ({\t}, {602.4096*\t});
+  \node[font=\scriptsize, text=black!60, anchor=west, inner sep=1pt] at (axis cs:0.5,301.2048) {$5$};
+  \addplot[blue!80!black, thick, variable=\t, domain=0:0.5, samples=2, smooth] ({\t}, {1204.8193*\t});
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1pt] at (axis cs:0.5,602.4096) {$10$};
+  \addplot[green!50!black, thick, variable=\t, domain=0:0.3735, samples=2, smooth] ({\t}, {2409.6386*\t});
+  \node[font=\scriptsize, text=green!50!black, anchor=south, inner sep=1pt] at (axis cs:0.3735,900) {$20$};
+  \addplot[red!80!black, thick, variable=\t, domain=0:0.1494, samples=2, smooth] ({\t}, {6024.0964*\t});
+  \node[font=\scriptsize, text=red!80!black, anchor=south, inner sep=1pt] at (axis cs:0.1494,900) {$50$};
+  \addplot[orange!80!black, thick, variable=\t, domain=0:0.0747, samples=2, smooth] ({\t}, {12048.1928*\t});
+  \node[font=\scriptsize, text=orange!80!black, anchor=south, inner sep=1pt] at (axis cs:0.0747,900) {$100$};
+\end{axis}
+\end{tikzpicture}

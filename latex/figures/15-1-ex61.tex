@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.2578cm,-0.2109cm)}, y={(0.375cm,0cm)}, z={(0cm,0.4cm)}, axis lines=center, trig format plots=rad, xtick={-8,8}, ytick={-8,8}, ztick={5,10,15}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-8, xmax=8, ymin=-8, ymax=8, zmin=0, zmax=15, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:8,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,15)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=41, samples y=41, domain=-8:8, y domain=-8:8] ({x}, {y}, {10*exp(-(x^2+y^2)) + 5*exp(-((x+5)^2+(y-3)^2)/10) + 4*exp(-2*((x-4)^2+(y+1)^2))});
+\end{axis}
+\end{tikzpicture}

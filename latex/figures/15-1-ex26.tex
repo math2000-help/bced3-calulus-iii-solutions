@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.4321cm,-0.3536cm)}, y={(0.7857cm,0cm)}, z={(0cm,0.7857cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-3.5, xmax=3.5, ymin=-3.5, ymax=3.5, zmin=0, zmax=5.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:3.5,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,3.5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,5.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=7, samples y=7, domain=-3:3, y domain=-3:3] ({x}, {y}, {4});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,4)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,4) {$z=4$};
+\end{axis}
+\end{tikzpicture}

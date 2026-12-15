@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.3781cm,-0.3094cm)}, y={(0.55cm,0cm)}, z={(0cm,1.1cm)}, axis lines=center, trig format plots=rad, xtick={5,10}, ytick={5,10}, ztick={2.5,5}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=10, ymin=0, ymax=10, zmin=0, zmax=5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:10,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,10,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=25, samples y=25, domain=0:10, y domain=0:10] ({x}, {y}, {x*y/(x+y+1e-9)});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(10,10,5)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:10,10,5) {$(10,10,5)$};
+\end{axis}
+\end{tikzpicture}

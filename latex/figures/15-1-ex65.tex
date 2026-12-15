@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.822cm,-0.6726cm)}, y={(1.1957cm,0cm)}, z={(0cm,0.4583cm)}, axis lines=center, trig format plots=rad, xtick={-2,2}, ytick={-2,2}, ztick={-5,5}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.3, xmax=2.3, ymin=-2.3, ymax=2.3, zmin=-6, zmax=6, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.3,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.3,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,6)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=60, samples y=60, domain=-2:2, y domain=-2:2] ({x}, {y}, {max(-6, min(6, (x+y)/(x-y)))});
+\end{axis}
+\end{tikzpicture}

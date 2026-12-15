@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=0.7cm, y=0.7cm, xmin=-5.5, xmax=3.5, ymin=-2.5, ymax=4.5, xtick={-4,-2,2}, ytick={-2,2,4}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \fill[blue!15] (axis cs:-5.5,-0.75) -- (axis cs:3.5,3.75) -- (axis cs:3.5,-2.5) -- (axis cs:-5.5,-2.5) -- cycle;
+  \addplot[blue!80!black, thick, variable=\t, domain=-5.5:3.5, samples=100, smooth] ({\t}, {\t/2+2});
+  \node[font=\scriptsize, text=black, anchor=south east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-4,0) {$(-4,0)$};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0,2) {$(0,2)$};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(-4,0) (0,2)};
+  \node[font=\scriptsize, text=blue!80!black, anchor=east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-1.6,2.6) {$y=\frac{x}{2}+2$};
+  \node[font=\scriptsize, text=black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.8,-1.2) {$x-2y+4\ge 0$};
+\end{axis}
+\end{tikzpicture}

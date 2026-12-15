@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.4449cm,-0.364cm)}, y={(0.8088cm,0cm)}, z={(0cm,0.8088cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.2, xmax=2.2, ymin=-2.2, ymax=2.2, zmin=0, zmax=6.8, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.2,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.2,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,6.8)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=15, samples y=33, domain=0:2.5, y domain=0:6.2832] ({x*cos(y)/sqrt(2)}, {x*sin(y)/sqrt(3)}, {x^2});
+\end{axis}
+\end{tikzpicture}

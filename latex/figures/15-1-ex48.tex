@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, width=6.0cm, height=4.6cm, scale only axis, xmin=0, xmax=52, ymin=0, ymax=2700, xtick={10,20,30,40,50}, ytick={500,1000,1500,2000,2500}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$ (years)}, ylabel={$P$ (dollars)}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black!60, thick, variable=\t, domain=0:50, samples=60, smooth] ({\t}, {500*exp(-0.04*\t)});
+  \node[font=\scriptsize, text=black!60, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:12,309.3917) {$500$};
+  \addplot[blue!80!black, thick, variable=\t, domain=0:50, samples=60, smooth] ({\t}, {1000*exp(-0.04*\t)});
+  \node[font=\scriptsize, text=blue!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:12,618.7834) {$1000$};
+  \addplot[green!50!black, thick, variable=\t, domain=0:50, samples=60, smooth] ({\t}, {1500*exp(-0.04*\t)});
+  \node[font=\scriptsize, text=green!50!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:12,928.1751) {$1500$};
+  \addplot[red!80!black, thick, variable=\t, domain=0:50, samples=60, smooth] ({\t}, {2000*exp(-0.04*\t)});
+  \node[font=\scriptsize, text=red!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:12,1237.5668) {$2000$};
+  \addplot[orange!80!black, thick, variable=\t, domain=0:50, samples=60, smooth] ({\t}, {2500*exp(-0.04*\t)});
+  \node[font=\scriptsize, text=orange!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:12,1546.9585) {$2500$};
+\end{axis}
+\end{tikzpicture}
