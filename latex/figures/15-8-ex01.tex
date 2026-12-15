@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=0.9cm, y=0.9cm, xmin=-2.6, xmax=2.8, ymin=-2.6, ymax=2.8, xtick=\empty, ytick=\empty, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black!45, thin, variable=\t, domain=0:2*pi, samples=90, smooth] ({0.6*cos(\t)}, {0.6*sin(\t)});
+  \addplot[black!45, thin, variable=\t, domain=0:2*pi, samples=90, smooth] ({1.8*cos(\t)}, {1.8*sin(\t)});
+  \addplot[black!45, thin, variable=\t, domain=0:2*pi, samples=90, smooth] ({2.4*cos(\t)}, {2.4*sin(\t)});
+  \addplot[black, thick, variable=\t, domain=0:2*pi, samples=90, smooth] ({1.4142*cos(\t)}, {1.4142*sin(\t)});
+  \addplot[red!80!black, very thick] coordinates {(-0.4,2.4) (2.4,-0.4)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt] at (axis cs:2.25,-0.25) {$C$};
+  \draw[green!50!black, very thick, -{Stealth[length=5pt]}] (axis cs:1,1) -- (axis cs:1.84,1.84);
+  \draw[blue!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:1,1) -- (axis cs:1.45,1.45);
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(1,1)};
+  \node[font=\scriptsize, text=black, anchor=north east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1,1) {$P$};
+  \node[font=\scriptsize, text=green!50!black, anchor=south west, inner sep=1pt] at (axis cs:1.84,1.84) {$\nabla f$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=north west, inner sep=1pt] at (axis cs:1.45,1.45) {$\nabla g$};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(1.7874,0.2126)};
+  \node[font=\scriptsize, text=black, anchor=north east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.7874,0.2126) {$Q$};
+  \node[font=\scriptsize, text=black!60, anchor=north east, inner sep=1pt] at (axis cs:-0.42,-0.42) {$f=0.36$};
+  \node[font=\scriptsize, text=black, anchor=south west, inner sep=1pt] at (axis cs:-1,-1) {$f=2$};
+  \node[font=\scriptsize, text=black!60, anchor=north, inner sep=1pt] at (axis cs:-0.62,-1.69) {$f=3.24$};
+  \node[font=\scriptsize, text=black!60, anchor=north, inner sep=1pt] at (axis cs:-0.82,-2.26) {$f=5.76$};
+\end{axis}
+\end{tikzpicture}

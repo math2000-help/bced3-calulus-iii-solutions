@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=left, xmin=-10, xmax=10, ymin=88, ymax=122, x=0.42cm, y=0.13cm, clip=true, xtick={-10,-5,-2,0,2,5,10}, ytick={90,100,108,120}, tick label style={font=\scriptsize}, xlabel={$x$}, ylabel={$h(x)$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis line style={black!70, -{Stealth[length=4pt]}}]
+  \addplot[red!80!black, very thick, domain=0.3:10, samples=200, smooth] {104 + x + 4/x};
+  \addplot[blue!80!black, very thick, domain=-10:-0.3, samples=200, smooth] {104 + x + 4/x};
+  \addplot[black!50, dashed] coordinates {(-10,108) (10,108)};
+  \addplot[black!50, dashed] coordinates {(-10,100) (10,100)};
+  \addplot[black!40] coordinates {(0,88) (0,122)};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(2,108)};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(-2,100)};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2,108) {$(2,108)$ min on $C_1$};
+  \node[font=\scriptsize, text=black, anchor=south east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-2,100) {$(-2,100)$ max on $C_2$};
+\end{axis}
+\end{tikzpicture}
