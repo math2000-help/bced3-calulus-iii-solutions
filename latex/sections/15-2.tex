@@ -1,0 +1,2270 @@
+% Compile from inside latex/sections:  pdflatex 15-2.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{15.2 Limits and Continuity}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Limit of a function of two variables}
+\emph{Distance:} the distance from \(P(x, y)\) to \(P_0(a, b)\) is
+
+\[
+|PP_0| = \sqrt{(x - a)^2 + (y - b)^2} .
+\]
+
+\emph{Definition (in words):} \(\lim_{(x, y) \to (a, b)} f(x, y) = L\) means that \(f(x, y)\) stays as close to \(L\) as we like for every point \((x, y)\) of the domain of \(f\) that is close enough to \((a, b)\), but not equal to it. The point \((a, b)\) itself does not matter: \(f\) need not even be defined there.
+
+\emph{Definition (precise):} \(\lim_{(x, y) \to (a, b)} f(x, y) = L\) means: for every \(\varepsilon > 0\) there is a \(\delta > 0\) such that
+
+\[
+|f(x, y) - L| < \varepsilon \quad \text{whenever } (x, y) \text{ is in the domain of } f \text{ and } 0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta .
+\]
+
+The condition only involves the distance, so the points \((x, y)\) may lie in any direction from \((a, b)\). If the limit exists, \(f(x, y)\) approaches \(L\) along \emph{every} path to \((a, b)\) that lies in the domain.
+
+\emph{Three or more variables:} the same definition with \(|PP_0| = \sqrt{(x_1 - a_1)^2 + \cdots + (x_n - a_n)^2}\).
+
+\emph{Useful inequalities:} \(|x - a| \le |PP_0|\) and \(|y - b| \le |PP_0|\), because a leg of a right triangle is no longer than its hypotenuse.
+
+\emph{When to use:} Exercises 1, 2, 6, 86--89.
+\end{formula}
+
+\begin{theorem}{Basic limits and limit laws}
+\emph{Basic limits:} for real numbers \(a, b, c\),
+
+\[
+\lim_{(x, y) \to (a, b)} c = c, \qquad \lim_{(x, y) \to (a, b)} x = a, \qquad \lim_{(x, y) \to (a, b)} y = b .
+\]
+
+\emph{Hypotheses for the laws:} \(\lim_{(x, y) \to (a, b)} f(x, y) = L\) and \(\lim_{(x, y) \to (a, b)} g(x, y) = M\), with \(L, M\) real numbers; \(c\) is a constant and \(n > 0\) an integer.
+
+\emph{Conclusions:} the limit of
+
+\begin{itemize}
+\item \(f + g\) is \(L + M\), and the limit of \(f - g\) is \(L - M\) (sum and difference laws);
+\item \(c f\) is \(c L\) (constant multiple law);
+\item \(f g\) is \(L M\) (product law);
+\item \(\frac{f}{g}\) is \(\frac{L}{M}\), provided \(M \ne 0\) (quotient law);
+\item \(f^n\) is \(L^n\) (power law);
+\item \(f^{1/n}\) is \(L^{1/n}\), where \(L > 0\) is needed if \(n\) is even (root law).
+\end{itemize}
+
+The same laws hold for functions of three or more variables.
+
+\emph{When to use:} Exercises 3, 10, 13--28, 55--60, 63--78, 82, 88, 89.
+\end{theorem}
+
+\begin{formula}{Direct substitution for polynomials and rational functions}
+\emph{Fact:} a polynomial in \(x\) and \(y\) is built from constants, \(x\) and \(y\) by sums and products, so the basic limits and the limit laws give
+
+\[
+\lim_{(x, y) \to (a, b)} p(x, y) = p(a, b) \quad \text{at every point } (a, b) .
+\]
+
+For a rational function \(\frac{p}{q}\) (a quotient of polynomials) the quotient law gives \(\lim_{(x, y) \to (a, b)} \frac{p(x, y)}{q(x, y)} = \frac{p(a, b)}{q(a, b)}\) at every point with \(q(a, b) \ne 0\).
+
+\emph{How to use:} first try at any limit. If the function is built from continuous pieces and the denominator is not zero at the point, substitute. If substitution gives \(\frac{0}{0}\), use the next box.
+
+\emph{When to use:} Exercises 3, 9, 10, 13--20, 35--40, 55--57, 68, 76.
+\end{formula}
+
+\begin{formula}{Interior points, boundary points, open and closed sets}
+\emph{Definitions:} let \(R\) be a region in \(\R^2\).
+
+\begin{itemize}
+\item A point \(P\) is an \emph{interior point} of \(R\) if some disk centered at \(P\) lies entirely inside \(R\).
+\item A point \(Q\) is a \emph{boundary point} of \(R\) if every disk centered at \(Q\) contains at least one point of \(R\) and at least one point not in \(R\). A boundary point need not belong to \(R\).
+\item \(R\) is \emph{open} if every point of \(R\) is an interior point (so \(R\) contains none of its boundary points).
+\item \(R\) is \emph{closed} if \(R\) contains all of its boundary points.
+\end{itemize}
+
+Many sets are neither open nor closed. In \(\R^3\), replace ``disk'' by ``ball''.
+
+\emph{When to use:} Exercises 4, 8, 61(d).
+\end{formula}
+
+\begin{formula}{Limits at boundary points: cancel or rationalize first}
+\emph{Situation:} \((a, b)\) is a boundary point of the domain where direct substitution gives \(\frac{0}{0}\).
+
+\emph{Method:} for \((x, y)\) in the domain, rewrite \(f(x, y)\) as a function \(g(x, y)\) to which substitution applies:
+
+\begin{itemize}
+\item factor the numerator and the denominator and cancel the common factor (it is nonzero at every point of the domain);
+\item if square roots appear, multiply the numerator and the denominator by the conjugate, or name the roots (for example \(s = \sqrt{x}\)) and factor.
+\end{itemize}
+
+Since \(f = g\) at every point of the domain near \((a, b)\), the two functions have the same limit, and \(\lim_{(x, y) \to (a, b)} g(x, y) = g(a, b)\).
+
+\emph{When to use:} Exercises 4, 11, 21--28, 58--60, 64, 74, 75.
+\end{formula}
+
+\begin{theorem}{Two-Path Test for nonexistence of a limit}
+\emph{Statement:} if \(f(x, y)\) approaches a number \(L_1\) as \((x, y) \to (a, b)\) along one path in the domain of \(f\), and a different number \(L_2 \ne L_1\) along another path in the domain, then \(\lim_{(x, y) \to (a, b)} f(x, y)\) does not exist. The same is true if \(f\) has no limit along some path.
+
+\emph{Choosing paths:} at the origin, try first the axes \(y = 0\) and \(x = 0\) (if they lie in the domain), then lines \(y = m x\), then curves such as \(y = m x^2\) or \(x = m y^2\) chosen so that the powers in the numerator and the denominator match.
+
+\emph{How to use a path:} substitute the path into \(f\), which turns the limit into a limit in one variable. For example, along \(y = mx\) with \(x \ne 0\), \(\lim_{(x, y) \to (0, 0)} f(x, y)\) becomes \(\lim_{x \to 0} f(x, mx)\).
+
+\emph{Warning:} the same value along many (even infinitely many) paths does not prove the limit exists.
+
+\emph{When to use:} Exercises 5, 6, 12, 29--34, 41, 42, 61(a), 62, 66, 67, 80, 83, 84.
+\end{theorem}
+
+\begin{formula}{Continuity}
+\emph{Definition:} \(f\) is continuous at \((a, b)\) when all three hold:
+
+\textbf{Condition 1.} \(f(a, b)\) is defined.
+
+\textbf{Condition 2.} \(\lim_{(x, y) \to (a, b)} f(x, y)\) exists.
+
+\textbf{Condition 3.} \(\lim_{(x, y) \to (a, b)} f(x, y) = f(a, b)\).
+
+At a boundary point of the domain the limit is taken along points of the domain only.
+
+\emph{Families of continuous functions:} polynomials are continuous on all of \(\R^2\); rational functions are continuous at every point where the denominator is not zero. The same holds for three variables.
+
+\emph{When to use:} Exercises 7, 9, 35--54, 61(b), 61(c), 77, 78, 85.
+\end{formula}
+
+\begin{theorem}{Continuity of composite functions}
+\emph{Hypotheses:} \(u = g(x, y)\) is continuous at \((a, b)\) and \(z = F(u)\) is continuous at \(u = g(a, b)\).
+
+\emph{Conclusion:} \(z = F(g(x, y))\) is continuous at \((a, b)\).
+
+\emph{Typical outer functions:} \(\sin u\), \(\cos u\), \(e^u\), \(\tan^{-1} u\) and \(\sqrt[3]{u}\) are continuous for all \(u\); \(\ln u\) for \(u > 0\); \(\sqrt{u}\) for \(u \ge 0\). So, for example, \(\sqrt{g(x, y)}\) is continuous wherever \(g\) is continuous and \(g(x, y) \ge 0\).
+
+\emph{When to use:} Exercises 17, 18, 43--54, 55, 56, 76--78.
+\end{theorem}
+
+\begin{theorem}{Limits by substitution of one variable}
+\emph{Hypotheses:} \(\lim_{(x, y) \to (a, b)} g(x, y) = c\), and \(g(x, y) \ne c\) at every point of the domain of \(f\) other than \((a, b)\) near \((a, b)\); and \(\lim_{u \to c} F(u) = L\) (one variable).
+
+\emph{Conclusion:} \(\lim_{(x, y) \to (a, b)} F(g(x, y)) = L\).
+
+\emph{Reason:} given \(\varepsilon > 0\), choose \(\eta > 0\) with \(|F(u) - L| < \varepsilon\) for \(0 < |u - c| < \eta\); then choose \(\delta > 0\) with \(|g(x, y) - c| < \eta\) for points of the domain with \(0 < |PP_0| < \delta\). For those points \(0 < |g(x, y) - c| < \eta\), so \(|F(g(x, y)) - L| < \varepsilon\).
+
+This is how a one-variable limit such as \(\lim_{u \to 0} \frac{\sin u}{u} = 1\) is used with \(u = xy\) or \(u = x^2 + y^2\).
+
+\emph{When to use:} Exercises 53, 54, 63, 65, 69--73, 77, 78, 82, 85.
+\end{theorem}
+
+\begin{formula}{One-variable limits used in this section}
+For \(u \to 0\) (with \(u \ne 0\)):
+
+\[
+\lim_{u \to 0} \frac{\sin u}{u} = 1, \qquad \lim_{u \to 0} \frac{1 - \cos u}{u} = 0, \qquad \lim_{u \to 0} \frac{1 - \cos u}{u^2} = \frac12 .
+\]
+
+The last two follow from the first: \(1 - \cos u = \frac{(1 - \cos u)(1 + \cos u)}{1 + \cos u} = \frac{\sin^2 u}{1 + \cos u}\), so
+
+\[
+\frac{1 - \cos u}{u} = \frac{\sin u}{u} \cdot \frac{\sin u}{1 + \cos u} \to 1 \cdot \frac{0}{2} = 0, \qquad \frac{1 - \cos u}{u^2} = \Big(\frac{\sin u}{u}\Big)^2 \cdot \frac{1}{1 + \cos u} \to 1 \cdot \frac12 = \frac12 .
+\]
+
+For \(u \to 0^+\): \(\lim_{u \to 0^+} u \ln u = 0\) (l'Hôpital's Rule on \(\frac{\ln u}{1/u}\), an \(\frac{\infty}{\infty}\) form: \(\frac{1/u}{-1/u^2} = -u \to 0\)), and \(\lim_{u \to 0^+} e^{-1/u} = 0\) (because \(-\frac1u \to -\infty\) and \(e^t \to 0\) as \(t \to -\infty\)).
+
+\emph{When to use:} Exercises 53, 54, 63, 65, 69--73, 77, 78, 82, 85.
+\end{formula}
+
+\begin{theorem}{Polar coordinates at the origin}
+\emph{Substitution:} \(x = r\cos\theta\), \(y = r\sin\theta\), \(r = \sqrt{x^2 + y^2} > 0\). Then \((x, y) \to (0, 0)\) exactly when \(r \to 0\), whatever \(\theta\) does.
+
+\emph{Limit exists:} if \(|f(x, y) - L| \le h(r)\) for all points of the domain with \(0 < r < r_0\), where \(h(r) \to 0\) as \(r \to 0^+\) and \(h\) does not depend on \(\theta\), then \(\lim_{(x, y) \to (0, 0)} f(x, y) = L\). (Given \(\varepsilon\), pick \(\delta \le r_0\) with \(h(r) < \varepsilon\) for \(0 < r < \delta\).)
+
+\emph{Limit does not exist:} if, after the substitution, the value as \(r \to 0^+\) depends on \(\theta\), then two rays \(\theta = \theta_1\) and \(\theta = \theta_2\) are two paths with different limits.
+
+\emph{When to use:} Exercises 79--81, also a check in 41 and 61(a).
+\end{theorem}
+
+\section*{Solutions}
+
+\subsection*{Conventions in this section}
+``Substitution'' means direct substitution, justified by the limit laws or by continuity. When substitution gives \(\frac{0}{0}\), the solution names the factor that is canceled and why it is not zero in the domain. For the Two-Path Test, each path is written below the limit sign, for example \(\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}}\) means the limit along the \(x\)-axis. In region sketches, the set is shaded light blue; boundary curves drawn solid belong to the set and dashed ones do not; an open dot marks an excluded single point.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Explain what \(\lim_{(x, y) \to (a, b)} f(x, y) = L\) means.
+\end{exercise}
+\begin{solution}
+It means that the values \(f(x, y)\) can be made as close to the number \(L\) as we wish by taking the point \((x, y)\) close enough to \((a, b)\), using only points of the domain of \(f\) and leaving out the point \((a, b)\) itself. ``Close'' is measured by the distance \(\sqrt{(x - a)^2 + (y - b)^2}\), so the points may approach \((a, b)\) from every direction and along every path.
+
+In symbols: for every \(\varepsilon > 0\) there is a \(\delta > 0\) such that
+
+\[
+\boxed{|f(x, y) - L| < \varepsilon \text{ whenever } (x, y) \in D \text{ and } 0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta}
+\]
+
+where \(D\) is the domain of \(f\). The value \(f(a, b)\), if there is one, plays no role.
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Explain why \(f(x, y)\) must approach one and the same number \(L\) along every path in the domain to \((a, b)\) for \(\lim_{(x, y) \to (a, b)} f(x, y)\) to exist.
+\end{exercise}
+\begin{solution}
+Suppose the limit is \(L\). Take any \(\varepsilon > 0\) and the \(\delta\) that the definition gives. Every path in the domain that ends at \((a, b)\) eventually stays inside the disk of radius \(\delta\) around \((a, b)\), and there \(|f(x, y) - L| < \varepsilon\). Since \(\varepsilon\) was arbitrary, \(f\) approaches \(L\) along that path. This holds for every path, so all paths give the same number \(L\).
+
+Turned around: if two paths gave two different numbers \(L_1 \ne L_2\), take \(\varepsilon = \frac{|L_1 - L_2|}{2}\). Inside every disk around \((a, b)\) there would be points of the first path with \(f\) near \(L_1\) and points of the second with \(f\) near \(L_2\), and no single number \(L\) can be within \(\varepsilon\) of both \(L_1\) and \(L_2\) (that would make \(|L_1 - L_2| \le |L_1 - L| + |L - L_2| < 2\varepsilon = |L_1 - L_2|\), which is false).
+
+\[
+\boxed{\text{The definition controls } f \text{ at all nearby points at once, so every path must give the same } L .}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+What does it mean to say that limits of polynomials may be evaluated by direct substitution?
+\end{exercise}
+\begin{solution}
+It means that for every polynomial \(p(x, y)\) and every point \((a, b)\),
+
+\[
+\boxed{\lim_{(x, y) \to (a, b)} p(x, y) = p(a, b)}
+\]
+
+so the limit is found by plugging in \(x = a\), \(y = b\). The reason: a polynomial is built from constants, \(x\) and \(y\) using sums, differences, constant multiples, products and whole-number powers. The basic limits give \(c \to c\), \(x \to a\), \(y \to b\), and each limit law lets the limit pass through one of those operations. For example,
+
+\[
+\lim_{(x, y) \to (1, 2)} (x^2 y + 3y) = 1^2 \cdot 2 + 3 \cdot 2 = 8 .
+\]
+
+In other words, polynomials are continuous everywhere.
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Suppose \((a, b)\) is a boundary point of the domain of \(f\). Explain how to decide whether \(\lim_{(x, y) \to (a, b)} f(x, y)\) exists.
+\end{exercise}
+\begin{solution}
+Only points of the domain count, so only paths that stay in the domain are allowed.
+
+\begin{itemize}
+\item \textbf{To show the limit exists:} look for an algebraic rewriting that is valid at every point of the domain, such as canceling a common factor or multiplying by a conjugate, which produces a function \(g\) that agrees with \(f\) on the domain and to which direct substitution applies at \((a, b)\). Then the limit is \(g(a, b)\). (Other tools: substitution of one variable, polar coordinates, or the definition.)
+\item \textbf{To show the limit does not exist:} find two paths in the domain that end at \((a, b)\) along which \(f\) approaches two different values (Two-Path Test).
+\end{itemize}
+
+\[
+\boxed{\begin{gathered}\text{Work only with points of the domain: simplify to show existence,} \\ \text{or use two paths in the domain to show nonexistence.}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Explain how examining limits along several paths can prove that a limit does not exist.
+\end{exercise}
+\begin{solution}
+If the limit existed and equaled \(L\), then by Exercise 2 the function would approach that same \(L\) along every path in the domain. So if two paths in the domain to \((a, b)\) give two different limits (or one path gives no limit at all), no such \(L\) can exist.
+
+\[
+\boxed{\text{Two paths with different limits} \implies \text{the limit does not exist (Two-Path Test).}}
+\]
+
+For example, for \(f(x, y) = \frac{x^2}{x^2 + y^2}\) at \((0, 0)\): along \(y = 0\), \(f(x, 0) = \frac{x^2}{x^2} = 1\); along \(x = 0\), \(f(0, y) = \frac{0}{y^2} = 0\). Since \(1 \ne 0\), the limit does not exist.
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Explain why computing the limit along a finite number of paths does not prove that a limit of a function of several variables exists.
+\end{exercise}
+\begin{solution}
+There are infinitely many paths to a point (lines in every direction, parabolas, spirals, ...). Agreement along finitely many of them says nothing about the others, and some untested path may give a different value.
+
+An example (my own): \(f(x, y) = \frac{x^2 y}{x^4 + y^2}\) at \((0, 0)\).
+
+Along a line \(y = mx\) with \(x \ne 0\):
+
+\[
+f(x, mx) = \frac{x^2 \cdot mx}{x^4 + m^2 x^2} = \frac{m x^3}{x^2 (x^2 + m^2)} = \frac{m x}{x^2 + m^2} .
+\]
+
+If \(m \ne 0\), this tends to \(\frac{m \cdot 0}{0 + m^2} = 0\) as \(x \to 0\). If \(m = 0\), it is \(0\) for every \(x\). Along \(x = 0\) (with \(y \ne 0\)), \(f(0, y) = \frac{0}{y^2} = 0\). So every straight line through the origin gives \(0\), infinitely many paths.
+
+Along the parabola \(y = x^2\) with \(x \ne 0\):
+
+\[
+f(x, x^2) = \frac{x^2 \cdot x^2}{x^4 + x^4} = \frac{x^4}{2x^4} = \frac12 .
+\]
+
+So the limit along this path is \(\frac12 \ne 0\), and the limit does not exist even though every line agrees.
+
+\[
+\boxed{\begin{gathered}\text{Untested paths may give a different value; existence needs} \\ \text{an argument that covers all points near } (a, b).\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex06}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+What three conditions must hold for \(f\) to be continuous at \((a, b)\)?
+\end{exercise}
+\begin{solution}
+By the definition of continuity:
+
+\[
+\boxed{\begin{gathered} \text{1. } f(a, b) \text{ is defined; } \quad \text{2. } \lim_{(x, y) \to (a, b)} f(x, y) \text{ exists; } \\ \text{3. } \lim_{(x, y) \to (a, b)} f(x, y) = f(a, b) . \end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Let \(R\) be the closed unit disk \(\{(x, y) : x^2 + y^2 \le 1\}\) with the point \((0, 0)\) removed. Is \((0, 0)\) a boundary point of \(R\)? Is \(R\) open, closed, or neither?
+\end{exercise}
+\begin{solution}
+\textbf{Is \((0, 0)\) a boundary point?} Take any disk centered at \((0, 0)\), say of radius \(\rho > 0\).
+
+\begin{itemize}
+\item It contains a point of \(R\): the point \(\big(\frac{s}{2}, 0\big)\) with \(s = \min(\rho, 1)\) lies inside the disk (its distance from the origin is \(\frac s2 < \rho\)), satisfies \(\frac{s^2}{4} \le 1\), and is not the origin.
+\item It contains a point not in \(R\): the center \((0, 0)\) itself.
+\end{itemize}
+
+So every disk centered at the origin meets both \(R\) and its outside: \((0, 0)\) is a boundary point of \(R\) (that does not belong to \(R\)).
+
+\textbf{Open?} The point \((1, 0)\) is in \(R\). Every disk centered there contains points \((1 + t, 0)\) with small \(t > 0\), which are outside \(R\) because \((1 + t)^2 > 1\). So \((1, 0)\) is not an interior point, and \(R\) is not open.
+
+\textbf{Closed?} \((0, 0)\) is a boundary point of \(R\) that is not in \(R\), so \(R\) does not contain all its boundary points and is not closed.
+
+\[
+\boxed{\text{Yes, } (0, 0) \text{ is a boundary point. } R \text{ is neither open nor closed.}}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex08}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+At what points of \(\R^2\) is a rational function of two variables continuous?
+\end{exercise}
+\begin{solution}
+A rational function is \(f = \frac{p}{q}\) with polynomials \(p\) and \(q\). At a point \((a, b)\) with \(q(a, b) \ne 0\), direct substitution and the quotient law give \(\lim_{(x, y) \to (a, b)} f(x, y) = \frac{p(a, b)}{q(a, b)} = f(a, b)\), so all three conditions of continuity hold. At a point with \(q(a, b) = 0\), \(f\) is not defined, so it is not continuous there.
+
+\[
+\boxed{\text{At every point where the denominator is nonzero, that is, at every point of its domain.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Evaluate \(\lim_{(x, y, z) \to (1, 1, -1)} x y^2 z^3\).
+\end{exercise}
+\begin{solution}
+\(x y^2 z^3\) is a polynomial in \(x, y, z\), so the limit is found by direct substitution:
+
+\[
+\lim_{(x, y, z) \to (1, 1, -1)} x y^2 z^3 = 1 \cdot 1^2 \cdot (-1)^3 = 1 \cdot 1 \cdot (-1) = -1 .
+\]
+
+\[
+\boxed{-1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Evaluate \(\lim_{(x, y) \to (5, -5)} \frac{x^2 - y^2}{x + y}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{25 - 25}{5 - 5} = \frac00\): the point \((5, -5)\) lies on the line \(x + y = 0\), which is not in the domain. Factor the numerator as a difference of squares:
+
+\[
+\frac{x^2 - y^2}{x + y} = \frac{(x - y)(x + y)}{x + y} = x - y \qquad (x + y \ne 0) .
+\]
+
+The canceled factor \(x + y\) is nonzero at every point of the domain. The polynomial \(x - y\) allows substitution:
+
+\[
+\lim_{(x, y) \to (5, -5)} \frac{x^2 - y^2}{x + y} = \lim_{(x, y) \to (5, -5)} (x - y) = 5 - (-5) = 10 .
+\]
+
+\[
+\boxed{10}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Let \(f(x, y) = \frac{x^2 - 2x - y^2 + 1}{x^2 - 2x + y^2 + 1}\) (the book writes \(f(x)\)). Use the Two-Path Test to show that \(\lim_{(x, y) \to (1, 0)} f(x, y)\) does not exist, by finding the limits along \(y = 0\) and along \(x = 1\).
+\end{exercise}
+\begin{solution}
+Complete the square, \(x^2 - 2x + 1 = (x - 1)^2\):
+
+\[
+f(x, y) = \frac{(x - 1)^2 - y^2}{(x - 1)^2 + y^2} .
+\]
+
+The denominator is zero only at \((1, 0)\), so the domain is every point except \((1, 0)\), and both lines below (without the point \((1, 0)\)) lie in it.
+
+\textbf{Along \(y = 0\)} (with \(x \ne 1\)):
+
+\[
+\lim_{\substack{(x, y) \to (1, 0) \\ y = 0}} f(x, y) = \lim_{x \to 1} \frac{(x - 1)^2 - 0}{(x - 1)^2 + 0} = \lim_{x \to 1} 1 = 1 .
+\]
+
+\textbf{Along \(x = 1\)} (with \(y \ne 0\)):
+
+\[
+\lim_{\substack{(x, y) \to (1, 0) \\ x = 1}} f(x, y) = \lim_{y \to 0} \frac{0 - y^2}{0 + y^2} = \lim_{y \to 0} (-1) = -1 .
+\]
+
+The two paths give \(1 \ne -1\), so by the Two-Path Test,
+
+\[
+\boxed{\lim_{(x, y) \to (1, 0)} f(x, y) \text{ does not exist}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 13--28}
+First try direct substitution: every function here is built from polynomials, quotients, roots, logarithms and trigonometric functions, so substitution is valid at points where each piece is continuous (in particular, where no denominator is zero). Exercises 13--20 are of that kind. In Exercises 21--28 substitution gives \(\frac00\); there the common factor is canceled first (it is nonzero at every point of the domain), and then substitution is applied to what is left.
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Evaluate \(\lim_{(x, y) \to (2, 9)} 101\).
+\end{exercise}
+\begin{solution}
+The limit of a constant function is that constant (basic limits):
+
+\[
+\lim_{(x, y) \to (2, 9)} 101 = 101 .
+\]
+
+\[
+\boxed{101}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Evaluate \(\lim_{(x, y) \to (1, -3)} (3x + 4y - 2)\).
+\end{exercise}
+\begin{solution}
+A polynomial, so substitute \(x = 1\), \(y = -3\):
+
+\[
+\lim_{(x, y) \to (1, -3)} (3x + 4y - 2) = 3(1) + 4(-3) - 2 = 3 - 12 - 2 = -11 .
+\]
+
+\[
+\boxed{-11}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Evaluate \(\lim_{(x, y) \to (-3, 3)} (4x^2 - y^2)\).
+\end{exercise}
+\begin{solution}
+A polynomial, so substitute \(x = -3\), \(y = 3\):
+
+\[
+\lim_{(x, y) \to (-3, 3)} (4x^2 - y^2) = 4(-3)^2 - 3^2 = 4 \cdot 9 - 9 = 36 - 9 = 27 .
+\]
+
+\[
+\boxed{27}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Evaluate \(\lim_{(x, y) \to (2, -1)} (x y^8 - 3x^2 y^3)\).
+\end{exercise}
+\begin{solution}
+A polynomial, so substitute \(x = 2\), \(y = -1\). Here \((-1)^8 = 1\) and \((-1)^3 = -1\):
+
+\[
+\lim_{(x, y) \to (2, -1)} (x y^8 - 3x^2 y^3) = 2 \cdot 1 - 3 \cdot 2^2 \cdot (-1) = 2 - 3 \cdot 4 \cdot (-1) = 2 + 12 = 14 .
+\]
+
+\[
+\boxed{14}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Evaluate \(\lim_{(x, y) \to (0, \pi)} \frac{\cos xy + \sin xy}{2y}\).
+\end{exercise}
+\begin{solution}
+The numerator is a composition of \(\cos\) and \(\sin\) (continuous everywhere) with the polynomial \(xy\), so it is continuous everywhere. The denominator \(2y\) is a polynomial and equals \(2\pi \ne 0\) at the point. By the quotient law, substitute. At \((0, \pi)\), \(xy = 0 \cdot \pi = 0\):
+
+\[
+\lim_{(x, y) \to (0, \pi)} \frac{\cos xy + \sin xy}{2y} = \frac{\cos 0 + \sin 0}{2\pi} = \frac{1 + 0}{2\pi} = \frac{1}{2\pi} .
+\]
+
+\[
+\boxed{\frac{1}{2\pi}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Evaluate \(\lim_{(x, y) \to (e^2, 4)} \ln \sqrt{xy}\).
+\end{exercise}
+\begin{solution}
+The inner function \(xy\) is a polynomial; at \((e^2, 4)\) it equals \(4e^2 > 0\). The square root is continuous for positive arguments and \(\ln\) is continuous for positive arguments, so the composition is continuous at \((e^2, 4)\) and we may substitute:
+
+\[
+\lim_{(x, y) \to (e^2, 4)} \ln \sqrt{xy} = \ln \sqrt{4e^2} = \ln (2e) = \ln 2 + \ln e = \ln 2 + 1 .
+\]
+
+\[
+\boxed{1 + \ln 2 \approx 1.69}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Evaluate \(\lim_{(x, y) \to (2, 0)} \frac{x^2 - 3xy^2}{x + y}\).
+\end{exercise}
+\begin{solution}
+A rational function whose denominator at \((2, 0)\) is \(2 + 0 = 2 \ne 0\), so substitute:
+
+\[
+\lim_{(x, y) \to (2, 0)} \frac{x^2 - 3xy^2}{x + y} = \frac{2^2 - 3 \cdot 2 \cdot 0^2}{2 + 0} = \frac{4 - 0}{2} = 2 .
+\]
+
+\[
+\boxed{2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Evaluate \(\lim_{(u, v) \to (1, -1)} \frac{10uv - 2v^2}{u^2 + v^2}\).
+\end{exercise}
+\begin{solution}
+A rational function whose denominator at \((1, -1)\) is \(1^2 + (-1)^2 = 2 \ne 0\), so substitute:
+
+\[
+\lim_{(u, v) \to (1, -1)} \frac{10uv - 2v^2}{u^2 + v^2} = \frac{10(1)(-1) - 2(-1)^2}{1^2 + (-1)^2} = \frac{-10 - 2}{2} = \frac{-12}{2} = -6 .
+\]
+
+\[
+\boxed{-6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Evaluate \(\lim_{(x, y) \to (6, 2)} \frac{x^2 - 3xy}{x - 3y}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{36 - 36}{6 - 6} = \frac00\); the point lies on the excluded line \(x = 3y\). Factor \(x\) out of the numerator:
+
+\[
+\frac{x^2 - 3xy}{x - 3y} = \frac{x(x - 3y)}{x - 3y} = x \qquad (x - 3y \ne 0) .
+\]
+
+Then
+
+\[
+\lim_{(x, y) \to (6, 2)} \frac{x^2 - 3xy}{x - 3y} = \lim_{(x, y) \to (6, 2)} x = 6 .
+\]
+
+\[
+\boxed{6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Evaluate \(\lim_{(x, y) \to (1, -2)} \frac{y^2 + 2xy}{y + 2x}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{4 - 4}{-2 + 2} = \frac00\); the point lies on the excluded line \(y = -2x\). Factor \(y\) out of the numerator:
+
+\[
+\frac{y^2 + 2xy}{y + 2x} = \frac{y(y + 2x)}{y + 2x} = y \qquad (y + 2x \ne 0) .
+\]
+
+Then
+
+\[
+\lim_{(x, y) \to (1, -2)} \frac{y^2 + 2xy}{y + 2x} = \lim_{(x, y) \to (1, -2)} y = -2 .
+\]
+
+\[
+\boxed{-2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Evaluate \(\lim_{(x, y) \to (3, 1)} \frac{x^2 - 7xy + 12y^2}{x - 3y}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{9 - 21 + 12}{3 - 3} = \frac00\). Factor the numerator: we need two numbers with product \(12\) and sum \(-7\), namely \(-3\) and \(-4\):
+
+\[
+x^2 - 7xy + 12y^2 = (x - 3y)(x - 4y) .
+\]
+
+(Check: \((x - 3y)(x - 4y) = x^2 - 4xy - 3xy + 12y^2 = x^2 - 7xy + 12y^2\).) For \(x - 3y \ne 0\):
+
+\[
+\frac{x^2 - 7xy + 12y^2}{x - 3y} = \frac{(x - 3y)(x - 4y)}{x - 3y} = x - 4y ,
+\]
+
+so
+
+\[
+\lim_{(x, y) \to (3, 1)} \frac{x^2 - 7xy + 12y^2}{x - 3y} = \lim_{(x, y) \to (3, 1)} (x - 4y) = 3 - 4 = -1 .
+\]
+
+\[
+\boxed{-1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Evaluate \(\lim_{(x, y) \to (-1, 1)} \frac{2x^2 - xy - 3y^2}{x + y}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{2 + 1 - 3}{-1 + 1} = \frac00\). Factor the numerator, which must contain the factor \(x + y\):
+
+\[
+2x^2 - xy - 3y^2 = (x + y)(2x - 3y) .
+\]
+
+(Check: \((x + y)(2x - 3y) = 2x^2 - 3xy + 2xy - 3y^2 = 2x^2 - xy - 3y^2\).) For \(x + y \ne 0\):
+
+\[
+\frac{2x^2 - xy - 3y^2}{x + y} = 2x - 3y ,
+\]
+
+so
+
+\[
+\lim_{(x, y) \to (-1, 1)} \frac{2x^2 - xy - 3y^2}{x + y} = \lim_{(x, y) \to (-1, 1)} (2x - 3y) = 2(-1) - 3(1) = -5 .
+\]
+
+\[
+\boxed{-5}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Evaluate \(\lim_{(x, y) \to (2, 2)} \frac{y^2 - 4}{xy - 2x}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{4 - 4}{4 - 4} = \frac00\). Factor the numerator (difference of squares) and the denominator (common factor \(x\)):
+
+\[
+\frac{y^2 - 4}{xy - 2x} = \frac{(y - 2)(y + 2)}{x(y - 2)} = \frac{y + 2}{x} \qquad (x \ne 0,\ y \ne 2) .
+\]
+
+The domain is \(x(y - 2) \ne 0\), so \(y - 2 \ne 0\) at every point of the domain and the cancellation is valid. The function \(\frac{y + 2}{x}\) is rational with denominator \(2 \ne 0\) at \((2, 2)\):
+
+\[
+\lim_{(x, y) \to (2, 2)} \frac{y^2 - 4}{xy - 2x} = \lim_{(x, y) \to (2, 2)} \frac{y + 2}{x} = \frac{2 + 2}{2} = 2 .
+\]
+
+\[
+\boxed{2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Evaluate \(\lim_{(x, y) \to (4, 5)} \frac{\sqrt{x + y} - 3}{x + y - 9}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{\sqrt 9 - 3}{9 - 9} = \frac00\). The domain is \(x + y \ge 0\), \(x + y \ne 9\). Write the denominator as a difference of squares, using \(x + y = (\sqrt{x + y})^2\) for \(x + y \ge 0\):
+
+\[
+x + y - 9 = (\sqrt{x + y})^2 - 3^2 = (\sqrt{x + y} - 3)(\sqrt{x + y} + 3) .
+\]
+
+On the domain \(\sqrt{x + y} \ne 3\), so the factor \(\sqrt{x + y} - 3\) may be canceled:
+
+\[
+\frac{\sqrt{x + y} - 3}{x + y - 9} = \frac{\sqrt{x + y} - 3}{(\sqrt{x + y} - 3)(\sqrt{x + y} + 3)} = \frac{1}{\sqrt{x + y} + 3} .
+\]
+
+This is continuous at \((4, 5)\) (\(x + y = 9 > 0\), denominator \(6 \ne 0\)), so substitute:
+
+\[
+\lim_{(x, y) \to (4, 5)} \frac{\sqrt{x + y} - 3}{x + y - 9} = \frac{1}{\sqrt 9 + 3} = \frac{1}{6} .
+\]
+
+\[
+\boxed{\frac16}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Evaluate \(\lim_{(x, y) \to (1, 2)} \frac{\sqrt y - \sqrt{x + 1}}{y - x - 1}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{\sqrt2 - \sqrt2}{2 - 1 - 1} = \frac00\). The domain is \(y \ge 0\), \(x \ge -1\), \(y \ne x + 1\). Write the denominator as a difference of squares, using \(y = (\sqrt y)^2\) and \(x + 1 = (\sqrt{x + 1})^2\):
+
+\[
+y - x - 1 = y - (x + 1) = (\sqrt y)^2 - (\sqrt{x + 1})^2 = (\sqrt y - \sqrt{x + 1})(\sqrt y + \sqrt{x + 1}) .
+\]
+
+On the domain \(y \ne x + 1\), so \(\sqrt y \ne \sqrt{x + 1}\) and we may cancel:
+
+\[
+\frac{\sqrt y - \sqrt{x + 1}}{y - x - 1} = \frac{1}{\sqrt y + \sqrt{x + 1}} .
+\]
+
+At \((1, 2)\) the new denominator is \(\sqrt 2 + \sqrt 2 = 2\sqrt2 \ne 0\), so substitute:
+
+\[
+\lim_{(x, y) \to (1, 2)} \frac{\sqrt y - \sqrt{x + 1}}{y - x - 1} = \frac{1}{\sqrt 2 + \sqrt 2} = \frac{1}{2\sqrt 2} = \frac{\sqrt 2}{4} .
+\]
+
+\[
+\boxed{\frac{\sqrt2}{4} \approx 0.354}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Evaluate \(\lim_{(u, v) \to (8, 8)} \frac{u^{1/3} - v^{1/3}}{u^{2/3} - v^{2/3}}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{2 - 2}{4 - 4} = \frac00\). The domain is \(u^{2/3} \ne v^{2/3}\). Since \(u^{2/3} = (u^{1/3})^2\), the denominator is a difference of squares:
+
+\[
+u^{2/3} - v^{2/3} = (u^{1/3})^2 - (v^{1/3})^2 = (u^{1/3} - v^{1/3})(u^{1/3} + v^{1/3}) .
+\]
+
+On the domain this product is nonzero, so \(u^{1/3} - v^{1/3} \ne 0\) and we may cancel:
+
+\[
+\frac{u^{1/3} - v^{1/3}}{u^{2/3} - v^{2/3}} = \frac{1}{u^{1/3} + v^{1/3}} .
+\]
+
+Cube roots are continuous, and at \((8, 8)\) the denominator is \(2 + 2 = 4 \ne 0\), so substitute:
+
+\[
+\lim_{(u, v) \to (8, 8)} \frac{u^{1/3} - v^{1/3}}{u^{2/3} - v^{2/3}} = \frac{1}{8^{1/3} + 8^{1/3}} = \frac{1}{2 + 2} = \frac14 .
+\]
+
+\[
+\boxed{\frac14}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 29--34}
+Each function is undefined at \((0, 0)\). For each, two paths in the domain that end at the origin are chosen; substituting the path turns the limit into a one-variable limit. Different answers prove, by the Two-Path Test, that the limit does not exist. Along a path such as \(y = 0\) the point \((0, 0)\) itself is left out (\(x \ne 0\)).
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Use the Two-Path Test to prove that \(\lim_{(x, y) \to (0, 0)} \frac{x + 2y}{x - 2y}\) does not exist.
+\end{exercise}
+\begin{solution}
+The domain is \(x \ne 2y\). The \(x\)-axis (with \(x \ne 0\)) and the \(y\)-axis (with \(y \ne 0\)) lie in the domain, because \(x \ne 2 \cdot 0\) and \(0 \ne 2y\).
+
+\textbf{Along \(y = 0\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{x + 2y}{x - 2y} = \lim_{x \to 0} \frac{x}{x} = \lim_{x \to 0} 1 = 1 .
+\]
+
+\textbf{Along \(x = 0\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ x = 0}} \frac{x + 2y}{x - 2y} = \lim_{y \to 0} \frac{2y}{-2y} = \lim_{y \to 0} (-1) = -1 .
+\]
+
+Since \(1 \ne -1\),
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{x + 2y}{x - 2y} \text{ does not exist}}
+\]
+
+Every line \(y = mx\) (\(m \ne \frac12\)) through the origin is a level curve: \(f(x, mx) = \frac{1 + 2m}{1 - 2m}\), so each direction has its own value.
+
+\begin{center}
+  \input{../figures/15-2-ex29}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Use the Two-Path Test to prove that \(\lim_{(x, y) \to (0, 0)} \frac{4xy}{3x^2 + y^2}\) does not exist.
+\end{exercise}
+\begin{solution}
+The denominator \(3x^2 + y^2\) is zero only at \((0, 0)\), so every path that avoids the origin lies in the domain.
+
+\textbf{Along \(y = 0\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{4xy}{3x^2 + y^2} = \lim_{x \to 0} \frac{0}{3x^2} = 0 .
+\]
+
+\textbf{Along \(y = x\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = x}} \frac{4xy}{3x^2 + y^2} = \lim_{x \to 0} \frac{4x^2}{3x^2 + x^2} = \lim_{x \to 0} \frac{4x^2}{4x^2} = 1 .
+\]
+
+Since \(0 \ne 1\),
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{4xy}{3x^2 + y^2} \text{ does not exist}}
+\]
+
+In general, along \(y = mx\) the value is \(\frac{4m x^2}{(3 + m^2) x^2} = \frac{4m}{3 + m^2}\), which changes with \(m\).
+
+\begin{center}
+  \input{../figures/15-2-ex30}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Use the Two-Path Test to prove that \(\lim_{(x, y) \to (0, 0)} \frac{y^4 - 2x^2}{y^4 + x^2}\) does not exist.
+\end{exercise}
+\begin{solution}
+The denominator \(y^4 + x^2\) is zero only at the origin, so the axes (without the origin) lie in the domain.
+
+\textbf{Along \(x = 0\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ x = 0}} \frac{y^4 - 2x^2}{y^4 + x^2} = \lim_{y \to 0} \frac{y^4}{y^4} = 1 .
+\]
+
+\textbf{Along \(y = 0\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{y^4 - 2x^2}{y^4 + x^2} = \lim_{x \to 0} \frac{-2x^2}{x^2} = -2 .
+\]
+
+Since \(1 \ne -2\),
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{y^4 - 2x^2}{y^4 + x^2} \text{ does not exist}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Use the Two-Path Test to prove that \(\lim_{(x, y) \to (0, 0)} \frac{x^3 - y^2}{x^3 + y^2}\) does not exist.
+\end{exercise}
+\begin{solution}
+The domain is \(x^3 + y^2 \ne 0\). On the \(x\)-axis with \(x \ne 0\) the denominator is \(x^3 \ne 0\), and on the \(y\)-axis with \(y \ne 0\) it is \(y^2 \ne 0\), so both axes (without the origin) lie in the domain.
+
+\textbf{Along \(y = 0\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{x^3 - y^2}{x^3 + y^2} = \lim_{x \to 0} \frac{x^3}{x^3} = 1 .
+\]
+
+\textbf{Along \(x = 0\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ x = 0}} \frac{x^3 - y^2}{x^3 + y^2} = \lim_{y \to 0} \frac{-y^2}{y^2} = -1 .
+\]
+
+Since \(1 \ne -1\),
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{x^3 - y^2}{x^3 + y^2} \text{ does not exist}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Use the Two-Path Test to prove that \(\lim_{(x, y) \to (0, 0)} \frac{y^3 + x^3}{xy^2}\) does not exist.
+\end{exercise}
+\begin{solution}
+The domain is \(xy^2 \ne 0\), that is \(x \ne 0\) and \(y \ne 0\). The axes are \emph{not} in the domain, so lines \(y = mx\) with \(m \ne 0\) and \(x \ne 0\) are used instead (on them \(x \ne 0\) and \(y = mx \ne 0\)).
+
+\textbf{Along \(y = x\):}
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = x}} \frac{y^3 + x^3}{xy^2} = \lim_{x \to 0} \frac{x^3 + x^3}{x \cdot x^2} = \lim_{x \to 0} \frac{2x^3}{x^3} = 2 .
+\]
+
+\textbf{Along \(y = -x\):} here \(y^3 = -x^3\) and \(y^2 = x^2\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = -x}} \frac{y^3 + x^3}{xy^2} = \lim_{x \to 0} \frac{-x^3 + x^3}{x \cdot x^2} = \lim_{x \to 0} \frac{0}{x^3} = 0 .
+\]
+
+Since \(2 \ne 0\),
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{y^3 + x^3}{xy^2} \text{ does not exist}}
+\]
+
+(Along \(y = mx\) the value is \(\frac{m^3 + 1}{m^2}\), which depends on \(m\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Use the Two-Path Test to prove that \(\lim_{(x, y) \to (0, 0)} \frac{y}{\sqrt{x^2 - y^2}}\) does not exist.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} A square root in a denominator needs a positive argument: \(x^2 - y^2 > 0\), that is \(y^2 < x^2\), or \(|y| < |x|\). This is the region between the lines \(y = x\) and \(y = -x\) that contains the \(x\)-axis (without the origin). Both paths below lie in it.
+
+\textbf{Along \(y = 0\)} (\(x \ne 0\), so \(|0| < |x|\)):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{y}{\sqrt{x^2 - y^2}} = \lim_{x \to 0} \frac{0}{\sqrt{x^2}} = 0 .
+\]
+
+\textbf{Along \(y = \frac{x}{2}\) with \(x > 0\)} (here \(|y| = \frac{x}{2} < x = |x|\)):
+
+\[
+\sqrt{x^2 - \frac{x^2}{4}} = \sqrt{\frac{3x^2}{4}} = \frac{\sqrt3}{2} |x| = \frac{\sqrt3}{2} x \qquad (x > 0),
+\]
+
+so
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = x/2,\ x > 0}} \frac{y}{\sqrt{x^2 - y^2}} = \lim_{x \to 0^+} \frac{x/2}{\frac{\sqrt3}{2} x} = \frac{1}{\sqrt3} .
+\]
+
+Since \(0 \ne \frac{1}{\sqrt3}\),
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{y}{\sqrt{x^2 - y^2}} \text{ does not exist}}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex34}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 35--54}
+Polynomials are continuous everywhere, and rational functions wherever their denominators are nonzero. Compositions are handled with the theorem on composite functions: find where the inner function is continuous and where its values are allowed for the outer function. Piecewise functions (41, 42, 53, 54) are continuous away from the origin for these reasons; at the origin the limit is compared with the assigned value. At points on the edge of a domain (50, 52) continuity uses limits along points of the domain only, as in the definition.
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+At what points of \(\R^2\) is \(f(x, y) = x^2 + 2xy - y^3\) continuous?
+\end{exercise}
+\begin{solution}
+\(f\) is a polynomial, and polynomials are continuous at every point of \(\R^2\).
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+At what points of \(\R^2\) is \(f(x, y) = \frac{xy}{x^2 y^2 + 1}\) continuous?
+\end{exercise}
+\begin{solution}
+\(f\) is a rational function, continuous wherever the denominator is nonzero. Since \(x^2 y^2 = (xy)^2 \ge 0\),
+
+\[
+x^2 y^2 + 1 \ge 1 > 0
+\]
+
+for every \((x, y)\). The denominator is never zero.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+At what points of \(\R^2\) is \(p(x, y) = \frac{4x^2 y^2}{x^4 + y^2}\) continuous?
+\end{exercise}
+\begin{solution}
+\(p\) is a rational function. Its denominator \(x^4 + y^2\) is a sum of two nonnegative terms, so it is zero only when both are zero:
+
+\[
+x^4 + y^2 = 0 \iff x^4 = 0 \text{ and } y^2 = 0 \iff (x, y) = (0, 0) .
+\]
+
+So \(p\) is continuous at every point except the origin, where it is not defined.
+
+\[
+\boxed{\text{all points except } (0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+At what points of \(\R^2\) is \(S(x, y) = \frac{2xy}{x^2 - y^2}\) continuous?
+\end{exercise}
+\begin{solution}
+\(S\) is a rational function, continuous where the denominator is nonzero:
+
+\[
+x^2 - y^2 = 0 \iff (x - y)(x + y) = 0 \iff y = x \text{ or } y = -x .
+\]
+
+\[
+\boxed{\{(x, y) : y \ne x \text{ and } y \ne -x\}, \text{ the plane without the lines } y = \pm x}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex38}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+At what points of \(\R^2\) is \(f(x, y) = \frac{2}{x(y^2 + 1)}\) continuous?
+\end{exercise}
+\begin{solution}
+\(f\) is a rational function. Its denominator is a product, zero when a factor is zero. The factor \(y^2 + 1 \ge 1\) is never zero, so
+
+\[
+x(y^2 + 1) = 0 \iff x = 0 .
+\]
+
+\[
+\boxed{\{(x, y) : x \ne 0\}, \text{ the plane without the } y\text{-axis}}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex39}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+At what points of \(\R^2\) is \(f(x, y) = \frac{x^2 + y^2}{x(y^2 - 1)}\) continuous?
+\end{exercise}
+\begin{solution}
+\(f\) is a rational function. Its denominator is zero when a factor is zero:
+
+\[
+x(y^2 - 1) = 0 \iff x = 0 \text{ or } y^2 = 1 \iff x = 0 \text{ or } y = 1 \text{ or } y = -1 .
+\]
+
+\[
+\boxed{\{(x, y) : x \ne 0,\ y \ne 1,\ y \ne -1\}, \text{ the plane without the } y\text{-axis and the lines } y = \pm 1}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex40}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+At what points of \(\R^2\) is \(f\) continuous, where \(f(x, y) = \frac{xy}{x^2 + y^2}\) for \((x, y) \ne (0, 0)\) and \(f(0, 0) = 0\)?
+\end{exercise}
+\begin{solution}
+\textbf{Away from the origin.} Near any point \((a, b) \ne (0, 0)\), \(f\) is given by the rational function \(\frac{xy}{x^2 + y^2}\), whose denominator is positive there. So \(f\) is continuous at every \((a, b) \ne (0, 0)\).
+
+\textbf{At the origin.} Condition 1 holds: \(f(0, 0) = 0\). Check condition 2 with paths.
+
+Along \(y = 0\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{xy}{x^2 + y^2} = \lim_{x \to 0} \frac{0}{x^2} = 0 .
+\]
+
+Along \(y = x\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = x}} \frac{xy}{x^2 + y^2} = \lim_{x \to 0} \frac{x^2}{2x^2} = \frac12 .
+\]
+
+Since \(0 \ne \frac12\), the limit at \((0, 0)\) does not exist (Two-Path Test), so condition 2 fails and \(f\) is not continuous at the origin.
+
+\[
+\boxed{\text{all points except } (0, 0)}
+\]
+
+(In polar coordinates \(f = \cos\theta \sin\theta = \frac12 \sin 2\theta\) for \(r > 0\): constant on each ray, with a different constant on different rays.)
+
+\begin{center}
+  \input{../figures/15-2-ex41}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+At what points of \(\R^2\) is \(f\) continuous, where \(f(x, y) = \frac{y^4 - 2x^2}{y^4 + x^2}\) for \((x, y) \ne (0, 0)\) and \(f(0, 0) = 0\)?
+\end{exercise}
+\begin{solution}
+\textbf{Away from the origin.} Near \((a, b) \ne (0, 0)\), \(f\) is the rational function \(\frac{y^4 - 2x^2}{y^4 + x^2}\), and its denominator is zero only at the origin. So \(f\) is continuous at every \((a, b) \ne (0, 0)\).
+
+\textbf{At the origin.} Exercise 31 showed, with the paths \(x = 0\) (limit \(1\)) and \(y = 0\) (limit \(-2\)), that \(\lim_{(x, y) \to (0, 0)} \frac{y^4 - 2x^2}{y^4 + x^2}\) does not exist. Condition 2 fails, so \(f\) is not continuous at \((0, 0)\).
+
+\[
+\boxed{\text{all points except } (0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+At what points of \(\R^2\) is \(f(x, y) = \sqrt{x^2 + y^2}\) continuous?
+\end{exercise}
+\begin{solution}
+\(f = F(g(x, y))\) with inner function \(g(x, y) = x^2 + y^2\), a polynomial (continuous everywhere), and outer function \(F(u) = \sqrt u\), continuous for \(u \ge 0\). Since \(g(x, y) = x^2 + y^2 \ge 0\) at every point, the theorem on composite functions applies at every point. (At \(u = 0\), \(\sqrt u\) is continuous from the right, and \(g\) never takes negative values, so nothing is lost.)
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+At what points of \(\R^2\) is \(f(x, y) = e^{x^2 + y^2}\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(g(x, y) = x^2 + y^2\), a polynomial, continuous everywhere; outer function \(F(u) = e^u\), continuous for all \(u\). By the theorem on composite functions, \(f\) is continuous everywhere.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+At what points of \(\R^2\) is \(f(x, y) = \sin xy\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(g(x, y) = xy\), a polynomial, continuous everywhere; outer function \(F(u) = \sin u\), continuous for all \(u\). By the theorem on composite functions, \(f\) is continuous everywhere.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+At what points of \(\R^2\) is \(g(x, y) = \ln(x - y)\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(x - y\), a polynomial, continuous everywhere; outer function \(\ln u\), continuous exactly for \(u > 0\) (and undefined otherwise). So \(g\) is continuous where
+
+\[
+x - y > 0 \iff y < x .
+\]
+
+\[
+\boxed{\{(x, y) : y < x\}, \text{ the open half-plane below the line } y = x}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex46}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+At what points of \(\R^2\) is \(h(x, y) = \cos(x + y)\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(x + y\), a polynomial, continuous everywhere; outer function \(\cos u\), continuous for all \(u\). By the theorem on composite functions, \(h\) is continuous everywhere.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+At what points of \(\R^2\) is \(p(x, y) = e^{x - y}\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(x - y\), a polynomial, continuous everywhere; outer function \(e^u\), continuous for all \(u\). By the theorem on composite functions, \(p\) is continuous everywhere.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+At what points of \(\R^2\) is \(f(x, y) = \ln(x^2 + y^2)\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(x^2 + y^2\), a polynomial, continuous everywhere; outer function \(\ln u\), continuous for \(u > 0\). Now
+
+\[
+x^2 + y^2 > 0 \iff (x, y) \ne (0, 0) ,
+\]
+
+because a sum of two squares is zero only when both are zero.
+
+\[
+\boxed{\text{all points except } (0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+At what points of \(\R^2\) is \(f(x, y) = \sqrt{4 - x^2 - y^2}\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(4 - x^2 - y^2\), a polynomial, continuous everywhere; outer function \(\sqrt u\), continuous for \(u \ge 0\) (from the right at \(u = 0\)). So \(f\) is continuous at every point where
+
+\[
+4 - x^2 - y^2 \ge 0 \iff x^2 + y^2 \le 4 ,
+\]
+
+which is also the whole domain. On the circle \(x^2 + y^2 = 4\) the limit is taken along points of the domain, as in the definition; outside the disk \(f\) is not defined.
+
+\[
+\boxed{\{(x, y) : x^2 + y^2 \le 4\}, \text{ the closed disk of radius 2 centered at the origin}}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex50}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+At what points of \(\R^2\) is \(g(x, y) = \sqrt[3]{x^2 + y^2 - 9}\) continuous?
+\end{exercise}
+\begin{solution}
+Inner function \(x^2 + y^2 - 9\), a polynomial, continuous everywhere; outer function \(\sqrt[3]{u}\). A cube root is defined and continuous for every real \(u\), negative ones included (\(\sqrt[3]{-8} = -2\)). By the theorem on composite functions, \(g\) is continuous everywhere.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+At what points of \(\R^2\) is \(h(x, y) = \frac{\sqrt{x - y}}{4}\) continuous?
+\end{exercise}
+\begin{solution}
+\(\sqrt{x - y}\) is the composition of the polynomial \(x - y\) with \(\sqrt u\), continuous for \(u \ge 0\). Dividing by the constant \(4\) keeps continuity (constant multiple law). So \(h\) is continuous where
+
+\[
+x - y \ge 0 \iff y \le x ,
+\]
+
+its whole domain (on the line \(y = x\) the limit uses points of the domain only).
+
+\[
+\boxed{\{(x, y) : y \le x\}, \text{ the closed half-plane on and below the line } y = x}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex52}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+At what points of \(\R^2\) is \(f\) continuous, where \(f(x, y) = \frac{\sin(x^2 + y^2)}{x^2 + y^2}\) for \((x, y) \ne (0, 0)\) and \(f(0, 0) = 1\)?
+\end{exercise}
+\begin{solution}
+\textbf{Away from the origin.} Near a point \((a, b) \ne (0, 0)\), the numerator \(\sin(x^2 + y^2)\) is continuous (composition of \(\sin\) with a polynomial), and the denominator \(x^2 + y^2\) is a polynomial that is positive at \((a, b)\). By the quotient law \(f\) is continuous at \((a, b)\).
+
+\textbf{At the origin.} Condition 1: \(f(0, 0) = 1\). For condition 2, use the theorem on limits by substitution of one variable with
+
+\[
+u = g(x, y) = x^2 + y^2 , \qquad F(u) = \frac{\sin u}{u} .
+\]
+
+Its hypotheses: \(g(x, y) \to 0\) as \((x, y) \to (0, 0)\) (polynomial, substitute); \(g(x, y) \ne 0\) for \((x, y) \ne (0, 0)\); and \(\lim_{u \to 0} \frac{\sin u}{u} = 1\). So
+
+\[
+\lim_{(x, y) \to (0, 0)} \frac{\sin(x^2 + y^2)}{x^2 + y^2} = \lim_{u \to 0} \frac{\sin u}{u} = 1 .
+\]
+
+Condition 3: this limit equals \(f(0, 0) = 1\). So \(f\) is continuous at the origin too.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+At what points of \(\R^2\) is \(f\) continuous, where \(f(x, y) = \frac{1 - \cos(x^2 + y^2)}{x^2 + y^2}\) for \((x, y) \ne (0, 0)\) and \(f(0, 0) = 0\)?
+\end{exercise}
+\begin{solution}
+\textbf{Away from the origin.} The numerator is continuous (composition of \(\cos\) with a polynomial, then subtracted from \(1\)), and the denominator \(x^2 + y^2\) is a polynomial, positive at every point other than the origin. By the quotient law \(f\) is continuous at every \((a, b) \ne (0, 0)\).
+
+\textbf{At the origin.} Condition 1: \(f(0, 0) = 0\). For condition 2 substitute \(u = x^2 + y^2\), which tends to \(0\) and is nonzero for \((x, y) \ne (0, 0)\). By the theorem on limits by substitution of one variable and the one-variable limit \(\lim_{u \to 0} \frac{1 - \cos u}{u} = 0\) (see the key formulas),
+
+\[
+\lim_{(x, y) \to (0, 0)} \frac{1 - \cos(x^2 + y^2)}{x^2 + y^2} = \lim_{u \to 0} \frac{1 - \cos u}{u} = 0 .
+\]
+
+Condition 3: the limit equals \(f(0, 0) = 0\). So \(f\) is continuous at the origin.
+
+\[
+\boxed{\text{all points of } \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Evaluate \(\lim_{(x, y, z) \to (1, \ln 2, 3)} z e^{xy}\).
+\end{exercise}
+\begin{solution}
+\(e^{xy}\) is the composition of \(e^u\) (continuous everywhere) with the polynomial \(xy\), and \(z\) is a polynomial, so the product is continuous everywhere and we may substitute. At the point, \(xy = 1 \cdot \ln 2 = \ln 2\) and \(e^{\ln 2} = 2\):
+
+\[
+\lim_{(x, y, z) \to (1, \ln 2, 3)} z e^{xy} = 3 e^{\ln 2} = 3 \cdot 2 = 6 .
+\]
+
+\[
+\boxed{6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Evaluate \(\lim_{(x, y, z) \to (0, 1, 0)} \ln(1 + y) \, e^{xz}\).
+\end{exercise}
+\begin{solution}
+\(\ln(1 + y)\) is continuous where \(1 + y > 0\); at the point \(1 + y = 2 > 0\). \(e^{xz}\) is continuous everywhere. So the product is continuous at \((0, 1, 0)\); substitute:
+
+\[
+\lim_{(x, y, z) \to (0, 1, 0)} \ln(1 + y) \, e^{xz} = \ln(1 + 1) \, e^{0 \cdot 0} = \ln 2 \cdot 1 = \ln 2 .
+\]
+
+\[
+\boxed{\ln 2 \approx 0.693}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Evaluate \(\lim_{(x, y, z) \to (1, 1, 1)} \frac{yz - xy - xz - x^2}{yz + xy + xz - y^2}\).
+\end{exercise}
+\begin{solution}
+A rational function. At \((1, 1, 1)\) the denominator is
+
+\[
+1 \cdot 1 + 1 \cdot 1 + 1 \cdot 1 - 1^2 = 1 + 1 + 1 - 1 = 2 \ne 0 ,
+\]
+
+so substitute. The numerator is \(1 - 1 - 1 - 1 = -2\):
+
+\[
+\lim_{(x, y, z) \to (1, 1, 1)} \frac{yz - xy - xz - x^2}{yz + xy + xz - y^2} = \frac{-2}{2} = -1 .
+\]
+
+\[
+\boxed{-1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Evaluate \(\lim_{(x, y, z) \to (1, 1, 1)} \frac{x - \sqrt{xz} - \sqrt{xy} + \sqrt{yz}}{x - \sqrt{xz} + \sqrt{xy} - \sqrt{yz}}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 - 1 - 1 + 1}{1 - 1 + 1 - 1} = \frac00\).
+
+\textbf{Name the roots.} Near \((1, 1, 1)\) all of \(x, y, z\) are positive (for example, within distance \(\frac12\) of the point each coordinate is greater than \(\frac12\)), so we may write
+
+\[
+a = \sqrt x, \quad b = \sqrt y, \quad c = \sqrt z, \qquad \sqrt{xz} = ac, \quad \sqrt{xy} = ab, \quad \sqrt{yz} = bc, \quad x = a^2 .
+\]
+
+\textbf{Factor by grouping.} Numerator:
+
+\[
+a^2 - ac - ab + bc = a(a - c) - b(a - c) = (a - b)(a - c) .
+\]
+
+Denominator:
+
+\[
+a^2 - ac + ab - bc = a(a - c) + b(a - c) = (a + b)(a - c) .
+\]
+
+On the domain the denominator is nonzero, so \(a - c \ne 0\) and it may be canceled:
+
+\[
+\frac{x - \sqrt{xz} - \sqrt{xy} + \sqrt{yz}}{x - \sqrt{xz} + \sqrt{xy} - \sqrt{yz}} = \frac{a - b}{a + b} = \frac{\sqrt x - \sqrt y}{\sqrt x + \sqrt y} .
+\]
+
+\textbf{Substitute.} This is continuous at \((1, 1, 1)\) (denominator \(2 \ne 0\)):
+
+\[
+\lim_{(x, y, z) \to (1, 1, 1)} \frac{\sqrt x - \sqrt y}{\sqrt x + \sqrt y} = \frac{1 - 1}{1 + 1} = 0 .
+\]
+
+\[
+\boxed{0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+Evaluate \(\lim_{(x, y, z) \to (1, 1, 1)} \frac{x^2 + xy - xz - yz}{x - z}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 + 1 - 1 - 1}{1 - 1} = \frac00\). Factor the numerator by grouping:
+
+\[
+x^2 + xy - xz - yz = x(x + y) - z(x + y) = (x + y)(x - z) .
+\]
+
+On the domain \(x - z \ne 0\), so
+
+\[
+\frac{x^2 + xy - xz - yz}{x - z} = x + y ,
+\]
+
+and
+
+\[
+\lim_{(x, y, z) \to (1, 1, 1)} \frac{x^2 + xy - xz - yz}{x - z} = \lim_{(x, y, z) \to (1, 1, 1)} (x + y) = 1 + 1 = 2 .
+\]
+
+\[
+\boxed{2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Evaluate \(\lim_{(x, y, z) \to (1, -1, 1)} \frac{xz + 5x + yz + 5y}{x + y}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 + 5 - 1 - 5}{1 - 1} = \frac00\). Factor the numerator by grouping:
+
+\[
+xz + 5x + yz + 5y = x(z + 5) + y(z + 5) = (x + y)(z + 5) .
+\]
+
+On the domain \(x + y \ne 0\), so
+
+\[
+\frac{xz + 5x + yz + 5y}{x + y} = z + 5 ,
+\]
+
+and
+
+\[
+\lim_{(x, y, z) \to (1, -1, 1)} \frac{xz + 5x + yz + 5y}{x + y} = \lim_{(x, y, z) \to (1, -1, 1)} (z + 5) = 1 + 5 = 6 .
+\]
+
+\[
+\boxed{6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+True or false? Give a reason or a counterexample. (a) If the limits of \(f\) at \((0, 0)\) along the \(x\)-axis and along the \(y\)-axis both exist and equal \(L\), then \(\lim_{(x, y) \to (0, 0)} f(x, y) = L\). (b) If \(\lim_{(x, y) \to (a, b)} f(x, y)\) equals a finite number \(L\), then \(f\) is continuous at \((a, b)\). (c) If \(f\) is continuous at \((a, b)\), then \(\lim_{(x, y) \to (a, b)} f(x, y)\) exists. (d) If \(P\) is a boundary point of the domain of \(f\), then \(P\) is in the domain of \(f\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} Two paths agreeing does not prove anything (Exercise 6). Counterexample: \(f(x, y) = \frac{xy}{x^2 + y^2}\). Along the \(x\)-axis, \(f(x, 0) = \frac{0}{x^2} = 0\), and along the \(y\)-axis, \(f(0, y) = \frac{0}{y^2} = 0\), so both limits are \(L = 0\). But along \(y = x\), \(f(x, x) = \frac{x^2}{2x^2} = \frac12\), so the limit at the origin does not exist (Exercise 41).
+
+\textbf{(b) False.} Continuity also needs \(f(a, b)\) to be defined and equal to \(L\). Counterexample: \(f(x, y) = x + y\) for \((x, y) \ne (0, 0)\) and \(f(0, 0) = 5\). Then
+
+\[
+\lim_{(x, y) \to (0, 0)} f(x, y) = \lim_{(x, y) \to (0, 0)} (x + y) = 0 \ne 5 = f(0, 0) ,
+\]
+
+so the limit is a finite number but \(f\) is not continuous at the origin. (Also \(\frac{x^2 - y^2}{x - y}\) has the limit \(2\) at \((1, 1)\) but is not defined there.)
+
+\textbf{(c) True.} Condition 2 of the definition of continuity says exactly that the limit exists (and condition 3 says it equals \(f(a, b)\)).
+
+\textbf{(d) False.} A boundary point need not belong to the set. Counterexample: \(f(x, y) = \frac{1}{\sqrt{1 - x^2 - y^2}}\) has domain the open disk \(x^2 + y^2 < 1\). The point \(P = (1, 0)\) is a boundary point (every disk around it contains points \((1 - t, 0)\) of the domain, \(0 < t < 1\), and the point \(P\) itself, which is not in the domain), but \(f(1, 0)\) is not defined.
+
+\[
+\boxed{\text{(a) False} \quad \text{(b) False} \quad \text{(c) True} \quad \text{(d) False}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 62--76}
+Each limit is first tried by substitution. When that gives \(\frac00\) the solution either factors and cancels, splits the function into a product of pieces with known limits (using the theorem on limits by substitution of one variable with \(u = x\), \(u = y\) or \(u = xy\)), or shows with two paths that the limit does not exist.
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+Evaluate \(\lim_{(x, y) \to (0, 0)} \frac{y^2}{x^8 + y^2}\) or show it does not exist.
+\end{exercise}
+\begin{solution}
+The denominator \(x^8 + y^2\) is zero only at the origin, so both axes (without the origin) lie in the domain.
+
+Along \(x = 0\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ x = 0}} \frac{y^2}{x^8 + y^2} = \lim_{y \to 0} \frac{y^2}{y^2} = 1 .
+\]
+
+Along \(y = 0\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{y^2}{x^8 + y^2} = \lim_{x \to 0} \frac{0}{x^8} = 0 .
+\]
+
+Since \(1 \ne 0\), by the Two-Path Test
+
+\[
+\boxed{\text{the limit does not exist}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Evaluate \(\lim_{(x, y) \to (0, 1)} \frac{y \sin x}{x(y + 1)}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 \cdot 0}{0 \cdot 2} = \frac00\). The domain is \(x \ne 0\), \(y \ne -1\). Split into two factors:
+
+\[
+\frac{y \sin x}{x(y + 1)} = \frac{\sin x}{x} \cdot \frac{y}{y + 1} .
+\]
+
+\textbf{First factor.} Use the theorem on limits by substitution of one variable with \(u = x\): \(x \to 0\) as \((x, y) \to (0, 1)\), and \(x \ne 0\) on the domain, so
+
+\[
+\lim_{(x, y) \to (0, 1)} \frac{\sin x}{x} = \lim_{u \to 0} \frac{\sin u}{u} = 1 .
+\]
+
+\textbf{Second factor.} Rational with denominator \(1 + 1 = 2 \ne 0\) at the point:
+
+\[
+\lim_{(x, y) \to (0, 1)} \frac{y}{y + 1} = \frac{1}{2} .
+\]
+
+\textbf{Product law:}
+
+\[
+\lim_{(x, y) \to (0, 1)} \frac{y \sin x}{x(y + 1)} = 1 \cdot \frac12 = \frac12 .
+\]
+
+\[
+\boxed{\frac12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Evaluate \(\lim_{(x, y) \to (1, 1)} \frac{x^2 + xy - 2y^2}{2x^2 - xy - y^2}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 + 1 - 2}{2 - 1 - 1} = \frac00\), so both quadratics contain the factor \(x - y\). Factor them:
+
+\[
+x^2 + xy - 2y^2 = (x - y)(x + 2y), \qquad 2x^2 - xy - y^2 = (x - y)(2x + y) .
+\]
+
+(Checks: \((x - y)(x + 2y) = x^2 + 2xy - xy - 2y^2 = x^2 + xy - 2y^2\); \((x - y)(2x + y) = 2x^2 + xy - 2xy - y^2 = 2x^2 - xy - y^2\).) On the domain the denominator is nonzero, so \(x - y \ne 0\) and
+
+\[
+\frac{x^2 + xy - 2y^2}{2x^2 - xy - y^2} = \frac{x + 2y}{2x + y} .
+\]
+
+At \((1, 1)\) the new denominator is \(3 \ne 0\); substitute:
+
+\[
+\lim_{(x, y) \to (1, 1)} \frac{x + 2y}{2x + y} = \frac{1 + 2}{2 + 1} = 1 .
+\]
+
+\[
+\boxed{1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Evaluate \(\lim_{(x, y) \to (1, 0)} \frac{y \ln y}{x}\).
+\end{exercise}
+\begin{solution}
+The domain is \(y > 0\) (for \(\ln y\)) and \(x \ne 0\). So \((1, 0)\) is a boundary point, and only points with \(y > 0\) count. Split into two factors:
+
+\[
+\frac{y \ln y}{x} = y \ln y \cdot \frac{1}{x} .
+\]
+
+\textbf{First factor.} With \(u = y\): \(y \to 0\) and \(y > 0\) on the domain, so by the theorem on limits by substitution of one variable,
+
+\[
+\lim_{(x, y) \to (1, 0)} y \ln y = \lim_{u \to 0^+} u \ln u .
+\]
+
+This is a \(0 \cdot (-\infty)\) form. Write it as a quotient and use l'Hôpital's Rule (\(\frac{-\infty}{\infty}\) form):
+
+\[
+\lim_{u \to 0^+} u \ln u = \lim_{u \to 0^+} \frac{\ln u}{1/u} = \lim_{u \to 0^+} \frac{1/u}{-1/u^2} = \lim_{u \to 0^+} (-u) = 0 .
+\]
+
+\textbf{Second factor.} \(\frac1x\) is continuous at \(x = 1\): \(\lim_{(x, y) \to (1, 0)} \frac1x = 1\).
+
+\textbf{Product law:}
+
+\[
+\lim_{(x, y) \to (1, 0)} \frac{y \ln y}{x} = 0 \cdot 1 = 0 .
+\]
+
+\[
+\boxed{0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+Evaluate \(\lim_{(x, y) \to (0, 0)} \frac{|xy|}{xy}\) or show it does not exist.
+\end{exercise}
+\begin{solution}
+The domain is \(xy \ne 0\) (neither coordinate zero), so the axes are excluded. Use lines \(y = \pm x\) with \(x \ne 0\).
+
+Along \(y = x\): \(xy = x^2 > 0\), so \(|xy| = x^2\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = x}} \frac{|xy|}{xy} = \lim_{x \to 0} \frac{x^2}{x^2} = 1 .
+\]
+
+Along \(y = -x\): \(xy = -x^2 < 0\), so \(|xy| = x^2\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = -x}} \frac{|xy|}{xy} = \lim_{x \to 0} \frac{x^2}{-x^2} = -1 .
+\]
+
+Since \(1 \ne -1\), by the Two-Path Test
+
+\[
+\boxed{\text{the limit does not exist}}
+\]
+
+(The function equals \(1\) in the first and third quadrants and \(-1\) in the second and fourth.)
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+Evaluate \(\lim_{(x, y) \to (0, 0)} \frac{|x - y|}{|x + y|}\) or show it does not exist.
+\end{exercise}
+\begin{solution}
+The domain is \(x + y \ne 0\). The \(x\)-axis (with \(x \ne 0\)) and the line \(y = x\) (with \(x \ne 0\)) lie in it, since there \(x + y = x \ne 0\) and \(x + y = 2x \ne 0\).
+
+Along \(y = 0\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} \frac{|x - y|}{|x + y|} = \lim_{x \to 0} \frac{|x|}{|x|} = 1 .
+\]
+
+Along \(y = x\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = x}} \frac{|x - y|}{|x + y|} = \lim_{x \to 0} \frac{0}{|2x|} = 0 .
+\]
+
+Since \(1 \ne 0\), by the Two-Path Test
+
+\[
+\boxed{\text{the limit does not exist}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+Evaluate \(\lim_{(u, v) \to (-1, 0)} \frac{u v e^{-v}}{u^2 + v^2}\).
+\end{exercise}
+\begin{solution}
+The numerator is a product of polynomials and \(e^{-v}\) (continuous everywhere); the denominator is a polynomial with value \((-1)^2 + 0^2 = 1 \ne 0\) at the point. By the quotient law, substitute:
+
+\[
+\lim_{(u, v) \to (-1, 0)} \frac{u v e^{-v}}{u^2 + v^2} = \frac{(-1)(0)e^{0}}{1} = \frac{0}{1} = 0 .
+\]
+
+\[
+\boxed{0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+Evaluate \(\lim_{(x, y) \to (2, 0)} \frac{1 - \cos y}{xy^2}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 - 1}{0} = \frac00\). The domain is \(x \ne 0\), \(y \ne 0\). Split into two factors:
+
+\[
+\frac{1 - \cos y}{xy^2} = \frac{1}{x} \cdot \frac{1 - \cos y}{y^2} .
+\]
+
+\textbf{First factor.} \(\frac1x \to \frac12\), since \(\frac1x\) is continuous at \(x = 2\).
+
+\textbf{Second factor.} With \(u = y\): \(y \to 0\) and \(y \ne 0\) on the domain, so by the theorem on limits by substitution of one variable and the key formula \(\lim_{u \to 0} \frac{1 - \cos u}{u^2} = \frac12\),
+
+\[
+\lim_{(x, y) \to (2, 0)} \frac{1 - \cos y}{y^2} = \lim_{u \to 0} \frac{1 - \cos u}{u^2} = \frac12 .
+\]
+
+\textbf{Product law:}
+
+\[
+\lim_{(x, y) \to (2, 0)} \frac{1 - \cos y}{xy^2} = \frac12 \cdot \frac12 = \frac14 .
+\]
+
+\[
+\boxed{\frac14}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+Evaluate \(\lim_{(x, y) \to (4, 0)} x^2 y \ln xy\).
+\end{exercise}
+\begin{solution}
+The domain is \(xy > 0\). Near \((4, 0)\) we have \(x > 0\), so the domain points there have \(y > 0\). Write \(x^2 y = x \cdot xy\):
+
+\[
+x^2 y \ln xy = x \cdot (xy \ln xy) .
+\]
+
+\textbf{Second factor.} Let \(u = xy\). Then \(u \to 4 \cdot 0 = 0\), and \(u > 0\) on the domain. By the theorem on limits by substitution of one variable and \(\lim_{u \to 0^+} u \ln u = 0\) (l'Hôpital's Rule, as in Exercise 65),
+
+\[
+\lim_{(x, y) \to (4, 0)} xy \ln xy = \lim_{u \to 0^+} u \ln u = 0 .
+\]
+
+\textbf{First factor.} \(x \to 4\).
+
+\textbf{Product law:}
+
+\[
+\lim_{(x, y) \to (4, 0)} x^2 y \ln xy = 4 \cdot 0 = 0 .
+\]
+
+\[
+\boxed{0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+Evaluate \(\lim_{(x, y) \to (1, 0)} \frac{\sin xy}{xy}\).
+\end{exercise}
+\begin{solution}
+The domain is \(xy \ne 0\). Let \(u = xy\): \(u \to 1 \cdot 0 = 0\) as \((x, y) \to (1, 0)\), and \(u \ne 0\) on the domain. By the theorem on limits by substitution of one variable,
+
+\[
+\lim_{(x, y) \to (1, 0)} \frac{\sin xy}{xy} = \lim_{u \to 0} \frac{\sin u}{u} = 1 .
+\]
+
+\[
+\boxed{1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+Evaluate \(\lim_{(x, y) \to (0, \pi/2)} \frac{1 - \cos xy}{4x^2 y^3}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 - 1}{0} = \frac00\). The domain is \(x \ne 0\), \(y \ne 0\). Since \(4x^2 y^3 = 4 (xy)^2 \, y\),
+
+\[
+\frac{1 - \cos xy}{4x^2 y^3} = \frac{1 - \cos xy}{(xy)^2} \cdot \frac{1}{4y} .
+\]
+
+\textbf{First factor.} Let \(u = xy\): \(u \to 0 \cdot \frac{\pi}{2} = 0\) and \(u \ne 0\) on the domain. With \(\lim_{u \to 0} \frac{1 - \cos u}{u^2} = \frac12\),
+
+\[
+\lim_{(x, y) \to (0, \pi/2)} \frac{1 - \cos xy}{(xy)^2} = \lim_{u \to 0} \frac{1 - \cos u}{u^2} = \frac12 .
+\]
+
+\textbf{Second factor.} \(\frac{1}{4y}\) is continuous at \(y = \frac{\pi}{2}\):
+
+\[
+\lim_{(x, y) \to (0, \pi/2)} \frac{1}{4y} = \frac{1}{4 \cdot \pi/2} = \frac{1}{2\pi} .
+\]
+
+\textbf{Product law:}
+
+\[
+\lim_{(x, y) \to (0, \pi/2)} \frac{1 - \cos xy}{4x^2 y^3} = \frac12 \cdot \frac{1}{2\pi} = \frac{1}{4\pi} .
+\]
+
+\[
+\boxed{\frac{1}{4\pi} \approx 0.0796}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+Evaluate \(\lim_{(x, y) \to (0, 2)} (2xy)^{xy}\).
+\end{exercise}
+\begin{solution}
+A power with a variable exponent is defined as \(A^B = e^{B \ln A}\), which needs \(A > 0\). So the domain is \(2xy > 0\); near \((0, 2)\), \(y > 0\), so the domain points there have \(x > 0\). Let \(u = xy\); then \(u \to 0 \cdot 2 = 0\) with \(u > 0\), and
+
+\[
+(2xy)^{xy} = (2u)^u = e^{u \ln(2u)} .
+\]
+
+\textbf{The exponent.} Using \(\ln(2u) = \ln 2 + \ln u\),
+
+\[
+u \ln(2u) = u \ln 2 + u \ln u \to 0 \cdot \ln 2 + 0 = 0 \quad \text{as } u \to 0^+ ,
+\]
+
+where \(\lim_{u \to 0^+} u \ln u = 0\) (l'Hôpital's Rule, as in Exercise 65).
+
+\textbf{The power.} \(e^t\) is continuous at \(t = 0\), so
+
+\[
+\lim_{u \to 0^+} (2u)^u = e^{0} = 1 ,
+\]
+
+and by the theorem on limits by substitution of one variable,
+
+\[
+\lim_{(x, y) \to (0, 2)} (2xy)^{xy} = 1 .
+\]
+
+\[
+\boxed{1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+Evaluate \(\lim_{(x, y) \to (3, 3)} \frac{x^2 + 2xy - 6x + y^2 - 6y}{x + y - 6}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{9 + 18 - 18 + 9 - 18}{0} = \frac00\). Group the numerator, using \(x^2 + 2xy + y^2 = (x + y)^2\):
+
+\[
+x^2 + 2xy - 6x + y^2 - 6y = (x + y)^2 - 6(x + y) = (x + y)(x + y - 6) .
+\]
+
+On the domain \(x + y - 6 \ne 0\), so the quotient equals \(x + y\), and
+
+\[
+\lim_{(x, y) \to (3, 3)} \frac{x^2 + 2xy - 6x + y^2 - 6y}{x + y - 6} = \lim_{(x, y) \to (3, 3)} (x + y) = 3 + 3 = 6 .
+\]
+
+\[
+\boxed{6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+Evaluate \(\lim_{(x, y) \to (1, 2)} \frac{x^2 + 2xy - x + y^2 - y - 6}{x + y - 3}\).
+\end{exercise}
+\begin{solution}
+Substitution gives \(\frac{1 + 4 - 1 + 4 - 2 - 6}{0} = \frac00\). Let \(s = x + y\). Since \(x^2 + 2xy + y^2 = s^2\) and \(-x - y = -s\), the numerator is
+
+\[
+s^2 - s - 6 = (s - 3)(s + 2) .
+\]
+
+(Check: \((s - 3)(s + 2) = s^2 + 2s - 3s - 6 = s^2 - s - 6\).) On the domain \(s - 3 = x + y - 3 \ne 0\), so the quotient equals \(s + 2 = x + y + 2\), and
+
+\[
+\lim_{(x, y) \to (1, 2)} \frac{x^2 + 2xy - x + y^2 - y - 6}{x + y - 3} = \lim_{(x, y) \to (1, 2)} (x + y + 2) = 1 + 2 + 2 = 5 .
+\]
+
+\[
+\boxed{5}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 76
+\begin{exercise}{76}
+Evaluate \(\lim_{(x, y) \to (0, 0)} \tan^{-1} \frac{2 + (x + y)^2 + (x - y)^2}{2e^{x^2 + y^2}}\).
+\end{exercise}
+\begin{solution}
+The inner fraction is a quotient of a polynomial and \(2e^{x^2 + y^2}\), which is continuous and never zero; so the fraction is continuous everywhere. The outer function \(\tan^{-1} u\) is continuous for all \(u\). By the theorem on composite functions the whole function is continuous, so substitute \(x = y = 0\):
+
+\[
+\frac{2 + 0^2 + 0^2}{2e^{0}} = \frac{2}{2} = 1, \qquad \tan^{-1} 1 = \frac{\pi}{4} .
+\]
+
+\[
+\boxed{\frac{\pi}{4}}
+\]
+
+(Side remark: \((x + y)^2 + (x - y)^2 = 2x^2 + 2y^2\), so the fraction equals \(\frac{1 + x^2 + y^2}{e^{x^2 + y^2}}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 77
+\begin{exercise}{77}
+Let \(f(x, y) = \frac{\sin(x^2 + y^2 - 1)}{x^2 + y^2 - 1}\) if \(x^2 + y^2 \ne 1\) and \(f(x, y) = b\) if \(x^2 + y^2 = 1\). Find the value of \(b\) for which \(f\) is continuous at every point of \(\R^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Write \(f\) as a composition.} Let \(u = g(x, y) = x^2 + y^2 - 1\), a polynomial, continuous everywhere, and
+
+\[
+F(u) = \begin{cases} \dfrac{\sin u}{u}, & u \ne 0, \\ b, & u = 0. \end{cases}
+\]
+
+Then \(f(x, y) = F(g(x, y))\) at every point: off the unit circle \(u \ne 0\), and on it \(u = 0\).
+
+\textbf{Continuity of \(F\).} For \(u \ne 0\), \(F\) is a quotient of continuous functions with nonzero denominator, so it is continuous. At \(u = 0\), \(\lim_{u \to 0} F(u) = \lim_{u \to 0} \frac{\sin u}{u} = 1\), so \(F\) is continuous at \(0\) exactly when \(b = 1\).
+
+\textbf{Conclusion.} With \(b = 1\), \(F\) is continuous everywhere, so \(f = F \circ g\) is continuous at every point by the theorem on composite functions. With \(b \ne 1\), at a point \((x_0, y_0)\) of the unit circle, take the path \(\big((1 + t)x_0, (1 + t)y_0\big)\), \(t \to 0^+\); on it \(u = (1 + t)^2 - 1 = 2t + t^2 \ne 0\) and \(u \to 0\), so \(f \to 1 \ne b = f(x_0, y_0)\), and \(f\) is not continuous there.
+
+\[
+\boxed{b = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 78
+\begin{exercise}{78}
+Let \(f(x, y) = \frac{1 + 2xy - \cos xy}{xy}\) if \(xy \ne 0\) and \(f(x, y) = a\) if \(xy = 0\). Find the value of \(a\) for which \(f\) is continuous at every point of \(\R^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Write \(f\) as a composition.} Let \(u = g(x, y) = xy\), a polynomial, continuous everywhere, and
+
+\[
+F(u) = \begin{cases} \dfrac{1 + 2u - \cos u}{u}, & u \ne 0, \\ a, & u = 0. \end{cases}
+\]
+
+Then \(f(x, y) = F(g(x, y))\) at every point (the case \(xy = 0\) is the case \(u = 0\), the two coordinate axes).
+
+\textbf{Limit of \(F\) at \(0\).} For \(u \ne 0\), split the fraction:
+
+\[
+\frac{1 + 2u - \cos u}{u} = \frac{2u}{u} + \frac{1 - \cos u}{u} = 2 + \frac{1 - \cos u}{u} .
+\]
+
+With \(\lim_{u \to 0} \frac{1 - \cos u}{u} = 0\) (key formulas),
+
+\[
+\lim_{u \to 0} F(u) = 2 + 0 = 2 .
+\]
+
+\textbf{Conclusion.} For \(u \ne 0\), \(F\) is continuous (quotient with nonzero denominator). \(F\) is continuous at \(0\) exactly when \(a = 2\). Then \(f = F \circ g\) is continuous everywhere by the theorem on composite functions. If \(a \ne 2\), at a point \((x_0, 0)\) on the \(x\)-axis the path \((x_0 + t, t)\), \(t \to 0^+\) (for \(x_0 \ne 0\)), or \((t, t)\) (for \(x_0 = 0\)), has \(u \ne 0\), \(u \to 0\), so \(f \to 2 \ne a\); the same works on the \(y\)-axis. So \(f\) would not be continuous there.
+
+\[
+\boxed{a = 2}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 79--81}
+Substitute \(x = r\cos\theta\), \(y = r\sin\theta\) with \(r > 0\), so that \(x^2 + y^2 = r^2\). If \(|f - L|\) is at most an expression in \(r\) alone that tends to \(0\), the limit is \(L\). If the result as \(r \to 0^+\) depends on \(\theta\), two rays give two paths with different limits.
+
+% ---------------------------------------------------------------- 79
+\begin{exercise}{79}
+Use polar coordinates to evaluate \(\lim_{(x, y) \to (0, 0)} \frac{x^2 y}{x^2 + y^2}\) or show it does not exist.
+\end{exercise}
+\begin{solution}
+\textbf{Substitute.} For \(r > 0\):
+
+\[
+\frac{x^2 y}{x^2 + y^2} = \frac{(r\cos\theta)^2 (r\sin\theta)}{r^2} = \frac{r^3 \cos^2\theta \sin\theta}{r^2} = r \cos^2\theta \sin\theta .
+\]
+
+\textbf{Bound independent of \(\theta\).} Since \(|\cos\theta| \le 1\) and \(|\sin\theta| \le 1\),
+
+\[
+\Big| \frac{x^2 y}{x^2 + y^2} - 0 \Big| = r \, |\cos\theta|^2 \, |\sin\theta| \le r ,
+\]
+
+and \(r \to 0\) as \((x, y) \to (0, 0)\). By the polar-coordinate test (with \(h(r) = r\)), the limit is \(0\).
+
+\[
+\boxed{0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 80
+\begin{exercise}{80}
+Use polar coordinates to evaluate \(\lim_{(x, y) \to (0, 0)} \frac{x - y}{\sqrt{x^2 + y^2}}\) or show it does not exist.
+\end{exercise}
+\begin{solution}
+\textbf{Substitute.} For \(r > 0\), \(\sqrt{x^2 + y^2} = \sqrt{r^2} = r\), so
+
+\[
+\frac{x - y}{\sqrt{x^2 + y^2}} = \frac{r\cos\theta - r\sin\theta}{r} = \cos\theta - \sin\theta .
+\]
+
+The value depends on \(\theta\) only, not on \(r\): the function is constant on each ray from the origin.
+
+\textbf{Two rays.} On the ray \(\theta = 0\) (the positive \(x\)-axis) the value is \(\cos 0 - \sin 0 = 1\); on the ray \(\theta = \frac{\pi}{2}\) (the positive \(y\)-axis) it is \(\cos\frac{\pi}{2} - \sin\frac{\pi}{2} = -1\). So
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0,\ x > 0}} \frac{x - y}{\sqrt{x^2 + y^2}} = 1, \qquad \lim_{\substack{(x, y) \to (0, 0) \\ x = 0,\ y > 0}} \frac{x - y}{\sqrt{x^2 + y^2}} = -1 .
+\]
+
+Since \(1 \ne -1\), by the Two-Path Test
+
+\[
+\boxed{\text{the limit does not exist}}
+\]
+
+\begin{center}
+  \input{../figures/15-2-ex80}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 81
+\begin{exercise}{81}
+Use polar coordinates to evaluate \(\lim_{(x, y) \to (0, 0)} \frac{x^2 + y^2 + x^2 y^2}{x^2 + y^2}\) or show it does not exist.
+\end{exercise}
+\begin{solution}
+\textbf{Split.} For \((x, y) \ne (0, 0)\):
+
+\[
+\frac{x^2 + y^2 + x^2 y^2}{x^2 + y^2} = 1 + \frac{x^2 y^2}{x^2 + y^2} .
+\]
+
+\textbf{Substitute.} For \(r > 0\):
+
+\[
+\frac{x^2 y^2}{x^2 + y^2} = \frac{r^2\cos^2\theta \cdot r^2 \sin^2\theta}{r^2} = r^2 \cos^2\theta \sin^2\theta .
+\]
+
+\textbf{Bound independent of \(\theta\).}
+
+\[
+\Big| \frac{x^2 + y^2 + x^2 y^2}{x^2 + y^2} - 1 \Big| = r^2 \cos^2\theta \sin^2\theta \le r^2 \to 0 .
+\]
+
+By the polar-coordinate test (with \(h(r) = r^2\)), the limit is \(1\).
+
+\[
+\boxed{1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 82
+\begin{exercise}{82}
+Verify that \(\lim_{(x, y) \to (0, 0)} \frac{\sin x + \sin y}{x + y} = 1\).
+\end{exercise}
+\begin{solution}
+The domain is \(x + y \ne 0\).
+
+\textbf{Sum-to-product identity.} From \(\sin(A + B) + \sin(A - B) = 2\sin A \cos B\) with \(A = \frac{x + y}{2}\), \(B = \frac{x - y}{2}\) (so \(A + B = x\), \(A - B = y\)):
+
+\[
+\sin x + \sin y = 2 \sin\frac{x + y}{2} \cos\frac{x - y}{2} .
+\]
+
+\textbf{Rewrite.} Dividing by \(x + y = 2 \cdot \frac{x + y}{2}\):
+
+\[
+\frac{\sin x + \sin y}{x + y} = \frac{\sin\frac{x + y}{2}}{\frac{x + y}{2}} \cdot \cos\frac{x - y}{2} .
+\]
+
+\textbf{First factor.} Let \(u = \frac{x + y}{2}\): \(u \to 0\) as \((x, y) \to (0, 0)\), and \(u \ne 0\) on the domain. By the theorem on limits by substitution of one variable,
+
+\[
+\lim_{(x, y) \to (0, 0)} \frac{\sin\frac{x + y}{2}}{\frac{x + y}{2}} = \lim_{u \to 0} \frac{\sin u}{u} = 1 .
+\]
+
+\textbf{Second factor.} \(\cos\frac{x - y}{2}\) is continuous (composition), so its limit is \(\cos 0 = 1\).
+
+\textbf{Product law:}
+
+\[
+\lim_{(x, y) \to (0, 0)} \frac{\sin x + \sin y}{x + y} = 1 \cdot 1 = 1 .
+\]
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{\sin x + \sin y}{x + y} = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 83
+\begin{exercise}{83}
+Show that \(\lim_{(x, y) \to (0, 0)} \frac{a x^m y^n}{b x^{m + n} + c y^{m + n}}\) does not exist when \(a, b, c\) are nonzero real numbers and \(m, n\) are positive integers.
+\end{exercise}
+\begin{solution}
+Write \(f(x, y)\) for the function and \(k = m + n \ge 2\).
+
+\textbf{Path 1: the \(x\)-axis} \(y = 0\), \(x \ne 0\). The denominator is \(b x^k \ne 0\) (since \(b \ne 0\)), so the path lies in the domain. Since \(n \ge 1\), \(y^n = 0\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} f(x, y) = \lim_{x \to 0} \frac{a x^m \cdot 0}{b x^k} = 0 .
+\]
+
+\textbf{Path 2: a line} \(y = tx\), \(x \ne 0\), with a constant \(t \ne 0\). Then \(x^m y^n = t^n x^{m + n} = t^n x^k\) and
+
+\[
+f(x, tx) = \frac{a t^n x^k}{b x^k + c t^k x^k} = \frac{a t^n x^k}{(b + c t^k) x^k} = \frac{a t^n}{b + c t^k} ,
+\]
+
+provided \(b + c t^k \ne 0\); then the denominator \((b + c t^k) x^k\) is nonzero for \(x \ne 0\), so the line lies in the domain, and the limit along it is \(\frac{a t^n}{b + c t^k}\), which is not \(0\) because \(a \ne 0\) and \(t \ne 0\).
+
+\textbf{A suitable \(t\) exists.} Try \(t = 1\) and \(t = 2\). If both failed, then \(b + c = 0\) and \(b + c \, 2^k = 0\); subtracting gives \(c(2^k - 1) = 0\), so \(c = 0\) (as \(2^k - 1 \ne 0\)), which is false. So at least one of \(t = 1\), \(t = 2\) gives \(b + c t^k \ne 0\).
+
+\textbf{Conclusion.} Along the \(x\)-axis the limit is \(0\); along that line it is \(\frac{a t^n}{b + c t^k} \ne 0\). By the Two-Path Test,
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{a x^m y^n}{b x^{m + n} + c y^{m + n}} \text{ does not exist}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 84
+\begin{exercise}{84}
+Show that \(\lim_{(x, y) \to (0, 0)} \frac{a x^{2(p - n)} y^n}{b x^{2p} + c y^p}\) does not exist when \(a, b, c\) are nonzero real numbers and \(n, p\) are positive integers with \(p \ge n\).
+\end{exercise}
+\begin{solution}
+Write \(f(x, y)\) for the function. Lines do not work in general (the powers in the denominator differ), so use parabolas \(y = t x^2\), on which \(y^p\) has the same power of \(x\) as \(x^{2p}\).
+
+\textbf{Path 1: the \(x\)-axis} \(y = 0\), \(x \ne 0\). The denominator is \(b x^{2p} \ne 0\), so the path lies in the domain. Since \(n \ge 1\), \(y^n = 0\):
+
+\[
+\lim_{\substack{(x, y) \to (0, 0) \\ y = 0}} f(x, y) = \lim_{x \to 0} \frac{a x^{2(p - n)} \cdot 0}{b x^{2p}} = 0 .
+\]
+
+\textbf{Path 2: a parabola} \(y = t x^2\), \(x \ne 0\), with a constant \(t \ne 0\). Then
+
+\[
+x^{2(p - n)} y^n = x^{2p - 2n} \, t^n x^{2n} = t^n x^{2p}, \qquad y^p = t^p x^{2p},
+\]
+
+so
+
+\[
+f(x, t x^2) = \frac{a t^n x^{2p}}{b x^{2p} + c t^p x^{2p}} = \frac{a t^n x^{2p}}{(b + c t^p) x^{2p}} = \frac{a t^n}{b + c t^p} ,
+\]
+
+provided \(b + c t^p \ne 0\) (then the parabola lies in the domain). The limit along it is \(\frac{a t^n}{b + c t^p} \ne 0\), because \(a \ne 0\), \(t \ne 0\).
+
+\textbf{A suitable \(t\) exists.} If both \(t = 1\) and \(t = 2\) failed, then \(b + c = 0\) and \(b + c\,2^p = 0\); subtracting gives \(c(2^p - 1) = 0\), so \(c = 0\) (as \(p \ge 1\) makes \(2^p - 1 \ge 1\)), which is false.
+
+(The condition \(p \ge n\) makes \(2(p - n) \ge 0\), so \(x^{2(p - n)}\) is a polynomial factor; if \(p = n\) it is \(x^0 = 1\).)
+
+\textbf{Conclusion.} Along the \(x\)-axis the limit is \(0\), along the parabola it is a nonzero number. By the Two-Path Test,
+
+\[
+\boxed{\lim_{(x, y) \to (0, 0)} \frac{a x^{2(p - n)} y^n}{b x^{2p} + c y^p} \text{ does not exist}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 85
+\begin{exercise}{85}
+The domain of \(f(x, y) = e^{-1/(x^2 + y^2)}\) excludes \((0, 0)\). How should \(f\) be defined at \((0, 0)\) to make it continuous there?
+\end{exercise}
+\begin{solution}
+For \(f\) to be continuous at the origin, \(f(0, 0)\) must equal \(\lim_{(x, y) \to (0, 0)} f(x, y)\), if that limit exists. Find it.
+
+\textbf{Substitute one variable.} Let \(u = x^2 + y^2\). Then \(u \to 0\) as \((x, y) \to (0, 0)\), and \(u > 0\) for \((x, y) \ne (0, 0)\). By the theorem on limits by substitution of one variable,
+
+\[
+\lim_{(x, y) \to (0, 0)} e^{-1/(x^2 + y^2)} = \lim_{u \to 0^+} e^{-1/u} .
+\]
+
+\textbf{One-variable limit.} As \(u \to 0^+\), \(\frac1u \to +\infty\), so \(t = -\frac1u \to -\infty\), and \(e^t \to 0\) as \(t \to -\infty\). So
+
+\[
+\lim_{u \to 0^+} e^{-1/u} = 0 .
+\]
+
+\textbf{Define the value.} Setting \(f(0, 0) = 0\) makes the three conditions of continuity hold at the origin: \(f(0, 0)\) is defined, the limit exists, and they are equal.
+
+\[
+\boxed{f(0, 0) = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 86
+\begin{exercise}{86}
+Use the formal definition of a limit to prove that \(\lim_{(x, y) \to (a, b)} y = b\) (hint: take \(\delta = \varepsilon\)).
+\end{exercise}
+\begin{solution}
+Let \(f(x, y) = y\), with domain \(\R^2\), and \(L = b\). Let \(\varepsilon > 0\) be given, and take \(\delta = \varepsilon\). Suppose
+
+\[
+0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta = \varepsilon .
+\]
+
+Since \((x - a)^2 \ge 0\), we have \((y - b)^2 \le (x - a)^2 + (y - b)^2\). Taking square roots (the square root is increasing) and using \(\sqrt{(y - b)^2} = |y - b|\):
+
+\[
+|y - b| = \sqrt{(y - b)^2} \le \sqrt{(x - a)^2 + (y - b)^2} < \varepsilon .
+\]
+
+So \(|f(x, y) - L| = |y - b| < \varepsilon\) whenever \(0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta\). Since \(\varepsilon > 0\) was arbitrary, the definition is satisfied:
+
+\[
+\boxed{\lim_{(x, y) \to (a, b)} y = b}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 87
+\begin{exercise}{87}
+Use the formal definition of a limit to prove that \(\lim_{(x, y) \to (a, b)} (x + y) = a + b\) (hint: take \(\delta = \frac{\varepsilon}{2}\)).
+\end{exercise}
+\begin{solution}
+Let \(f(x, y) = x + y\), domain \(\R^2\), \(L = a + b\). Let \(\varepsilon > 0\) be given and take \(\delta = \frac{\varepsilon}{2}\). Suppose
+
+\[
+0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta = \frac{\varepsilon}{2} .
+\]
+
+\textbf{Each coordinate is close.} As in Exercise 86 (a leg is no longer than the hypotenuse),
+
+\[
+|x - a| \le \sqrt{(x - a)^2 + (y - b)^2} < \frac{\varepsilon}{2}, \qquad |y - b| \le \sqrt{(x - a)^2 + (y - b)^2} < \frac{\varepsilon}{2} .
+\]
+
+\textbf{Triangle inequality.} \(|A + B| \le |A| + |B|\) with \(A = x - a\), \(B = y - b\):
+
+\[
+|f(x, y) - L| = |(x + y) - (a + b)| = |(x - a) + (y - b)| \le |x - a| + |y - b| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon .
+\]
+
+Since \(\varepsilon > 0\) was arbitrary,
+
+\[
+\boxed{\lim_{(x, y) \to (a, b)} (x + y) = a + b}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 88
+\begin{exercise}{88}
+Use the formal definition of a limit to prove the sum law: if \(\lim_{(x, y) \to (a, b)} f(x, y) = L\) and \(\lim_{(x, y) \to (a, b)} g(x, y) = M\), then \(\lim_{(x, y) \to (a, b)} \big(f(x, y) + g(x, y)\big) = L + M\).
+\end{exercise}
+\begin{solution}
+The function \(f + g\) is defined on the points that lie in both domains; these are the points used below. Write \(d = \sqrt{(x - a)^2 + (y - b)^2}\).
+
+\textbf{Use the two hypotheses with \(\frac{\varepsilon}{2}\).} Let \(\varepsilon > 0\) be given. Since \(\frac{\varepsilon}{2} > 0\) and \(f \to L\), there is \(\delta_1 > 0\) with
+
+\[
+|f(x, y) - L| < \frac{\varepsilon}{2} \quad \text{whenever } (x, y) \text{ is in the domain of } f \text{ and } 0 < d < \delta_1 .
+\]
+
+Since \(g \to M\), there is \(\delta_2 > 0\) with
+
+\[
+|g(x, y) - M| < \frac{\varepsilon}{2} \quad \text{whenever } (x, y) \text{ is in the domain of } g \text{ and } 0 < d < \delta_2 .
+\]
+
+\textbf{Choose \(\delta\).} Let \(\delta = \min(\delta_1, \delta_2) > 0\). If \((x, y)\) is in the domain of \(f + g\) and \(0 < d < \delta\), then \(0 < d < \delta_1\) and \(0 < d < \delta_2\), so both inequalities hold. By the triangle inequality,
+
+\[
+\begin{aligned} \big|(f(x, y) + g(x, y)) - (L + M)\big| &= \big|(f(x, y) - L) + (g(x, y) - M)\big| \\ &\le |f(x, y) - L| + |g(x, y) - M| \\ &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon . \end{aligned}
+\]
+
+Since \(\varepsilon > 0\) was arbitrary,
+
+\[
+\boxed{\lim_{(x, y) \to (a, b)} \big(f(x, y) + g(x, y)\big) = L + M}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 89
+\begin{exercise}{89}
+Let \(c\) be any constant. Use the formal definition of a limit to prove the constant multiple law: if \(\lim_{(x, y) \to (a, b)} f(x, y) = L\), then \(\lim_{(x, y) \to (a, b)} c f(x, y) = c L\).
+\end{exercise}
+\begin{solution}
+Write \(d = \sqrt{(x - a)^2 + (y - b)^2}\). Let \(\varepsilon > 0\) be given.
+
+\textbf{Case \(c = 0\).} Then \(c f(x, y) = 0\) and \(cL = 0\), so \(|c f(x, y) - cL| = 0 < \varepsilon\) for every point of the domain; any \(\delta > 0\) works.
+
+\textbf{Case \(c \ne 0\).} Then \(\frac{\varepsilon}{|c|} > 0\). Because \(f \to L\), there is \(\delta > 0\) with
+
+\[
+|f(x, y) - L| < \frac{\varepsilon}{|c|} \quad \text{whenever } (x, y) \text{ is in the domain of } f \text{ and } 0 < d < \delta .
+\]
+
+For those points, using \(|cA| = |c|\,|A|\),
+
+\[
+|c f(x, y) - cL| = |c| \, |f(x, y) - L| < |c| \cdot \frac{\varepsilon}{|c|} = \varepsilon .
+\]
+
+In both cases the definition is satisfied, so
+
+\[
+\boxed{\lim_{(x, y) \to (a, b)} c f(x, y) = c L}
+\]
+\end{solution}
+
+\end{document}
