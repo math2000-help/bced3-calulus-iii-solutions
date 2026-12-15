@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.8594cm,-0.7031cm)}, y={(1.25cm,0cm)}, z={(0cm,4.0741cm)}, axis lines=center, trig format plots=rad, xtick={-2,2}, ytick={-2,2}, ztick={-0.3,0.3}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.2, xmax=2.2, ymin=-2.2, ymax=2.2, zmin=-0.6, zmax=0.75, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.2,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.2,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,0.75)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=34, samples y=34, domain=-2.2:2.2, y domain=-2.2:2.2] ({x}, {y}, {2*x*y*exp(-x^2-y^2)});
+  \addplot3[only marks, mark=*, mark size=1.6pt, red!80!black] coordinates {(0.7071,0.7071,0.3679)};
+  \addplot3[only marks, mark=*, mark size=1.6pt, red!80!black] coordinates {(-0.7071,-0.7071,0.3679)};
+  \addplot3[only marks, mark=*, mark size=1.6pt, blue!80!black] coordinates {(0.7071,-0.7071,-0.3679)};
+  \addplot3[only marks, mark=*, mark size=1.6pt, blue!80!black] coordinates {(-0.7071,0.7071,-0.3679)};
+  \addplot3[only marks, mark=*, mark size=1.6pt, black] coordinates {(0,0,0)};
+\end{axis}
+\end{tikzpicture}
