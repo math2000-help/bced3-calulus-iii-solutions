@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.8cm, y=0.8cm, xmin=0, xmax=9, ymin=0, ymax=6.3, xtick={2,4,6,8}, ytick={2,4,6}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$L$}, ylabel={$K$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black!55, thick, dashed] coordinates {(2,0) (2,6)};
+  \addplot[black!55, thick, dashed] coordinates {(0,2) (8,2)};
+  \node[font=\scriptsize, text=black!55, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2,6) {$L=2$};
+  \node[font=\scriptsize, text=black!55, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:4.3,2) {$K=2$};
+  \addplot[red!80!black, thick, domain=0.0278:8, samples=120, smooth] {1/sqrt(x)};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:8,0.3536) {$Q=1$};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(2,0.7071067811865475)};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(0.25,2)};
+  \addplot[red!80!black, thick, domain=0.2222:8, samples=120, smooth] {2.8284/sqrt(x)};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:8,1) {$Q=2$};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(2,2.0)};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(2.0,2)};
+  \addplot[red!80!black, thick, domain=0.75:8, samples=120, smooth] {5.1962/sqrt(x)};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:8,1.8371) {$Q=3$};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(2,3.674234614174767)};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(6.75,2)};
+\end{axis}
+\end{tikzpicture}

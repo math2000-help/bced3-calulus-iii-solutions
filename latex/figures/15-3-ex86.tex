@@ -1,0 +1,18 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=7cm, y=1.1cm, xmin=0, xmax=1.15, ymin=-2.5, ymax=2.5, xtick={0.5,1}, ytick={-2,-1,1,2}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$u$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[red!80!black, thick, variable=\t, domain=0:1, samples=100, smooth] ({\t}, {1*sin(pi*\t)});
+  \node[font=\scriptsize, text=red!80!black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.5,1) {$t=\tfrac13$};
+  \addplot[red!80!black, thick, variable=\t, domain=0:1, samples=100, smooth] ({\t}, {1.4142*sin(pi*\t)});
+  \node[font=\scriptsize, text=red!80!black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.5,1.4142) {$t=\tfrac12$};
+  \addplot[red!80!black, thick, variable=\t, domain=0:1, samples=100, smooth] ({\t}, {2*sin(pi*\t)});
+  \node[font=\scriptsize, text=red!80!black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.5,2) {$t=1$};
+  \addplot[blue!80!black, thick, variable=\t, domain=0:1, samples=100, smooth] ({\t}, {-1*sin(pi*\t)});
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.5,-1) {$t=\tfrac73$};
+  \addplot[blue!80!black, thick, variable=\t, domain=0:1, samples=100, smooth] ({\t}, {-1.4142*sin(pi*\t)});
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.5,-1.4142) {$t=\tfrac52$};
+  \addplot[blue!80!black, thick, variable=\t, domain=0:1, samples=100, smooth] ({\t}, {-2*sin(pi*\t)});
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.5,-2) {$t=3$};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(0,0)};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(1,0)};
+\end{axis}
+\end{tikzpicture}

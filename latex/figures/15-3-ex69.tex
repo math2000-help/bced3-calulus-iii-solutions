@@ -1,0 +1,18 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=1.3cm, y=1.1cm, xmin=0, xmax=4.6, ymin=0, ymax=4.4, xtick={1,2,3,4}, ytick={1,2,3,4}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$P$}, ylabel={$T$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[red!80!black, thick] coordinates {(0,0) (4,2)};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:4,2) {$V=\tfrac12$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (4,4)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:4,4) {$V=1$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (2,4)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2,4) {$V=2$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (1.3333,4)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.3333,4) {$V=3$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (1,4)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1,4) {$V=4$};
+  \addplot[black!55, thick, dashed, ->] coordinates {(0.4,1.2) (4.2,1.2)};
+  \addplot[black!55, thick, dashed, ->] coordinates {(3.2,0.3) (3.2,4.1)};
+  \node[font=\scriptsize, text=black!55, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:4.2,1.2) {$V$ decreases};
+  \node[font=\scriptsize, text=black!55, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:3.2,4.1) {$V$ increases};
+\end{axis}
+\end{tikzpicture}
