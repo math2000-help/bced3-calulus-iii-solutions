@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1.25cm, y=1.35cm]
+  \draw[black!60, thick] (0,3) -- node[left=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{du}{dv}$} (0,2);
+  \draw[black!60, thick] (0,2) -- node[left=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{\partial v}{\partial w}$} (-2.2,1);
+  \draw[black!60, thick] (0,2) -- node[left=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{\partial v}{\partial x}$} (0,1);
+  \draw[black!60, thick] (0,2) -- node[right=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{\partial v}{\partial y}$} (2.2,1);
+  \draw[black!60, thick] (-2.2,1) -- node[left=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{dw}{dz}$} (-2.2,0);
+  \draw[black!60, thick] (0,1) -- node[left=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{\partial x}{\partial t}$} (-0.55,0);
+  \draw[black!60, thick] (0,1) -- node[right=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{\partial x}{\partial z}$} (0.55,0);
+  \draw[black!60, thick] (2.2,1) -- node[left=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{\partial y}{\partial t}$} (1.65,0);
+  \draw[black!60, thick] (2.2,1) -- node[right=0pt, font=\scriptsize, inner sep=1.5pt, pos=0.55] {$\frac{\partial y}{\partial z}$} (2.75,0);
+  \node[circle, fill=red!75!black, inner sep=1.3pt] at (0,3) {};
+  \node[anchor=south, text=red!75!black, inner sep=2pt] at (0,3) {$u$};
+  \node[circle, fill=blue!70!black, inner sep=1.3pt] at (0,2) {};
+  \node[anchor=south east, text=blue!70!black, inner sep=2pt] at (0,2) {$v$};
+  \node[circle, fill=blue!70!black, inner sep=1.3pt] at (-2.2,1) {};
+  \node[anchor=south east, text=blue!70!black, inner sep=2pt] at (-2.2,1) {$w$};
+  \node[circle, fill=blue!70!black, inner sep=1.3pt] at (0,1) {};
+  \node[anchor=south east, text=blue!70!black, inner sep=2pt] at (0,1) {$x$};
+  \node[circle, fill=blue!70!black, inner sep=1.3pt] at (2.2,1) {};
+  \node[anchor=south east, text=blue!70!black, inner sep=2pt] at (2.2,1) {$y$};
+  \node[circle, fill=green!45!black, inner sep=1.3pt] at (-2.2,0) {};
+  \node[anchor=north, text=green!45!black, inner sep=2pt] at (-2.2,0) {$z$};
+  \node[circle, fill=green!45!black, inner sep=1.3pt] at (-0.55,0) {};
+  \node[anchor=north, text=green!45!black, inner sep=2pt] at (-0.55,0) {$t$};
+  \node[circle, fill=green!45!black, inner sep=1.3pt] at (0.55,0) {};
+  \node[anchor=north, text=green!45!black, inner sep=2pt] at (0.55,0) {$z$};
+  \node[circle, fill=green!45!black, inner sep=1.3pt] at (1.65,0) {};
+  \node[anchor=north, text=green!45!black, inner sep=2pt] at (1.65,0) {$t$};
+  \node[circle, fill=green!45!black, inner sep=1.3pt] at (2.75,0) {};
+  \node[anchor=north, text=green!45!black, inner sep=2pt] at (2.75,0) {$z$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-2.3913cm,-0.8967cm)}, y={(1.5714cm,-0.4911cm)}, z={(0cm,0.4074cm)}, axis lines=center, trig format plots=rad, xtick={1,2}, ytick={1,2}, ztick={-4,4,8}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=2.3, ymin=0, ymax=2.8, zmin=-5, zmax=8.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.3,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,8.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=9, samples y=9, domain=0:2, y domain=0:2.5] ({x}, {y}, {4*x-2*y});
+  \draw[red!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:0.4,1,-0.4) -- (axis cs:1.6,1,4.4);
+  \draw[blue!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:0.4,-0.2,2) -- (axis cs:1.6,2.2,2);
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1.6,1,4.4) {$y$ fixed: $\langle 1,0,4\rangle$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1.6,2.2,2) {$z$ fixed: $\langle 1,2,0\rangle$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(1,1,2)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:1,1,2) {$(1,1,2)$};
+\end{axis}
+\end{tikzpicture}
