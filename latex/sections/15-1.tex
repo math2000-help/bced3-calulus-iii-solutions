@@ -1,0 +1,2104 @@
+% Compile from inside latex/sections:  pdflatex 15-1.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{15.1 Graphs and Level Curves}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Functions of two variables, domain and range}
+\emph{Definition:} a function \(f\) of two variables assigns to each point \((x, y)\) of a set \(D \subseteq \R^2\) exactly one real number \(z = f(x, y)\). The variables \(x\) and \(y\) are the \emph{independent} variables and \(z\) is the \emph{dependent} variable.
+
+\emph{Domain:} the set \(D\) of allowed inputs. When only a formula is given, the domain is taken to be the largest set of points \((x, y)\) at which the formula gives a real number.
+
+\emph{Range:} the set of all output values,
+
+\[
+\text{range} = \{ f(x, y) : (x, y) \in D \} \subseteq \R .
+\]
+
+\emph{When to use:} Exercises 1--4, 7, 15--24, 25--33, 62--68.
+\end{formula}
+
+\begin{formula}{Rules for finding a domain}
+The formula is a real number exactly when every piece of it is. Write one condition for each piece and solve the conditions together:
+
+\begin{itemize}
+\item a denominator must be nonzero: \(\frac{A}{B}\) needs \(B \ne 0\);
+\item an even root needs a nonnegative argument: \(\sqrt{A}\), \(\sqrt[4]{A}\) need \(A \ge 0\);
+\item a logarithm needs a positive argument: \(\ln A\) needs \(A > 0\);
+\item \(\sin^{-1} A\) and \(\cos^{-1} A\) need \(-1 \le A \le 1\);
+\item \(\tan A\) needs \(A \ne \frac{\pi}{2} + k\pi\) for every integer \(k\);
+\item polynomials, \(\sin\), \(\cos\), \(e^{A}\), odd roots and absolute values need nothing.
+\end{itemize}
+
+A square root in a denominator needs its argument strictly positive. A boundary curve (or surface) is part of the domain when the condition there is "\(\ge\)`` or ''\(\le\)``, and not part of it when the condition is ''\(>\)``, ''\(<\)`` or ''\(\ne\)".
+
+\emph{When to use:} Exercises 2--4, 15--24, 45(b), 50--57, 60(b), 62--68, 78--81.
+\end{formula}
+
+\begin{formula}{Graph of a function of two variables}
+\emph{Definition:} the graph of \(f\) is the set of points
+
+\[
+\{ (x, y, z) \in \R^3 : (x, y) \in D,\ z = f(x, y) \} ,
+\]
+
+a surface lying above (or below) the domain \(D\) in the \(xy\)-plane. Three axes are needed: two for the inputs and one for the output.
+
+\emph{Recognizing familiar surfaces:} rewrite \(z = f(x, y)\) without roots and compare with the planes of 13.5 and the quadric surfaces of 13.6. If \(z = \sqrt{A}\) or \(z = -\sqrt{A}\), square to get \(z^2 = A\) and keep only the part with \(z \ge 0\) or \(z \le 0\):
+
+\begin{itemize}
+\item \(z = ax + by + c\): plane; \(z = c\): horizontal plane;
+\item \(z = ax^2 + by^2\) with \(a, b > 0\): elliptic paraboloid; \(z = x^2 - y^2\): hyperbolic paraboloid (saddle);
+\item \(z = \sqrt{x^2 + y^2}\): upper half of a cone; \(z = \sqrt{r^2 - x^2 - y^2}\): upper hemisphere;
+\item \(x^2 + y^2 - z^2 = 1\): hyperboloid of one sheet; \(z^2 - x^2 - y^2 = 1\): hyperboloid of two sheets.
+\end{itemize}
+
+\emph{When to use:} Exercises 5, 25--35, 45--47, 60--72.
+\end{formula}
+
+\begin{theorem}{Vertical line test for surfaces}
+\emph{Statement:} a surface in \(\R^3\) is the graph of a function \(z = f(x, y)\) exactly when every vertical line \(x = x_0\), \(y = y_0\) meets it in at most one point.
+
+\emph{Reason:} the point \((x_0, y_0)\) of the domain must have exactly one output \(z = f(x_0, y_0)\).
+
+\emph{When to use:} Exercises 29--33 (only one half of a quadric surface is a graph), 74--77 (level surfaces such as spheres are not graphs).
+\end{theorem}
+
+\begin{formula}{Level curves and contour maps}
+\emph{Definition:} for a constant \(z_0\) in the range of \(f\), the \emph{level curve} of \(f\) at height \(z_0\) is the set
+
+\[
+\{ (x, y) \in D : f(x, y) = z_0 \}
+\]
+
+in the \(xy\)-plane. It is the trace of the surface in the horizontal plane \(z = z_0\), moved down to the \(xy\)-plane. A \emph{contour map} is a picture of several level curves, each labeled with its \(z\)-value.
+
+\emph{How to draw:} choose equally spaced values \(z_0\) in the range, solve \(f(x, y) = z_0\) for a recognizable curve (line, circle, ellipse, parabola, hyperbola), and draw and label each one.
+
+\emph{Reading a contour map:} if the \(z_0\) values are equally spaced, curves that lie close together mean the surface is steep there, and curves far apart mean it is nearly flat. A point on the level curve \(z_0\) has height \(z_0\).
+
+\emph{When to use:} Exercises 6, 9--11, 34, 36--44, 48, 49, 57(c), 59, 60(d), 73.
+\end{formula}
+
+\begin{theorem}{Level curves for different values do not meet}
+\emph{Hypotheses:} \(f\) is a function of two variables and \(z_1 \ne z_2\).
+
+\emph{Conclusion:} the level curves \(f(x, y) = z_1\) and \(f(x, y) = z_2\) have no point in common.
+
+\emph{Reason:} a common point \((x, y)\) would give \(f(x, y) = z_1\) and \(f(x, y) = z_2\), two different outputs for one input.
+
+\emph{When to use:} Exercises 9 and 10 (a point lies on exactly one labeled curve, and between two adjacent drawn curves the height stays between their two values), Exercise 34.
+\end{theorem}
+
+\begin{formula}{Functions of three or more variables; level surfaces}
+\emph{Definition:} a function \(w = f(x, y, z)\) assigns one real number to each point of a set \(D \subseteq \R^3\). More generally a function of \(n\) independent variables has its domain in \(\R^n\). Its graph would need \(n + 1\) axes, so for \(n \ge 3\) it cannot be drawn.
+
+\emph{Level surface:} for a constant \(c\) in the range, the set
+
+\[
+\{ (x, y, z) \in D : f(x, y, z) = c \}
+\]
+
+is a surface in \(\R^3\). Drawing several level surfaces (one for each of several values of \(c\)) is the three-variable version of a contour map. Another way to picture \(f\) is to fix one variable, for example \(z = z_0\), and draw the contour map of the resulting function of \(x\) and \(y\).
+
+\emph{When to use:} Exercises 8, 12--14, 50--56, 74--82.
+\end{formula}
+
+\section*{Solutions}
+
+\subsection*{Conventions in this section}
+The domain of a function given by a formula is the largest set on which the formula gives a real number (see ``Rules for finding a domain''). Sets are written \(\{(x, y) : \text{condition}\}\). In domain sketches the domain is shaded light blue; a boundary drawn solid belongs to the domain and a dashed one does not; an open dot marks a single excluded point. In contour maps the level curves are drawn in color and labeled with their \(z\)-values. Surfaces use the same 3D view as in Chapters 13 and 14: \(x\) toward the reader, \(y\) to the right, \(z\) up.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+For \(z = x^2y - xy^2\), name the independent and dependent variables.
+\end{exercise}
+\begin{solution}
+The output \(z\) is computed from the two inputs \(x\) and \(y\), which can be chosen freely.
+
+\[
+\boxed{\text{independent: } x, y; \qquad \text{dependent: } z}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Find the domain of \(f(x, y) = x^2y - xy^2\).
+\end{exercise}
+\begin{solution}
+\(f\) is a polynomial in \(x\) and \(y\): it uses only products, powers with whole-number exponents and subtraction, so it is a real number for every \((x, y)\). No rule in ``Rules for finding a domain'' gives a condition.
+
+\[
+\boxed{D = \R^2 \text{ (the whole } xy\text{-plane)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Find the domain of \(g(x, y) = \frac{1}{xy}\).
+\end{exercise}
+\begin{solution}
+The only condition is that the denominator be nonzero:
+
+\[
+xy \ne 0 \iff x \ne 0 \text{ and } y \ne 0 .
+\]
+
+(A product is zero exactly when one factor is zero.) The points with \(x = 0\) form the \(y\)-axis and those with \(y = 0\) form the \(x\)-axis.
+
+\[
+\boxed{D = \{(x, y) : x \ne 0 \text{ and } y \ne 0\}, \text{ the plane without the two coordinate axes}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Find the domain of \(h(x, y) = \sqrt{x - y}\).
+\end{exercise}
+\begin{solution}
+A square root needs a nonnegative argument:
+
+\[
+x - y \ge 0 \iff y \le x .
+\]
+
+These are the points on the line \(y = x\) together with the points below it.
+
+\[
+\boxed{D = \{(x, y) : y \le x\}, \text{ the closed half-plane on and below the line } y = x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+How many axes are needed to graph \(z = f(x, y)\)? Explain.
+\end{exercise}
+\begin{solution}
+The graph is the set of points \((x, y, f(x, y))\). Each point has two coordinates for the input \((x, y)\) and one more for the output \(z\), so the graph lives in three-dimensional space.
+
+\[
+\boxed{\text{Three axes (three dimensions): } x \text{ and } y \text{ for the inputs, } z \text{ for the output.}}
+\]
+
+The graph is usually a surface.
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Explain how to draw the level curves of a surface \(z = f(x, y)\).
+\end{exercise}
+\begin{solution}
+\begin{itemize}
+\item Choose several values \(z_0\) in the range of \(f\), usually equally spaced (for example \(z_0 = 0, 1, 2, 3\)).
+\item For each value, solve the equation \(f(x, y) = z_0\). Its solution set is a curve in the \(xy\)-plane: the points where the surface has height \(z_0\). Geometrically it is the trace of the surface in the horizontal plane \(z = z_0\), projected onto the \(xy\)-plane.
+\item Draw all these curves on one set of \(xy\)-axes and label each with its value \(z_0\).
+\end{itemize}
+
+\[
+\boxed{\text{Level curve at height } z_0: \ \{(x, y) : f(x, y) = z_0\}, \text{ drawn in the } xy\text{-plane and labeled } z_0}
+\]
+
+With equally spaced values, curves close together show a steep part of the surface.
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+For \(f(x, y) = \sqrt{10 - x + y}\), find \(f(2, 1)\) and \(f(-9, -3)\).
+\end{exercise}
+\begin{solution}
+Substitute \(x = 2\), \(y = 1\):
+
+\[
+f(2, 1) = \sqrt{10 - 2 + 1} = \sqrt{9} = 3 .
+\]
+
+Substitute \(x = -9\), \(y = -3\):
+
+\[
+f(-9, -3) = \sqrt{10 - (-9) + (-3)} = \sqrt{10 + 9 - 3} = \sqrt{16} = 4 .
+\]
+
+\[
+\boxed{f(2, 1) = 3, \qquad f(-9, -3) = 4}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+For \(g(x, y, z) = \frac{x + y}{z}\), find \(g(1, 5, 3)\) and \(g(3, 7, 2)\).
+\end{exercise}
+\begin{solution}
+Substitute each point:
+
+\[
+g(1, 5, 3) = \frac{1 + 5}{3} = \frac{6}{3} = 2, \qquad g(3, 7, 2) = \frac{3 + 7}{2} = \frac{10}{2} = 5 .
+\]
+
+\[
+\boxed{g(1, 5, 3) = 2, \qquad g(3, 7, 2) = 5}
+\]
+\end{solution}
+
+\subsection*{Reading the contour map in Exercises 9--10}
+The book's map shows the level curves of the elevation \(z = f(x, y)\) of a hillside, in hundreds of feet, for \(0 \le x \le 4\), \(0 \le y \le 4\). The labeled values are consecutive whole numbers, so the map is read as drawing one curve for each whole-number value (100 ft apart). Near the bottom of the map the curves start on the \(x\)-axis at \(x = 0, 1, 2, 3, 4\) and bend up to the right; higher up they become almost straight lines rising slowly to the right, with values decreasing upward (from 14 near \(y = 1\) down to 2 near \(y = 4\)). The labels of the curves near \(y = 2\) are close together, so the curves were traced point by point in an enlarged copy of the map. The readings used are:
+
+\begin{itemize}
+\item \(A(2, 2)\) lies on the curve labeled \(13\) (the labeled curves \(12\) and \(14\) pass above and below it);
+\item \(B(2, 1)\) and \(D(1, 0)\) lie on the same curve, labeled \(15\), which starts at \(D\) on the \(x\)-axis and passes through \(B\);
+\item \(C(3, 2)\) lies on the curve labeled \(14\) that starts at \((0, 1)\);
+\item \(E(2, 0)\) lies on the next curve labeled \(15\), which starts at \(E\); no other curve meets the \(x\)-axis between \(D\) and \(E\).
+\end{itemize}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+On the contour map described above (elevations in hundreds of feet), Katie and Zeke stand above \(A(2, 2)\). (a) How high are they? (b) Katie walks south to the point above \(B(2, 1)\) and Zeke walks east to the point above \(C(3, 2)\). Whose elevation changes more, and by how much do their elevations differ?
+\end{exercise}
+\begin{solution}
+\textbf{(a)} A point on the level curve labeled \(z_0\) has elevation \(z_0\). \(A\) lies on the curve labeled \(13\), so \(f(2, 2) = 13\) hundred feet.
+
+\[
+\boxed{\text{elevation at } A = 1300 \text{ ft}}
+\]
+
+\textbf{(b)} \(B\) lies on the curve labeled \(15\), so \(f(2, 1) = 15\); \(C\) lies on the curve labeled \(14\), so \(f(3, 2) = 14\). The changes are
+
+\[
+\text{Katie: } 1500 - 1300 = 200 \text{ ft (up)}, \qquad \text{Zeke: } 1400 - 1300 = 100 \text{ ft (up)} .
+\]
+
+Katie's change is larger by \(200 - 100 = 100\) ft. At the end Katie is at 1500 ft and Zeke at 1400 ft, so their elevations differ by \(1500 - 1400 = 100\) ft.
+
+\[
+\boxed{\text{Katie's elevation changes more (200 ft against 100 ft); they end 100 ft apart.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+On the same map, Katie and Zeke start above \(D(1, 0)\). Katie walks along the level curve through \(D\) to the point above \(B(2, 1)\); Zeke walks east along the surface to the point above \(E(2, 0)\). What can be said about their elevations during the walks?
+\end{exercise}
+\begin{solution}
+\textbf{Katie.} She stays on the level curve through \(D\), which is labeled \(15\) and also passes through \(B\). Every point of a level curve has the same height, so her elevation is constant.
+
+\textbf{Zeke.} He walks along the \(x\)-axis from \(x = 1\) to \(x = 2\). He starts on a curve labeled \(15\) (at \(D\)) and ends on a curve labeled \(15\) (at \(E\)), so he starts and ends at 1500 ft. Between \(D\) and \(E\) his path meets no other drawn curve. The map draws a curve for every whole-number value, so his height never equals 14 or 16 hundred feet on the way; since the height changes continuously along the hillside, it stays strictly between 1400 ft and 1600 ft. The map does not show whether he first goes up or first goes down.
+
+\[
+\boxed{\begin{gathered}\text{Katie: constant at } 1500 \text{ ft.} \\ \text{Zeke: starts and ends at } 1500 \text{ ft, in between stays between } 1400 \text{ and } 1600 \text{ ft.}\end{gathered}}
+\]
+
+Both have a net change of 0 ft.
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Describe the level curves of the paraboloid \(z = x^2 + y^2\).
+\end{exercise}
+\begin{solution}
+Set \(z = z_0\) and solve \(x^2 + y^2 = z_0\).
+
+\begin{itemize}
+\item If \(z_0 < 0\): no points, because \(x^2 + y^2 \ge 0\).
+\item If \(z_0 = 0\): \(x^2 + y^2 = 0\) only at \((0, 0)\), a single point.
+\item If \(z_0 > 0\): \(x^2 + y^2 = \big(\sqrt{z_0}\big)^2\), the circle centered at the origin with radius \(\sqrt{z_0}\).
+\end{itemize}
+
+\[
+\boxed{\text{Concentric circles } x^2 + y^2 = z_0 \text{ centered at } (0,0) \text{ with radius } \sqrt{z_0} \ (z_0 > 0)}
+\]
+
+For equally spaced values \(z_0 = 1, 2, 3, \dots\) the radii \(1, \sqrt2, \sqrt3, \dots\) grow more and more slowly, so the circles get closer together farther out: the paraboloid gets steeper away from the origin.
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+How many axes (dimensions) are needed to draw the level surfaces of \(w = f(x, y, z)\)? Explain.
+\end{exercise}
+\begin{solution}
+A level surface is the set of points \((x, y, z)\) with \(f(x, y, z) = c\). These points have three coordinates, the three inputs, so they are drawn in \(xyz\)-space. The output \(w\) is not plotted on an axis; it is the constant \(c\) written next to each surface.
+
+\[
+\boxed{\text{Three axes (three dimensions).}}
+\]
+
+(The graph of \(f\) itself would need four.)
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+The function \(Q = f(u, v, w, x, y, z)\) has its domain in \(\R^n\). What is \(n\)? Explain.
+\end{exercise}
+\begin{solution}
+An input is a list of values of the independent variables \(u, v, w, x, y, z\), that is, a point \((u, v, w, x, y, z)\) with six coordinates. The output \(Q\) is not part of the input.
+
+\[
+\boxed{n = 6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Give two ways to picture a function of three independent variables.
+\end{exercise}
+\begin{solution}
+\begin{itemize}
+\item \textbf{Level surfaces.} Draw in \(xyz\)-space several surfaces \(f(x, y, z) = c\) for different constants \(c\), each labeled with its value (like a contour map, one dimension up).
+\item \textbf{Slices.} Fix one variable, say \(z = z_0\), and draw the contour map (or graph) of the function of two variables \((x, y) \mapsto f(x, y, z_0)\); repeat for several values \(z_0\).
+\end{itemize}
+
+\[
+\boxed{\text{level surfaces in } xyz\text{-space; contour maps of slices with one variable held fixed}}
+\]
+
+(A third possibility is coloring each point of the domain according to the value of \(f\).)
+\end{solution}
+
+\subsection*{Method for Exercises 15--24}
+Each solution lists one condition for every piece of the formula that can fail (see ``Rules for finding a domain''), then solves the conditions.
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find the domain of \(f(x, y) = 2xy - 3x + 4y\).
+\end{exercise}
+\begin{solution}
+\(f\) is a polynomial: no denominators, roots, logarithms or inverse trigonometric functions. It is defined at every point.
+
+\[
+\boxed{D = \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find the domain of \(f(x, y) = \cos(x^2 - y^2)\).
+\end{exercise}
+\begin{solution}
+The inside \(x^2 - y^2\) is a polynomial, defined everywhere, and \(\cos\) is defined for every real number. There is no condition.
+
+\[
+\boxed{D = \R^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Find the domain of \(f(x, y) = \sqrt{25 - x^2 - y^2}\).
+\end{exercise}
+\begin{solution}
+The square root needs
+
+\[
+25 - x^2 - y^2 \ge 0 \iff x^2 + y^2 \le 25 .
+\]
+
+These are the points whose distance from the origin, \(\sqrt{x^2 + y^2}\), is at most 5.
+
+\[
+\boxed{D = \{(x, y) : x^2 + y^2 \le 25\}, \text{ the closed disk of radius 5 centered at the origin}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Find the domain of \(f(x, y) = \frac{1}{\sqrt{x^2 + y^2 - 25}}\).
+\end{exercise}
+\begin{solution}
+The square root needs \(x^2 + y^2 - 25 \ge 0\), and because it is in the denominator it must also be nonzero. Together:
+
+\[
+x^2 + y^2 - 25 > 0 \iff x^2 + y^2 > 25 .
+\]
+
+\[
+\boxed{D = \{(x, y) : x^2 + y^2 > 25\}, \text{ all points outside the circle of radius 5 centered at the origin}}
+\]
+
+The circle itself is not included.
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Find the domain of \(f(x, y) = \sin\frac{x}{y}\).
+\end{exercise}
+\begin{solution}
+\(\sin\) is defined for every real number, so the only condition comes from the fraction: \(y \ne 0\).
+
+\[
+\boxed{D = \{(x, y) : y \ne 0\}, \text{ the plane without the } x\text{-axis}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Find the domain of \(f(x, y) = \frac{12}{y^2 - x^2}\).
+\end{exercise}
+\begin{solution}
+The denominator must be nonzero. Factor it:
+
+\[
+y^2 - x^2 = (y - x)(y + x) \ne 0 \iff y - x \ne 0 \text{ and } y + x \ne 0 \iff y \ne x \text{ and } y \ne -x .
+\]
+
+\[
+\boxed{D = \{(x, y) : y \ne x \text{ and } y \ne -x\}, \text{ the plane without the lines } y = x \text{ and } y = -x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Find the domain of \(g(x, y) = \ln(x^2 - y)\).
+\end{exercise}
+\begin{solution}
+The logarithm needs a positive argument:
+
+\[
+x^2 - y > 0 \iff y < x^2 .
+\]
+
+These are the points strictly below the parabola \(y = x^2\); the parabola itself is excluded.
+
+\[
+\boxed{D = \{(x, y) : y < x^2\}, \text{ the region below the parabola } y = x^2}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex21}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Find the domain of \(f(x, y) = \sin^{-1}(y - x^2)\).
+\end{exercise}
+\begin{solution}
+\(\sin^{-1}\) needs its argument between \(-1\) and \(1\):
+
+\[
+-1 \le y - x^2 \le 1 .
+\]
+
+Add \(x^2\) to all three parts:
+
+\[
+x^2 - 1 \le y \le x^2 + 1 .
+\]
+
+So \((x, y)\) lies on or above the parabola \(y = x^2 - 1\) and on or below the parabola \(y = x^2 + 1\).
+
+\[
+\boxed{D = \{(x, y) : x^2 - 1 \le y \le x^2 + 1\}, \text{ the band between the parabolas } y = x^2 - 1 \text{ and } y = x^2 + 1}
+\]
+
+Both parabolas belong to the domain.
+
+\begin{center}
+  \input{../figures/15-1-ex22}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Find the domain of \(g(x, y) = \sqrt{\frac{xy}{x^2 + y^2}}\).
+\end{exercise}
+\begin{solution}
+There are two conditions.
+
+\begin{itemize}
+\item The denominator: \(x^2 + y^2 \ne 0\). Since \(x^2 + y^2 = 0\) only when \(x = y = 0\), this means \((x, y) \ne (0, 0)\).
+\item The square root: \(\frac{xy}{x^2 + y^2} \ge 0\). When \((x, y) \ne (0, 0)\) the denominator is positive, so the fraction has the sign of the numerator, and the condition becomes \(xy \ge 0\).
+\end{itemize}
+
+\(xy \ge 0\) means \(x\) and \(y\) have the same sign or one of them is zero: the first quadrant, the third quadrant and the two axes.
+
+\[
+\boxed{D = \{(x, y) : xy \ge 0,\ (x, y) \ne (0, 0)\}}
+\]
+
+In words: the closed first and third quadrants (axes included), without the origin.
+
+\begin{center}
+  \input{../figures/15-1-ex23}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Find the domain of \(h(x, y) = \sqrt{x - 2y + 4}\).
+\end{exercise}
+\begin{solution}
+The square root needs
+
+\[
+x - 2y + 4 \ge 0 \iff x + 4 \ge 2y \iff y \le \frac{x}{2} + 2 .
+\]
+
+The boundary line \(y = \frac{x}{2} + 2\) passes through \((0, 2)\) and \((-4, 0)\).
+
+\[
+\boxed{D = \Big\{(x, y) : y \le \frac{x}{2} + 2\Big\}, \text{ the closed half-plane on and below the line } y = \frac{x}{2} + 2}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex24}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 25--33}
+For each function: find the domain with the domain rules; rewrite \(z = f(x, y)\) as an equation in \(x\), \(y\), \(z\) and compare it with the familiar surfaces (squaring when there is a square root, and keeping the sign of \(z\) that the root allows); find the range by asking which values the inside expression can take.
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Sketch the graph of \(f(x, y) = 6 - x - 2y\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} A polynomial: \(D = \R^2\).
+
+\textbf{Surface.} \(z = 6 - x - 2y\) is the same as
+
+\[
+x + 2y + z = 6 ,
+\]
+
+a plane with normal vector \(\ang{1, 2, 1}\). Its intercepts:
+
+\[
+\begin{gathered}
+y = z = 0: \ x = 6; \qquad x = z = 0: \ 2y = 6, \ y = 3; \qquad x = y = 0: \ z = 6 .
+\end{gathered}
+\]
+
+\textbf{Range.} Along the \(x\)-axis, \(f(x, 0) = 6 - x\). For any real number \(c\), the point \(x = 6 - c\) gives \(f(6 - c, 0) = 6 - (6 - c) = c\). So every real number is a value.
+
+\[
+\boxed{\text{plane } x + 2y + z = 6 \text{ through } (6,0,0), (0,3,0), (0,0,6); \quad D = \R^2, \ \text{range } \R}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex25}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Sketch the graph of \(g(x, y) = 4\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} There is no formula that can fail: \(D = \R^2\).
+
+\textbf{Surface.} \(z = 4\) for every \((x, y)\): the horizontal plane 4 units above the \(xy\)-plane, parallel to it.
+
+\textbf{Range.} The only output is \(4\).
+
+\[
+\boxed{\text{horizontal plane } z = 4; \quad D = \R^2, \ \text{range } \{4\}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex26}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Sketch the graph of \(p(x, y) = x^2 - y^2\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} A polynomial: \(D = \R^2\).
+
+\textbf{Surface.} \(z = x^2 - y^2\) is a hyperbolic paraboloid (saddle). Traces: in the plane \(y = 0\), \(z = x^2\) (a parabola opening up); in the plane \(x = 0\), \(z = -y^2\) (a parabola opening down); in a plane \(z = c \ne 0\), \(x^2 - y^2 = c\) (a hyperbola); in \(z = 0\), \(x^2 = y^2\), the two lines \(y = \pm x\). The origin is the saddle point.
+
+\textbf{Range.} For \(c \ge 0\): \(p(\sqrt{c}, 0) = c\). For \(c < 0\): \(p(0, \sqrt{-c}) = -(\sqrt{-c})^2 = c\). So every real number is a value.
+
+\[
+\boxed{\text{hyperbolic paraboloid (saddle) } z = x^2 - y^2; \quad D = \R^2, \ \text{range } \R}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex27}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Sketch the graph of \(h(x, y) = 2x^2 + 3y^2\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} A polynomial: \(D = \R^2\).
+
+\textbf{Surface.} \(z = 2x^2 + 3y^2\) is an elliptic paraboloid opening upward with vertex at the origin. Traces: in a plane \(z = c > 0\), \(2x^2 + 3y^2 = c\), that is \(\frac{x^2}{c/2} + \frac{y^2}{c/3} = 1\), an ellipse; in \(x = 0\), \(z = 3y^2\), and in \(y = 0\), \(z = 2x^2\), parabolas opening up.
+
+\textbf{Range.} \(2x^2 + 3y^2 \ge 0\) for all points, with \(0\) at the origin. For any \(c \ge 0\), \(h\big(\sqrt{c/2}, 0\big) = 2 \cdot \frac{c}{2} = c\). So the range is \([0, \infty)\).
+
+\[
+\boxed{\text{elliptic paraboloid, vertex } (0,0,0), \text{ opening up}; \quad D = \R^2, \ \text{range } [0, \infty)}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex28}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Sketch the graph of \(G(x, y) = -\sqrt{1 + x^2 + y^2}\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} The square root needs \(1 + x^2 + y^2 \ge 0\), which is always true because \(1 + x^2 + y^2 \ge 1\). So \(D = \R^2\).
+
+\textbf{Surface.} \(z = -\sqrt{1 + x^2 + y^2}\) means \(z \le 0\) and, after squaring,
+
+\[
+z^2 = 1 + x^2 + y^2 \iff -x^2 - y^2 + z^2 = 1 .
+\]
+
+This is a hyperboloid of two sheets with axis the \(z\)-axis; its sheets are \(z \ge 1\) and \(z \le -1\). The condition \(z \le 0\) keeps the lower sheet, which opens downward from its vertex \((0, 0, -1)\).
+
+\textbf{Range.} \(x^2 + y^2\) takes every value in \([0, \infty)\), so \(1 + x^2 + y^2\) takes every value in \([1, \infty)\), its square root every value in \([1, \infty)\), and its negative every value in \((-\infty, -1]\).
+
+\[
+\boxed{\text{lower sheet of the hyperboloid of two sheets } z^2 - x^2 - y^2 = 1; \quad D = \R^2, \ \text{range } (-\infty, -1]}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex29}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Sketch the graph of \(F(x, y) = \sqrt{1 - x^2 - y^2}\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(1 - x^2 - y^2 \ge 0 \iff x^2 + y^2 \le 1\): the closed unit disk.
+
+\textbf{Surface.} \(z = \sqrt{1 - x^2 - y^2}\) means \(z \ge 0\) and
+
+\[
+z^2 = 1 - x^2 - y^2 \iff x^2 + y^2 + z^2 = 1 ,
+\]
+
+the unit sphere centered at the origin. With \(z \ge 0\) it is the upper hemisphere.
+
+\textbf{Range.} On the unit disk, \(x^2 + y^2\) takes every value in \([0, 1]\), so \(1 - x^2 - y^2\) takes every value in \([0, 1]\), and so does its square root (\(\sqrt{0} = 0\), \(\sqrt{1} = 1\)).
+
+\[
+\boxed{\text{upper half of the unit sphere}; \quad D = \{x^2 + y^2 \le 1\}, \ \text{range } [0, 1]}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex30}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Sketch the graph of \(P(x, y) = \sqrt{x^2 + y^2 - 1}\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(x^2 + y^2 - 1 \ge 0 \iff x^2 + y^2 \ge 1\): the points on or outside the unit circle.
+
+\textbf{Surface.} \(z = \sqrt{x^2 + y^2 - 1}\) means \(z \ge 0\) and
+
+\[
+z^2 = x^2 + y^2 - 1 \iff x^2 + y^2 - z^2 = 1 ,
+\]
+
+a hyperboloid of one sheet with axis the \(z\)-axis; its narrowest trace is the unit circle in the \(xy\)-plane. With \(z \ge 0\) only the upper half is kept.
+
+\textbf{Range.} On the domain, \(x^2 + y^2\) takes every value in \([1, \infty)\), so \(x^2 + y^2 - 1\) and its square root take every value in \([0, \infty)\).
+
+\[
+\boxed{\text{upper half of the hyperboloid of one sheet } x^2 + y^2 - z^2 = 1; \quad D = \{x^2 + y^2 \ge 1\}, \ \text{range } [0, \infty)}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex31}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Sketch the graph of \(H(x, y) = \sqrt{x^2 + y^2}\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(x^2 + y^2 \ge 0\) always: \(D = \R^2\).
+
+\textbf{Surface.} \(z = \sqrt{x^2 + y^2}\) means \(z \ge 0\) and \(z^2 = x^2 + y^2\), a circular cone with vertex at the origin and axis the \(z\)-axis. With \(z \ge 0\) it is the upper half (nappe). The height equals the distance from the \(z\)-axis.
+
+\textbf{Range.} \(x^2 + y^2\) takes every value in \([0, \infty)\), and so does its square root.
+
+\[
+\boxed{\text{upper half of the cone } z^2 = x^2 + y^2; \quad D = \R^2, \ \text{range } [0, \infty)}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex32}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Sketch the graph of \(g(x, y) = \sqrt{16 - 4x^2}\), identify the surface, and give the domain and range.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(16 - 4x^2 \ge 0 \iff x^2 \le 4 \iff -2 \le x \le 2\). There is no condition on \(y\): the domain is the strip \(\{(x, y) : -2 \le x \le 2\}\).
+
+\textbf{Surface.} \(z = \sqrt{16 - 4x^2}\) means \(z \ge 0\) and
+
+\[
+z^2 = 16 - 4x^2 \iff 4x^2 + z^2 = 16 \iff \frac{x^2}{4} + \frac{z^2}{16} = 1 .
+\]
+
+The variable \(y\) is missing, so this is a cylinder parallel to the \(y\)-axis whose cross-section is the ellipse with semi-axes 2 (along \(x\)) and 4 (along \(z\)): an elliptic cylinder. With \(z \ge 0\) only the upper half is kept.
+
+\textbf{Range.} For \(-2 \le x \le 2\), \(x^2\) takes every value in \([0, 4]\), so \(16 - 4x^2\) takes every value in \([0, 16]\) and its square root every value in \([0, 4]\).
+
+\[
+\boxed{\text{upper half of the elliptic cylinder } \frac{x^2}{4} + \frac{z^2}{16} = 1; \quad D = \{-2 \le x \le 2\}, \ \text{range } [0, 4]}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex33}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Match surfaces (a)--(f) with contour maps (A)--(F). The surfaces, as read from the book's pictures: (a) a trough whose cross-sections perpendicular to the \(x\)-axis are the same upward parabola in \(y\) (a parabolic cylinder along the \(x\)-axis); (b) a saddle; (c) two smooth humps on a flat base, separated along the \(x\)-axis, the taller one on the negative \(x\) side, each stretched in the \(y\)-direction; (d) a cone opening upward from the origin; (e) two smooth humps on a flat base, separated along the \(y\)-axis, the taller one on the negative \(y\) side, each stretched in the \(x\)-direction; (f) a bowl (paraboloid) opening upward from the origin. The contour maps: (A) two nests of closed ovals stretched in the \(x\)-direction, a small nest (3 curves) around \((0, 2)\) and a large nest (9 curves) around \((0, -2)\); (B) horizontal lines only, symmetric about the \(x\)-axis, getting closer together as \(\norm{y}\) grows; (C) two nests of ovals stretched in the \(y\)-direction, a large nest (9 curves) around \((-2, 0)\) and a small nest (3 curves) around \((2, 0)\); (D) concentric circles equally spaced; (E) the lines \(y = \pm x\) and hyperbola-like curves between them; (F) concentric ellipses, stretched in the \(y\)-direction, getting closer together farther out.
+\end{exercise}
+\begin{solution}
+Use the facts in ``Level curves and contour maps'': a level curve is a horizontal slice of the surface; equally spaced values give crowded curves where the surface is steep; a hump appears as a nest of closed curves, with more curves for a taller hump.
+
+\begin{itemize}
+\item \textbf{(a) and (B).} The height of the trough depends only on \(y\), so each level curve \(z = c\) is a pair of lines \(y = \pm\text{const}\) parallel to the \(x\)-axis. The parabola gets steeper away from its bottom, so the lines crowd together as \(\norm{y}\) grows. That is (B).
+\item \textbf{(b) and (E).} A saddle \(z = x^2 - y^2\) has the level curve \(z = 0\) made of two crossing lines and the other level curves are hyperbolas between them (Exercise 27). That is (E).
+\item \textbf{(c) and (C).} Two humps give two nests of closed curves. The humps of (c) lie on the \(x\)-axis, the taller one at negative \(x\), and are stretched in the \(y\)-direction. Map (C) has its nests on the \(x\)-axis, the larger nest (taller hump) at \(x = -2\), with ovals stretched in the \(y\)-direction.
+\item \textbf{(d) and (D).} For a cone \(z = k\sqrt{x^2 + y^2}\) the level curve \(z = c\) is the circle of radius \(c/k\); radii grow in proportion to \(c\), so equally spaced values give equally spaced circles. That is (D).
+\item \textbf{(e) and (A).} The humps of (e) lie on the \(y\)-axis, the taller at negative \(y\), stretched in the \(x\)-direction: map (A), with the large nest at \(y = -2\).
+\item \textbf{(f) and (F).} For a paraboloid such as \(z = ax^2 + by^2\) the level curves are ellipses whose size grows like \(\sqrt{c}\), so equally spaced values give ellipses that crowd together farther out: map (F). (The cone is (D), so the paraboloid is the remaining map with closed curves around one center.)
+\end{itemize}
+
+\[
+\boxed{\text{(a)--(B)}, \quad \text{(b)--(E)}, \quad \text{(c)--(C)}, \quad \text{(d)--(D)}, \quad \text{(e)--(A)}, \quad \text{(f)--(F)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Match \(f(x, y) = \cos xy\), \(g(x, y) = \ln(x^2 + y^2)\), \(h(x, y) = \frac{1}{x - y}\), \(p(x, y) = \frac{1}{1 + x^2 + y^2}\) with surfaces (A)--(D). The surfaces, as read from the book's pictures: (A) a wavy surface whose height stays between two fixed levels, with ripples that get tighter away from the axes; (B) two separate sheets, one rising very high and one falling very low on opposite sides of a vertical plane through the \(z\)-axis; (C) a single sharp peak above the origin, flattening out toward a level just above the \(xy\)-plane; (D) a funnel that drops without bound at the origin and rises slowly far from it, the same in every direction.
+\end{exercise}
+\begin{solution}
+Look at the features of each formula.
+
+\begin{itemize}
+\item \textbf{\(f = \cos xy\).} \(-1 \le \cos xy \le 1\), so the surface stays between two fixed levels; it equals \(1\) on both axes (where \(xy = 0\)) and oscillates faster as \(\norm{xy}\) grows. Wavy and bounded: \textbf{(A)}.
+\item \textbf{\(g = \ln(x^2 + y^2)\).} It depends only on the distance \(r = \sqrt{x^2 + y^2}\) (the same in every direction), \(g = \ln r^2 \to -\infty\) as \(r \to 0\), and \(g\) grows slowly (logarithmically) as \(r \to \infty\). A funnel: \textbf{(D)}.
+\item \textbf{\(h = \frac{1}{x - y}\).} Not defined on the line \(y = x\) (the vertical plane \(y = x\) separates the graph); \(h > 0\) where \(x > y\) and \(h < 0\) where \(x < y\), with \(\norm{h}\) huge near the plane. Two sheets: \textbf{(B)}.
+\item \textbf{\(p = \frac{1}{1 + x^2 + y^2}\).} \(0 < p \le 1\), with the maximum \(p(0,0) = 1\) and \(p \to 0\) far from the origin. One peak: \textbf{(C)}.
+\end{itemize}
+
+\[
+\boxed{f\text{--(A)}, \quad g\text{--(D)}, \quad h\text{--(B)}, \quad p\text{--(C)}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 36--43}
+For each function: set \(z = z_0\), solve \(f(x, y) = z_0\) for a recognizable curve, find which values \(z_0\) occur in the window, choose several of them and draw the curves in the window, labeling them with their \(z\)-values.
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Draw several level curves of \(z = x^2 + y^2\) in the window \([-4, 4] \times [-4, 4]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+\(x^2 + y^2 = z_0\) is the circle centered at the origin of radius \(\sqrt{z_0}\) when \(z_0 > 0\), and the origin when \(z_0 = 0\). In the window, \(z\) runs from \(0\) (origin) to \(4^2 + 4^2 = 32\) (corners).
+
+Choose \(z_0 = 0, 1, 4, 9, 16\):
+
+\[
+\begin{gathered}
+z_0 = 1: \ x^2 + y^2 = 1, \ r = 1; \qquad z_0 = 4: \ r = 2; \qquad z_0 = 9: \ r = 3; \qquad z_0 = 16: \ r = 4 .
+\end{gathered}
+\]
+
+\[
+\boxed{\text{level curves: circles } x^2 + y^2 = z_0 \text{ of radius } \sqrt{z_0}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex36}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Draw several level curves of \(z = x - y^2\) in the window \([0, 4] \times [-2, 2]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+\(x - y^2 = z_0 \iff x = y^2 + z_0\): a parabola opening in the positive \(x\)-direction with vertex \((z_0, 0)\). In the window the smallest value is \(0 - 4 = -4\) (at \((0, \pm 2)\)) and the largest is \(4 - 0 = 4\) (at \((4, 0)\)).
+
+Choose \(z_0 = -4, -3, \dots, 3, 4\). For example
+
+\[
+\begin{gathered}
+z_0 = 0: \ x = y^2 \text{ (vertex } (0,0)); \qquad z_0 = 2: \ x = y^2 + 2 \text{ (vertex } (2, 0)); \\
+z_0 = -2: \ x = y^2 - 2 \text{ (enters the window at } (0, \pm\sqrt2)); \qquad z_0 = 4: \text{ only the point } (4, 0) .
+\end{gathered}
+\]
+
+\[
+\boxed{\text{level curves: parabolas } x = y^2 + z_0, \text{ vertex } (z_0, 0), \text{ opening to the right}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex37}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Draw several level curves of \(z = 2x - y\) in the window \([-2, 2] \times [-2, 2]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+\(2x - y = z_0 \iff y = 2x - z_0\): a line of slope \(2\) with \(y\)-intercept \(-z_0\). In the window \(z\) runs from \(2(-2) - 2 = -6\) to \(2(2) - (-2) = 6\).
+
+Choose \(z_0 = -6, -4, -2, 0, 2, 4, 6\):
+
+\[
+y = 2x + 6, \ y = 2x + 4, \ y = 2x + 2, \ y = 2x, \ y = 2x - 2, \ y = 2x - 4, \ y = 2x - 6 .
+\]
+
+\[
+\boxed{\text{level curves: parallel lines } y = 2x - z_0 \text{ of slope } 2}
+\]
+
+They are equally spaced because the graph is a plane (its steepness is the same everywhere).
+
+\begin{center}
+  \input{../figures/15-1-ex38}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Draw several level curves of \(z = \sqrt{x^2 + 4y^2}\) in the window \([-8, 8] \times [-8, 8]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+Here \(z \ge 0\). For \(z_0 > 0\), square both sides of \(\sqrt{x^2 + 4y^2} = z_0\):
+
+\[
+x^2 + 4y^2 = z_0^2 \iff \frac{x^2}{z_0^2} + \frac{y^2}{(z_0/2)^2} = 1 ,
+\]
+
+an ellipse centered at the origin with semi-axis \(z_0\) along \(x\) and \(z_0/2\) along \(y\). For \(z_0 = 0\) only the origin.
+
+Choose \(z_0 = 2, 4, 6, 8\): semi-axes \((2, 1)\), \((4, 2)\), \((6, 3)\), \((8, 4)\).
+
+\[
+\boxed{\text{level curves: ellipses } x^2 + 4y^2 = z_0^2, \text{ semi-axes } z_0 \text{ and } z_0/2}
+\]
+
+The semi-axes grow in proportion to \(z_0\), so the ellipses are equally spaced: the graph is an elliptic cone.
+
+\begin{center}
+  \input{../figures/15-1-ex39}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Draw several level curves of \(z = e^{-x^2 - 2y^2}\) in the window \([-2, 2] \times [-2, 2]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+The exponent \(-x^2 - 2y^2 \le 0\), so \(0 < z \le 1\), with \(z = 1\) only at the origin. For \(0 < z_0 < 1\) take the natural logarithm of both sides of \(e^{-x^2 - 2y^2} = z_0\):
+
+\[
+-x^2 - 2y^2 = \ln z_0 \iff x^2 + 2y^2 = -\ln z_0 = \ln\frac{1}{z_0} .
+\]
+
+The right side is positive, so this is an ellipse centered at the origin with semi-axes \(\sqrt{\ln(1/z_0)}\) along \(x\) and \(\sqrt{\ln(1/z_0)/2}\) along \(y\).
+
+Choose \(z_0 = 0.9, 0.7, 0.5, 0.3, 0.1, 0.02\). For example
+
+\[
+\begin{gathered}z_0 = 0.5: \ x^2 + 2y^2 = \ln 2 \approx 0.693, \ \text{semi-axes} \approx 0.83 \text{ and } 0.59; \\ z_0 = 0.1: \ x^2 + 2y^2 = \ln 10 \approx 2.303, \ \text{semi-axes} \approx 1.52 \text{ and } 1.07 .\end{gathered}
+\]
+
+\[
+\boxed{\text{level curves: ellipses } x^2 + 2y^2 = \ln(1/z_0), \ 0 < z_0 < 1; \ z_0 = 1 \text{ at the origin only}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex40}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Draw several level curves of \(z = \sqrt{25 - x^2 - y^2}\) in the window \([-6, 6] \times [-6, 6]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+The domain is the disk \(x^2 + y^2 \le 25\), so no level curve lies outside the circle of radius 5; the range is \([0, 5]\). For \(0 \le z_0 \le 5\) square both sides:
+
+\[
+25 - x^2 - y^2 = z_0^2 \iff x^2 + y^2 = 25 - z_0^2 ,
+\]
+
+the circle of radius \(\sqrt{25 - z_0^2}\) (the origin when \(z_0 = 5\)).
+
+Choose \(z_0 = 0, 2, 3, 4, 4.5, 5\):
+
+\[
+\begin{gathered}
+r = \sqrt{25} = 5, \quad r = \sqrt{21} \approx 4.58, \quad r = \sqrt{16} = 4, \quad r = \sqrt9 = 3, \quad r = \sqrt{4.75} \approx 2.18, \quad r = 0 .
+\end{gathered}
+\]
+
+\[
+\boxed{\text{level curves: circles } x^2 + y^2 = 25 - z_0^2, \ 0 \le z_0 \le 5}
+\]
+
+The graph is the upper hemisphere of radius 5, so the circles crowd together near its edge, where the surface is steep.
+
+\begin{center}
+  \input{../figures/15-1-ex41}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Draw several level curves of \(z = \sqrt{y - x^2 - 1}\) in the window \([-5, 5] \times [-5, 5]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+The domain is \(y - x^2 - 1 \ge 0\), that is \(y \ge x^2 + 1\), and \(z \ge 0\). For \(z_0 \ge 0\) square both sides:
+
+\[
+y - x^2 - 1 = z_0^2 \iff y = x^2 + 1 + z_0^2 ,
+\]
+
+the parabola \(y = x^2\) moved up by \(1 + z_0^2\). In the window \(y \le 5\), so \(1 + z_0^2 \le 5 - x^2 \le 5\), which gives \(z_0 \le 2\); the value \(2\) occurs only at \((0, 5)\).
+
+Choose \(z_0 = 0, 1, 1.5, 2\):
+
+\[
+y = x^2 + 1, \qquad y = x^2 + 2, \qquad y = x^2 + 3.25, \qquad (0, 5) .
+\]
+
+\[
+\boxed{\text{level curves: parabolas } y = x^2 + 1 + z_0^2; \ \text{in the window } 0 \le z \le 2}
+\]
+
+The curve \(z_0 = 0\) is the edge of the domain; below it the function is not defined.
+
+\begin{center}
+  \input{../figures/15-1-ex42}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Draw several level curves of \(z = 3\cos(2x + y)\) in the window \([-2, 2] \times [-2, 2]\) and label at least two with their \(z\)-values.
+\end{exercise}
+\begin{solution}
+\(z\) depends only on \(u = 2x + y\), so each level curve is made of lines \(2x + y = \text{const}\), all of slope \(-2\). The range is \([-3, 3]\). In the window, \(u = 2x + y\) runs from \(-6\) to \(6\).
+
+\begin{itemize}
+\item \(z_0 = 3\): \(\cos u = 1\), \(u = 2k\pi\). In \([-6, 6]\) only \(u = 0\): the line \(2x + y = 0\).
+\item \(z_0 = 0\): \(\cos u = 0\), \(u = \frac{\pi}{2} + k\pi\). In \([-6, 6]\): \(u = \pm\frac{\pi}{2}, \pm\frac{3\pi}{2}\) (\(\frac{3\pi}{2} \approx 4.71\)): four lines.
+\item \(z_0 = -3\): \(\cos u = -1\), \(u = \pi + 2k\pi\). In \([-6, 6]\): \(u = \pm\pi\): two lines.
+\end{itemize}
+
+\[
+\boxed{\begin{gathered}\text{level curves: lines } 2x + y = \text{const}; \\ z = 3 \text{ on } 2x + y = 0, \quad z = 0 \text{ on } 2x + y = \pm\tfrac{\pi}{2}, \pm\tfrac{3\pi}{2}, \quad z = -3 \text{ on } 2x + y = \pm\pi\end{gathered}}
+\]
+
+The surface is a series of parallel ridges and troughs, like a corrugated sheet.
+
+\begin{center}
+  \input{../figures/15-1-ex43}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+A pitcher's earned run average is \(A(e, i) = \frac{9e}{i}\), where \(e \ge 0\) is the number of earned runs allowed and \(i > 0\) the number of innings pitched. (a) Find the ERA for \(e = 24\), \(i = 224\). (b) Find the ERA for \(e = 4\), \(i = \frac13\). (c) Graph the level curve \(A(e, i) = 3\) and describe how \(e\) and \(i\) are related on it.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Substitute \(e = 24\), \(i = 224\):
+
+\[
+A(24, 224) = \frac{9 \cdot 24}{224} = \frac{216}{224} = \frac{27}{28} \approx 0.96 .
+\]
+
+\[
+\boxed{A = \frac{27}{28} \approx 0.96}
+\]
+
+\textbf{(b)} Substitute \(e = 4\), \(i = \frac13\):
+
+\[
+A\Big(4, \frac13\Big) = \frac{9 \cdot 4}{1/3} = 36 \cdot 3 = 108 .
+\]
+
+\[
+\boxed{A = 108}
+\]
+
+\textbf{(c)} Solve \(A(e, i) = 3\) for \(e\):
+
+\[
+\frac{9e}{i} = 3 \iff 9e = 3i \iff e = \frac{i}{3}, \qquad i > 0 .
+\]
+
+In the \(ie\)-plane this is the ray of slope \(\frac13\) starting at the origin, without the origin itself (since \(i > 0\)).
+
+\[
+\boxed{e = \frac{i}{3} \ (i > 0): \text{ earned runs proportional to innings, one earned run per three innings}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex44}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+The electric potential of two positive charges, at \((0, 1)\) (twice as strong) and at \((0, -1)\), is \(\varphi(x, y) = \frac{2}{\sqrt{x^2 + (y - 1)^2}} + \frac{1}{\sqrt{x^2 + (y + 1)^2}}\). (a) Graph \(\varphi\) in the window \([-5, 5] \times [-5, 5] \times [0, 10]\). (b) Where is \(\varphi\) defined? (c) Is \(\varphi\) larger at \((3, 2)\) or at \((2, 3)\)? (d) Describe how \(\varphi\) changes along the line \(y = x\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The graph is two spikes, one above each charge, on a surface that slopes down toward \(0\) far away. The spike above \((0, 1)\) is the wider one because that charge is twice as strong. In the window the spikes are cut off at height 10.
+
+\begin{center}
+  \input{../figures/15-1-ex45}
+\end{center}
+
+\textbf{(b)} The radicands \(x^2 + (y \mp 1)^2\) are never negative. The denominators are zero exactly when a radicand is zero:
+
+\[
+x^2 + (y - 1)^2 = 0 \iff x = 0 \text{ and } y = 1, \qquad x^2 + (y + 1)^2 = 0 \iff x = 0 \text{ and } y = -1 .
+\]
+
+\[
+\boxed{\varphi \text{ is defined at every point except the charges } (0, 1) \text{ and } (0, -1)}
+\]
+
+\textbf{(c)} Substitute:
+
+\[
+\varphi(3, 2) = \frac{2}{\sqrt{9 + 1}} + \frac{1}{\sqrt{9 + 9}} = \frac{2}{\sqrt{10}} + \frac{1}{\sqrt{18}} \approx 0.6325 + 0.2357 = 0.8682 ,
+\]
+
+\[
+\varphi(2, 3) = \frac{2}{\sqrt{4 + 4}} + \frac{1}{\sqrt{4 + 16}} = \frac{2}{\sqrt{8}} + \frac{1}{\sqrt{20}} \approx 0.7071 + 0.2236 = 0.9307 .
+\]
+
+\[
+\boxed{\varphi(2, 3) \approx 0.931 > \varphi(3, 2) \approx 0.868: \text{ the potential is greater at } (2, 3)}
+\]
+
+This makes sense: \((2, 3)\) is closer to the stronger charge (distance \(\sqrt8\) against \(\sqrt{10}\)).
+
+\textbf{(d)} On \(y = x\):
+
+\[
+\varphi(x, x) = \frac{2}{\sqrt{x^2 + (x - 1)^2}} + \frac{1}{\sqrt{x^2 + (x + 1)^2}} = \frac{2}{\sqrt{2x^2 - 2x + 1}} + \frac{1}{\sqrt{2x^2 + 2x + 1}} .
+\]
+
+Completing the square, \(2x^2 \mp 2x + 1 = 2\big(x \mp \frac12\big)^2 + \frac12 \ge \frac12\), so the line misses both charges and \(\varphi\) is defined and positive all along it. As \(x \to \pm\infty\) both denominators grow without bound, so \(\varphi \to 0\). A table of values:
+
+\[
+\begin{array}{c|ccccccc}
+x & -3 & -1 & 0 & 0.45 & 1 & 3 \\ \hline
+\varphi(x, x) & 0.68 & 1.89 & 3 & 3.47 & 2.45 & 0.75
+\end{array}
+\]
+
+For example \(\varphi(0, 0) = \frac{2}{1} + \frac{1}{1} = 3\) and \(\varphi(1, 1) = \frac{2}{\sqrt1} + \frac{1}{\sqrt5} \approx 2.45\). A numerical search (in the check script) finds a single maximum, \(\varphi \approx 3.47\) at \(x \approx 0.45\), close to the point \(\big(\frac12, \frac12\big)\) of the line nearest the stronger charge.
+
+\[
+\boxed{\text{Along } y = x, \ \varphi \text{ rises from near } 0 \text{ to a maximum } \approx 3.47 \text{ at } x \approx 0.45, \text{ then falls back toward } 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+For the Cobb--Douglas function \(Q(L, K) = cL^aK^b\) with \(a = \frac13\), \(b = \frac23\), \(c = 40\): (a) graph \(Q\) in the window \([0, 20] \times [0, 20] \times [0, 500]\); (b) give \(Q\) as a function of \(K\) when \(L = 10\); (c) give \(Q\) as a function of \(L\) when \(K = 15\).
+\end{exercise}
+\begin{solution}
+With the given constants, \(Q(L, K) = 40L^{1/3}K^{2/3}\) for \(L, K \ge 0\).
+
+\textbf{(a)} The surface rises from \(0\) along both axes (\(Q = 0\) when \(L = 0\) or \(K = 0\)) and is largest at \((20, 20)\), where \(Q = 40 \cdot 20^{1/3} \cdot 20^{2/3} = 40 \cdot 20 = 800\); in the window it is cut off at 500.
+
+\begin{center}
+  \input{../figures/15-1-ex46}
+\end{center}
+
+\textbf{(b)} Put \(L = 10\):
+
+\[
+Q(10, K) = 40 \cdot 10^{1/3} K^{2/3} \approx 40(2.1544)K^{2/3} \approx 86.18\,K^{2/3} .
+\]
+
+\[
+\boxed{Q = 40 \cdot 10^{1/3} K^{2/3} \approx 86.18\,K^{2/3}}
+\]
+
+\textbf{(c)} Put \(K = 15\):
+
+\[
+Q(L, 15) = 40 \cdot 15^{2/3} L^{1/3} \approx 40(6.0822)L^{1/3} \approx 243.29\,L^{1/3} .
+\]
+
+\[
+\boxed{Q = 40 \cdot 15^{2/3} L^{1/3} \approx 243.29\,L^{1/3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Two resistors with positive resistances \(x\) and \(y\) in parallel have effective resistance \(R(x, y) = \frac{xy}{x + y}\). (a) Graph \(R\) in the window \([0, 10] \times [0, 10] \times [0, 5]\). (b) Estimate the largest value of \(R\) for \(0 < x \le 10\), \(0 < y \le 10\). (c) Explain what it means that \(R\) is symmetric in \(x\) and \(y\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The surface is \(0\) along the edges \(x = 0\) and \(y = 0\) (in the limit) and rises toward the corner \((10, 10)\).
+
+\begin{center}
+  \input{../figures/15-1-ex47}
+\end{center}
+
+\textbf{(b)} Divide the numerator and denominator by \(xy > 0\):
+
+\[
+R(x, y) = \frac{xy}{x + y} = \frac{1}{\frac{x + y}{xy}} = \frac{1}{\frac{1}{x} + \frac{1}{y}} .
+\]
+
+If \(x\) increases with \(y\) fixed, \(\frac1x\) decreases, so the denominator decreases and \(R\) increases; the same holds for \(y\). So on the square the largest value is at the corner \(x = y = 10\):
+
+\[
+R(10, 10) = \frac{10 \cdot 10}{10 + 10} = \frac{100}{20} = 5 .
+\]
+
+\[
+\boxed{\text{maximum } R = 5 \ (\text{ohms}), \text{ at } x = y = 10}
+\]
+
+The graph agrees: the highest point is \((10, 10, 5)\).
+
+\textbf{(c)} Swapping the variables does not change the formula:
+
+\[
+R(y, x) = \frac{yx}{y + x} = \frac{xy}{x + y} = R(x, y) .
+\]
+
+\[
+\boxed{R(x, y) = R(y, x): \text{ exchanging the two resistors gives the same effective resistance}}
+\]
+
+Geometrically the graph is symmetric about the vertical plane \(y = x\): the point \((x, y, z)\) is on it exactly when \((y, x, z)\) is.
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+A single deposit of \(P\) dollars earns interest compounded continuously at the annual rate \(r = 0.04\); after \(t\) years the balance is \(B(P, t) = Pe^{0.04t}\). (a) Find all \((P, t)\) with \(B = 2000\). (b) Do the same for \(B = 500, 1000, 1500, 2500\) and draw these level curves. (c) On one level curve, does \(P\) increase or decrease as \(t\) increases?
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Solve \(Pe^{0.04t} = 2000\) for \(P\) by dividing by \(e^{0.04t} > 0\):
+
+\[
+P = \frac{2000}{e^{0.04t}} = 2000e^{-0.04t}, \qquad t \ge 0 .
+\]
+
+\[
+\boxed{\{(P, t) : P = 2000e^{-0.04t}, \ t \ge 0\}}
+\]
+
+\textbf{(b)} In the same way \(B = B_0\) gives \(P = B_0e^{-0.04t}\):
+
+\[
+P = 500e^{-0.04t}, \quad P = 1000e^{-0.04t}, \quad P = 1500e^{-0.04t}, \quad P = 2500e^{-0.04t} .
+\]
+
+\[
+\boxed{\text{level curves } P = B_0 e^{-0.04t}: \text{ decaying exponentials starting at } P = B_0 \text{ when } t = 0}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex48}
+\end{center}
+
+\textbf{(c)} On a level curve \(P = B_0e^{-0.04t}\) with \(B_0 > 0\). The exponent \(-0.04t\) decreases as \(t\) increases and \(e^u\) is an increasing function, so \(e^{-0.04t}\) decreases, and so does \(P\).
+
+\[
+\boxed{P \text{ decreases as } t \text{ increases}}
+\]
+
+The longer the money is left in the account, the smaller the deposit needed to reach the same balance.
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Monthly deposits of \(P\) dollars earn interest at a monthly rate \(r\) (as a decimal); after \(t\) years the balance is \(B(P, r, t) = P\,\frac{(1 + r)^{12t} - 1}{r}\). Fix \(t = 20\). (a) Find all \((P, r)\) with \(B = 20{,}000\). (b) Do the same for \(B = 5000, 10{,}000, 15{,}000, 25{,}000\) and draw the level curves.
+\end{exercise}
+\begin{solution}
+With \(t = 20\) the exponent is \(12 \cdot 20 = 240\), so \(B = P\,\frac{(1 + r)^{240} - 1}{r}\) for \(r > 0\).
+
+\textbf{(a)} For \(r > 0\), \((1 + r)^{240} > 1\), so the fraction is positive and we can solve for \(P\):
+
+\[
+P\,\frac{(1 + r)^{240} - 1}{r} = 20{,}000 \iff P = \frac{20{,}000\,r}{(1 + r)^{240} - 1} .
+\]
+
+\[
+\boxed{\Big\{(P, r) : P = \frac{20{,}000\,r}{(1 + r)^{240} - 1}, \ r > 0\Big\}}
+\]
+
+For example, \(r = 0.0075\) (an annual rate of 9 percent) gives \((1.0075)^{240} \approx 6.0092\) and \(P \approx \frac{150}{5.0092} \approx 29.95\) dollars a month.
+
+\textbf{(b)} In the same way \(B = B_0\) gives
+
+\[
+P = \frac{B_0\,r}{(1 + r)^{240} - 1}, \qquad B_0 = 5000, \ 10{,}000, \ 15{,}000, \ 25{,}000 .
+\]
+
+\[
+\boxed{\text{level curves } P = \frac{B_0\,r}{(1 + r)^{240} - 1}}
+\]
+
+Each curve decreases as \(r\) increases (a higher rate needs smaller deposits). As \(r \to 0^+\), \((1 + r)^{240} - 1 \approx 240r\), so \(P \to \frac{B_0}{240}\): with no interest, 240 equal deposits must add up to \(B_0\) (for \(B_0 = 20{,}000\), about 83.33 dollars).
+
+\begin{center}
+  \input{../figures/15-1-ex49}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 50--56}
+The domain rules work the same way with three or more variables; the answer is a set in \(\R^3\) (or \(\R^4\)), described as a solid, a half-space, the outside of a surface, and so on.
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Find the domain of \(f(x, y, z) = 2xyz - 3xz + 4yz\).
+\end{exercise}
+\begin{solution}
+A polynomial in \(x, y, z\): defined everywhere.
+
+\[
+\boxed{D = \R^3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Find the domain of \(g(x, y, z) = \frac{1}{x - z}\).
+\end{exercise}
+\begin{solution}
+The denominator must be nonzero: \(x - z \ne 0 \iff x \ne z\).
+
+\[
+\boxed{D = \{(x, y, z) : x \ne z\}, \text{ all of } \R^3 \text{ except the plane } x = z}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Find the domain of \(p(x, y, z) = \sqrt{x^2 + y^2 + z^2 - 9}\).
+\end{exercise}
+\begin{solution}
+The square root needs
+
+\[
+x^2 + y^2 + z^2 - 9 \ge 0 \iff x^2 + y^2 + z^2 \ge 9 \iff \sqrt{x^2 + y^2 + z^2} \ge 3 .
+\]
+
+\[
+\boxed{\begin{gathered}D = \{(x, y, z) : x^2 + y^2 + z^2 \ge 9\}, \\ \text{all points on or outside the sphere of radius 3 centered at the origin}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Find the domain of \(f(x, y, z) = \sqrt{y - z}\).
+\end{exercise}
+\begin{solution}
+The square root needs \(y - z \ge 0 \iff y \ge z\).
+
+\[
+\boxed{\begin{gathered}D = \{(x, y, z) : y \ge z\}, \\ \text{the closed half-space on the side of the plane } y = z \text{ that contains } (0, 1, 0)\end{gathered}}
+\]
+
+The plane \(y = z\) contains the \(x\)-axis, and \(x\) can be anything.
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Find the domain of \(Q(x, y, z) = \frac{10}{1 + x^2 + y^2 + 4z^2}\).
+\end{exercise}
+\begin{solution}
+The denominator satisfies \(1 + x^2 + y^2 + 4z^2 \ge 1 > 0\), so it is never zero.
+
+\[
+\boxed{D = \R^3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Find the domain of \(F(x, y, z) = \sqrt{y - x^2}\).
+\end{exercise}
+\begin{solution}
+The square root needs \(y - x^2 \ge 0 \iff y \ge x^2\). There is no condition on \(z\). In the \(xy\)-plane, \(y \ge x^2\) is the region on and above the parabola \(y = x^2\); letting \(z\) be anything turns the parabola into the parabolic cylinder \(y = x^2\).
+
+\[
+\boxed{D = \{(x, y, z) : y \ge x^2\}, \text{ the points on or inside the parabolic cylinder } y = x^2}
+\]
+
+(``Inside'' means the side containing the positive \(y\)-axis.)
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Find the domain of \(f(w, x, y, z) = \sqrt{1 - w^2 - x^2 - y^2 - z^2}\).
+\end{exercise}
+\begin{solution}
+The square root needs
+
+\[
+1 - w^2 - x^2 - y^2 - z^2 \ge 0 \iff w^2 + x^2 + y^2 + z^2 \le 1 .
+\]
+
+\[
+\boxed{D = \{(w, x, y, z) : w^2 + x^2 + y^2 + z^2 \le 1\}, \text{ the closed unit ball in } \R^4 \text{ centered at the origin}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+True or false? Explain or give a counterexample. (a) The domain of \(f(x, y) = 1 - \norm{x - y}\) is \(\{(x, y) : x \ge y\}\). (b) The domain of \(Q = g(w, x, y, z)\) is a region in \(\R^3\). (c) All level curves of the plane \(z = 2x - 3y\) are lines.
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} The formula uses only subtraction and an absolute value, which are defined for all real numbers, so the domain is all of \(\R^2\). For example \((x, y) = (0, 1)\) has \(x < y\), yet \(f(0, 1) = 1 - \norm{-1} = 0\) is defined.
+
+\textbf{(b) False.} An input is a point \((w, x, y, z)\) with four coordinates, so the domain is a subset of \(\R^4\), not \(\R^3\).
+
+\textbf{(c) True.} The level curve at height \(z_0\) is
+
+\[
+2x - 3y = z_0 \iff y = \frac{2}{3}x - \frac{z_0}{3} ,
+\]
+
+a line (of slope \(\frac23\)) for every value \(z_0\).
+
+\[
+\boxed{\text{(a) False} \quad \text{(b) False} \quad \text{(c) True}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+A passer rating is \(R(c, t, i, y) = \frac{50 + 20c + 80t - 100i + 100y}{24}\), where \(c\), \(t\), \(i\) are the percentages of completions, touchdown passes and interceptions, and \(y\) is the average gain in yards per attempt. (a) Find \(R\) for \(c = 71.43\), \(t = 9.18\), \(i = 0\), \(y = 10.35\). (b) Find \(R\) for \(c = 67.36\), \(t = 6.48\), \(i = 0.46\), \(y = 8.23\). (c) With \(c\), \(t\), \(y\) fixed, what happens to \(R\) as \(i\) increases?
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Compute each term of the numerator:
+
+\[
+20(71.43) = 1428.6, \quad 80(9.18) = 734.4, \quad 100(0) = 0, \quad 100(10.35) = 1035 .
+\]
+
+\[
+R = \frac{50 + 1428.6 + 734.4 - 0 + 1035}{24} = \frac{3248}{24} \approx 135.33 .
+\]
+
+\[
+\boxed{R \approx 135.3}
+\]
+
+\textbf{(b)} The terms:
+
+\[
+20(67.36) = 1347.2, \quad 80(6.48) = 518.4, \quad 100(0.46) = 46, \quad 100(8.23) = 823 .
+\]
+
+\[
+R = \frac{50 + 1347.2 + 518.4 - 46 + 823}{24} = \frac{2692.6}{24} \approx 112.19 .
+\]
+
+\[
+\boxed{R \approx 112.2}
+\]
+
+\textbf{(c)} With \(c\), \(t\), \(y\) fixed, \(R\) is a linear function of \(i\) with slope \(-\frac{100}{24} = -\frac{25}{6}\):
+
+\[
+R = \frac{50 + 20c + 80t + 100y}{24} - \frac{25}{6}\,i .
+\]
+
+\[
+\boxed{R \text{ decreases as } i \text{ increases, by } \tfrac{25}{6} \approx 4.17 \text{ points per percentage point of interceptions}}
+\]
+
+Without mathematics: an interception gives the ball to the other team, so a rating of quarterback quality should go down when a larger share of passes is intercepted.
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+For one mole of an ideal gas, \(PV = 8.3T\) (pressure \(P\) in Pa, volume \(V\) in m\(^3\), temperature \(T\) in K). (a) With \(T\) as the dependent variable, plot several level curves (isotherms) for \(0 \le P \le 100{,}000\), \(0 \le V \le 0.5\). (b) With \(P\) dependent, plot several level curves (isobars) for \(0 \le T \le 900\), \(0 < V \le 0.5\). (c) With \(V\) dependent, plot several level curves for \(0 \le T \le 900\), \(0 < P \le 100{,}000\).
+\end{exercise}
+\begin{solution}
+With \(n = 1\) and \(R = 8.3\) the gas law is \(PV = 8.3T\).
+
+\textbf{(a)} \(T = \frac{PV}{8.3}\). The level curve \(T = T_0\) is
+
+\[
+PV = 8.3T_0 \iff P = \frac{8.3T_0}{V} ,
+\]
+
+a branch of a hyperbola in the \(VP\)-plane. In the region, \(T\) runs from \(0\) up to \(\frac{100{,}000 \cdot 0.5}{8.3} \approx 6024\) K. For example \(T_0 = 1000\) gives \(P = \frac{8300}{V}\), which is \(16{,}600\) Pa at \(V = 0.5\).
+
+\[
+\boxed{\text{isotherms: hyperbolas } PV = 8.3T_0}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex59a}
+\end{center}
+
+\textbf{(b)} \(P = \frac{8.3T}{V}\). The level curve \(P = P_0\) is
+
+\[
+\frac{8.3T}{V} = P_0 \iff T = \frac{P_0}{8.3}V, \qquad V > 0 ,
+\]
+
+a line through the origin (origin excluded) of slope \(\frac{P_0}{8.3}\) in the \(VT\)-plane. For example \(P_0 = 10{,}000\) Pa gives \(T \approx 1205V\), which reaches \(602\) K at \(V = 0.5\).
+
+\[
+\boxed{\text{isobars: lines } T = \frac{P_0}{8.3}V \text{ through the origin}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex59b}
+\end{center}
+
+\textbf{(c)} \(V = \frac{8.3T}{P}\). The level curve \(V = V_0\) is
+
+\[
+\frac{8.3T}{P} = V_0 \iff T = \frac{V_0}{8.3}P, \qquad P > 0 ,
+\]
+
+a line through the origin (origin excluded) of slope \(\frac{V_0}{8.3}\) in the \(PT\)-plane. For example \(V_0 = 0.05\) m\(^3\) gives \(T \approx 0.006024P\), which is \(602\) K at \(P = 100{,}000\) Pa.
+
+\[
+\boxed{\text{level curves of } V: \text{ lines } T = \frac{V_0}{8.3}P \text{ through the origin}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex59c}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+A water wave is described by \(z = 10\sin(2x - 3y)\), the height of the water above or below its rest level \(z = 0\). (a) Graph it in the window \([-5, 5] \times [-5, 5] \times [-15, 15]\). (b) Where is \(z\) defined? (c) Find the largest and smallest heights. (d) Give a vector in the \(xy\)-plane orthogonal to the level curves of the crests and troughs.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The graph is a series of straight parallel ridges (crests) and valleys (troughs).
+
+\begin{center}
+  \input{../figures/15-1-ex60}
+\end{center}
+
+\textbf{(b)} \(2x - 3y\) is defined everywhere and so is \(\sin\).
+
+\[
+\boxed{\text{all } (x, y) \in \R^2}
+\]
+
+\textbf{(c)} \(-1 \le \sin u \le 1\), so \(-10 \le z \le 10\). Both bounds are reached because \(u = 2x - 3y\) takes every real value (already along \(y = 0\)): \(z = 10\) where \(2x - 3y = \frac{\pi}{2} + 2k\pi\), \(z = -10\) where \(2x - 3y = -\frac{\pi}{2} + 2k\pi\).
+
+\[
+\boxed{\text{maximum } 10, \quad \text{minimum } -10}
+\]
+
+\textbf{(d)} The crests are the level curves \(z = 10\), the lines \(2x - 3y = \frac{\pi}{2} + 2k\pi\); the troughs are the lines \(2x - 3y = -\frac{\pi}{2} + 2k\pi\). All have the form \(2x - 3y = \text{const}\). Two points of such a line differ by a vector \(\ang{a, b}\) with \(2a - 3b = 0\), for example \(\ang{3, 2}\), so \(\ang{3, 2}\) gives the direction of the lines. A vector orthogonal to it:
+
+\[
+\ang{2, -3}\cdot\ang{3, 2} = 6 - 6 = 0 .
+\]
+
+\[
+\boxed{\ang{2, -3} \text{ (or any nonzero multiple)}}
+\]
+
+It is the vector of coefficients of \(2x - 3y\), and it points along the direction in which the wave travels (or its opposite).
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+The elevation of a 16 mi by 16 mi region is approximated by \(z = 10e^{-(x^2 + y^2)} + 5e^{-((x + 5)^2 + (y - 3)^2)/10} + 4e^{-2((x - 4)^2 + (y + 1)^2)}\). (a) Graph it in the window \([-8, 8] \times [-8, 8] \times [0, 15]\). (b) Estimate the points \((x, y)\) of the peaks. (c) Estimate the peak elevations.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The graph shows three mountains on a nearly flat plain: a tall narrow one near the origin, a low wide one to the upper left (negative \(x\), positive \(y\)) and a small narrow one to the right.
+
+\begin{center}
+  \input{../figures/15-1-ex61}
+\end{center}
+
+\textbf{(b)} Each term \(Ae^{-k((x - a)^2 + (y - b)^2)}\) with \(A, k > 0\) has its largest value \(A\) at \((a, b)\), where the exponent is \(0\), and decreases in every direction away from it. The three terms are centered at
+
+\[
+(0, 0), \qquad (-5, 3), \qquad (4, -1) .
+\]
+
+These centers are far apart compared with the widths of the terms, so near each center the other two terms are almost constant and almost zero, and the peaks are very close to the centers. A numerical search (check script) gives the peaks at \((-0.008, 0.005)\), \((-5.000, 3.000)\) and \((4.000, -1.000)\).
+
+\[
+\boxed{\text{peaks near } (0, 0), \ (-5, 3), \ (4, -1)}
+\]
+
+\textbf{(c)} Evaluate at the centers:
+
+\[
+z(0, 0) = 10e^{0} + 5e^{-(25 + 9)/10} + 4e^{-2(16 + 1)} = 10 + 5e^{-3.4} + 4e^{-34} \approx 10 + 0.167 + 0 \approx 10.17 ,
+\]
+
+\[
+z(-5, 3) = 10e^{-34} + 5e^{0} + 4e^{-2(81 + 16)} = 10e^{-34} + 5 + 4e^{-194} \approx 5.00 ,
+\]
+
+\[
+z(4, -1) = 10e^{-17} + 5e^{-(81 + 16)/10} + 4e^{0} = 10e^{-17} + 5e^{-9.7} + 4 \approx 4.0003 .
+\]
+
+\[
+\boxed{\text{elevations} \approx 10.2, \ 5.0, \ 4.0}
+\]
+
+The numerical search confirms the highest point \(\approx 10.17\) near the origin.
+\end{solution}
+
+\subsection*{Method for Exercises 62--68}
+Part (a): find the domain with the domain rules, and the range by finding which values an inside expression such as \(xy\) or \(x + y\) can take and passing them through the outer function. Part (b): the figure shows the graph over a window chosen to show its main features; parts that would go off the top or bottom are cut off.
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+For \(g(x, y) = e^{-xy}\): (a) find the domain and range; (b) graph \(g\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Domain.} \(-xy\) is a polynomial and \(e^u\) is defined for every \(u\): \(D = \R^2\).
+
+\textbf{Range.} Along the line \(x = 1\), \(-xy = -y\) takes every real value, so \(-xy\) takes every real value on \(D\). The exponential function takes every positive value and only positive values, so the range of \(g\) is \((0, \infty)\).
+
+\[
+\boxed{D = \R^2, \qquad \text{range } (0, \infty)}
+\]
+
+\textbf{(b)} \(g = 1\) on both axes, \(g < 1\) in the first and third quadrants (\(xy > 0\)), and \(g\) grows very fast in the second and fourth quadrants (\(xy < 0\)).
+
+\begin{center}
+  \input{../figures/15-1-ex62}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+For \(f(x, y) = \norm{xy}\): (a) find the domain and range; (b) graph \(f\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Domain.} A product and an absolute value: \(D = \R^2\).
+
+\textbf{Range.} \(\norm{xy} \ge 0\), and for any \(c \ge 0\), \(f(1, c) = \norm{c} = c\). So the range is \([0, \infty)\).
+
+\[
+\boxed{D = \R^2, \qquad \text{range } [0, \infty)}
+\]
+
+\textbf{(b)} \(f = 0\) on both axes; in each quadrant the graph rises like the saddle \(z = xy\), with the negative parts flipped up. Its level curves \(\norm{xy} = c > 0\) are the hyperbolas \(xy = \pm c\).
+
+\begin{center}
+  \input{../figures/15-1-ex63}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+For \(p(x, y) = 1 - \norm{x - 1} + \norm{y + 1}\): (a) find the domain and range; (b) graph \(p\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Domain.} Only absolute values and sums: \(D = \R^2\).
+
+\textbf{Range.} Along the line \(x = 1\): \(p(1, y) = 1 + \norm{y + 1}\), which takes every value in \([1, \infty)\) (put \(y = c - 2\) for \(c \ge 1\): \(p = 1 + \norm{c - 1} = c\)). Along the line \(y = -1\): \(p(x, -1) = 1 - \norm{x - 1}\), which takes every value in \((-\infty, 1]\) (put \(x = 2 - c\) for \(c \le 1\): \(p = 1 - \norm{1 - c} = c\)). Together these cover all real numbers.
+
+\[
+\boxed{D = \R^2, \qquad \text{range } \R}
+\]
+
+\textbf{(b)} The graph is made of four planar pieces meeting along the vertical planes \(x = 1\) and \(y = -1\): in the \(x\)-direction it is a roof (a \(\wedge\) shape, highest at \(x = 1\)), in the \(y\)-direction a valley (a \(\vee\) shape, lowest at \(y = -1\)). The point \((1, -1, 1)\) is a saddle-like corner.
+
+\begin{center}
+  \input{../figures/15-1-ex64}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+For \(h(x, y) = \frac{x + y}{x - y}\): (a) find the domain and range; (b) graph \(h\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Domain.} The denominator must be nonzero: \(x - y \ne 0\), that is \(y \ne x\).
+
+\textbf{Range.} On the line \(x = y + 1\) the denominator is \(1\), and
+
+\[
+h(y + 1, y) = \frac{(y + 1) + y}{1} = 2y + 1 ,
+\]
+
+which takes every real value \(c\) (at \(y = \frac{c - 1}{2}\)). So the range is \(\R\).
+
+\[
+\boxed{D = \{(x, y) : y \ne x\}, \qquad \text{range } \R}
+\]
+
+\textbf{(b)} On each line \(y = mx\) through the origin (with \(m \ne 1\) and \(x \ne 0\)), \(h = \frac{x + mx}{x - mx} = \frac{1 + m}{1 - m}\) is constant: the level curves are these lines (without the origin), and the graph is made of horizontal rays. The surface shoots up or down near the excluded line \(y = x\).
+
+\begin{center}
+  \input{../figures/15-1-ex65}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+For \(G(x, y) = \ln(2 + \sin(x + y))\): (a) find the domain and range; (b) graph \(G\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Domain.} The logarithm needs \(2 + \sin(x + y) > 0\). Since \(\sin(x + y) \ge -1\),
+
+\[
+2 + \sin(x + y) \ge 2 - 1 = 1 > 0
+\]
+
+for every point, so \(D = \R^2\).
+
+\textbf{Range.} \(x + y\) takes every real value, so \(\sin(x + y)\) takes every value in \([-1, 1]\) and \(2 + \sin(x + y)\) every value in \([1, 3]\). The logarithm is increasing and continuous, so \(G\) takes every value from \(\ln 1 = 0\) to \(\ln 3\).
+
+\[
+\boxed{D = \R^2, \qquad \text{range } [0, \ln 3] \approx [0, 1.10]}
+\]
+
+\textbf{(b)} \(G\) depends only on \(x + y\), so the graph is a wave of parallel ridges along the lines \(x + y = \text{const}\), with crests at height \(\ln 3\) and troughs at height \(0\).
+
+\begin{center}
+  \input{../figures/15-1-ex66}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+For \(F(x, y) = \tan^2(x - y)\): (a) find the domain and range; (b) graph \(F\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Domain.} \(\tan u\) needs \(u \ne \frac{\pi}{2} + k\pi\) (\(k\) an integer). With \(u = x - y\):
+
+\[
+D = \Big\{(x, y) : x - y \ne \frac{\pi}{2} + k\pi \text{ for every integer } k\Big\} ,
+\]
+
+the plane without the parallel lines \(y = x - \frac{\pi}{2} - k\pi\).
+
+\textbf{Range.} On \(-\frac{\pi}{2} < u < \frac{\pi}{2}\), \(\tan u\) takes every real value, so \(\tan^2 u\) takes every value in \([0, \infty)\); squares are never negative.
+
+\[
+\boxed{D = \{x - y \ne \tfrac{\pi}{2} + k\pi\}, \qquad \text{range } [0, \infty)}
+\]
+
+\textbf{(b)} \(F\) depends only on \(x - y\): troughs of height \(0\) along the lines \(x - y = k\pi\) and walls rising without bound toward the excluded lines.
+
+\begin{center}
+  \input{../figures/15-1-ex67}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+For \(P(x, y) = \cos x \sin 2y\): (a) find the domain and range; (b) graph \(P\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Domain.} \(\cos\) and \(\sin\) are defined everywhere: \(D = \R^2\).
+
+\textbf{Range.} \(\norm{\cos x} \le 1\) and \(\norm{\sin 2y} \le 1\), so \(\norm{P} \le 1\). Along \(x = 0\), \(P(0, y) = \sin 2y\), which takes every value in \([-1, 1]\).
+
+\[
+\boxed{D = \R^2, \qquad \text{range } [-1, 1]}
+\]
+
+\textbf{(b)} The graph is an ``egg crate'': a checkerboard of bumps (height 1, for example at \((0, \frac{\pi}{4})\)) and dips (height \(-1\), for example at \((\pi, \frac{\pi}{4})\)), periodic with period \(2\pi\) in \(x\) and \(\pi\) in \(y\).
+
+\begin{center}
+  \input{../figures/15-1-ex68}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 69--72}
+The figures (made with a graphing program) show where the single peak or depression is. Each solution then confirms the location exactly, by completing the square or by comparing with the value at that point, without derivatives.
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+\(f(x, y) = x^2y^2 - 8x^2 - y^2 + 6\) has exactly one isolated peak or depression. Find its coordinates.
+\end{exercise}
+\begin{solution}
+The graph shows a peak above the origin, where \(f(0, 0) = 6\).
+
+\textbf{Check.} Subtract \(6\) and group the terms:
+
+\[
+f(x, y) - 6 = x^2y^2 - 8x^2 - y^2 = -x^2(8 - y^2) - y^2 .
+\]
+
+For points with \(\norm{y} < 2\sqrt2\) we have \(8 - y^2 > 0\), so \(-x^2(8 - y^2) \le 0\), and also \(-y^2 \le 0\). The sum is \(0\) only when \(x = 0\) and \(y = 0\). So \(f(x, y) < 6 = f(0, 0)\) at every other point near the origin: a peak.
+
+\[
+\boxed{\text{peak at } (0, 0, 6)}
+\]
+
+It is only a local peak: far away \(x^2y^2\) dominates (for example \(f(4, 4) = 256 - 128 - 16 + 6 = 118\)).
+
+\begin{center}
+  \input{../figures/15-1-ex69}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+\(g(x, y) = (x^2 - x - 2)(y^2 + 2y)\) has exactly one isolated peak or depression. Find its coordinates.
+\end{exercise}
+\begin{solution}
+The graph shows a peak near \((0.5, -1)\). Complete the square in each factor:
+
+\[
+x^2 - x - 2 = \Big(x - \frac12\Big)^2 - \frac14 - 2 = \Big(x - \frac12\Big)^2 - \frac94, \qquad y^2 + 2y = (y + 1)^2 - 1 .
+\]
+
+Call the factors \(a\) and \(b\). At \(\big(\frac12, -1\big)\), \(a = -\frac94\) and \(b = -1\), so \(g = \big(-\frac94\big)(-1) = \frac94\).
+
+\textbf{Check.} For points with \(\norm{x - \frac12} < \frac32\) and \(\norm{y + 1} < 1\):
+
+\[
+-\frac94 \le a < 0, \qquad -1 \le b < 0 ,
+\]
+
+so \(g = ab = \norm{a}\norm{b} \le \frac94 \cdot 1 = \frac94\), with equality only when \(\norm{a} = \frac94\) and \(\norm{b} = 1\), that is at \(x = \frac12\), \(y = -1\). So \(g\) is largest at that point among all points near it: a peak.
+
+\[
+\boxed{\text{peak at } \Big(\frac12, -1, \frac94\Big)}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex70}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+\(h(x, y) = 1 - e^{-(x^2 + y^2 - 2x)}\) has exactly one isolated peak or depression. Find its coordinates.
+\end{exercise}
+\begin{solution}
+The graph shows a depression near \((1, 0)\). Complete the square in the exponent:
+
+\[
+x^2 - 2x + y^2 = (x - 1)^2 - 1 + y^2 ,
+\]
+
+so
+
+\[
+h(x, y) = 1 - e^{1 - (x - 1)^2 - y^2} = 1 - e \cdot e^{-((x - 1)^2 + y^2)} .
+\]
+
+\textbf{Check.} \((x - 1)^2 + y^2 \ge 0\), with equality only at \((1, 0)\), so \(e^{-((x - 1)^2 + y^2)} \le 1\) with equality only at \((1, 0)\). Therefore
+
+\[
+h(x, y) \ge 1 - e \cdot 1 = 1 - e ,
+\]
+
+with equality only at \((1, 0)\): the lowest point of the whole graph.
+
+\[
+\boxed{\text{depression at } (1, 0, 1 - e) \approx (1, 0, -1.718)}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex71}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+\(p(x, y) = 2 + \norm{x - 1} + \norm{y - 1}\) has exactly one isolated peak or depression. Find its coordinates.
+\end{exercise}
+\begin{solution}
+Absolute values are never negative, so
+
+\[
+p(x, y) = 2 + \norm{x - 1} + \norm{y - 1} \ge 2 ,
+\]
+
+and \(p = 2\) exactly when \(\norm{x - 1} = 0\) and \(\norm{y - 1} = 0\), that is at \((1, 1)\). The graph is an upside-down square pyramid with its tip at \((1, 1, 2)\).
+
+\[
+\boxed{\text{depression at } (1, 1, 2)}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex72}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+Prove that the level curves of the plane \(ax + by + cz = d\) are parallel lines in the \(xy\)-plane, provided \(a^2 + b^2 \ne 0\) and \(c \ne 0\).
+\end{exercise}
+\begin{solution}
+\textbf{The plane is a graph.} Since \(c \ne 0\) we can solve for \(z\):
+
+\[
+z = f(x, y) = \frac{d - ax - by}{c} .
+\]
+
+\textbf{Level curves.} For a value \(z_0\), the level curve \(f(x, y) = z_0\) is
+
+\[
+\frac{d - ax - by}{c} = z_0 \iff d - ax - by = cz_0 \iff ax + by = d - cz_0 .
+\]
+
+\textbf{They are lines.} Because \(a^2 + b^2 \ne 0\), \(a\) and \(b\) are not both zero, so \(ax + by = k\) (with \(k = d - cz_0\)) is the equation of a line in the \(xy\)-plane, with normal vector \(\ang{a, b}\). (If both were zero the equation would describe either no points or the whole plane.)
+
+\textbf{They are parallel.} Every level curve has the same normal vector \(\ang{a, b}\); only the constant \(k = d - cz_0\) changes. Lines with the same normal vector are parallel. They are also different lines for different heights: \(z_1 \ne z_2\) gives \(d - cz_1 \ne d - cz_2\) because \(c \ne 0\).
+
+\[
+\boxed{\text{The level curves are the lines } ax + by = d - cz_0, \text{ all with normal } \ang{a, b}, \text{ hence parallel.}}
+\]
+
+Both hypotheses are needed: if \(c = 0\) the plane is vertical and is not the graph of a function of \(x\) and \(y\); if \(a = b = 0\) the plane is horizontal and has only one level curve, the whole \(xy\)-plane.
+\end{solution}
+
+\subsection*{Method for Exercises 74--77}
+For \(w = f(x, y, z)\), the level surface at value \(c\) is \(f(x, y, z) = c\). Rewrite it as one of the surfaces of 13.5 and 13.6 and describe how it changes with \(c\).
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+Find an equation for the family of level surfaces of \(f(x, y, z) = \frac{1}{x^2 + y^2 + z^2}\) and describe them.
+\end{exercise}
+\begin{solution}
+The domain is all points except the origin, and \(f > 0\). For \(c > 0\):
+
+\[
+\frac{1}{x^2 + y^2 + z^2} = c \iff x^2 + y^2 + z^2 = \frac{1}{c} ,
+\]
+
+the sphere centered at the origin with radius \(\frac{1}{\sqrt{c}}\). For \(c \le 0\) there are no points.
+
+\[
+\boxed{x^2 + y^2 + z^2 = \frac1c \ (c > 0): \text{ concentric spheres of radius } \frac{1}{\sqrt c}}
+\]
+
+Larger values of \(c\) give smaller spheres.
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+Find an equation for the family of level surfaces of \(f(x, y, z) = x^2 + y^2 - z\) and describe them.
+\end{exercise}
+\begin{solution}
+For any real \(c\):
+
+\[
+x^2 + y^2 - z = c \iff z = x^2 + y^2 - c ,
+\]
+
+a circular paraboloid opening upward, with axis the \(z\)-axis and vertex \((0, 0, -c)\).
+
+\[
+\boxed{z = x^2 + y^2 - c: \text{ copies of the paraboloid } z = x^2 + y^2 \text{ moved vertically, vertex } (0, 0, -c)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 76
+\begin{exercise}{76}
+Find an equation for the family of level surfaces of \(f(x, y, z) = x^2 - y^2 - z\) and describe them.
+\end{exercise}
+\begin{solution}
+For any real \(c\):
+
+\[
+x^2 - y^2 - z = c \iff z = x^2 - y^2 - c ,
+\]
+
+a hyperbolic paraboloid (saddle) with its saddle point at \((0, 0, -c)\).
+
+\[
+\boxed{z = x^2 - y^2 - c: \text{ copies of the saddle } z = x^2 - y^2 \text{ moved vertically, saddle point } (0, 0, -c)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 77
+\begin{exercise}{77}
+Find an equation for the family of level surfaces of \(f(x, y, z) = \sqrt{x^2 + 2z^2}\) and describe them.
+\end{exercise}
+\begin{solution}
+\(f \ge 0\). For \(c > 0\) square both sides:
+
+\[
+\sqrt{x^2 + 2z^2} = c \iff x^2 + 2z^2 = c^2 \iff \frac{x^2}{c^2} + \frac{z^2}{c^2/2} = 1 .
+\]
+
+The variable \(y\) is missing, so this is a cylinder parallel to the \(y\)-axis whose cross-section is an ellipse with semi-axes \(c\) (along \(x\)) and \(\frac{c}{\sqrt2}\) (along \(z\)). For \(c = 0\): \(x = z = 0\), the \(y\)-axis.
+
+\[
+\boxed{x^2 + 2z^2 = c^2: \text{ elliptic cylinders around the } y\text{-axis, semi-axes } c \text{ and } \tfrac{c}{\sqrt2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 78
+\begin{exercise}{78}
+Find the domain of \(g(x, y, z) = \frac{10}{x^2 - (y + z)x + yz}\) and describe it.
+\end{exercise}
+\begin{solution}
+Factor the denominator by grouping:
+
+\[
+x^2 - (y + z)x + yz = x^2 - xy - xz + yz = x(x - y) - z(x - y) = (x - y)(x - z) .
+\]
+
+The denominator must be nonzero:
+
+\[
+(x - y)(x - z) \ne 0 \iff x \ne y \text{ and } x \ne z .
+\]
+
+\[
+\boxed{D = \{(x, y, z) : x \ne y \text{ and } x \ne z\}, \text{ all of } \R^3 \text{ except the planes } x = y \text{ and } x = z}
+\]
+
+The two removed planes meet along the line \(x = y = z\).
+\end{solution}
+
+% ---------------------------------------------------------------- 79
+\begin{exercise}{79}
+Find the domain of \(f(x, y) = \sin^{-1}(x - y)^2\) and describe it.
+\end{exercise}
+\begin{solution}
+The notation can be read as \(\big(\sin^{-1}(x - y)\big)^2\) or as \(\sin^{-1}\big((x - y)^2\big)\). Both give the same domain:
+
+\begin{itemize}
+\item \(\big(\sin^{-1}(x - y)\big)^2\) needs \(-1 \le x - y \le 1\);
+\item \(\sin^{-1}\big((x - y)^2\big)\) needs \(-1 \le (x - y)^2 \le 1\). The left inequality always holds, and \((x - y)^2 \le 1 \iff \norm{x - y} \le 1 \iff -1 \le x - y \le 1\).
+\end{itemize}
+
+Solve \(-1 \le x - y \le 1\) for \(y\): subtract \(x\) and multiply by \(-1\) (which reverses the inequalities):
+
+\[
+-1 - x \le -y \le 1 - x \iff x - 1 \le y \le x + 1 .
+\]
+
+\[
+\boxed{\begin{gathered}D = \{(x, y) : \norm{x - y} \le 1\} = \{x - 1 \le y \le x + 1\}, \\ \text{the closed strip between the lines } y = x - 1 \text{ and } y = x + 1\end{gathered}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex79}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 80
+\begin{exercise}{80}
+Find the domain of \(f(x, y, z) = \ln(z - x^2 - y^2 + 2x + 3)\) and describe it.
+\end{exercise}
+\begin{solution}
+The logarithm needs a positive argument:
+
+\[
+z - x^2 - y^2 + 2x + 3 > 0 \iff z > x^2 - 2x + y^2 - 3 .
+\]
+
+Complete the square: \(x^2 - 2x = (x - 1)^2 - 1\), so
+
+\[
+z > (x - 1)^2 + y^2 - 4 .
+\]
+
+The surface \(z = (x - 1)^2 + y^2 - 4\) is a circular paraboloid opening upward with vertex \((1, 0, -4)\) and axis the vertical line \(x = 1\), \(y = 0\).
+
+\[
+\boxed{\begin{gathered}D = \{(x, y, z) : z > (x - 1)^2 + y^2 - 4\}, \\ \text{the points strictly above (inside) the paraboloid with vertex } (1, 0, -4)\end{gathered}}
+\]
+
+The paraboloid itself is not in the domain.
+\end{solution}
+
+% ---------------------------------------------------------------- 81
+\begin{exercise}{81}
+Find the domain of \(h(x, y, z) = \sqrt[4]{z^2 - xz + yz - xy}\) and describe it.
+\end{exercise}
+\begin{solution}
+A fourth root needs a nonnegative argument. Factor by grouping:
+
+\[
+z^2 - xz + yz - xy = z(z - x) + y(z - x) = (z - x)(z + y) .
+\]
+
+A product is \(\ge 0\) exactly when both factors are \(\ge 0\) or both are \(\le 0\):
+
+\[
+(z - x)(z + y) \ge 0 \iff \big(z \ge x \text{ and } z \ge -y\big) \text{ or } \big(z \le x \text{ and } z \le -y\big) .
+\]
+
+\[
+\boxed{D = \{z \ge x \text{ and } z \ge -y\} \cup \{z \le x \text{ and } z \le -y\}}
+\]
+
+\textbf{In words.} The planes \(z = x\) and \(z = -y\) meet along the line \(x = t\), \(y = -t\), \(z = t\) and cut space into four wedges. The domain is the wedge on or above both planes together with the opposite wedge on or below both planes (the planes included).
+
+\textbf{A slice.} In the horizontal plane \(z = k\) the condition is \((k - x)(k + y) \ge 0\):
+
+\[
+\{x \le k, \ y \ge -k\} \cup \{x \ge k, \ y \le -k\} ,
+\]
+
+two opposite closed quadrants with common corner \((k, -k)\). The figure shows the slice \(k = 1\); as \(k\) changes, the corner \((k, -k, k)\) moves along the line where the planes meet.
+
+\begin{center}
+  \input{../figures/15-1-ex81}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 82
+\begin{exercise}{82}
+The closed unit ball is \(\{(x, y, z) : x^2 + y^2 + z^2 \le 1\}\). Describe the ``balls'' (a) \(\{(x, y, z) : \norm{x} + \norm{y} + \norm{z} \le 1\}\) and (b) \(\{(x, y, z) : \max\{\norm{x}, \norm{y}, \norm{z}\} \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} In the first octant (\(x, y, z \ge 0\)) the condition is \(x + y + z \le 1\): the solid tetrahedron bounded by the coordinate planes and the plane \(x + y + z = 1\), with vertices \((0, 0, 0)\), \((1, 0, 0)\), \((0, 1, 0)\), \((0, 0, 1)\). Changing the sign of any coordinate does not change \(\norm{x} + \norm{y} + \norm{z}\), so the set is symmetric in all three coordinate planes and consists of eight such tetrahedra, one per octant.
+
+\[
+\boxed{\text{a solid regular octahedron with vertices } (\pm1, 0, 0), \ (0, \pm1, 0), \ (0, 0, \pm1)}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex82a}
+\end{center}
+
+\textbf{(b)} The largest of three numbers is at most \(1\) exactly when each of them is at most \(1\):
+
+\[
+\max\{\norm{x}, \norm{y}, \norm{z}\} \le 1 \iff \norm{x} \le 1, \ \norm{y} \le 1, \ \norm{z} \le 1 \iff -1 \le x, y, z \le 1 .
+\]
+
+\[
+\boxed{\text{the solid cube } [-1, 1] \times [-1, 1] \times [-1, 1], \text{ side } 2, \text{ centered at the origin}}
+\]
+
+\begin{center}
+  \input{../figures/15-1-ex82b}
+\end{center}
+
+All three ``balls'' contain the six points \((\pm1, 0, 0)\), \((0, \pm1, 0)\), \((0, 0, \pm1)\); the octahedron lies inside the round ball, which lies inside the cube.
+\end{solution}
+
+\end{document}
