@@ -1,0 +1,6 @@
+\begin{tikzpicture}[scale=1.0, font=\small]
+  \coordinate (V) at (0,0); \coordinate (A) at (2,0); \coordinate (B) at (60:4);
+  \draw[very thick, blue!80!black] (V) -- node[below] {$a$} (A) -- node[right] {$c$} (B) -- node[above left] {$b$} cycle;
+  \draw[red!80!black, thick] (0.6,0) arc[start angle=0, end angle=60, radius=0.6];
+  \node[red!80!black] at (30:0.9) {$\theta$};
+\end{tikzpicture}

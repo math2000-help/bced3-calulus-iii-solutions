@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=0.32cm, y=0.32cm, xmin=-7.2257, xmax=7.2257, ymin=-7.2257, ymax=7.2257, xtick={-6.2832,-3.1416,3.1416,6.2832}, ytick={-6.2832,-3.1416,3.1416,6.2832}, xticklabels={$-2\pi$,$-\pi$,$\pi$,$2\pi$}, yticklabels={$-2\pi$,$-\pi$,$\pi$,$2\pi$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \draw[black!40] (axis cs:-6.2832,-6.2832) rectangle (axis cs:6.2832,6.2832);
+  \addplot[red!80!black, very thick, domain=-6.2832:-4.7124, samples=2] {x - -10.9956};
+  \addplot[blue!80!black, very thick, domain=-6.2832:-1.5708, samples=2] {x - -7.854};
+  \addplot[red!80!black, very thick, domain=-6.2832:1.5708, samples=2] {x - -4.7124};
+  \addplot[blue!80!black, very thick, domain=-6.2832:4.7124, samples=2] {x - -1.5708};
+  \addplot[red!80!black, very thick, domain=-4.7124:6.2832, samples=2] {x - 1.5708};
+  \addplot[blue!80!black, very thick, domain=-1.5708:6.2832, samples=2] {x - 4.7124};
+  \addplot[red!80!black, very thick, domain=1.5708:6.2832, samples=2] {x - 7.854};
+  \addplot[blue!80!black, very thick, domain=4.7124:6.2832, samples=2] {x - 10.9956};
+  \node[font=\scriptsize, text=red!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:4.7124,3.1416) {$z=1$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-4.7124,-3.1416) {$z=-1$};
+\end{axis}
+\end{tikzpicture}

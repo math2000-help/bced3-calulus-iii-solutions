@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-1.3039cm,-1.0668cm)}, y={(1.9643cm,0cm)}, z={(0cm,0.7143cm)}, axis lines=center, trig format plots=rad, xtick={1,2}, ytick={1,2}, ztick={-2,2}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=2.9, ymin=-0.7, ymax=2.1, zmin=-3.5, zmax=4.2, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.9,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.1,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,4.2)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.55, draw=black!25, line width=0.1pt, samples=20, samples y=20, domain=0:2.5, y domain=-0.7:1.7] ({x}, {y}, {3-x^2-y});
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!12) color=(red!50)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=2, samples y=2, domain=0.45:1.55, y domain=0.45:1.55, opacity=0.75] ({x}, {y}, {4-2*x-y});
+  \addplot3[surf, shader=flat, colormap={c}{color=(green!12) color=(green!45!black)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=2, samples y=2, domain=1.65:2.35, y domain=-0.45:0.45, opacity=0.75] ({x}, {y}, {7-4*x-y});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(1,1,1)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:1,1,1) {$(1,1,1)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(2,0,-1)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:2,0,-1) {$(2,0,-1)$};
+\end{axis}
+\end{tikzpicture}
