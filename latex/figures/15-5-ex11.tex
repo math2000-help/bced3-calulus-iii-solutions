@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=1.3cm, y=1.3cm, xmin=-0.5, xmax=3.4, ymin=-2.1, ymax=2.1, xtick={1,2,3}, ytick={-1,1}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black!55, thick, variable=\t, domain=0:6.2832, samples=120, smooth] ({0+1.4142*cos(\t)}, {0+1*sin(\t)});
+  \addplot[red!80!black, very thick, variable=\t, domain=0:6.2832, samples=120, smooth] ({0+2*cos(\t)}, {0+1.4142*sin(\t)});
+  \addplot[black!55, thick, variable=\t, domain=0:6.2832, samples=120, smooth] ({0+2.4495*cos(\t)}, {0+1.7321*sin(\t)});
+  \draw[black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:2.7071,0.7071);
+  \node[font=\scriptsize, text=black, anchor=south west, inner sep=1pt] at (axis cs:2.7071,0.7071) {$\mathbf{u}$};
+  \draw[black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:1.2929,0.7071);
+  \node[font=\scriptsize, text=black, anchor=south east, inner sep=1pt] at (axis cs:1.2929,0.7071) {$\mathbf{v}$};
+  \draw[black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:1.2929,-0.7071);
+  \node[font=\scriptsize, text=black, anchor=north east, inner sep=1pt] at (axis cs:1.2929,-0.7071) {$\mathbf{w}$};
+  \draw[green!50!black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:1,0);
+  \node[font=\scriptsize, text=green!50!black, anchor=east, inner sep=1pt] at (axis cs:1,0) {$\nabla f$};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(2,0)};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1pt] at (axis cs:2,0) {$(2,0)$};
+  \node[font=\scriptsize, text=black!55, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.1111,1.5436) {$f=5$};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.7247,1.3181) {$f=6$};
+  \node[font=\scriptsize, text=black!55, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.3783,0.9636) {$f=7$};
+\end{axis}
+\end{tikzpicture}

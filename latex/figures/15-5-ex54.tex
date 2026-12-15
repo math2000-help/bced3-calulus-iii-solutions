@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=1.5cm, y=1.5cm, xmin=-0.4, xmax=2.2, ymin=-0.5, ymax=3.4, xtick={1,2}, ytick={1,2}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[red!80!black, thick, variable=\t, domain=0:6.2832, samples=120, smooth] ({0+1*cos(\t)}, {0+2*sin(\t)});
+  \addplot[blue!80!black, thick, variable=\t, domain=0:6.2832, samples=120, smooth] ({0+1.4142*cos(\t)}, {0+2.8284*sin(\t)});
+  \node[font=\scriptsize, text=red!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.4,0.75) {$f=\frac{\sqrt3}{2}$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.2411,1.356) {$f=\frac{1}{\sqrt2}$};
+  \draw[black, thick, dashed] (axis cs:0.1399,2.1478) -- (axis cs:0.8601,1.3163);
+  \draw[green!50!black, very thick, -{Stealth[length=5pt]}] (axis cs:0.5,1.7321) -- (axis cs:0.122,1.4047);
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(0.5,1.7321)};
+  \node[font=\scriptsize, text=black, anchor=south west, inner sep=1pt] at (axis cs:0.5,1.7321) {51};
+  \draw[black, thick, dashed] (axis cs:-0.55,2.8284) -- (axis cs:0.55,2.8284);
+  \draw[green!50!black, very thick, -{Stealth[length=5pt]}] (axis cs:0,2.8284) -- (axis cs:0,2.3284);
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(0,2.8284)};
+  \node[font=\scriptsize, text=black, anchor=south east, inner sep=1pt] at (axis cs:0,2.8284) {52};
+  \draw[black, thick, dashed] (axis cs:1.4142,0.55) -- (axis cs:1.4142,-0.55);
+  \draw[green!50!black, very thick, -{Stealth[length=5pt]}] (axis cs:1.4142,0) -- (axis cs:0.9142,0);
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(1.4142,0)};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1pt] at (axis cs:1.4142,0) {53};
+  \draw[black, thick, dashed] (axis cs:0.754,2.4919) -- (axis cs:1.246,1.5081);
+  \draw[green!50!black, very thick, -{Stealth[length=5pt]}] (axis cs:1,2) -- (axis cs:0.5528,1.7764);
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(1,2)};
+  \node[font=\scriptsize, text=black, anchor=south west, inner sep=1pt] at (axis cs:1,2) {54};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=1.5cm, y=0.75cm, xmin=0, xmax=3.2, ymin=-2.5, ymax=4.2, xtick={1,2}, ytick={-2,-1,1,2,3,4}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black!55, thick, domain=0.25:2.6, samples=80, smooth] {-1 - 1/x};
+  \node[font=\scriptsize, text=black!55, anchor=west, inner sep=1pt] at (axis cs:2.6,-1.3846) {$z=-1$};
+  \addplot[black!55, thick, domain=0.25:2.6, samples=80, smooth] {0 - 1/x};
+  \node[font=\scriptsize, text=black!55, anchor=west, inner sep=1pt] at (axis cs:2.6,-0.3846) {$z=0$};
+  \addplot[black!55, thick, domain=0.25:2.6, samples=80, smooth] {1 - 1/x};
+  \node[font=\scriptsize, text=black!55, anchor=west, inner sep=1pt] at (axis cs:2.6,0.6154) {$z=1$};
+  \addplot[black!55, thick, domain=0.25:2.6, samples=80, smooth] {2 - 1/x};
+  \node[font=\scriptsize, text=black!55, anchor=west, inner sep=1pt] at (axis cs:2.6,1.6154) {$z=2$};
+  \addplot[red!80!black, thick, domain=0.25:2.6, samples=80, smooth] {3 - 1/x};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1pt] at (axis cs:2.6,2.6154) {$z=3$};
+  \addplot[black!55, thick, domain=0.25:2.6, samples=80, smooth] {4 - 1/x};
+  \node[font=\scriptsize, text=black!55, anchor=west, inner sep=1pt] at (axis cs:2.6,3.6154) {$z=4$};
+  \addplot[blue!80!black, very thick, domain=1:2.2, samples=60, -{Stealth[length=6pt]}] {(7 - x^3)/3};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(1,2)};
+  \node[font=\scriptsize, text=black, anchor=north east, inner sep=1pt] at (axis cs:1,2) {$(1,2)$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=north east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2.05,-0.5384) {$y=\frac{7-x^3}{3}$};
+\end{axis}
+\end{tikzpicture}
