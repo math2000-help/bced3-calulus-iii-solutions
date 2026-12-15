@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.75cm, y=0.75cm, xmin=-3.4, xmax=3.6, ymin=-3.2, ymax=3.4, xtick=\empty, ytick=\empty, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[red!80!black, thick] coordinates {(0,0) (2.6,0)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2.6,0) {$1$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (1.8385,1.8385)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.8385,1.8385) {$0$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (0,2.6)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0,2.6) {$-1$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (-1.8385,1.8385)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-1.8385,1.8385) {$-\sqrt2$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (-2.6,0)};
+  \node[font=\scriptsize, text=red!80!black, anchor=south east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-2.6,0) {$-1$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (-1.8385,-1.8385)};
+  \node[font=\scriptsize, text=red!80!black, anchor=north east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-1.8385,-1.8385) {$0$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (0,-2.6)};
+  \node[font=\scriptsize, text=red!80!black, anchor=north east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0,-2.6) {$1$};
+  \addplot[red!80!black, thick] coordinates {(0,0) (1.8385,-1.8385)};
+  \node[font=\scriptsize, text=red!80!black, anchor=north west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.8385,-1.8385) {$\sqrt2$};
+  \addplot[only marks, mark=*, mark options={fill=white, draw=black}, mark size=2pt] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
