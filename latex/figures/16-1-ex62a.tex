@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.1592cm,-0.1303cm)}, y={(0.2895cm,0cm)}, z={(0cm,0.2895cm)}, axis lines=center, trig format plots=rad, xtick={10}, ytick={16}, ztick={8,12}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=13, ymin=0, ymax=19, zmin=0, zmax=14, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:13,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,19,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,14)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.7, draw=black!25, line width=0.1pt, samples=2, samples y=2, domain=0:16, y domain=0:1] ({10}, {x}, {y*(8)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.7, draw=black!25, line width=0.1pt, samples=2, samples y=2, domain=0:10, y domain=0:1] ({x}, {16}, {y*(8)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!12) color=(red!50)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=31, samples y=41, domain=0:10, y domain=0:16] ({x}, {y}, {min(8+y/4,12-0.4*x)});
+  \draw[black, thick] (axis cs:0,0,0) -- (axis cs:10,0,0);
+  \draw[black, thick] (axis cs:10,0,0) -- (axis cs:10,16,0);
+  \draw[black, thick] (axis cs:10,16,0) -- (axis cs:0,16,0);
+  \draw[black, thick] (axis cs:0,16,0) -- (axis cs:0,0,0);
+  \draw[black, thick] (axis cs:10,0,8) -- (axis cs:0,16,12);
+\end{axis}
+\end{tikzpicture}

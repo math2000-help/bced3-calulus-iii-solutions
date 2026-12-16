@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-1.9901cm,-1.6283cm)}, y={(1.0185cm,0cm)}, z={(0cm,4.0741cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick={-2,2}, ztick={1}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=1.9, ymin=-2.6, ymax=2.8, zmin=0, zmax=1.35, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:1.9,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,1.35)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.7, draw=black!25, line width=0.1pt, samples=25, samples y=2, domain=-2:2, y domain=0:1] ({1.3863}, {x}, {y*(0.25)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.7, draw=black!25, line width=0.1pt, samples=25, samples y=2, domain=0:1.3863, y domain=0:1] ({x}, {2}, {y*(exp(-x))});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=20, samples y=20, domain=0:1.3863, y domain=-2:2] ({x}, {y}, {exp(-x)});
+  \draw[black, thick] (axis cs:0,-2,0) -- (axis cs:1.3863,-2,0);
+  \draw[black, thick] (axis cs:1.3863,-2,0) -- (axis cs:1.3863,2,0);
+  \draw[black, thick] (axis cs:1.3863,2,0) -- (axis cs:0,2,0);
+  \draw[black, thick] (axis cs:0,2,0) -- (axis cs:0,-2,0);
+  \node[font=\scriptsize, anchor=north east] at (axis cs:1.3863,0,0) {$\ln 4$};
+\end{axis}
+\end{tikzpicture}
