@@ -1,0 +1,2095 @@
+% Compile from inside latex/sections:  pdflatex 16-3.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{16.3 Double Integrals in Polar Coordinates}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Polar coordinates}
+\emph{Conversions:} a point with polar coordinates \((r, \theta)\) has Cartesian coordinates
+
+\[
+x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2, \qquad \tan\theta = \frac{y}{x} \ (x \ne 0).
+\]
+
+\emph{Useful products:} \(xy = r^2 \sin\theta\cos\theta = \tfrac12 r^2 \sin 2\theta\) and \(x^2 - y^2 = r^2(\cos^2\theta - \sin^2\theta) = r^2\cos 2\theta\).
+
+\emph{Circles through the origin:} \(r = 2a\cos\theta\) is the circle \((x - a)^2 + y^2 = a^2\), traced once for \(-\pi/2 \le \theta \le \pi/2\) when \(a > 0\); \(r = 2a\sin\theta\) is the circle \(x^2 + (y - a)^2 = a^2\), traced once for \(0 \le \theta \le \pi\) when \(a > 0\). (Multiply \(r = 2a\cos\theta\) by \(r\): \(x^2 + y^2 = 2ax\), then complete the square.)
+
+\emph{When to use:} every exercise; the circles in 44, 56, 61, 62.
+\end{formula}
+
+\begin{formula}{Polar rectangles and the area element}
+\emph{Polar rectangle:} a region \(R = \{(r, \theta) : a \le r \le b,\ \alpha \le \theta \le \beta\}\) with constants \(0 \le a \le b\) and \(0 < \beta - \alpha \le 2\pi\). It is the part of the ring \(a \le r \le b\) between the rays \(\theta = \alpha\) and \(\theta = \beta\).
+
+\emph{Area of a small polar rectangle:} for the piece \(r^* - \tfrac{\Delta r}{2} \le r \le r^* + \tfrac{\Delta r}{2}\), \(\theta_0 \le \theta \le \theta_0 + \Delta\theta\), subtract the area of the inner sector from the outer sector (a sector of radius \(\rho\) and angle \(\Delta\theta\) has area \(\tfrac12 \rho^2 \Delta\theta\)):
+
+\[
+\Delta A = \tfrac12\left(r^* + \tfrac{\Delta r}{2}\right)^2 \Delta\theta - \tfrac12\left(r^* - \tfrac{\Delta r}{2}\right)^2 \Delta\theta = r^* \, \Delta r \, \Delta\theta .
+\]
+
+So in polar coordinates the element of area is \(\dd A = r \dd r \dd\theta\), not \(\dd r \dd\theta\).
+
+\emph{When to use:} Exercises 1, 2, 4, 7--10, 70.
+\end{formula}
+
+\begin{theorem}{Theorem 16.3: double integrals over polar rectangles}
+\emph{Hypotheses:} \(f\) is continuous on the polar rectangle \(R = \{(r, \theta) : 0 \le a \le r \le b,\ \alpha \le \theta \le \beta\}\) with \(0 < \beta - \alpha \le 2\pi\).
+
+\emph{Conclusion:} \(f\) is integrable over \(R\) and
+
+\[
+\iint_R f(x, y) \dd A = \int_\alpha^\beta \int_a^b f(r\cos\theta, r\sin\theta)\, r \dd r \dd\theta .
+\]
+
+\emph{Reason:} a Riemann sum over a grid of small polar rectangles has terms \(f(r_k^*\cos\theta_k^*, r_k^*\sin\theta_k^*)\, r_k^* \Delta r \Delta\theta\) by the area element above; as the grid is refined these sums tend to the iterated integral.
+
+\emph{When to use:} Exercises 11--40, 47, 53--75 whenever the region is a disk, a ring or a sector.
+\end{theorem}
+
+\begin{theorem}{Theorem 16.4: double integrals over general polar regions}
+\emph{Hypotheses:} \(R = \{(r, \theta) : \alpha \le \theta \le \beta,\ 0 \le g(\theta) \le r \le h(\theta)\}\) with \(g\) and \(h\) continuous on \([\alpha, \beta]\), \(0 < \beta - \alpha \le 2\pi\), and \(f\) continuous on \(R\).
+
+\emph{Conclusion:}
+
+\[
+\iint_R f(x, y) \dd A = \int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} f(r\cos\theta, r\sin\theta)\, r \dd r \dd\theta .
+\]
+
+\emph{Rule for the limits:} the outer limits \(\alpha, \beta\) are constants (the extreme rays of \(R\)). For a fixed \(\theta\), follow the ray from the origin at angle \(\theta\): it enters \(R\) on the curve \(r = g(\theta)\) and leaves on \(r = h(\theta)\). If the entry or exit curve changes formula at some angle, split \(R\) into pieces at that angle.
+
+\emph{When to use:} Exercises 3, 41--52, 56, 61, 62, 75.
+\end{theorem}
+
+\begin{formula}{Finding where polar curves meet}
+\emph{Method:} set the two formulas for \(r\) equal and solve for \(\theta\) in the interval of interest. Also check the origin separately: two curves can both pass through the origin at different angles (for example \(r = 1 - \cos\theta\) at \(\theta = 0\) and \(r = 1 + \cos\theta\) at \(\theta = \pi\)), and such a meeting is not found by setting the formulas equal.
+
+\emph{Which curve is inside:} compare the two values of \(r\) at one test angle between two meeting angles. The smaller value is the entry curve \(g(\theta)\).
+
+\emph{When to use:} Exercises 3, 40--51.
+\end{formula}
+
+\begin{formula}{Area of a polar region}
+\emph{Statement:} the area of \(R = \{(r, \theta) : \alpha \le \theta \le \beta,\ 0 \le g(\theta) \le r \le h(\theta)\}\) with \(0 < \beta - \alpha \le 2\pi\) is
+
+\[
+A = \iint_R 1 \dd A = \int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} r \dd r \dd\theta = \frac12 \int_\alpha^\beta \Big(h(\theta)^2 - g(\theta)^2\Big) \dd\theta .
+\]
+
+With \(g = 0\) this is the one-variable formula \(A = \tfrac12 \int_\alpha^\beta h(\theta)^2 \dd\theta\) (Exercise 72).
+
+\emph{When to use:} Exercises 5, 47--52, 56, 72.
+\end{formula}
+
+\begin{formula}{Volume, mass and average value}
+\emph{Volume:} if \(f \ge 0\) on \(R\), the volume of the solid between \(R\) and the surface \(z = f(x, y)\) is \(\iint_R f \dd A\). If \(z_{\text{top}} \ge z_{\text{bot}}\) on \(R\), the solid between the two surfaces has volume \(\iint_R (z_{\text{top}} - z_{\text{bot}}) \dd A\). When only surfaces are given, \(R\) is found by setting the two heights equal (or a height equal to \(0\)), which usually gives a circle \(r = c\).
+
+\emph{Mass:} a thin plate shaped like \(R\) with density \(\rho\) (mass per unit area) has mass \(\iint_R \rho \dd A\).
+
+\emph{Average value:} the average of \(f\) over \(R\) is
+
+\[
+\bar f = \frac{1}{\text{area of } R} \iint_R f \dd A .
+\]
+
+\emph{When to use:} volumes in 11--20, 31--40, 57--62, 69; mass in 70, 71; averages in 6, 53, 54.
+\end{formula}
+
+\begin{formula}{Trigonometric integrals used in this section}
+\emph{Power reduction:} \(\cos^2\theta = \tfrac12(1 + \cos 2\theta)\) and \(\sin^2\theta = \tfrac12(1 - \cos 2\theta)\), so
+
+\[
+\int \cos^2 k\theta \dd\theta = \frac{\theta}{2} + \frac{\sin 2k\theta}{4k} + C, \qquad \int \sin^2 k\theta \dd\theta = \frac{\theta}{2} - \frac{\sin 2k\theta}{4k} + C .
+\]
+
+\emph{Over a full period:} \(\int_0^{2\pi} \sin\theta \dd\theta = \int_0^{2\pi} \cos\theta \dd\theta = 0\) and \(\int_0^{2\pi} \cos^2\theta \dd\theta = \int_0^{2\pi} \sin^2\theta \dd\theta = \pi\).
+
+\emph{Odd powers:} \(\cos^3\theta = (1 - \sin^2\theta)\cos\theta\); substitute \(u = \sin\theta\). For example \(\int_0^{\pi/2} \cos^3\theta \dd\theta = \int_0^1 (1 - u^2) \dd u = \tfrac23\).
+
+\emph{When to use:} Exercises 48--51, 56, 61, 62.
+\end{formula}
+
+\begin{formula}{Improper integrals in polar coordinates}
+\emph{Unbounded region:} for a region that extends to infinity in the radial direction,
+
+\[
+\int_\alpha^\beta \int_a^\infty g(r, \theta)\, r \dd r \dd\theta = \lim_{b \to \infty} \int_\alpha^\beta \int_a^b g(r, \theta)\, r \dd r \dd\theta ,
+\]
+
+when the limit exists. An integrand that is unbounded near the origin is handled the same way with \(\lim_{c \to 0^+} \int_c^b\).
+
+\emph{Comparison with the one-variable test:} \(\int_1^\infty r^{q} \dd r\) converges exactly when \(q < -1\), and \(\int_0^1 r^{q} \dd r\) converges exactly when \(q > -1\).
+
+\emph{When to use:} Exercises 65--68, 73--75.
+\end{formula}
+
+\section*{Solutions}
+
+\subsection*{Conventions in this section}
+Each double integral is written as an iterated integral in polar coordinates with \textbf{Theorem 16.3} (polar rectangles) or \textbf{Theorem 16.4} (general polar regions). Every solution first describes the \textbf{Region} by inequalities in \(r\) and \(\theta\) (with intersection angles found by setting formulas equal), then \textbf{Converts} the integrand with \(x = r\cos\theta\), \(y = r\sin\theta\) and the element \(\dd A = r \dd r \dd\theta\), then computes the \textbf{Inner integral} in \(r\) (with \(\theta\) held constant) and the \textbf{Outer integral} in \(\theta\). Substitutions name the new variable, its differential and the new limits. Volume exercises first check which surface is on top. Exact answers are boxed, with decimals after \(\approx\).
+
+In the figures the region is shaded light blue, outer boundary curves are red, inner boundary curves blue, bounding rays dashed gray, a sample ray green, and meeting points black dots.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Draw the polar region \(\{(r, \theta) : 1 \le r \le 2,\ 0 \le \theta \le \pi/2\}\) and explain why it is called a polar rectangle.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The inequalities \(1 \le r \le 2\) keep the points between the circle of radius \(1\) and the circle of radius \(2\) centered at the origin. The inequalities \(0 \le \theta \le \pi/2\) keep the points between the positive \(x\)-axis and the positive \(y\)-axis. Together: the quarter of the ring \(1 \le x^2 + y^2 \le 4\) that lies in the first quadrant, with corners \((1, 0)\), \((2, 0)\), \((0, 2)\), \((0, 1)\).
+
+\begin{center}
+  \input{../figures/16-3-ex01}
+\end{center}
+
+\textbf{Why ``polar rectangle''.} Each of the two coordinates runs over a fixed interval, independently of the other: \(r \in [1, 2]\) and \(\theta \in [0, \pi/2]\). In the \(r\theta\)-plane (with \(r\) and \(\theta\) as rectangular axes) the set of allowed pairs is the rectangle \([1, 2] \times [0, \pi/2]\). Its four sides are pieces of the coordinate curves \(r = 1\), \(r = 2\), \(\theta = 0\), \(\theta = \pi/2\), just as a Cartesian rectangle is bounded by lines \(x = \text{const}\) and \(y = \text{const}\).
+
+\[
+\boxed{R = \text{quarter ring } 1 \le r \le 2 \text{ in the first quadrant; both } r \text{ and } \theta \text{ have constant limits}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Write \(\iint_R f(x, y) \dd A\) as an iterated integral in polar coordinates for the polar rectangle \(R = \{(r, \theta) : a \le r \le b,\ \alpha \le \theta \le \beta\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Theorem 16.3.} Assume \(f\) is continuous on \(R\), \(0 \le a \le b\) and \(0 < \beta - \alpha \le 2\pi\). Replace \(x\) by \(r\cos\theta\), \(y\) by \(r\sin\theta\) and \(\dd A\) by \(r \dd r \dd\theta\):
+
+\[
+\boxed{\iint_R f(x, y) \dd A = \int_\alpha^\beta \int_a^b f(r\cos\theta, r\sin\theta)\, r \dd r \dd\theta}
+\]
+
+Because all four limits are constants, the order may also be reversed:
+
+\[
+\int_a^b \int_\alpha^\beta f(r\cos\theta, r\sin\theta)\, r \dd\theta \dd r .
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Sketch the region of integration of \(\int_{-\pi/6}^{\pi/6} \int_{1/2}^{\cos 2\theta} g(r, \theta)\, r \dd r \dd\theta\) in the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Reading the limits.} The outer limits say \(-\pi/6 \le \theta \le \pi/6\). For each such \(\theta\) the ray at angle \(\theta\) runs from \(r = 1/2\) (the circle of radius \(\tfrac12\)) out to \(r = \cos 2\theta\) (the rose with four leaves).
+
+\textbf{The curves meet at the end angles.} At \(\theta = \pm\pi/6\): \(\cos 2\theta = \cos(\pm\pi/3) = \tfrac12\), so the two curves meet at the points \(r = \tfrac12\), \(\theta = \pm\pi/6\), that is
+
+\[
+\left(\tfrac12\cos\tfrac{\pi}{6}, \pm\tfrac12\sin\tfrac{\pi}{6}\right) = \left(\tfrac{\sqrt3}{4}, \pm\tfrac14\right).
+\]
+
+\textbf{Which curve is outside.} For \(|\theta| < \pi/6\) we have \(|2\theta| < \pi/3\), so \(\cos 2\theta > \cos(\pi/3) = \tfrac12\): the rose is outside the circle. At \(\theta = 0\) the rose reaches \(r = 1\), the point \((1, 0)\).
+
+\[
+\boxed{R = \text{the part of the right leaf of } r = \cos 2\theta \text{ outside the circle } r = \tfrac12}
+\]
+
+It is a crescent-shaped piece with tips at \(\left(\tfrac{\sqrt3}{4}, \pm\tfrac14\right)\) and its rightmost point at \((1, 0)\).
+
+\begin{center}
+  \input{../figures/16-3-ex03}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Explain why the Cartesian area element \(\dd x \dd y\) becomes \(r \dd r \dd\theta\) in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Explanation.} The element of area is the area of one small piece of the grid that is used in the Riemann sums. In Cartesian coordinates the grid lines \(x = \text{const}\) and \(y = \text{const}\) cut the region into rectangles of area \(\Delta x\,\Delta y\). In polar coordinates the grid is made of circles \(r = \text{const}\) and rays \(\theta = \text{const}\), and the pieces are small polar rectangles, which are not rectangles of area \(\Delta r\,\Delta\theta\).
+
+Take the piece between the circles of radius \(r^* - \tfrac{\Delta r}{2}\) and \(r^* + \tfrac{\Delta r}{2}\) and two rays at angles \(\Delta\theta\) apart. It is a sector of radius \(r^* + \tfrac{\Delta r}{2}\) with a smaller sector of radius \(r^* - \tfrac{\Delta r}{2}\) removed. A sector of radius \(\rho\) and angle \(\Delta\theta\) has area \(\tfrac12\rho^2\Delta\theta\), so
+
+\[
+\begin{aligned}
+\Delta A &= \tfrac12\left(r^* + \tfrac{\Delta r}{2}\right)^2\Delta\theta - \tfrac12\left(r^* - \tfrac{\Delta r}{2}\right)^2\Delta\theta \\
+&= \tfrac12\left[(r^*)^2 + r^*\Delta r + \tfrac{(\Delta r)^2}{4} - (r^*)^2 + r^*\Delta r - \tfrac{(\Delta r)^2}{4}\right]\Delta\theta \\
+&= r^*\,\Delta r\,\Delta\theta .
+\end{aligned}
+\]
+
+Geometrically: the piece is nearly a rectangle with one side \(\Delta r\) (in the radial direction) and the other side the arc length \(r^*\Delta\theta\) (an arc of radius \(r^*\) and angle \(\Delta\theta\)). Far from the origin the same \(\Delta\theta\) gives a longer arc, which is why the factor \(r\) appears. In the limit of the Riemann sums,
+
+\[
+\boxed{\dd A = \dd x \dd y \ \text{ becomes } \ \dd A = r \dd r \dd\theta}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex04}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Explain how to find the area of a polar region \(R = \{(r, \theta) : g(\theta) \le r \le h(\theta),\ \alpha \le \theta \le \beta\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Method.} The area is the double integral of the constant function \(1\). By Theorem 16.4 (with \(0 \le g \le h\) continuous on \([\alpha, \beta]\) and \(0 < \beta - \alpha \le 2\pi\)) it becomes an iterated integral with the extra factor \(r\):
+
+\[
+\boxed{A = \iint_R 1 \dd A = \int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} r \dd r \dd\theta}
+\]
+
+\textbf{Inner integral.}
+
+\[
+\int_{g(\theta)}^{h(\theta)} r \dd r = \left[\frac{r^2}{2}\right]_{g(\theta)}^{h(\theta)} = \frac12\Big(h(\theta)^2 - g(\theta)^2\Big),
+\]
+
+so \(A = \tfrac12 \int_\alpha^\beta \big(h(\theta)^2 - g(\theta)^2\big) \dd\theta\). The factor \(r\) must not be forgotten: without it the integral does not measure area.
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Explain how to find the average value of a function over a region given in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Method.} Divide the integral of the function over the region by the area of the region:
+
+\[
+\boxed{\bar f = \frac{\iint_R f \dd A}{\iint_R 1 \dd A} = \frac{\displaystyle\int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} f(r\cos\theta, r\sin\theta)\, r \dd r \dd\theta}{\displaystyle\int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} r \dd r \dd\theta}}
+\]
+
+Both integrals are computed with Theorem 16.4 (or Theorem 16.3 for a polar rectangle), and both contain the factor \(r\) from \(\dd A = r \dd r \dd\theta\). If the area is known from geometry (a disk of radius \(a\) has area \(\pi a^2\)), it can be used for the denominator.
+\end{solution}
+
+\subsection*{Method for Exercises 7--10}
+A polar rectangle \(\{a \le r \le b,\ \alpha \le \theta \le \beta\}\) is drawn by marking the circles of radius \(a\) and \(b\), drawing the rays at angles \(\alpha\) and \(\beta\), and shading the part of the ring between the rays, going counterclockwise from \(\alpha\) to \(\beta\). The corners are the points \((r\cos\theta, r\sin\theta)\) with \(r \in \{a, b\}\) and \(\theta \in \{\alpha, \beta\}\). The area \(\tfrac12(b^2 - a^2)(\beta - \alpha)\) is given as a check of the sketch.
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Sketch the polar rectangle \(R = \{(r, \theta) : 0 \le r \le 5,\ 0 \le \theta \le \pi/2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Description.} \(r\) runs from the origin to the circle of radius \(5\); \(\theta\) runs from the positive \(x\)-axis to the positive \(y\)-axis. The region is the quarter disk of radius \(5\) in the first quadrant, with corners \((0, 0)\), \((5, 0)\), \((0, 5)\).
+
+\textbf{Area (check).} \(\tfrac12(5^2 - 0^2)\cdot\tfrac{\pi}{2} = \tfrac{25\pi}{4}\), one quarter of the disk area \(25\pi\).
+
+\[
+\boxed{\text{quarter disk of radius } 5 \text{ in the first quadrant}}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex07}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Sketch the polar rectangle \(R = \{(r, \theta) : 2 \le r \le 3,\ \pi/4 \le \theta \le 5\pi/4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Description.} The ring between the circles of radius \(2\) and \(3\), cut by the rays \(\theta = \pi/4\) (along \(y = x\) in the first quadrant) and \(\theta = 5\pi/4\) (along \(y = x\) in the third quadrant). Going counterclockwise from \(\pi/4\) to \(5\pi/4\) covers an angle of \(\pi\): the half of the ring that lies above the line \(y = x\).
+
+\textbf{Corners.} \(\theta = \pi/4\): \(\left(\sqrt2, \sqrt2\right)\) and \(\left(\tfrac{3\sqrt2}{2}, \tfrac{3\sqrt2}{2}\right)\); \(\theta = 5\pi/4\): \(\left(-\sqrt2, -\sqrt2\right)\) and \(\left(-\tfrac{3\sqrt2}{2}, -\tfrac{3\sqrt2}{2}\right)\).
+
+\textbf{Area (check).} \(\tfrac12(9 - 4)\cdot\pi = \tfrac{5\pi}{2}\).
+
+\[
+\boxed{\text{half ring } 2 \le r \le 3 \text{ on the upper-left side of the line } y = x}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex08}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Sketch the polar rectangle \(R = \{(r, \theta) : 1 \le r \le 4,\ -\pi/4 \le \theta \le 2\pi/3\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Description.} The ring between the circles of radius \(1\) and \(4\), from the ray \(\theta = -\pi/4\) (in the fourth quadrant, along \(y = -x\)) counterclockwise to the ray \(\theta = 2\pi/3\) (in the second quadrant, \(30^\circ\) past the positive \(y\)-axis). The angle covered is \(2\pi/3 - (-\pi/4) = 11\pi/12\), a little less than a half turn.
+
+\textbf{Corners.} \(\theta = -\pi/4\): \(\left(\tfrac{\sqrt2}{2}, -\tfrac{\sqrt2}{2}\right)\) and \(\left(2\sqrt2, -2\sqrt2\right)\); \(\theta = 2\pi/3\): \(\left(-\tfrac12, \tfrac{\sqrt3}{2}\right)\) and \(\left(-2, 2\sqrt3\right)\).
+
+\textbf{Area (check).} \(\tfrac12(16 - 1)\cdot\tfrac{11\pi}{12} = \tfrac{55\pi}{8}\).
+
+\[
+\boxed{\text{ring } 1 \le r \le 4 \text{ from the ray } \theta = -\tfrac{\pi}{4} \text{ to the ray } \theta = \tfrac{2\pi}{3}}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex09}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Sketch the polar rectangle \(R = \{(r, \theta) : 4 \le r \le 5,\ -\pi/3 \le \theta \le \pi/2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Description.} The thin ring between the circles of radius \(4\) and \(5\), from the ray \(\theta = -\pi/3\) (fourth quadrant, \(60^\circ\) below the positive \(x\)-axis) counterclockwise to the positive \(y\)-axis. The angle covered is \(\pi/2 + \pi/3 = 5\pi/6\).
+
+\textbf{Corners.} \(\theta = -\pi/3\): \(\left(2, -2\sqrt3\right)\) and \(\left(\tfrac52, -\tfrac{5\sqrt3}{2}\right)\); \(\theta = \pi/2\): \((0, 4)\) and \((0, 5)\).
+
+\textbf{Area (check).} \(\tfrac12(25 - 16)\cdot\tfrac{5\pi}{6} = \tfrac{15\pi}{4}\).
+
+\[
+\boxed{\text{ring } 4 \le r \le 5 \text{ from the ray } \theta = -\tfrac{\pi}{3} \text{ to the positive } y\text{-axis}}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex10}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 11--20}
+Each surface depends only on \(x^2 + y^2 = r^2\), so in polar coordinates the height is a function of \(r\) alone. \textbf{Region:} for 11--14 the solid lies over the disk where the height is \(\ge 0\); the edge is found by setting the height equal to \(0\). For 15--20 the polar rectangle is given; the height is checked to be \(\ge 0\) there. \textbf{Volume:} \(V = \iint_R f \dd A = \int_\alpha^\beta \int_a^b f\, r \dd r \dd\theta\). Because the integrand does not depend on \(\theta\), the outer integral just multiplies the inner value by \(\beta - \alpha\).
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Find the volume of the solid between the surface \(z = 4 - \sqrt{x^2 + y^2}\) and the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In polar coordinates \(z = 4 - r\). It is \(\ge 0\) exactly when \(r \le 4\), so the solid lies over the disk \(R = \{(r, \theta) : 0 \le r \le 4,\ 0 \le \theta \le 2\pi\}\). (The surface is a cone with vertex \((0, 0, 4)\).)
+
+\textbf{Theorem 16.3.} \(f = 4 - r\) is continuous and \(\ge 0\) on \(R\):
+
+\[
+V = \int_0^{2\pi} \int_0^4 (4 - r)\, r \dd r \dd\theta = \int_0^{2\pi} \int_0^4 (4r - r^2) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\int_0^4 (4r - r^2) \dd r = \left[2r^2 - \frac{r^3}{3}\right]_0^4 = 32 - \frac{64}{3} = \frac{32}{3}.
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac{32}{3} \dd\theta = \frac{32}{3}\cdot 2\pi = \boxed{\frac{64\pi}{3} \approx 67.02}
+\]
+
+\textbf{Check.} A cone of base radius \(4\) and height \(4\) has volume \(\tfrac13\pi(4^2)(4) = \tfrac{64\pi}{3}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Find the volume of the solid between the surface \(z = 16 - 4(x^2 + y^2)\) and the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In polar coordinates \(z = 16 - 4r^2\). It is \(\ge 0\) when \(r^2 \le 4\), that is \(r \le 2\). So \(R = \{(r, \theta) : 0 \le r \le 2,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^2 (16 - 4r^2)\, r \dd r \dd\theta = \int_0^{2\pi} \int_0^2 (16r - 4r^3) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\int_0^2 (16r - 4r^3) \dd r = \Big[8r^2 - r^4\Big]_0^2 = 32 - 16 = 16 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} 16 \dd\theta = \boxed{32\pi \approx 100.53}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Find the volume of the solid between the surface \(z = e^{-(x^2 + y^2)/8} - e^{-2}\) and the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In polar coordinates \(z = e^{-r^2/8} - e^{-2}\). Since \(e^{u}\) is increasing, \(z \ge 0\) exactly when \(-r^2/8 \ge -2\), that is \(r^2 \le 16\), \(r \le 4\). So \(R = \{(r, \theta) : 0 \le r \le 4,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^4 \left(e^{-r^2/8} - e^{-2}\right) r \dd r \dd\theta = \int_0^{2\pi} \left[\int_0^4 r e^{-r^2/8} \dd r - e^{-2}\int_0^4 r \dd r\right] \dd\theta .
+\]
+
+\textbf{Inner integral, first part.} Substitute \(u = r^2/8\), \(\dd u = \tfrac{r}{4} \dd r\), so \(r \dd r = 4 \dd u\); \(r = 0 \to u = 0\), \(r = 4 \to u = 2\):
+
+\[
+\int_0^4 r e^{-r^2/8} \dd r = 4\int_0^2 e^{-u} \dd u = 4\Big[-e^{-u}\Big]_0^2 = 4\left(1 - e^{-2}\right).
+\]
+
+\textbf{Inner integral, second part.} \(e^{-2}\int_0^4 r \dd r = e^{-2}\left[\tfrac{r^2}{2}\right]_0^4 = 8e^{-2}\).
+
+\textbf{Inner integral.} \(4 - 4e^{-2} - 8e^{-2} = 4 - 12e^{-2}\).
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \left(4 - 12e^{-2}\right) \dd\theta = 2\pi\left(4 - 12e^{-2}\right) = \boxed{8\pi\left(1 - 3e^{-2}\right) \approx 14.93}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Find the volume of the solid between the surface \(z = \dfrac{20}{1 + x^2 + y^2} - 2\) and the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In polar coordinates \(z = \dfrac{20}{1 + r^2} - 2\). It is \(\ge 0\) when \(\dfrac{20}{1 + r^2} \ge 2\), that is \(1 + r^2 \le 10\), \(r \le 3\). So \(R = \{(r, \theta) : 0 \le r \le 3,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^3 \left(\frac{20}{1 + r^2} - 2\right) r \dd r \dd\theta = \int_0^{2\pi} \int_0^3 \left(\frac{20r}{1 + r^2} - 2r\right) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} For the first term substitute \(u = 1 + r^2\), \(\dd u = 2r \dd r\); \(r = 0 \to u = 1\), \(r = 3 \to u = 10\): \(\int_0^3 \frac{20r}{1 + r^2} \dd r = 10\int_1^{10} \frac{\dd u}{u} = 10\ln 10\). Also \(\int_0^3 2r \dd r = \Big[r^2\Big]_0^3 = 9\). So the inner integral is \(10\ln 10 - 9\).
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} (10\ln 10 - 9) \dd\theta = \boxed{2\pi(10\ln 10 - 9) = 20\pi\ln 10 - 18\pi \approx 88.13}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find the volume of the solid below \(z = 4 - x^2 - y^2\) and above \(R = \{(r, \theta) : 0 \le r \le 1,\ 0 \le \theta \le 2\pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region and height.} In polar coordinates the paraboloid is \(z = 4 - r^2\), which is \(\ge 3 > 0\) for \(r \le 1\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^1 (4 - r^2)\, r \dd r \dd\theta = \int_0^{2\pi} \int_0^1 (4r - r^3) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\int_0^1 (4r - r^3) \dd r = \left[2r^2 - \frac{r^4}{4}\right]_0^1 = 2 - \frac14 = \frac74 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac74 \dd\theta = \boxed{\frac{7\pi}{2} \approx 11.00}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find the volume of the solid below \(z = 4 - x^2 - y^2\) and above \(R = \{(r, \theta) : 0 \le r \le 2,\ 0 \le \theta \le 2\pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region and height.} \(z = 4 - r^2 \ge 0\) for \(r \le 2\) (it is \(0\) on the edge of \(R\)).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^2 (4r - r^3) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\int_0^2 (4r - r^3) \dd r = \left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8 - 4 = 4 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} 4 \dd\theta = \boxed{8\pi \approx 25.13}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Find the volume of the solid below \(z = 4 - x^2 - y^2\) and above \(R = \{(r, \theta) : 1 \le r \le 2,\ 0 \le \theta \le 2\pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region and height.} \(z = 4 - r^2 \ge 0\) for \(1 \le r \le 2\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_1^2 (4r - r^3) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\int_1^2 (4r - r^3) \dd r = \left[2r^2 - \frac{r^4}{4}\right]_1^2 = (8 - 4) - \left(2 - \frac14\right) = 4 - \frac74 = \frac94 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac94 \dd\theta = \boxed{\frac{9\pi}{2} \approx 14.14}
+\]
+
+\textbf{Check.} This is the answer of Exercise 16 minus the answer of Exercise 15: \(8\pi - \tfrac{7\pi}{2} = \tfrac{9\pi}{2}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Find the volume of the solid below \(z = 4 - x^2 - y^2\) and above \(R = \{(r, \theta) : 1 \le r \le 2,\ -\pi/2 \le \theta \le \pi/2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region and height.} The right half of the ring of Exercise 17; \(z = 4 - r^2 \ge 0\) there.
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_{-\pi/2}^{\pi/2} \int_1^2 (4r - r^3) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} As in Exercise 17, \(\int_1^2 (4r - r^3) \dd r = \tfrac94\).
+
+\textbf{Outer integral.}
+
+\[
+V = \int_{-\pi/2}^{\pi/2} \frac94 \dd\theta = \frac94\left(\frac{\pi}{2} + \frac{\pi}{2}\right) = \boxed{\frac{9\pi}{4} \approx 7.07}
+\]
+
+This is half of Exercise 17, as expected from the symmetry of the paraboloid.
+\end{solution}
+
+\subsection*{Antiderivative for Exercises 19, 20 and 57}
+For the hyperboloid \(z = 5 - \sqrt{1 + r^2}\) the inner integrand is \(\left(5 - \sqrt{1 + r^2}\right) r\). For the second term substitute \(u = 1 + r^2\), \(\dd u = 2r \dd r\):
+
+\[
+\int r\sqrt{1 + r^2} \dd r = \frac12\int u^{1/2} \dd u = \frac13 u^{3/2} + C = \frac13\left(1 + r^2\right)^{3/2} + C .
+\]
+
+So
+
+\[
+F(r) = \int \left(5 - \sqrt{1 + r^2}\right) r \dd r = \frac{5r^2}{2} - \frac13\left(1 + r^2\right)^{3/2} .
+\]
+
+\textbf{Height check.} \(z \ge 0\) when \(\sqrt{1 + r^2} \le 5\), that is \(r \le \sqrt{24} \approx 4.90\); the regions in 19 and 20 have \(r \le \sqrt{15} < \sqrt{24}\).
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Find the volume of the solid below the hyperboloid \(z = 5 - \sqrt{1 + x^2 + y^2}\) and above \(R = \{(r, \theta) : \sqrt3 \le r \le 2\sqrt2,\ 0 \le \theta \le 2\pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_{\sqrt3}^{2\sqrt2} \left(5 - \sqrt{1 + r^2}\right) r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral} with \(F\) from the heading above. At \(r = 2\sqrt2\): \(r^2 = 8\), \(1 + r^2 = 9\), \(9^{3/2} = 27\), so \(F = 20 - 9 = 11\). At \(r = \sqrt3\): \(r^2 = 3\), \(1 + r^2 = 4\), \(4^{3/2} = 8\), so \(F = \tfrac{15}{2} - \tfrac83 = \tfrac{29}{6}\). The inner integral is
+
+\[
+11 - \frac{29}{6} = \frac{37}{6}.
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac{37}{6} \dd\theta = \boxed{\frac{37\pi}{3} \approx 38.75}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Find the volume of the solid below the hyperboloid \(z = 5 - \sqrt{1 + x^2 + y^2}\) and above \(R = \{(r, \theta) : \sqrt3 \le r \le \sqrt{15},\ -\pi/2 \le \theta \le \pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_{-\pi/2}^{\pi} \int_{\sqrt3}^{\sqrt{15}} \left(5 - \sqrt{1 + r^2}\right) r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral} with \(F\) from the heading before Exercise 19. At \(r = \sqrt{15}\): \(1 + r^2 = 16\), \(16^{3/2} = 64\), so \(F = \tfrac{75}{2} - \tfrac{64}{3} = \tfrac{225 - 128}{6} = \tfrac{97}{6}\). At \(r = \sqrt3\): \(F = \tfrac{29}{6}\) (Exercise 19). The inner integral is
+
+\[
+\frac{97}{6} - \frac{29}{6} = \frac{68}{6} = \frac{34}{3}.
+\]
+
+\textbf{Outer integral.} The angle covered is \(\pi - (-\pi/2) = 3\pi/2\):
+
+\[
+V = \int_{-\pi/2}^{\pi} \frac{34}{3} \dd\theta = \frac{34}{3}\cdot\frac{3\pi}{2} = \boxed{17\pi \approx 53.41}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 21--30}
+\textbf{Region:} a region given in Cartesian form is rewritten in polar form; for iterated integrals in \(x\) and \(y\), the limits are read as inequalities and the region is recognized (a disk, half disk or quarter disk). \textbf{Convert:} \(x^2 + y^2 = r^2\), \(\sqrt{x^2 + y^2} = r\) (since \(r \ge 0\)), \(xy = \tfrac12 r^2\sin 2\theta\), and \(\dd A = r \dd r \dd\theta\). Then Theorem 16.3 gives the iterated integral; every integrand below is continuous on the closed region.
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Evaluate \(\iint_R (x^2 + y^2) \dd A\) for \(R = \{(r, \theta) : 0 \le r \le 4,\ 0 \le \theta \le 2\pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} \(x^2 + y^2 = r^2\), so the integrand times \(r\) is \(r^3\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R (x^2 + y^2) \dd A = \int_0^{2\pi} \int_0^4 r^3 \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} \(\int_0^4 r^3 \dd r = \left[\tfrac{r^4}{4}\right]_0^4 = \tfrac{256}{4} = 64\).
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{2\pi} 64 \dd\theta = \boxed{128\pi \approx 402.12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Evaluate \(\iint_R 2xy \dd A\) for \(R = \{(r, \theta) : 1 \le r \le 3,\ 0 \le \theta \le \pi/2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} \(2xy = 2(r\cos\theta)(r\sin\theta) = r^2 \sin 2\theta\) (double angle formula \(\sin 2\theta = 2\sin\theta\cos\theta\)). With \(\dd A = r \dd r \dd\theta\) the integrand becomes \(r^3\sin 2\theta\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R 2xy \dd A = \int_0^{\pi/2} \int_1^3 r^3 \sin 2\theta \dd r \dd\theta .
+\]
+
+\textbf{Inner integral} (\(\theta\) constant).
+
+\[
+\int_1^3 r^3 \sin 2\theta \dd r = \sin 2\theta\left[\frac{r^4}{4}\right]_1^3 = \sin 2\theta\cdot\frac{81 - 1}{4} = 20\sin 2\theta .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi/2} 20\sin 2\theta \dd\theta = 20\left[-\frac{\cos 2\theta}{2}\right]_0^{\pi/2} = 20\left(\frac12 + \frac12\right) = \boxed{20}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Evaluate \(\iint_R 2xy \dd A\) for \(R = \{(x, y) : x^2 + y^2 \le 9,\ y \ge 0\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The upper half of the disk of radius \(3\): \(R = \{(r, \theta) : 0 \le r \le 3,\ 0 \le \theta \le \pi\}\) (\(y = r\sin\theta \ge 0\) exactly for \(0 \le \theta \le \pi\)).
+
+\textbf{Convert.} As in Exercise 22, the integrand becomes \(r^3\sin 2\theta\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R 2xy \dd A = \int_0^{\pi} \int_0^3 r^3 \sin 2\theta \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} \(\sin 2\theta\left[\tfrac{r^4}{4}\right]_0^3 = \tfrac{81}{4}\sin 2\theta\).
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi} \frac{81}{4}\sin 2\theta \dd\theta = \frac{81}{4}\left[-\frac{\cos 2\theta}{2}\right]_0^{\pi} = \frac{81}{4}\left(-\frac12 + \frac12\right) = \boxed{0}
+\]
+
+\textbf{Reason (symmetry).} The half disk is symmetric about the \(y\)-axis and \(2xy\) is odd in \(x\), so the contributions of the left and right quarters cancel.
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Evaluate \(\iint_R \dfrac{\dd A}{1 + x^2 + y^2}\) for \(R = \{(r, \theta) : 1 \le r \le 2,\ 0 \le \theta \le \pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} \(\dfrac{1}{1 + x^2 + y^2} = \dfrac{1}{1 + r^2}\); times \(r\) from \(\dd A\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R \frac{\dd A}{1 + x^2 + y^2} = \int_0^{\pi} \int_1^2 \frac{r}{1 + r^2} \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} Substitute \(u = 1 + r^2\), \(\dd u = 2r \dd r\); \(r = 1 \to u = 2\), \(r = 2 \to u = 5\):
+
+\[
+\int_1^2 \frac{r}{1 + r^2} \dd r = \frac12\int_2^5 \frac{\dd u}{u} = \frac12\ln\frac52 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi} \frac12\ln\frac52 \dd\theta = \boxed{\frac{\pi}{2}\ln\frac52 \approx 1.439}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Evaluate \(\iint_R \dfrac{\dd A}{\sqrt{16 - x^2 - y^2}}\) for \(R = \{(x, y) : x^2 + y^2 \le 4,\ x \ge 0,\ y \ge 0\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The quarter disk of radius \(2\) in the first quadrant: \(R = \{(r, \theta) : 0 \le r \le 2,\ 0 \le \theta \le \pi/2\}\). On \(R\), \(16 - r^2 \ge 12 > 0\), so the integrand is continuous.
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R \frac{\dd A}{\sqrt{16 - x^2 - y^2}} = \int_0^{\pi/2} \int_0^2 \frac{r}{\sqrt{16 - r^2}} \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} Substitute \(u = 16 - r^2\), \(\dd u = -2r \dd r\); \(r = 0 \to u = 16\), \(r = 2 \to u = 12\):
+
+\[
+\int_0^2 \frac{r}{\sqrt{16 - r^2}} \dd r = -\frac12\int_{16}^{12} u^{-1/2} \dd u = \frac12\int_{12}^{16} u^{-1/2} \dd u = \Big[\sqrt{u}\Big]_{12}^{16} = 4 - 2\sqrt3 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi/2} \left(4 - 2\sqrt3\right) \dd\theta = \frac{\pi}{2}\left(4 - 2\sqrt3\right) = \boxed{\pi\left(2 - \sqrt3\right) \approx 0.842}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Evaluate \(\iint_R e^{-x^2 - y^2} \dd A\) for \(R = \{(x, y) : x^2 + y^2 \le 9\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The disk of radius \(3\): \(R = \{(r, \theta) : 0 \le r \le 3,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Convert.} \(e^{-x^2 - y^2} = e^{-r^2}\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R e^{-x^2 - y^2} \dd A = \int_0^{2\pi} \int_0^3 e^{-r^2} r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} Substitute \(u = r^2\), \(\dd u = 2r \dd r\); \(r = 0 \to u = 0\), \(r = 3 \to u = 9\):
+
+\[
+\int_0^3 e^{-r^2} r \dd r = \frac12\int_0^9 e^{-u} \dd u = \frac12\Big[-e^{-u}\Big]_0^9 = \frac12\left(1 - e^{-9}\right).
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{2\pi} \frac12\left(1 - e^{-9}\right) \dd\theta = \boxed{\pi\left(1 - e^{-9}\right) \approx 3.1412}
+\]
+
+In Cartesian coordinates this integral cannot be done with elementary antiderivatives, because \(e^{-x^2}\) has none.
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Evaluate \(\displaystyle\int_{-1}^{1} \int_{-\sqrt{1 - x^2}}^{\sqrt{1 - x^2}} (x^2 + y^2)^{3/2} \dd y \dd x\) using polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(-1 \le x \le 1\) and \(-\sqrt{1 - x^2} \le y \le \sqrt{1 - x^2}\) means \(y^2 \le 1 - x^2\), that is \(x^2 + y^2 \le 1\): the unit disk \(\{(r, \theta) : 0 \le r \le 1,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Convert.} \((x^2 + y^2)^{3/2} = (r^2)^{3/2} = r^3\) (since \(r \ge 0\)); times \(r\) gives \(r^4\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\int_0^{2\pi} \int_0^1 r^4 \dd r \dd\theta = \int_0^{2\pi} \left[\frac{r^5}{5}\right]_0^1 \dd\theta = \int_0^{2\pi} \frac15 \dd\theta = \boxed{\frac{2\pi}{5} \approx 1.257}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Evaluate \(\displaystyle\int_0^3 \int_0^{\sqrt{9 - x^2}} \sqrt{x^2 + y^2} \dd y \dd x\) using polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le x \le 3\) and \(0 \le y \le \sqrt{9 - x^2}\): above the \(x\)-axis, to the right of the \(y\)-axis, and inside \(x^2 + y^2 = 9\). The quarter disk \(\{(r, \theta) : 0 \le r \le 3,\ 0 \le \theta \le \pi/2\}\).
+
+\textbf{Convert.} \(\sqrt{x^2 + y^2} = r\); times \(r\) gives \(r^2\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\int_0^{\pi/2} \int_0^3 r^2 \dd r \dd\theta = \int_0^{\pi/2} \left[\frac{r^3}{3}\right]_0^3 \dd\theta = \int_0^{\pi/2} 9 \dd\theta = \boxed{\frac{9\pi}{2} \approx 14.14}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Evaluate \(\iint_R \sqrt{x^2 + y^2} \dd A\) for \(R = \{(x, y) : 1 \le x^2 + y^2 \le 4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(1 \le r^2 \le 4\) means \(1 \le r \le 2\): the ring \(\{(r, \theta) : 1 \le r \le 2,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R \sqrt{x^2 + y^2} \dd A = \int_0^{2\pi} \int_1^2 r \cdot r \dd r \dd\theta = \int_0^{2\pi} \left[\frac{r^3}{3}\right]_1^2 \dd\theta = \int_0^{2\pi} \frac{8 - 1}{3} \dd\theta = \boxed{\frac{14\pi}{3} \approx 14.66}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Evaluate \(\displaystyle\int_{-4}^{4} \int_0^{\sqrt{16 - y^2}} (16 - x^2 - y^2) \dd x \dd y\) using polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(-4 \le y \le 4\) and \(0 \le x \le \sqrt{16 - y^2}\): to the right of the \(y\)-axis and inside \(x^2 + y^2 = 16\). The right half disk \(\{(r, \theta) : 0 \le r \le 4,\ -\pi/2 \le \theta \le \pi/2\}\) (\(x = r\cos\theta \ge 0\) exactly for \(-\pi/2 \le \theta \le \pi/2\)).
+
+\textbf{Convert.} \(16 - x^2 - y^2 = 16 - r^2\); times \(r\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\int_{-\pi/2}^{\pi/2} \int_0^4 (16r - r^3) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} \(\left[8r^2 - \tfrac{r^4}{4}\right]_0^4 = 128 - 64 = 64\).
+
+\textbf{Outer integral.}
+
+\[
+\int_{-\pi/2}^{\pi/2} 64 \dd\theta = \boxed{64\pi \approx 201.06}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 31--40}
+\textbf{Region:} set the two height formulas equal to find the curve where the surfaces meet; in every exercise here it is a circle \(r = c\), and the solid lies over the disk (or ring) inside it. \textbf{Top and bottom:} compare the heights at one point of the region. \textbf{Volume:} \(V = \iint_R (z_{\text{top}} - z_{\text{bot}}) \dd A\), computed with Theorem 16.3.
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Find the volume of the solid bounded by the paraboloid \(z = x^2 + y^2\) and the plane \(z = 9\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The surfaces meet where \(x^2 + y^2 = 9\), that is \(r = 3\). The solid lies over the disk \(0 \le r \le 3\), \(0 \le \theta \le 2\pi\).
+
+\textbf{Top and bottom.} For \(r < 3\), \(r^2 < 9\): the plane \(z = 9\) is on top. Height \(9 - r^2\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\begin{aligned}
+V &= \int_0^{2\pi} \int_0^3 (9 - r^2)\, r \dd r \dd\theta = \int_0^{2\pi} \left[\frac{9r^2}{2} - \frac{r^4}{4}\right]_0^3 \dd\theta \\
+&= \int_0^{2\pi} \left(\frac{81}{2} - \frac{81}{4}\right) \dd\theta = \int_0^{2\pi} \frac{81}{4} \dd\theta = \boxed{\frac{81\pi}{2} \approx 127.23}
+\end{aligned}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Find the volume of the solid bounded by the paraboloid \(z = 2 - x^2 - y^2\) and the plane \(z = 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(2 - r^2 = 1\) gives \(r = 1\). The bounded solid is the cap of the paraboloid above the plane, over the disk \(0 \le r \le 1\).
+
+\textbf{Top and bottom.} For \(r < 1\), \(2 - r^2 > 1\): the paraboloid is on top. Height \(2 - r^2 - 1 = 1 - r^2\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^1 (1 - r^2)\, r \dd r \dd\theta = \int_0^{2\pi} \left[\frac{r^2}{2} - \frac{r^4}{4}\right]_0^1 \dd\theta = \int_0^{2\pi} \frac14 \dd\theta = \boxed{\frac{\pi}{2} \approx 1.571}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Find the volume of the solid bounded by the paraboloids \(z = x^2 + y^2\) and \(z = 2 - x^2 - y^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(r^2 = 2 - r^2\) gives \(r^2 = 1\), \(r = 1\). Disk \(0 \le r \le 1\).
+
+\textbf{Top and bottom.} At \(r = 0\): \(0 < 2\), so \(z = 2 - r^2\) is on top. Height \((2 - r^2) - r^2 = 2 - 2r^2\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^1 (2 - 2r^2)\, r \dd r \dd\theta = \int_0^{2\pi} \left[r^2 - \frac{r^4}{2}\right]_0^1 \dd\theta = \int_0^{2\pi} \frac12 \dd\theta = \boxed{\pi \approx 3.142}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Find the volume of the solid bounded by the paraboloids \(z = 2x^2 + y^2\) and \(z = 27 - x^2 - 2y^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} Setting the heights equal: \(2x^2 + y^2 = 27 - x^2 - 2y^2\), so \(3x^2 + 3y^2 = 27\), \(x^2 + y^2 = 9\), \(r = 3\). Disk \(0 \le r \le 3\).
+
+\textbf{Top and bottom.} At the origin \(0 < 27\), so \(z = 27 - x^2 - 2y^2\) is on top. Height
+
+\[
+(27 - x^2 - 2y^2) - (2x^2 + y^2) = 27 - 3x^2 - 3y^2 = 27 - 3r^2 .
+\]
+
+\textbf{Theorem 16.3.}
+
+\[
+\begin{aligned}
+V &= \int_0^{2\pi} \int_0^3 (27r - 3r^3) \dd r \dd\theta = \int_0^{2\pi} \left[\frac{27r^2}{2} - \frac{3r^4}{4}\right]_0^3 \dd\theta \\
+&= \int_0^{2\pi} \left(\frac{243}{2} - \frac{243}{4}\right) \dd\theta = \int_0^{2\pi} \frac{243}{4} \dd\theta = \boxed{\frac{243\pi}{2} \approx 381.70}
+\end{aligned}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Find the volume of the solid bounded below by the paraboloid \(z = x^2 + y^2 - x - y\) and above by the plane \(x + y + z = 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Height.} The plane is \(z = 4 - x - y\). Top minus bottom:
+
+\[
+(4 - x - y) - (x^2 + y^2 - x - y) = 4 - x^2 - y^2 = 4 - r^2 .
+\]
+
+\textbf{Region.} The surfaces meet where \(4 - r^2 = 0\), \(r = 2\); inside, \(4 - r^2 > 0\), so the plane is on top. Disk \(0 \le r \le 2\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^2 (4r - r^3) \dd r \dd\theta = \int_0^{2\pi} \left[2r^2 - \frac{r^4}{4}\right]_0^2 \dd\theta = \int_0^{2\pi} 4 \dd\theta = \boxed{8\pi \approx 25.13}
+\]
+
+The terms \(-x - y\) cancel, so the volume equals that of Exercise 16.
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Find the volume of the solid bounded by the cylinder \(x^2 + y^2 = 4\) and the planes \(z = 3 - x\) and \(z = x - 3\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The cylinder gives the disk \(0 \le r \le 2\), \(0 \le \theta \le 2\pi\).
+
+\textbf{Top and bottom.} On the disk \(-2 \le x \le 2\), so \(3 - x \ge 1 > 0\) and \(x - 3 \le -1 < 0\): the plane \(z = 3 - x\) is on top. Height \((3 - x) - (x - 3) = 6 - 2x = 6 - 2r\cos\theta\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^2 (6 - 2r\cos\theta)\, r \dd r \dd\theta = \int_0^{2\pi} \int_0^2 \left(6r - 2r^2\cos\theta\right) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\left[3r^2 - \frac{2r^3}{3}\cos\theta\right]_0^2 = 12 - \frac{16}{3}\cos\theta .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{2\pi} \left(12 - \frac{16}{3}\cos\theta\right) \dd\theta = \left[12\theta - \frac{16}{3}\sin\theta\right]_0^{2\pi} = \boxed{24\pi \approx 75.40}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Find the volume of the solid bounded by the paraboloid \(z = 18 - x^2 - 3y^2\) and the hyperbolic paraboloid \(z = x^2 - y^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(18 - x^2 - 3y^2 = x^2 - y^2\) gives \(2x^2 + 2y^2 = 18\), \(r = 3\). Disk \(0 \le r \le 3\).
+
+\textbf{Top and bottom.} At the origin \(18 > 0\): the paraboloid is on top. Height
+
+\[
+(18 - x^2 - 3y^2) - (x^2 - y^2) = 18 - 2x^2 - 2y^2 = 18 - 2r^2 .
+\]
+
+\textbf{Theorem 16.3.}
+
+\[
+\begin{aligned}
+V &= \int_0^{2\pi} \int_0^3 (18r - 2r^3) \dd r \dd\theta = \int_0^{2\pi} \left[9r^2 - \frac{r^4}{2}\right]_0^3 \dd\theta \\
+&= \int_0^{2\pi} \left(81 - \frac{81}{2}\right) \dd\theta = \int_0^{2\pi} \frac{81}{2} \dd\theta = \boxed{81\pi \approx 254.47}
+\end{aligned}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Find the volume of the solid outside the cylinder \(x^2 + y^2 = 1\), below \(z = -x^2 + y^2 + 8\) and above \(z = x^2 + 3y^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The two surfaces meet where \(-x^2 + y^2 + 8 = x^2 + 3y^2\), that is \(2x^2 + 2y^2 = 8\), \(r = 2\). Outside the cylinder means \(r \ge 1\). So \(R = \{(r, \theta) : 1 \le r \le 2,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Top and bottom.} Height
+
+\[
+(-x^2 + y^2 + 8) - (x^2 + 3y^2) = 8 - 2x^2 - 2y^2 = 8 - 2r^2 ,
+\]
+
+which is \(\ge 0\) for \(r \le 2\), so \(z = -x^2 + y^2 + 8\) is on top over \(R\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_1^2 (8r - 2r^3) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\left[4r^2 - \frac{r^4}{2}\right]_1^2 = (16 - 8) - \left(4 - \frac12\right) = 8 - \frac72 = \frac92 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac92 \dd\theta = \boxed{9\pi \approx 28.27}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Find the volume of the solid outside the cylinder \(x^2 + y^2 = 1\), below the sphere \(x^2 + y^2 + z^2 = 8\) and above the cone \(z = \sqrt{x^2 + y^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Surfaces.} The upper half of the sphere is \(z = \sqrt{8 - r^2}\); the cone is \(z = r\).
+
+\textbf{Region.} They meet where \(\sqrt{8 - r^2} = r\): squaring, \(8 - r^2 = r^2\), \(r = 2\) (and then both sides equal \(2\), so the root is valid). Outside the cylinder: \(r \ge 1\). So \(R = \{(r, \theta) : 1 \le r \le 2,\ 0 \le \theta \le 2\pi\}\).
+
+\textbf{Top and bottom.} At \(r = 1\): \(\sqrt7 > 1\), so the sphere is on top for \(1 \le r < 2\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_1^2 \left(\sqrt{8 - r^2} - r\right) r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral, first part.} Substitute \(u = 8 - r^2\), \(\dd u = -2r \dd r\); \(r = 1 \to u = 7\), \(r = 2 \to u = 4\):
+
+\[
+\int_1^2 r\sqrt{8 - r^2} \dd r = -\frac12\int_7^4 u^{1/2} \dd u = \frac12\int_4^7 u^{1/2} \dd u = \frac12\cdot\frac23\Big[u^{3/2}\Big]_4^7 = \frac13\left(7\sqrt7 - 8\right).
+\]
+
+\textbf{Inner integral, second part.} \(\int_1^2 r^2 \dd r = \left[\tfrac{r^3}{3}\right]_1^2 = \tfrac73\).
+
+\textbf{Inner integral.} \(\tfrac13\left(7\sqrt7 - 8\right) - \tfrac73 = \tfrac13\left(7\sqrt7 - 15\right)\).
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac{7\sqrt7 - 15}{3} \dd\theta = \boxed{\frac{2\pi}{3}\left(7\sqrt7 - 15\right) \approx 7.37}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Find the volume of the solid bounded by the cone \(z = 2 - \sqrt{x^2 + y^2}\) and the upper sheet \(z = \sqrt{1 + x^2 + y^2}\) of a hyperboloid of two sheets.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In polar coordinates the cone is \(z = 2 - r\) and the hyperboloid \(z = \sqrt{1 + r^2}\). Setting them equal: \(2 - r = \sqrt{1 + r^2}\). Squaring, \(4 - 4r + r^2 = 1 + r^2\), so \(r = \tfrac34\). Check: \(2 - \tfrac34 = \tfrac54\) and \(\sqrt{1 + \tfrac{9}{16}} = \sqrt{\tfrac{25}{16}} = \tfrac54\). Disk \(0 \le r \le \tfrac34\).
+
+\textbf{Top and bottom.} At \(r = 0\): cone \(2\), hyperboloid \(1\). The cone is on top. Height \(2 - r - \sqrt{1 + r^2}\).
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^{3/4} \left(2 - r - \sqrt{1 + r^2}\right) r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} With \(\int r\sqrt{1 + r^2} \dd r = \tfrac13(1 + r^2)^{3/2}\) (heading before Exercise 19):
+
+\[
+\begin{aligned}
+\int_0^{3/4} \left(2r - r^2 - r\sqrt{1 + r^2}\right) \dd r &= \left[r^2 - \frac{r^3}{3} - \frac13\left(1 + r^2\right)^{3/2}\right]_0^{3/4} \\
+&= \left(\frac{9}{16} - \frac{9}{64} - \frac13\cdot\frac{125}{64}\right) - \left(0 - 0 - \frac13\right) \\
+&= \frac{108}{192} - \frac{27}{192} - \frac{125}{192} + \frac{64}{192} = \frac{20}{192} = \frac{5}{48} .
+\end{aligned}
+\]
+
+(Here \(\left(\tfrac{25}{16}\right)^{3/2} = \tfrac{125}{64}\).)
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac{5}{48} \dd\theta = \boxed{\frac{5\pi}{24} \approx 0.654}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 41--46}
+\textbf{Region:} find the angles where the boundary curves meet (set the formulas equal, or find where \(r = 0\)), then follow a ray from the origin at a test angle to see which curve it crosses first. The answer is written with Theorem 16.4 as \(\int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} g(r, \theta)\, r \dd r \dd\theta\) (the function to be integrated is called \(g(r, \theta)\) in these exercises, as in the book; the entry curve is written out explicitly, so no clash arises).
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Sketch the region inside the limaçon \(r = 1 + \tfrac12\cos\theta\) and write \(\iint_R g(r, \theta) \dd A\) as an iterated integral in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(r = 1 + \tfrac12\cos\theta \ge 1 - \tfrac12 = \tfrac12 > 0\) for every \(\theta\), so the curve never passes through the origin and is traced once as \(\theta\) goes from \(0\) to \(2\pi\). Key points: \(\theta = 0\): \(r = \tfrac32\) at \((1.5, 0)\); \(\theta = \pm\pi/2\): \(r = 1\) at \((0, \pm1)\); \(\theta = \pi\): \(r = \tfrac12\) at \((-0.5, 0)\). It is an egg-shaped curve without an inner loop. Every ray from the origin starts inside the region and leaves on the limaçon.
+
+\[
+\boxed{\iint_R g(r, \theta) \dd A = \int_0^{2\pi} \int_0^{1 + \frac12\cos\theta} g(r, \theta)\, r \dd r \dd\theta}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex41}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Sketch the region inside the leaf of the rose \(r = 2\sin 2\theta\) in the first quadrant and write \(\iint_R g(r, \theta) \dd A\) as an iterated integral in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} For \(0 \le \theta \le \pi/2\), \(2\theta \in [0, \pi]\), so \(r = 2\sin 2\theta \ge 0\): this range traces one leaf in the first quadrant, starting and ending at the origin (\(r = 0\) at \(\theta = 0\) and \(\theta = \pi/2\)). The tip is at \(\theta = \pi/4\), \(r = 2\), the point \(\left(\sqrt2, \sqrt2\right)\). Each ray with \(0 \le \theta \le \pi/2\) runs from the origin to the leaf.
+
+\[
+\boxed{\iint_R g(r, \theta) \dd A = \int_0^{\pi/2} \int_0^{2\sin 2\theta} g(r, \theta)\, r \dd r \dd\theta}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex42}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Sketch the region inside the lobe of the lemniscate \(r^2 = 2\sin 2\theta\) in the first quadrant and write \(\iint_R g(r, \theta) \dd A\) as an iterated integral in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(r^2 = 2\sin 2\theta\) needs \(\sin 2\theta \ge 0\); in the first quadrant that holds for all \(0 \le \theta \le \pi/2\), and then \(r = \sqrt{2\sin 2\theta}\). It is \(0\) at \(\theta = 0\) and \(\theta = \pi/2\) and largest at \(\theta = \pi/4\), where \(r = \sqrt2\), the point \((1, 1)\). Each ray runs from the origin to the lobe.
+
+\[
+\boxed{\iint_R g(r, \theta) \dd A = \int_0^{\pi/2} \int_0^{\sqrt{2\sin 2\theta}} g(r, \theta)\, r \dd r \dd\theta}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex43}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Sketch the region outside the circle \(r = 2\) and inside the circle \(r = 4\sin\theta\), and write \(\iint_R g(r, \theta) \dd A\) as an iterated integral in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{The curves.} \(r = 4\sin\theta\) is the circle \(x^2 + (y - 2)^2 = 4\) (center \((0, 2)\), radius \(2\)), traced for \(0 \le \theta \le \pi\). \(r = 2\) is the circle of radius \(2\) about the origin.
+
+\textbf{Meeting angles.} \(4\sin\theta = 2\) gives \(\sin\theta = \tfrac12\), so \(\theta = \pi/6\) or \(\theta = 5\pi/6\). The points are \(\left(\pm\sqrt3, 1\right)\).
+
+\textbf{Inside and outside.} At the test angle \(\theta = \pi/2\): \(4\sin\theta = 4 > 2\). So for \(\pi/6 \le \theta \le 5\pi/6\) a ray enters \(R\) at \(r = 2\) and leaves at \(r = 4\sin\theta\). For other angles \(4\sin\theta < 2\) and the ray meets no point of \(R\).
+
+\[
+\boxed{\iint_R g(r, \theta) \dd A = \int_{\pi/6}^{5\pi/6} \int_2^{4\sin\theta} g(r, \theta)\, r \dd r \dd\theta}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex44}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Sketch the region outside the circle \(r = 1\) and inside the rose \(r = 2\sin 3\theta\) in the first quadrant, and write \(\iint_R g(r, \theta) \dd A\) as an iterated integral in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{The leaf in the first quadrant.} \(r = 2\sin 3\theta \ge 0\) when \(0 \le 3\theta \le \pi\), that is \(0 \le \theta \le \pi/3\); this traces one leaf with tip at \(\theta = \pi/6\), \(r = 2\). For \(\pi/3 < \theta < 2\pi/3\) the formula gives \(r < 0\), and those points lie in the opposite direction (the third and fourth quadrants), so they are not in the first quadrant. The next leaf with \(r \ge 0\) starts at \(\theta = 2\pi/3\), in the second quadrant. So the only part of the rose in the first quadrant is the leaf \(0 \le \theta \le \pi/3\).
+
+\textbf{Meeting angles.} \(2\sin 3\theta = 1\) gives \(\sin 3\theta = \tfrac12\); with \(0 \le 3\theta \le \pi\): \(3\theta = \pi/6\) or \(3\theta = 5\pi/6\), so \(\theta = \pi/18\) or \(\theta = 5\pi/18\).
+
+\textbf{Inside and outside.} At \(\theta = \pi/6\): \(2\sin(\pi/2) = 2 > 1\). So for \(\pi/18 \le \theta \le 5\pi/18\) the ray enters at \(r = 1\) and leaves at \(r = 2\sin 3\theta\).
+
+\[
+\boxed{\iint_R g(r, \theta) \dd A = \int_{\pi/18}^{5\pi/18} \int_1^{2\sin 3\theta} g(r, \theta)\, r \dd r \dd\theta}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex45}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Sketch the region outside the circle \(r = \tfrac12\) and inside the cardioid \(r = 1 + \cos\theta\), and write \(\iint_R g(r, \theta) \dd A\) as an iterated integral in polar coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Meeting angles.} \(1 + \cos\theta = \tfrac12\) gives \(\cos\theta = -\tfrac12\), so \(\theta = \pm 2\pi/3\) (equivalently \(2\pi/3\) and \(4\pi/3\)). The points are \(\left(-\tfrac14, \pm\tfrac{\sqrt3}{4}\right)\).
+
+\textbf{Inside and outside.} At \(\theta = 0\): \(1 + \cos 0 = 2 > \tfrac12\). So for \(-2\pi/3 \le \theta \le 2\pi/3\) a ray enters \(R\) at \(r = \tfrac12\) and leaves at the cardioid. For \(2\pi/3 < \theta < 4\pi/3\), \(1 + \cos\theta < \tfrac12\): the cardioid is inside the circle and the ray meets no point of \(R\).
+
+\[
+\boxed{\iint_R g(r, \theta) \dd A = \int_{-2\pi/3}^{2\pi/3} \int_{1/2}^{1 + \cos\theta} g(r, \theta)\, r \dd r \dd\theta}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex46}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 47--52}
+By the area formula (Theorem 16.4 with integrand \(1\)): \(A = \int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} r \dd r \dd\theta\). The inner integral is always \(\tfrac12\big(h^2 - g^2\big)\); then the outer integral uses the power reduction formulas from the key formulas.
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Use a double integral to find the area of the half ring \(\{(r, \theta) : 1 \le r \le 2,\ 0 \le \theta \le \pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Theorem 16.3.}
+
+\[
+A = \int_0^{\pi} \int_1^2 r \dd r \dd\theta = \int_0^{\pi} \left[\frac{r^2}{2}\right]_1^2 \dd\theta = \int_0^{\pi} \frac{4 - 1}{2} \dd\theta = \boxed{\frac{3\pi}{2} \approx 4.712}
+\]
+
+\textbf{Check.} Half of the ring area \(\pi(2^2 - 1^2) = 3\pi\).
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Use a double integral to find the area of the region bounded by the cardioid \(r = 2(1 - \sin\theta)\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(r = 2(1 - \sin\theta) \ge 0\) for all \(\theta\) (it is \(0\) only at \(\theta = \pi/2\)), and the curve is traced once for \(0 \le \theta \le 2\pi\). So \(R = \{(r, \theta) : 0 \le \theta \le 2\pi,\ 0 \le r \le 2(1 - \sin\theta)\}\).
+
+\textbf{Theorem 16.4.}
+
+\[
+A = \int_0^{2\pi} \int_0^{2(1 - \sin\theta)} r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} \(\left[\tfrac{r^2}{2}\right]_0^{2(1 - \sin\theta)} = 2(1 - \sin\theta)^2 = 2\left(1 - 2\sin\theta + \sin^2\theta\right)\).
+
+\textbf{Outer integral.} Using \(\int_0^{2\pi} \sin\theta \dd\theta = 0\) and \(\int_0^{2\pi} \sin^2\theta \dd\theta = \pi\):
+
+\[
+A = 2\left(\int_0^{2\pi} 1 \dd\theta - 2\int_0^{2\pi} \sin\theta \dd\theta + \int_0^{2\pi} \sin^2\theta \dd\theta\right) = 2(2\pi - 0 + \pi) = \boxed{6\pi \approx 18.85}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex48}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Use a double integral to find the area of the region bounded by all the leaves of the rose \(r = 2\cos 3\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(r = 2\cos 3\theta \ge 0\) when \(\cos 3\theta \ge 0\). In one full turn \(-\pi/6 \le \theta \le 11\pi/6\) this happens on three intervals, each of length \(\pi/3\): \([-\pi/6, \pi/6]\), \([\pi/2, 5\pi/6]\) and \([7\pi/6, 3\pi/2]\). Each traces one leaf; on the gaps \(r < 0\) and the points traced repeat the same three leaves, so they are not counted again. The three leaves are congruent (the rose is unchanged by rotation through \(2\pi/3\)).
+
+\textbf{Theorem 16.4 for one leaf.}
+
+\[
+A_{\text{leaf}} = \int_{-\pi/6}^{\pi/6} \int_0^{2\cos 3\theta} r \dd r \dd\theta = \int_{-\pi/6}^{\pi/6} 2\cos^2 3\theta \dd\theta .
+\]
+
+\textbf{Outer integral.} With \(\cos^2 3\theta = \tfrac12(1 + \cos 6\theta)\):
+
+\[
+A_{\text{leaf}} = \int_{-\pi/6}^{\pi/6} (1 + \cos 6\theta) \dd\theta = \left[\theta + \frac{\sin 6\theta}{6}\right]_{-\pi/6}^{\pi/6} = \frac{\pi}{3} + \frac{\sin\pi - \sin(-\pi)}{6} = \frac{\pi}{3} .
+\]
+
+\textbf{All leaves.}
+
+\[
+A = 3\cdot\frac{\pi}{3} = \boxed{\pi \approx 3.142}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex49}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Use a double integral to find the area of the region inside both the cardioid \(r = 1 - \cos\theta\) and the circle \(r = 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Meeting angles.} \(1 - \cos\theta = 1\) gives \(\cos\theta = 0\), \(\theta = \pi/2\) or \(3\pi/2\) (the points \((0, \pm1)\)). The cardioid also passes through the origin (at \(\theta = 0\)), which lies inside the circle, so the curves have no other common point.
+
+\textbf{Inner curve.} A point is in both regions when \(r \le \min(1 - \cos\theta, 1)\). For \(-\pi/2 \le \theta \le \pi/2\), \(\cos\theta \ge 0\), so \(1 - \cos\theta \le 1\): the cardioid is the outer boundary of \(R\). For \(\pi/2 \le \theta \le 3\pi/2\), \(\cos\theta \le 0\), so \(1 - \cos\theta \ge 1\): the circle is the outer boundary. Split \(R\) at these angles.
+
+\textbf{Theorem 16.4, two pieces.}
+
+\[
+A = \int_{-\pi/2}^{\pi/2} \int_0^{1 - \cos\theta} r \dd r \dd\theta + \int_{\pi/2}^{3\pi/2} \int_0^{1} r \dd r \dd\theta .
+\]
+
+\textbf{First piece.} Inner integral \(\tfrac12(1 - \cos\theta)^2 = \tfrac12\left(1 - 2\cos\theta + \cos^2\theta\right)\). Then
+
+\[
+\begin{aligned}
+\frac12\int_{-\pi/2}^{\pi/2} \left(1 - 2\cos\theta + \cos^2\theta\right) \dd\theta &= \frac12\left[\theta - 2\sin\theta + \frac{\theta}{2} + \frac{\sin 2\theta}{4}\right]_{-\pi/2}^{\pi/2} \\
+&= \frac12\left[\pi - 2(1 - (-1)) + \frac{\pi}{2} + 0\right] = \frac12\left(\frac{3\pi}{2} - 4\right) = \frac{3\pi}{4} - 2 .
+\end{aligned}
+\]
+
+\textbf{Second piece.} \(\int_{\pi/2}^{3\pi/2} \tfrac12 \dd\theta = \tfrac{\pi}{2}\) (half of the unit disk).
+
+\textbf{Total.}
+
+\[
+A = \frac{3\pi}{4} - 2 + \frac{\pi}{2} = \boxed{\frac{5\pi}{4} - 2 \approx 1.927}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex50}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Use a double integral to find the area of the region inside both cardioids \(r = 1 + \sin\theta\) and \(r = 1 + \cos\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Meeting angles.} \(1 + \sin\theta = 1 + \cos\theta\) gives \(\tan\theta = 1\), \(\theta = \pi/4\) or \(5\pi/4\). The two curves also both pass through the origin (\(r = 1 + \sin\theta = 0\) at \(\theta = 3\pi/2\), \(r = 1 + \cos\theta = 0\) at \(\theta = \pi\)); the origin is a boundary point of \(R\) but does not change the description below.
+
+\textbf{Inner curve.} \(R = \{r \le \min(1 + \sin\theta, 1 + \cos\theta)\}\). For \(\pi/4 \le \theta \le 5\pi/4\), \(\sin\theta \ge \cos\theta\) (test: \(\theta = \pi/2\), \(1 \ge 0\)), so the boundary is \(r = 1 + \cos\theta\). For \(5\pi/4 \le \theta \le 9\pi/4\), the boundary is \(r = 1 + \sin\theta\).
+
+\textbf{Symmetry.} Reflection in the line \(y = x\) sends \((r, \theta)\) to \((r, \pi/2 - \theta)\) and swaps \(\sin\theta\) and \(\cos\theta\), so it swaps the two cardioids and maps \(R\) to itself, exchanging the two pieces. Both pieces have the same area:
+
+\[
+A = 2\int_{\pi/4}^{5\pi/4} \int_0^{1 + \cos\theta} r \dd r \dd\theta = \int_{\pi/4}^{5\pi/4} (1 + \cos\theta)^2 \dd\theta .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\begin{aligned}
+\int_{\pi/4}^{5\pi/4} \left(1 + 2\cos\theta + \cos^2\theta\right) \dd\theta &= \left[\theta + 2\sin\theta + \frac{\theta}{2} + \frac{\sin 2\theta}{4}\right]_{\pi/4}^{5\pi/4} \\
+&= \pi + 2\left(-\frac{\sqrt2}{2} - \frac{\sqrt2}{2}\right) + \frac{\pi}{2} + \frac{\sin\frac{5\pi}{2} - \sin\frac{\pi}{2}}{4} \\
+&= \frac{3\pi}{2} - 2\sqrt2 + 0 .
+\end{aligned}
+\]
+
+\[
+\boxed{A = \frac{3\pi}{2} - 2\sqrt2 \approx 1.884}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex51}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Use a double integral to find the area of the region bounded by the spiral \(r = 2\theta\), \(0 \le \theta \le \pi\), and the \(x\)-axis.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The spiral starts at the origin (\(\theta = 0\)) and ends at \(r = 2\pi\), \(\theta = \pi\), the point \((-2\pi, 0)\) on the negative \(x\)-axis. Together with the segment of the \(x\)-axis from \(-2\pi\) to \(0\) it encloses a region in the upper half plane. A ray at angle \(\theta \in [0, \pi]\) runs from the origin to the spiral: \(R = \{(r, \theta) : 0 \le \theta \le \pi,\ 0 \le r \le 2\theta\}\).
+
+\textbf{Theorem 16.4.}
+
+\[
+A = \int_0^{\pi} \int_0^{2\theta} r \dd r \dd\theta = \int_0^{\pi} \frac{(2\theta)^2}{2} \dd\theta = \int_0^{\pi} 2\theta^2 \dd\theta = \left[\frac{2\theta^3}{3}\right]_0^{\pi} = \boxed{\frac{2\pi^3}{3} \approx 20.67}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex52}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Find the average distance from the origin of the points of the disk \(\{(r, \theta) : 0 \le r \le a\}\) (with \(a > 0\)).
+\end{exercise}
+\begin{solution}
+\textbf{Average value.} The distance from the origin is \(\sqrt{x^2 + y^2} = r\). The disk has area \(\pi a^2\). So
+
+\[
+\bar d = \frac{1}{\pi a^2} \int_0^{2\pi} \int_0^a r \cdot r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} \(\int_0^a r^2 \dd r = \tfrac{a^3}{3}\).
+
+\textbf{Outer integral.} \(\int_0^{2\pi} \tfrac{a^3}{3} \dd\theta = \tfrac{2\pi a^3}{3}\).
+
+\[
+\bar d = \frac{2\pi a^3/3}{\pi a^2} = \boxed{\frac{2a}{3}}
+\]
+
+The average is more than half the radius, because there is more area far from the center than near it.
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Find the average value of \(1/r^2\) over the ring \(\{(r, \theta) : 2 \le r \le 4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Area.} \(\pi(4^2 - 2^2) = 12\pi\).
+
+\textbf{Integral.} By Theorem 16.3 (\(1/r^2\) is continuous for \(r \ge 2\)):
+
+\[
+\int_0^{2\pi} \int_2^4 \frac{1}{r^2}\, r \dd r \dd\theta = \int_0^{2\pi} \Big[\ln r\Big]_2^4 \dd\theta = \int_0^{2\pi} \ln 2 \dd\theta = 2\pi\ln 2 .
+\]
+
+\textbf{Average.}
+
+\[
+\overline{1/r^2} = \frac{2\pi\ln 2}{12\pi} = \boxed{\frac{\ln 2}{6} \approx 0.1155}
+\]
+
+\textbf{Check.} The value lies between the smallest and largest values of \(1/r^2\) on the ring, \(\tfrac1{16} = 0.0625\) and \(\tfrac14 = 0.25\).
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Decide whether each statement is true and explain or give a counterexample. (a) For the unit disk \(R\), \(\iint_R (x^2 + y^2) \dd A = \int_0^{2\pi} \int_0^1 r^2 \dd r \dd\theta\). (b) The average distance from the origin of the points of the hemisphere \(z = \sqrt{4 - x^2 - y^2}\) is \(2\). (c) \(\int_0^1 \int_0^{\sqrt{1 - y^2}} e^{x^2 + y^2} \dd x \dd y\) is easier in polar than in Cartesian coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} The factor \(r\) from \(\dd A = r \dd r \dd\theta\) is missing. The correct integral is
+
+\[
+\int_0^{2\pi} \int_0^1 r^2 \cdot r \dd r \dd\theta = 2\pi\cdot\frac14 = \frac{\pi}{2},
+\]
+
+while the stated one is \(2\pi\cdot\tfrac13 = \tfrac{2\pi}{3} \ne \tfrac{\pi}{2}\).
+
+\textbf{(b) True.} Every point \((x, y, z)\) of the hemisphere satisfies \(x^2 + y^2 + z^2 = 4\), so its distance from the origin is exactly \(2\). A constant function has average equal to that constant.
+
+\textbf{(c) True.} The limits \(0 \le y \le 1\), \(0 \le x \le \sqrt{1 - y^2}\) describe the quarter of the unit disk in the first quadrant. In polar coordinates
+
+\[
+\int_0^{\pi/2} \int_0^1 e^{r^2} r \dd r \dd\theta = \frac{\pi}{2}\cdot\left[\frac{e^{r^2}}{2}\right]_0^1 = \frac{\pi}{4}(e - 1),
+\]
+
+using \(u = r^2\), \(\dd u = 2r \dd r\). In Cartesian coordinates the inner integral \(\int e^{x^2}e^{y^2} \dd x\) needs an antiderivative of \(e^{x^2}\), which is not elementary (and the other order has the same problem).
+
+\[
+\boxed{\text{(a) False} \quad \text{(b) True} \quad \text{(c) True}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Use integration to show that the circles \(r = 2a\cos\theta\) and \(r = 2a\sin\theta\) have the same area, \(\pi a^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Assumption.} Take \(a > 0\). (For \(a < 0\) the same circles are traced for \(\theta\) in the opposite half turns; the integrals below then run over \([\pi/2, 3\pi/2]\) and \([\pi, 2\pi]\) and give the same value \(\pi a^2\), since only \(a^2\) appears.)
+
+\textbf{First circle.} \(r = 2a\cos\theta \ge 0\) for \(-\pi/2 \le \theta \le \pi/2\), and this traces the circle once. By the area formula,
+
+\[
+A_1 = \int_{-\pi/2}^{\pi/2} \int_0^{2a\cos\theta} r \dd r \dd\theta = \int_{-\pi/2}^{\pi/2} 2a^2\cos^2\theta \dd\theta = 2a^2\left[\frac{\theta}{2} + \frac{\sin 2\theta}{4}\right]_{-\pi/2}^{\pi/2} = 2a^2\cdot\frac{\pi}{2} = \pi a^2 .
+\]
+
+\textbf{Second circle.} \(r = 2a\sin\theta \ge 0\) for \(0 \le \theta \le \pi\), tracing the circle once:
+
+\[
+A_2 = \int_0^{\pi} \int_0^{2a\sin\theta} r \dd r \dd\theta = \int_0^{\pi} 2a^2\sin^2\theta \dd\theta = 2a^2\left[\frac{\theta}{2} - \frac{\sin 2\theta}{4}\right]_0^{\pi} = 2a^2\cdot\frac{\pi}{2} = \pi a^2 .
+\]
+
+\[
+\boxed{A_1 = A_2 = \pi a^2}
+\]
+
+This agrees with geometry: both are circles of radius \(|a|\).
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Which bowl holds the most water when filled to a depth of \(4\): the paraboloid \(z = x^2 + y^2\) (\(0 \le z \le 4\)), the cone \(z = \sqrt{x^2 + y^2}\) (\(0 \le z \le 4\)), or the hyperboloid \(z = \sqrt{1 + x^2 + y^2}\) (\(1 \le z \le 5\))?
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} The water fills the region between the bowl (bottom) and the flat water surface (top). The water surface reaches the bowl where the bowl's height equals the water level; this circle is the edge of the region \(R\). The volume is \(\iint_R (\text{level} - \text{bowl}) \dd A\).
+
+\textbf{Paraboloid.} Level \(z = 4\); \(r^2 = 4\) gives \(r = 2\):
+
+\[
+V_P = \int_0^{2\pi} \int_0^2 (4 - r^2)\, r \dd r \dd\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 2\pi(8 - 4) = 8\pi \approx 25.13 .
+\]
+
+\textbf{Cone.} Level \(z = 4\); \(r = 4\):
+
+\[
+V_C = \int_0^{2\pi} \int_0^4 (4 - r)\, r \dd r \dd\theta = 2\pi\left[2r^2 - \frac{r^3}{3}\right]_0^4 = 2\pi\left(32 - \frac{64}{3}\right) = \frac{64\pi}{3} \approx 67.02 .
+\]
+
+\textbf{Hyperboloid.} The bottom is at \(z = 1\), so depth \(4\) means level \(z = 5\); \(\sqrt{1 + r^2} = 5\) gives \(r^2 = 24\), \(r = 2\sqrt6\). With \(F\) from the heading before Exercise 19:
+
+\[
+\begin{aligned}
+V_H &= \int_0^{2\pi} \int_0^{2\sqrt6} \left(5 - \sqrt{1 + r^2}\right) r \dd r \dd\theta = 2\pi\left[\frac{5r^2}{2} - \frac13\left(1 + r^2\right)^{3/2}\right]_0^{2\sqrt6} \\
+&= 2\pi\left[\left(60 - \frac{125}{3}\right) - \left(0 - \frac13\right)\right] = 2\pi\left(60 - \frac{124}{3}\right) = 2\pi\cdot\frac{56}{3} = \frac{112\pi}{3} \approx 117.29 .
+\end{aligned}
+\]
+
+(Here \(25^{3/2} = 125\).)
+
+\[
+\boxed{\text{The hyperboloid bowl holds the most: } \tfrac{112\pi}{3} > \tfrac{64\pi}{3} > 8\pi}
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex57}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+To what height above the bottom must the cone and paraboloid bowls of Exercise 57 be filled to hold the same volume as the hyperboloid bowl filled to depth \(4\)?
+\end{exercise}
+\begin{solution}
+\textbf{Target volume.} \(\tfrac{112\pi}{3}\) (Exercise 57).
+
+\textbf{Paraboloid filled to height \(h\).} Edge \(r^2 = h\), \(r = \sqrt h\):
+
+\[
+V_P(h) = \int_0^{2\pi} \int_0^{\sqrt h} (h - r^2)\, r \dd r \dd\theta = 2\pi\left[\frac{hr^2}{2} - \frac{r^4}{4}\right]_0^{\sqrt h} = 2\pi\left(\frac{h^2}{2} - \frac{h^2}{4}\right) = \frac{\pi h^2}{2} .
+\]
+
+Setting \(\tfrac{\pi h^2}{2} = \tfrac{112\pi}{3}\): \(h^2 = \tfrac{224}{3}\), so \(h = \sqrt{\tfrac{224}{3}} = \tfrac{4\sqrt{42}}{3} \approx 8.64\).
+
+\textbf{Cone filled to height \(h\).} Edge \(r = h\):
+
+\[
+V_C(h) = \int_0^{2\pi} \int_0^{h} (h - r)\, r \dd r \dd\theta = 2\pi\left[\frac{hr^2}{2} - \frac{r^3}{3}\right]_0^{h} = 2\pi\left(\frac{h^3}{2} - \frac{h^3}{3}\right) = \frac{\pi h^3}{3} .
+\]
+
+Setting \(\tfrac{\pi h^3}{3} = \tfrac{112\pi}{3}\): \(h^3 = 112\), so \(h = \sqrt[3]{112} = 2\sqrt[3]{14} \approx 4.82\).
+
+\[
+\boxed{\text{paraboloid: } h = \tfrac{4\sqrt{42}}{3} \approx 8.64, \qquad \text{cone: } h = \sqrt[3]{112} \approx 4.82}
+\]
+
+\textbf{Check.} With \(h = 4\): \(V_P = 8\pi\) and \(V_C = \tfrac{64\pi}{3}\), the values of Exercise 57.
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+For the surface \(z = x^2 - y^2\): (a) find the region in the \(xy\)-plane, in polar coordinates, where \(z \ge 0\); (b) find the volume below the surface and above the sector \(R = \{(r, \theta) : 0 \le r \le a,\ -\pi/4 \le \theta \le \pi/4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} In polar coordinates \(z = r^2\cos^2\theta - r^2\sin^2\theta = r^2\cos 2\theta\). For \(r > 0\), \(z \ge 0\) exactly when \(\cos 2\theta \ge 0\), that is \(-\pi/2 \le 2\theta \le \pi/2\) or \(3\pi/2 \le 2\theta \le 5\pi/2\) (one full turn of \(\theta\)). The origin also has \(z = 0\).
+
+\[
+\boxed{z \ge 0 \text{ for } -\tfrac{\pi}{4} \le \theta \le \tfrac{\pi}{4} \text{ or } \tfrac{3\pi}{4} \le \theta \le \tfrac{5\pi}{4} \text{ (any } r \ge 0\text{)}}
+\]
+
+These are the two wedges between the lines \(y = x\) and \(y = -x\) that contain the \(x\)-axis (\(|y| \le |x|\)).
+
+\begin{center}
+  \input{../figures/16-3-ex59}
+\end{center}
+
+\textbf{(b)} On \(R\), \(z \ge 0\) by part (a). By Theorem 16.3:
+
+\[
+V = \int_{-\pi/4}^{\pi/4} \int_0^a r^2\cos 2\theta \cdot r \dd r \dd\theta = \int_{-\pi/4}^{\pi/4} \cos 2\theta \left[\frac{r^4}{4}\right]_0^a \dd\theta = \frac{a^4}{4}\left[\frac{\sin 2\theta}{2}\right]_{-\pi/4}^{\pi/4} = \frac{a^4}{4}\cdot\frac{1 - (-1)}{2} = \boxed{\frac{a^4}{4}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Use double integrals in polar coordinates to show that a sphere of radius \(a\) has volume \(\tfrac43\pi a^3\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Center the sphere at the origin: \(x^2 + y^2 + z^2 = a^2\). The ball lies between \(z = -\sqrt{a^2 - r^2}\) and \(z = \sqrt{a^2 - r^2}\) over the disk \(0 \le r \le a\). Height \(2\sqrt{a^2 - r^2}\), continuous on the closed disk.
+
+\textbf{Theorem 16.3.}
+
+\[
+V = \int_0^{2\pi} \int_0^a 2\sqrt{a^2 - r^2}\, r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} Substitute \(u = a^2 - r^2\), \(\dd u = -2r \dd r\); \(r = 0 \to u = a^2\), \(r = a \to u = 0\):
+
+\[
+\int_0^a 2r\sqrt{a^2 - r^2} \dd r = \int_0^{a^2} u^{1/2} \dd u = \frac23\Big[u^{3/2}\Big]_0^{a^2} = \frac23 a^3 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+V = \int_0^{2\pi} \frac23 a^3 \dd\theta = \boxed{\frac43\pi a^3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+Find the volume of the solid bounded by the cylinder \((x - 1)^2 + y^2 = 1\), the plane \(z = 0\) and the cone \(z = \sqrt{x^2 + y^2}\). Hint: use symmetry.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The cylinder's cross section is the circle \((x - 1)^2 + y^2 = 1\), that is \(x^2 + y^2 = 2x\), or \(r^2 = 2r\cos\theta\), so \(r = 2\cos\theta\) (circle through the origin, center \((1, 0)\), traced for \(-\pi/2 \le \theta \le \pi/2\)). The solid lies over the disk \(R = \{(r, \theta) : -\pi/2 \le \theta \le \pi/2,\ 0 \le r \le 2\cos\theta\}\), between \(z = 0\) and the cone \(z = r \ge 0\).
+
+\begin{center}
+  \input{../figures/16-3-ex61}
+\end{center}
+
+\textbf{Theorem 16.4.}
+
+\[
+V = \int_{-\pi/2}^{\pi/2} \int_0^{2\cos\theta} r \cdot r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} \(\left[\tfrac{r^3}{3}\right]_0^{2\cos\theta} = \tfrac83\cos^3\theta\).
+
+\textbf{Symmetry.} \(\cos^3\theta\) is even, so the integral over \([-\pi/2, \pi/2]\) is twice the integral over \([0, \pi/2]\) (the solid is symmetric about the \(xz\)-plane).
+
+\textbf{Outer integral.} With \(u = \sin\theta\), \(\dd u = \cos\theta \dd\theta\), \(\cos^2\theta = 1 - u^2\); \(\theta = 0 \to u = 0\), \(\theta = \pi/2 \to u = 1\):
+
+\[
+\int_0^{\pi/2} \cos^3\theta \dd\theta = \int_0^1 (1 - u^2) \dd u = 1 - \frac13 = \frac23 .
+\]
+
+\[
+V = 2\cdot\frac83\cdot\frac23 = \boxed{\frac{32}{9} \approx 3.556}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+Find the volume of the solid bounded by the paraboloid \(z = 2x^2 + 2y^2\), the plane \(z = 0\) and the cylinder \(x^2 + (y - 1)^2 = 1\). Hint: use symmetry.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(x^2 + (y - 1)^2 = 1\) is \(x^2 + y^2 = 2y\), or \(r^2 = 2r\sin\theta\), so \(r = 2\sin\theta\), traced for \(0 \le \theta \le \pi\). The solid lies over \(R = \{(r, \theta) : 0 \le \theta \le \pi,\ 0 \le r \le 2\sin\theta\}\), between \(z = 0\) and \(z = 2r^2 \ge 0\).
+
+\begin{center}
+  \input{../figures/16-3-ex62}
+\end{center}
+
+\textbf{Theorem 16.4.}
+
+\[
+V = \int_0^{\pi} \int_0^{2\sin\theta} 2r^2 \cdot r \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} \(\left[\tfrac{r^4}{2}\right]_0^{2\sin\theta} = \tfrac{16\sin^4\theta}{2} = 8\sin^4\theta\).
+
+\textbf{Symmetry.} \(\sin^4(\pi - \theta) = \sin^4\theta\), so the integral over \([0, \pi]\) is twice the integral over \([0, \pi/2]\) (the solid is symmetric about the \(yz\)-plane).
+
+\textbf{Outer integral.} Power reduction twice:
+
+\[
+\begin{aligned}
+\sin^4\theta &= \left(\frac{1 - \cos 2\theta}{2}\right)^2 = \frac14\left(1 - 2\cos 2\theta + \cos^2 2\theta\right) \\
+&= \frac14\left(1 - 2\cos 2\theta + \frac{1 + \cos 4\theta}{2}\right) = \frac38 - \frac12\cos 2\theta + \frac18\cos 4\theta .
+\end{aligned}
+\]
+
+\[
+\int_0^{\pi/2} \sin^4\theta \dd\theta = \left[\frac{3\theta}{8} - \frac{\sin 2\theta}{4} + \frac{\sin 4\theta}{32}\right]_0^{\pi/2} = \frac{3\pi}{16} .
+\]
+
+\[
+V = 2\cdot 8\cdot\frac{3\pi}{16} = \boxed{3\pi \approx 9.425}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Evaluate \(\iint_R \dfrac{\dd A}{4 + \sqrt{x^2 + y^2}}\) for \(R = \{(r, \theta) : 0 \le r \le 2,\ \pi/2 \le \theta \le 3\pi/2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} \(\sqrt{x^2 + y^2} = r\); the integrand times \(r\) is \(\dfrac{r}{4 + r}\), continuous for \(r \ge 0\).
+
+\textbf{Theorem 16.3.}
+
+\[
+\iint_R \frac{\dd A}{4 + \sqrt{x^2 + y^2}} = \int_{\pi/2}^{3\pi/2} \int_0^2 \frac{r}{4 + r} \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.} Write \(\dfrac{r}{4 + r} = 1 - \dfrac{4}{4 + r}\):
+
+\[
+\int_0^2 \left(1 - \frac{4}{4 + r}\right) \dd r = \Big[r - 4\ln(4 + r)\Big]_0^2 = 2 - 4\ln 6 + 4\ln 4 = 2 - 4\ln\frac32 .
+\]
+
+\textbf{Outer integral.} The angle covered is \(\pi\):
+
+\[
+\int_{\pi/2}^{3\pi/2} \left(2 - 4\ln\frac32\right) \dd\theta = \boxed{\pi\left(2 - 4\ln\frac32\right) \approx 1.188}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Evaluate \(\iint_R \dfrac{x - y}{x^2 + y^2 + 1} \dd A\), where \(R\) is the unit disk centered at the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} \(R = \{(r, \theta) : 0 \le r \le 1,\ 0 \le \theta \le 2\pi\}\); \(x - y = r(\cos\theta - \sin\theta)\), \(x^2 + y^2 + 1 = r^2 + 1\).
+
+\textbf{Theorem 16.3.} The integrand is continuous (the denominator is \(\ge 1\)):
+
+\[
+\int_0^{2\pi} \int_0^1 \frac{r(\cos\theta - \sin\theta)}{r^2 + 1}\, r \dd r \dd\theta = \left(\int_0^1 \frac{r^2}{r^2 + 1} \dd r\right)\left(\int_0^{2\pi} (\cos\theta - \sin\theta) \dd\theta\right),
+\]
+
+because the integrand is a product of a function of \(r\) and a function of \(\theta\) and the limits are constants.
+
+\textbf{The \(\theta\) factor.} \(\int_0^{2\pi} (\cos\theta - \sin\theta) \dd\theta = \Big[\sin\theta + \cos\theta\Big]_0^{2\pi} = 1 - 1 = 0\).
+
+\textbf{The \(r\) factor} is finite: \(\int_0^1 \left(1 - \frac{1}{r^2 + 1}\right) \dd r = 1 - \frac{\pi}{4}\).
+
+\[
+\iint_R \frac{x - y}{x^2 + y^2 + 1} \dd A = \left(1 - \frac{\pi}{4}\right)\cdot 0 = \boxed{0}
+\]
+
+\textbf{Reason (symmetry).} The disk is symmetric about both axes; \(\frac{x}{x^2 + y^2 + 1}\) is odd in \(x\) and \(\frac{y}{x^2 + y^2 + 1}\) is odd in \(y\), so each part integrates to \(0\).
+\end{solution}
+
+\subsection*{Method for Exercises 65--68}
+Each region extends to \(r = \infty\). By the improper integral formula, the integral over \(a \le r \le b\) is computed first and then \(b \to \infty\). The integrands are positive, so the limit (if finite) is the value of the improper integral.
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Evaluate \(\displaystyle\int_0^{\pi/2} \int_1^\infty \frac{\cos\theta}{r^3}\, r \dd r \dd\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} as a limit:
+
+\[
+\int_1^\infty \frac{\cos\theta}{r^2} \dd r = \cos\theta \lim_{b \to \infty} \left[-\frac{1}{r}\right]_1^b = \cos\theta \lim_{b \to \infty} \left(1 - \frac{1}{b}\right) = \cos\theta .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi/2} \cos\theta \dd\theta = \Big[\sin\theta\Big]_0^{\pi/2} = \boxed{1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+Evaluate \(\iint_R \dfrac{\dd A}{(x^2 + y^2)^{5/2}}\) for \(R = \{(r, \theta) : 1 \le r < \infty,\ 0 \le \theta \le 2\pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} \((x^2 + y^2)^{5/2} = r^5\); times \(r\) gives \(r^{-4}\).
+
+\textbf{Inner integral.}
+
+\[
+\int_1^\infty r^{-4} \dd r = \lim_{b \to \infty} \left[-\frac{1}{3r^3}\right]_1^b = \lim_{b \to \infty} \left(\frac13 - \frac{1}{3b^3}\right) = \frac13 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{2\pi} \frac13 \dd\theta = \boxed{\frac{2\pi}{3} \approx 2.094}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+Evaluate \(\iint_R e^{-x^2 - y^2} \dd A\) for \(R = \{(r, \theta) : 0 \le r < \infty,\ 0 \le \theta \le \pi/2\}\) (the first quadrant).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral.} Substitute \(u = r^2\), \(\dd u = 2r \dd r\):
+
+\[
+\int_0^\infty e^{-r^2} r \dd r = \lim_{b \to \infty} \frac12\int_0^{b^2} e^{-u} \dd u = \lim_{b \to \infty} \frac12\left(1 - e^{-b^2}\right) = \frac12 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi/2} \frac12 \dd\theta = \boxed{\frac{\pi}{4} \approx 0.785}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+Evaluate \(\iint_R \dfrac{\dd A}{(1 + x^2 + y^2)^2}\), where \(R\) is the first quadrant.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The first quadrant is \(\{(r, \theta) : 0 \le r < \infty,\ 0 \le \theta \le \pi/2\}\).
+
+\textbf{Inner integral.} Substitute \(u = 1 + r^2\), \(\dd u = 2r \dd r\); \(r = 0 \to u = 1\), \(r = b \to u = 1 + b^2\):
+
+\[
+\int_0^\infty \frac{r}{(1 + r^2)^2} \dd r = \lim_{b \to \infty} \frac12\int_1^{1 + b^2} u^{-2} \dd u = \lim_{b \to \infty} \frac12\left(1 - \frac{1}{1 + b^2}\right) = \frac12 .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi/2} \frac12 \dd\theta = \boxed{\frac{\pi}{4} \approx 0.785}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+A cake is a hemisphere of radius \(4\) on the \(xy\)-plane. (a) A wedge is cut by two vertical cuts from the center outward at an angle \(\varphi = \pi/4\) apart; find its volume with a double integral and check with geometry. (b) The cake is cut horizontally at height \(z = a > 0\); for what \(a\) (approximately) does the piece above the cut have the volume found in (a)?
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} The cake is the solid under \(z = \sqrt{16 - x^2 - y^2} = \sqrt{16 - r^2}\) over the disk \(r \le 4\).
+
+\textbf{(a)} Place the wedge over the sector \(0 \le r \le 4\), \(0 \le \theta \le \pi/4\). By Theorem 16.3:
+
+\[
+V = \int_0^{\pi/4} \int_0^4 \sqrt{16 - r^2}\, r \dd r \dd\theta .
+\]
+
+Inner integral: substitute \(u = 16 - r^2\), \(\dd u = -2r \dd r\); \(r = 0 \to u = 16\), \(r = 4 \to u = 0\):
+
+\[
+\int_0^4 r\sqrt{16 - r^2} \dd r = \frac12\int_0^{16} u^{1/2} \dd u = \frac13\Big[u^{3/2}\Big]_0^{16} = \frac{64}{3} .
+\]
+
+Outer integral:
+
+\[
+V = \int_0^{\pi/4} \frac{64}{3} \dd\theta = \boxed{\frac{16\pi}{3} \approx 16.76}
+\]
+
+\textbf{Geometry check.} The hemisphere has volume \(\tfrac12\cdot\tfrac43\pi\cdot 4^3 = \tfrac{128\pi}{3}\). The wedge is \(\tfrac{\pi/4}{2\pi} = \tfrac18\) of it: \(\tfrac{128\pi}{3}\cdot\tfrac18 = \tfrac{16\pi}{3}\).
+
+\textbf{(b)} The piece \(D\) above \(z = a\) (with \(0 < a < 4\)) lies over the disk where \(\sqrt{16 - r^2} \ge a\), that is \(r \le \sqrt{16 - a^2}\). Its volume is
+
+\[
+V(a) = \int_0^{2\pi} \int_0^{\sqrt{16 - a^2}} \left(\sqrt{16 - r^2} - a\right) r \dd r \dd\theta .
+\]
+
+Inner integral, first part: with \(u = 16 - r^2\) as above, the limits become \(u = 16\) and \(u = a^2\):
+
+\[
+\int_0^{\sqrt{16 - a^2}} r\sqrt{16 - r^2} \dd r = \frac12\int_{a^2}^{16} u^{1/2} \dd u = \frac13\left(64 - a^3\right)
+\]
+
+(using \((a^2)^{3/2} = a^3\) for \(a > 0\)). Second part: \(a\int_0^{\sqrt{16 - a^2}} r \dd r = \tfrac{a}{2}\left(16 - a^2\right) = 8a - \tfrac{a^3}{2}\). Inner integral:
+
+\[
+\frac{64}{3} - \frac{a^3}{3} - 8a + \frac{a^3}{2} = \frac{64}{3} - 8a + \frac{a^3}{6} .
+\]
+
+Outer integral: \(V(a) = 2\pi\left(\tfrac{64}{3} - 8a + \tfrac{a^3}{6}\right) = \tfrac{\pi}{3}\left(128 - 48a + a^3\right)\). (Check: \(V(0) = \tfrac{128\pi}{3}\), the whole cake, and \(V(4) = \tfrac{\pi}{3}(128 - 192 + 64) = 0\).)
+
+Set \(V(a) = \tfrac{16\pi}{3}\):
+
+\[
+128 - 48a + a^3 = 16, \qquad a^3 - 48a + 112 = 0 .
+\]
+
+Let \(p(a) = a^3 - 48a + 112\). \(p(2) = 24 > 0\) and \(p(3) = -5 < 0\), and \(p'(a) = 3a^2 - 48 < 0\) on \((0, 4)\), so there is exactly one root in \((0, 4)\). Newton's method from \(a_0 = 3\): \(a_1 = 3 - \tfrac{-5}{-21} \approx 2.7619\), \(a_2 \approx 2.7818\), and the next step changes only the fifth decimal.
+
+\[
+\boxed{a \approx 2.78}
+\]
+\end{solution}
+
+\subsection*{Data for Exercise 70}
+Density of the plate in g/cm\(^2\) at the polar points \((r, \theta)\), copied from the exercise:
+
+\[
+\boxed{\begin{array}{c|ccccc}
+ & \theta = 0 & \theta = \pi/4 & \theta = \pi/2 & \theta = 3\pi/4 & \theta = \pi \\
+\hline
+r = 1 & 2.0 & 2.1 & 2.2 & 2.3 & 2.4 \\
+r = 2 & 2.5 & 2.7 & 2.9 & 3.1 & 3.3 \\
+r = 3 & 3.2 & 3.4 & 3.5 & 3.6 & 3.7
+\end{array}}
+\]
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+A thin semicircular plate of radius \(3\) has density (in g/cm\(^2\)) given at the polar points \(r = 1, 2, 3\) and \(\theta = 0, \pi/4, \pi/2, 3\pi/4, \pi\) by the table in the heading above. Estimate the mass and explain the method.
+\end{exercise}
+\begin{solution}
+\textbf{Method.} The mass is \(M = \iint_R \rho \dd A = \int_0^{\pi} \int_0^3 \rho(r, \theta)\, r \dd r \dd\theta\). Approximate it with a sum over polar rectangles: split \(0 \le r \le 3\) into the rings \([0, 1]\), \([1, 2]\), \([2, 3]\) and \(0 \le \theta \le \pi\) into four sectors of angle \(\Delta\theta = \pi/4\). On the ring \([r_{i-1}, r_i]\) use the density measured on its outer circle \(r = r_i\) (the only data available for that ring), and in each sector the average of the two values on its bounding rays (the trapezoid rule in \(\theta\)). The ring piece between angles \(\theta_{j-1}\) and \(\theta_j\) has exact area \(\tfrac12\left(r_i^2 - r_{i-1}^2\right)\Delta\theta\).
+
+\textbf{Trapezoid sums in \(\theta\).} For each \(r_i\), \(T_i = \Delta\theta\left[\tfrac12\rho_0 + \rho_1 + \rho_2 + \rho_3 + \tfrac12\rho_4\right]\):
+
+\begin{itemize}
+\item \(r = 1\): \(\tfrac{\pi}{4}\left[1.0 + 2.1 + 2.2 + 2.3 + 1.2\right] = \tfrac{\pi}{4}\cdot 8.8 = 2.2\pi\).
+\item \(r = 2\): \(\tfrac{\pi}{4}\left[1.25 + 2.7 + 2.9 + 3.1 + 1.65\right] = \tfrac{\pi}{4}\cdot 11.6 = 2.9\pi\).
+\item \(r = 3\): \(\tfrac{\pi}{4}\left[1.6 + 3.4 + 3.5 + 3.6 + 1.85\right] = \tfrac{\pi}{4}\cdot 13.95 = 3.4875\pi\).
+\end{itemize}
+
+\textbf{Ring factors.} \(\tfrac12\left(r_i^2 - r_{i-1}^2\right) = \tfrac12,\ \tfrac32,\ \tfrac52\) for the three rings.
+
+\textbf{Mass.}
+
+\[
+M \approx \frac12(2.2\pi) + \frac32(2.9\pi) + \frac52(3.4875\pi) = (1.1 + 4.35 + 8.71875)\pi = 14.16875\pi \approx 44.5 \text{ g} .
+\]
+
+\[
+\boxed{M \approx 44.5 \text{ g}}
+\]
+
+\textbf{Reasonableness.} The plate has area \(\tfrac{9\pi}{2} \approx 14.1\) cm\(^2\); the estimate corresponds to an average density of about \(3.15\) g/cm\(^2\), between the smallest table value \(2.0\) and the largest \(3.7\), and closer to the outer values, which cover most of the area. Other reasonable sampling choices (for example the inner circle of each ring where data exist) give somewhat different estimates; the method above uses every table entry.
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+Find the mass of the thin half ring \(R = \{(r, \theta) : 1 \le r \le 4,\ 0 \le \theta \le \pi\}\) with density \(\rho(r, \theta) = 4 + r\sin\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Theorem 16.3.} \(\rho\) is continuous (and positive) on \(R\):
+
+\[
+M = \int_0^{\pi} \int_1^4 (4 + r\sin\theta)\, r \dd r \dd\theta = \int_0^{\pi} \int_1^4 \left(4r + r^2\sin\theta\right) \dd r \dd\theta .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\left[2r^2 + \frac{r^3}{3}\sin\theta\right]_1^4 = (32 - 2) + \frac{64 - 1}{3}\sin\theta = 30 + 21\sin\theta .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^{\pi} (30 + 21\sin\theta) \dd\theta = \Big[30\theta - 21\cos\theta\Big]_0^{\pi} = 30\pi + 21 + 21 = \boxed{30\pi + 42 \approx 136.25}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+Prove with double integrals that the area of the region bounded by the polar curve \(r = g(\theta)\) and the rays \(\theta = \alpha\), \(\theta = \beta\) (with \(\beta - \alpha \le 2\pi\)) is \(A = \tfrac12\int_\alpha^\beta g(\theta)^2 \dd\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(g\) is continuous and \(g(\theta) \ge 0\) on \([\alpha, \beta]\), with \(0 < \beta - \alpha \le 2\pi\). Then the region is \(R = \{(r, \theta) : \alpha \le \theta \le \beta,\ 0 \le r \le g(\theta)\}\): each ray between the two given rays runs from the origin to the curve.
+
+\textbf{Proof.} The area of \(R\) is \(\iint_R 1 \dd A\). Theorem 16.4 applies with inner curve \(0\) and outer curve \(g(\theta)\) (both continuous, \(0 \le g\)):
+
+\[
+A = \int_\alpha^\beta \int_0^{g(\theta)} r \dd r \dd\theta = \int_\alpha^\beta \left[\frac{r^2}{2}\right]_0^{g(\theta)} \dd\theta = \int_\alpha^\beta \frac{g(\theta)^2}{2} \dd\theta .
+\]
+
+\[
+\boxed{A = \frac12\int_\alpha^\beta g(\theta)^2 \dd\theta}
+\]
+
+The condition \(\beta - \alpha \le 2\pi\) ensures no part of the plane is counted twice.
+\end{solution}
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+For \(I = \int_{-\infty}^{\infty} e^{-x^2} \dd x\): (a) explain why \(I\) converges, given that \(\int_0^\infty e^{-x^2} \dd x\) converges; (b) write \(I^2\) as \(\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{-x^2 - y^2} \dd x \dd y\), evaluate it in polar coordinates, show \(I = \sqrt\pi\), and say why \(I = -\sqrt\pi\) is rejected; (c) evaluate \(\int_0^\infty e^{-x^2} \dd x\), \(\int_0^\infty xe^{-x^2} \dd x\) and \(\int_0^\infty x^2 e^{-x^2} \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} By definition \(I = \int_{-\infty}^0 e^{-x^2} \dd x + \int_0^\infty e^{-x^2} \dd x\), and \(I\) converges when both pieces converge. The function \(e^{-x^2}\) is even. With \(x = -t\), \(\dd x = -\dd t\):
+
+\[
+\int_{-b}^0 e^{-x^2} \dd x = \int_0^b e^{-t^2} \dd t \quad\text{for every } b > 0,
+\]
+
+so as \(b \to \infty\) the left piece converges to the same value as the right piece. Hence \(I\) converges and
+
+\[
+\boxed{I = 2\int_0^\infty e^{-x^2} \dd x}
+\]
+
+\textbf{(b)} The double integral is over the whole plane. Let \(D_b\) be the disk of radius \(b\) and \(S_b = [-b, b] \times [-b, b]\). Since \(D_b \subset S_b \subset D_{b\sqrt2}\) and \(e^{-x^2 - y^2} > 0\),
+
+\[
+\iint_{D_b} e^{-x^2 - y^2} \dd A \le \iint_{S_b} e^{-x^2 - y^2} \dd A \le \iint_{D_{b\sqrt2}} e^{-x^2 - y^2} \dd A .
+\]
+
+The middle term is \(\left(\int_{-b}^b e^{-x^2} \dd x\right)^2\) (a product of one-variable integrals over a rectangle), which tends to \(I^2\). The outer terms are computed in polar coordinates (Exercise 26 with radius \(b\)):
+
+\[
+\iint_{D_b} e^{-x^2 - y^2} \dd A = \int_0^{2\pi} \int_0^b e^{-r^2} r \dd r \dd\theta = 2\pi\cdot\frac12\left(1 - e^{-b^2}\right) = \pi\left(1 - e^{-b^2}\right) \to \pi ,
+\]
+
+and likewise the right term \(\pi\left(1 - e^{-2b^2}\right) \to \pi\). By the squeeze theorem \(I^2 = \pi\).
+
+So \(I = \sqrt\pi\) or \(I = -\sqrt\pi\). The integrand \(e^{-x^2}\) is positive, so \(I > 0\), and \(-\sqrt\pi\) is rejected.
+
+\[
+\boxed{I = \sqrt{\pi}}
+\]
+
+\textbf{(c)} First integral, from (a) and (b):
+
+\[
+\int_0^\infty e^{-x^2} \dd x = \frac{I}{2} = \frac{\sqrt\pi}{2} .
+\]
+
+Second integral: substitute \(u = x^2\), \(\dd u = 2x \dd x\):
+
+\[
+\int_0^\infty xe^{-x^2} \dd x = \lim_{b \to \infty} \frac12\int_0^{b^2} e^{-u} \dd u = \lim_{b \to \infty} \frac12\left(1 - e^{-b^2}\right) = \frac12 .
+\]
+
+Third integral: integration by parts with \(u = x\), \(\dd v = xe^{-x^2} \dd x\), so \(\dd u = \dd x\), \(v = -\tfrac12 e^{-x^2}\):
+
+\[
+\int_0^b x^2 e^{-x^2} \dd x = \left[-\frac{x}{2}e^{-x^2}\right]_0^b + \frac12\int_0^b e^{-x^2} \dd x = -\frac{b}{2}e^{-b^2} + \frac12\int_0^b e^{-x^2} \dd x .
+\]
+
+As \(b \to \infty\), \(\tfrac{b}{2}e^{-b^2} \to 0\) (by l'Hôpital's rule, \(\lim \frac{b}{2e^{b^2}} = \lim \frac{1}{4be^{b^2}} = 0\)), and the last integral tends to \(\tfrac{\sqrt\pi}{2}\).
+
+\[
+\boxed{\int_0^\infty e^{-x^2} \dd x = \frac{\sqrt\pi}{2}, \quad \int_0^\infty xe^{-x^2} \dd x = \frac12, \quad \int_0^\infty x^2 e^{-x^2} \dd x = \frac{\sqrt\pi}{4}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+For which values of \(p\) does \(\iint_R \dfrac{\dd A}{(x^2 + y^2)^p}\) exist when (a) \(R = \{(r, \theta) : 1 \le r < \infty,\ 0 \le \theta \le 2\pi\}\); (b) \(R = \{(r, \theta) : 0 \le r \le 1,\ 0 \le \theta \le 2\pi\}\)?
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} \((x^2 + y^2)^p = r^{2p}\); times \(r\) gives \(r^{1 - 2p}\). The integrand does not depend on \(\theta\), so
+
+\[
+\iint_R \frac{\dd A}{(x^2 + y^2)^p} = 2\pi \int r^{1 - 2p} \dd r
+\]
+
+over the \(r\)-interval of \(R\), and the double integral exists exactly when this one-variable improper integral converges.
+
+\textbf{(a)} \(\int_1^\infty r^{1 - 2p} \dd r\) converges exactly when \(1 - 2p < -1\), that is \(p > 1\). (For \(p = 1\) it is \(\int_1^\infty \frac{\dd r}{r} = \infty\).) Then
+
+\[
+2\pi\lim_{b \to \infty} \left[\frac{r^{2 - 2p}}{2 - 2p}\right]_1^b = 2\pi\cdot\frac{0 - 1}{2 - 2p} = \frac{\pi}{p - 1} .
+\]
+
+\[
+\boxed{\text{(a) exists for } p > 1, \text{ value } \tfrac{\pi}{p - 1}}
+\]
+
+\textbf{(b)} \(\int_0^1 r^{1 - 2p} \dd r\) converges exactly when \(1 - 2p > -1\), that is \(p < 1\). (For \(p \le \tfrac12\) the integrand is bounded and the integral is an ordinary one; for \(p = 1\) it is \(\int_0^1 \frac{\dd r}{r} = \infty\).) Then
+
+\[
+2\pi\lim_{c \to 0^+} \left[\frac{r^{2 - 2p}}{2 - 2p}\right]_c^1 = 2\pi\cdot\frac{1 - 0}{2 - 2p} = \frac{\pi}{1 - p} .
+\]
+
+\[
+\boxed{\text{(b) exists for } p < 1, \text{ value } \tfrac{\pi}{1 - p}}
+\]
+
+No value of \(p\) works for the whole plane at once.
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+Let \(I = \iint_R \dfrac{\dd A}{(1 + x^2 + y^2)^2}\) with \(R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le a\}\). (a) Evaluate \(I\) for \(a = 1\) using polar coordinates. (b) Evaluate \(I\) for any \(a > 0\). (c) Let \(a \to \infty\) to find \(I\) over the strip \(0 \le x \le 1\), \(y \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Region in polar form.} The rectangle has corners \((0, 0)\), \((1, 0)\), \((1, a)\), \((0, a)\). The diagonal to \((1, a)\) has angle \(\theta_0 = \arctan a\). For \(0 \le \theta \le \theta_0\) a ray leaves the rectangle through the right side \(x = 1\), that is \(r\cos\theta = 1\), \(r = \sec\theta\). For \(\theta_0 \le \theta \le \pi/2\) it leaves through the top \(y = a\), that is \(r = a\csc\theta\). So (Theorem 16.4, split at \(\theta_0\))
+
+\[
+I = \int_0^{\theta_0} \int_0^{\sec\theta} \frac{r \dd r \dd\theta}{(1 + r^2)^2} + \int_{\theta_0}^{\pi/2} \int_0^{a\csc\theta} \frac{r \dd r \dd\theta}{(1 + r^2)^2} .
+\]
+
+\begin{center}
+  \input{../figures/16-3-ex75}
+\end{center}
+
+\textbf{Inner integral in general.} With \(u = 1 + r^2\), \(\dd u = 2r \dd r\):
+
+\[
+\int_0^{c} \frac{r}{(1 + r^2)^2} \dd r = \frac12\int_1^{1 + c^2} u^{-2} \dd u = \frac12\left(1 - \frac{1}{1 + c^2}\right) = \frac12\cdot\frac{c^2}{1 + c^2} .
+\]
+
+\textbf{First piece} (\(c = \sec\theta\)): \(\dfrac12\cdot\dfrac{\sec^2\theta}{1 + \sec^2\theta}\). Since \(\sec^2\theta = 1 + \tan^2\theta\), the denominator is \(1 + \sec^2\theta = 2 + \tan^2\theta\), so the integrand is \(\dfrac12\cdot\dfrac{\sec^2\theta}{2 + \tan^2\theta}\). Substitute \(t = \tan\theta\), \(\dd t = \sec^2\theta \dd\theta\); \(\theta = 0 \to t = 0\), \(\theta = \theta_0 \to t = a\):
+
+\[
+\frac12\int_0^{a} \frac{\dd t}{2 + t^2} = \frac12\cdot\frac{1}{\sqrt2}\left[\arctan\frac{t}{\sqrt2}\right]_0^{a} = \frac{1}{2\sqrt2}\arctan\frac{a}{\sqrt2} .
+\]
+
+\textbf{Second piece} (\(c = a\csc\theta\)): \(\dfrac12\cdot\dfrac{a^2\csc^2\theta}{1 + a^2\csc^2\theta}\). Write \(\csc^2\theta = 1 + \cot^2\theta\), so the denominator is \(1 + a^2 + a^2\cot^2\theta\). Substitute \(s = \cot\theta\), \(\dd s = -\csc^2\theta \dd\theta\); \(\theta = \theta_0 \to s = 1/a\), \(\theta = \pi/2 \to s = 0\):
+
+\[
+\frac12\int_{1/a}^{0} \frac{-a^2 \dd s}{1 + a^2 + a^2 s^2} = \frac12\int_0^{1/a} \frac{\dd s}{s^2 + k^2}, \qquad k = \frac{\sqrt{1 + a^2}}{a} ,
+\]
+
+after dividing numerator and denominator by \(a^2\). Then
+
+\[
+\frac12\cdot\frac{1}{k}\left[\arctan\frac{s}{k}\right]_0^{1/a} = \frac{a}{2\sqrt{1 + a^2}}\arctan\frac{1}{\sqrt{1 + a^2}} ,
+\]
+
+since \(\dfrac{1/a}{k} = \dfrac{1}{\sqrt{1 + a^2}}\).
+
+\textbf{(b)} Adding the pieces:
+
+\[
+\boxed{I(a) = \frac{1}{2\sqrt2}\arctan\frac{a}{\sqrt2} + \frac{a}{2\sqrt{1 + a^2}}\arctan\frac{1}{\sqrt{1 + a^2}}}
+\]
+
+\textbf{(a)} For \(a = 1\) both terms equal \(\tfrac{1}{2\sqrt2}\arctan\tfrac{1}{\sqrt2}\) (the square is symmetric about \(y = x\)):
+
+\[
+\boxed{I(1) = \frac{1}{\sqrt2}\arctan\frac{1}{\sqrt2} \approx 0.4352}
+\]
+
+\textbf{(c)} As \(a \to \infty\): \(\arctan\frac{a}{\sqrt2} \to \frac{\pi}{2}\), \(\frac{a}{\sqrt{1 + a^2}} \to 1\) and \(\arctan\frac{1}{\sqrt{1 + a^2}} \to \arctan 0 = 0\). So
+
+\[
+\boxed{\iint_{\text{strip}} \frac{\dd A}{(1 + x^2 + y^2)^2} = \frac{\pi}{4\sqrt2} = \frac{\sqrt2\,\pi}{8} \approx 0.5554}
+\]
+
+The integrand is positive, so the integrals over the growing rectangles increase to this limit, which is the value of the improper integral over the strip.
+\end{solution}
+
+\end{document}
