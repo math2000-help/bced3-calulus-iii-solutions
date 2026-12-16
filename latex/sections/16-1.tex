@@ -1,0 +1,1998 @@
+% Compile from inside latex/sections:  pdflatex 16-1.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{16.1 Double Integrals over Rectangular Regions}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Rectangles, partitions and Riemann sums}
+\emph{Rectangle:} \(R = \{(x, y) : a \le x \le b,\ c \le y \le d\}\), also written \([a, b] \times [c, d]\). Its area is \((b - a)(d - c)\).
+
+\emph{Partition:} cut \([a, b]\) into pieces of widths \(\Delta x_1, \ldots, \Delta x_m\) and \([c, d]\) into pieces of heights \(\Delta y_1, \ldots, \Delta y_n\). The grid lines split \(R\) into \(N = mn\) small rectangles \(R_1, \ldots, R_N\); the \(k\)-th has area \(\Delta A_k\) (a width times a height). Pick a sample point \((x_k^*, y_k^*)\) in each \(R_k\).
+
+\emph{Riemann sum:}
+
+\[
+S = \sum_{k=1}^{N} f(x_k^*, y_k^*)\, \Delta A_k .
+\]
+
+\emph{Midpoint rule:} use the center of each small rectangle as the sample point. With equal rectangles, \(S = \Delta A\) times the sum of the values of \(f\) at the centers.
+
+*Meaning when \(f \ge 0\):* the term \(f(x_k^*, y_k^*)\Delta A_k\) is the volume of a box with base \(R_k\) and height \(f(x_k^*, y_k^*)\). The sum of the box volumes approximates the volume of the solid between \(R\) and the surface \(z = f(x, y)\). If \(f\) is a density (people per square mile, grams per square centimeter), each term approximates the amount in \(R_k\).
+
+\emph{When to use:} Exercises 5, 53, 54, 62.
+\end{formula}
+
+\begin{formula}{Double integral over a rectangle}
+\emph{Definition:} \(f\) is integrable on \(R\) when the Riemann sums approach one number as the largest side of the small rectangles goes to \(0\), whatever partitions and sample points are used. That number is the double integral
+
+\[
+\iint_R f(x, y) \dd A = \lim_{\Delta \to 0} \sum_{k=1}^{N} f(x_k^*, y_k^*)\, \Delta A_k ,
+\]
+
+where \(\Delta\) is the largest length of a side of the small rectangles. Every continuous function on a closed rectangle is integrable.
+
+\emph{Volume:} if \(f(x, y) \ge 0\) on \(R\), the volume of the solid bounded by \(R\) below and the surface \(z = f(x, y)\) above is \(\iint_R f \dd A\).
+
+\emph{Constant function:} \(\iint_R c \dd A = c \cdot (\text{area of } R)\) (the solid is a box).
+
+\emph{Linearity:} \(\iint_R (\alpha f + \beta g) \dd A = \alpha \iint_R f \dd A + \beta \iint_R g \dd A\) for constants \(\alpha, \beta\).
+
+\emph{When to use:} Exercises 1, 2, 6, 36--39, 55, 61.
+\end{formula}
+
+\begin{formula}{Iterated integrals}
+\emph{Notation:} the integral is evaluated from the inside out. In
+
+\[
+\int_c^d \int_a^b f(x, y) \dd x \dd y
+\]
+
+the inner integral is in \(x\), from \(x = a\) to \(x = b\), with \(y\) held constant; the result is a function of \(y\) alone, which is then integrated in \(y\) from \(c\) to \(d\). In \(\int_a^b \int_c^d f(x, y) \dd y \dd x\) the inner integral is in \(y\) (from \(c\) to \(d\)) with \(x\) held constant, and the outer one is in \(x\).
+
+\emph{How to read the limits:} the inner limits belong to the inner differential (the one written first), the outer limits to the outer differential.
+
+\emph{Working rule:} a factor that contains only the outer variable is a constant for the inner integral and may be moved outside it.
+
+\emph{When to use:} Exercises 3, 4, 7--24 and every evaluation in this section.
+\end{formula}
+
+\begin{theorem}{Theorem 16.1 (Fubini): double integrals over rectangles}
+\emph{Hypotheses:} \(f\) is continuous on the closed rectangle \(R = \{(x, y) : a \le x \le b,\ c \le y \le d\}\).
+
+\emph{Conclusion:} the double integral equals both iterated integrals:
+
+\[
+\iint_R f(x, y) \dd A = \int_c^d \int_a^b f(x, y) \dd x \dd y = \int_a^b \int_c^d f(x, y) \dd y \dd x .
+\]
+
+\emph{Use:} a double integral over a rectangle is computed as an iterated integral of two one-variable integrals, and the order may be chosen freely. Choose the order whose inner integral is easiest (often the variable that appears in a simple way, or the one for which a substitution's derivative factor is present).
+
+\emph{When to use:} Exercises 3, 25--52, 55--63.
+\end{theorem}
+
+\begin{formula}{Choosing the order of integration}
+\emph{Rule of thumb:} look at each variable in turn and ask whether the integrand has an antiderivative in that variable with the other one held constant.
+
+\begin{itemize}
+\item An integrand such as \(y \cos xy\) has the antiderivative \(\sin xy\) in \(x\) (the factor \(y\) is exactly the inner derivative of \(xy\) with respect to \(x\)), but integrating first in \(y\) needs integration by parts.
+\item An integrand \(g(x)\, h(xy)\) or \(g(y)\, h(x + y)\) is often best integrated first in the variable whose derivative factor is already present.
+\end{itemize}
+
+\emph{When to use:} Exercises 40--45, and to choose the order in 25--39.
+\end{formula}
+
+\begin{formula}{Product of one-variable integrals}
+\emph{Statement:} if \(f(x, y) = g(x)\,h(y)\) with \(g\) continuous on \([a, b]\) and \(h\) continuous on \([c, d]\), then
+
+\[
+\int_c^d \int_a^b g(x)\, h(y) \dd x \dd y = \left(\int_a^b g(x) \dd x\right) \left(\int_c^d h(y) \dd y\right) .
+\]
+
+\emph{Reason:} in the inner integral \(h(y)\) is a constant; the inner integral is \(h(y) \int_a^b g(x) \dd x\), and \(\int_a^b g(x) \dd x\) is a constant for the outer integral (worked out in Exercise 56).
+
+\emph{When to use:} Exercises 38, 39, 47, 48, 56, and as a check wherever the integrand is a product of a function of \(x\) and a function of \(y\).
+\end{formula}
+
+\begin{formula}{Average value over a region}
+\emph{Definition:} the average value of an integrable function \(f\) over a region \(R\) of area \(A(R)\) is
+
+\[
+\bar f = \frac{1}{A(R)} \iint_R f(x, y) \dd A .
+\]
+
+\emph{Meaning:} \(\bar f\) is the height of the box with base \(R\) that has the same (signed) volume as the solid under \(z = f(x, y)\). An average value of \(0\) means the volume above the \(xy\)-plane equals the volume below it.
+
+\emph{Average squared distance:} the squared distance from \((x, y)\) to \((x_0, y_0)\) is \((x - x_0)^2 + (y - y_0)^2\) (no square root needed).
+
+\emph{When to use:} Exercises 46--50, 58, 59.
+\end{formula}
+
+\begin{formula}{Symmetry}
+\emph{Statement:} let \(R = \{(x, y) : -a \le x \le a,\ -b \le y \le b\}\) and \(f\) continuous on \(R\).
+
+\begin{itemize}
+\item If \(f(-x, y) = -f(x, y)\) (odd in \(x\)), then \(\iint_R f \dd A = 0\).
+\item If \(f(-x, -y) = -f(x, y)\) (odd under the half turn about the origin), then \(\iint_R f \dd A = 0\).
+\end{itemize}
+
+*Reason for the second (the first is the same with \(y\) unchanged):* put \(F(y) = \int_{-a}^{a} f(x, y) \dd x\). With the substitution \(x = -u\), \(\dd x = -\dd u\), the limits \(x = -a, a\) become \(u = a, -a\), and
+
+\[
+\begin{aligned} F(-y) &= \int_{-a}^{a} f(x, -y) \dd x = \int_{a}^{-a} f(-u, -y)\,(-\dd u) \\ &= \int_{-a}^{a} f(-u, -y) \dd u = -\int_{-a}^{a} f(u, y) \dd u = -F(y) . \end{aligned}
+\]
+
+So \(F\) is an odd continuous function on \([-b, b]\), and \(\int_{-b}^{b} F(y) \dd y = 0\). By Fubini this is the double integral.
+
+\emph{When to use:} Exercise 52, and as a check in 26 and 33.
+\end{formula}
+
+\section*{Solutions}
+
+\subsection*{Conventions in this section}
+Each double integral is first turned into an iterated integral with \textbf{Fubini} (the integrand is continuous on the closed rectangle), with the order named and a reason for the choice. Then the \textbf{Inner integral} is computed with the outer variable held constant, and the \textbf{Outer integral} follows. Substitutions name the new variable, its differential and the new limits. A point where a formula for the inner integral has a zero denominator (for example \(x = 0\)) is checked separately. Exact answers are boxed, with decimals after \(\approx\).
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Write an iterated integral for the volume of the solid between the square \(R = \{(x, y) : 0 \le x \le 2,\ 1 \le y \le 3\}\) and the surface \(f(x, y) = xy\).
+\end{exercise}
+\begin{solution}
+\textbf{Volume as a double integral.} On \(R\) we have \(x \ge 0\) and \(y \ge 1 > 0\), so \(f(x, y) = xy \ge 0\). The volume of the solid between \(R\) and the surface is therefore \(\iint_R xy \dd A\).
+
+\textbf{Fubini.} \(f\) is a polynomial, continuous on \(R\), so the double integral equals an iterated integral in either order. With \(x\) inside:
+
+\[
+\boxed{V = \int_1^3 \int_0^2 xy \dd x \dd y}
+\]
+
+(the other order, \(\int_0^2 \int_1^3 xy \dd y \dd x\), is just as correct).
+
+\textbf{Value (not asked, as a check).} Inner integral, \(y\) constant:
+
+\[
+\int_0^2 xy \dd x = y \left[\frac{x^2}{2}\right]_0^2 = y\left(\frac{4}{2} - 0\right) = 2y .
+\]
+
+Outer integral:
+
+\[
+\int_1^3 2y \dd y = \Big[y^2\Big]_1^3 = 9 - 1 = 8 .
+\]
+
+So the volume is \(8\).
+
+\begin{center}
+  \input{../figures/16-1-ex01}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Write an iterated integral for the volume of a box of height \(10\) whose base is \(R = \{(x, y) : 0 \le x \le 5,\ -2 \le y \le 4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Volume as a double integral.} The box is the solid between \(R\) and the plane \(z = 10\), that is, under the constant function \(f(x, y) = 10 \ge 0\). Its volume is \(\iint_R 10 \dd A\).
+
+\textbf{Fubini.} A constant is continuous, so
+
+\[
+\boxed{V = \int_{-2}^{4} \int_0^5 10 \dd x \dd y}
+\]
+
+(or \(\int_0^5 \int_{-2}^{4} 10 \dd y \dd x\)).
+
+\textbf{Value (as a check).} Inner: \(\int_0^5 10 \dd x = 10(5 - 0) = 50\). Outer: \(\int_{-2}^{4} 50 \dd y = 50(4 - (-2)) = 300\). This agrees with length times width times height, \(5 \cdot 6 \cdot 10 = 300\).
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Write two iterated integrals equal to \(\iint_R f(x, y) \dd A\) for \(R = \{(x, y) : -2 \le x \le 4,\ 1 \le y \le 5\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} For \(f\) continuous on \(R\) (the setting of Theorem 16.1), the double integral equals the iterated integral in either order. The \(x\)-limits are \(-2\) and \(4\); the \(y\)-limits are \(1\) and \(5\). Each pair of limits goes with its own differential.
+
+\[
+\boxed{\iint_R f(x, y) \dd A = \int_1^5 \int_{-2}^{4} f(x, y) \dd x \dd y = \int_{-2}^{4} \int_1^5 f(x, y) \dd y \dd x}
+\]
+
+In the first, \(x\) runs from \(-2\) to \(4\) inside and \(y\) from \(1\) to \(5\) outside; in the second the roles are swapped.
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+For \(\int_1^3 \int_{-1}^{1} (2y^2 + xy) \dd y \dd x\), name the variable and limits of the inner integral and of the outer integral.
+\end{exercise}
+\begin{solution}
+The inner differential is the one written first, \(\dd y\), and the inner limits are the ones on the inner integral sign.
+
+\[
+\boxed{\text{Inner: variable } y, \text{ from } y = -1 \text{ to } y = 1; \qquad \text{outer: variable } x, \text{ from } x = 1 \text{ to } x = 3}
+\]
+
+The region of integration is the rectangle \(\{(x, y) : 1 \le x \le 3,\ -1 \le y \le 1\}\).
+\end{solution}
+
+\subsection*{Reading the figure for Exercise 5}
+The figure in the book shows the rectangle \(0 \le x \le 4\), \(0 \le y \le 6\) cut by the lines \(x = 2\), \(y = 2\) and \(y = 4\) into six squares of side \(2\), together with level curves of \(f\) at the levels \(0.5, 1, 1.5, \ldots, 4.5\). The centers of the six squares are \((1, 1), (1, 3), (1, 5), (3, 1), (3, 3), (3, 5)\). Each center lies on one of the drawn level curves (checked with a pixel measurement of the printed curves along the lines \(x = 1\) and \(x = 3\): the curves cross them within \(0.06\) of \(y = 1, 3, 5\)). The values read off are
+
+\[
+f(1, 1) = 0.5, \quad f(1, 3) = 1.5, \quad f(1, 5) = 2.5, \quad f(3, 1) = 1.5, \quad f(3, 3) = 2.5, \quad f(3, 5) = 3.5 .
+\]
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+\(R = \{(x, y) : 0 \le x \le 4,\ 0 \le y \le 6\}\) is cut into six equal squares, and a figure gives level curves of a continuous \(f\). Estimate \(\iint_R f \dd A\) with the Riemann sum that uses the center of each square.
+\end{exercise}
+\begin{solution}
+\textbf{Partition.} The lines \(x = 2\), \(y = 2\), \(y = 4\) cut \(R\) into \(2 \cdot 3 = 6\) squares, each of side \(2\), so
+
+\[
+\Delta A_k = 2 \cdot 2 = 4 \qquad (k = 1, \ldots, 6).
+\]
+
+\textbf{Sample points.} The centers and the values of \(f\) read from the level curves (see the heading above):
+
+\begin{itemize}
+\item \((1, 1)\): \(0.5\); \((1, 3)\): \(1.5\); \((1, 5)\): \(2.5\);
+\item \((3, 1)\): \(1.5\); \((3, 3)\): \(2.5\); \((3, 5)\): \(3.5\).
+\end{itemize}
+
+\textbf{Riemann sum.} All six areas are equal, so the factor \(4\) comes out of the sum:
+
+\[
+\sum_{k=1}^{6} f(x_k^*, y_k^*)\, \Delta A_k = 4\,(0.5 + 1.5 + 2.5 + 1.5 + 2.5 + 3.5) = 4 \cdot 12 = 48 .
+\]
+
+\[
+\boxed{\iint_R f(x, y) \dd A \approx 48}
+\]
+
+\begin{center}
+  \input{../figures/16-1-ex05}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Draw the solid whose volume is \(\int_0^6 \int_1^2 10 \dd y \dd x\), and find the integral from the geometry.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The inner integral is in \(y\), from \(1\) to \(2\); the outer one is in \(x\), from \(0\) to \(6\). So the region is the rectangle \(R = \{(x, y) : 0 \le x \le 6,\ 1 \le y \le 2\}\).
+
+\textbf{Solid.} The integrand is the constant \(10 \ge 0\), so the solid lies between \(R\) (in the plane \(z = 0\)) and the plane \(z = 10\): a rectangular box with edges \(6\) (along \(x\)), \(1\) (along \(y\)) and \(10\) (along \(z\)).
+
+\begin{center}
+  \input{../figures/16-1-ex06}
+\end{center}
+
+\textbf{Volume by geometry.}
+
+\[
+\int_0^6 \int_1^2 10 \dd y \dd x = (\text{length})(\text{width})(\text{height}) = 6 \cdot 1 \cdot 10 = \boxed{60}
+\]
+
+\textbf{Check by integrating.} Inner: \(\int_1^2 10 \dd y = 10(2 - 1) = 10\). Outer: \(\int_0^6 10 \dd x = 60\).
+\end{solution}
+
+\subsection*{Method for Exercises 7--24}
+Each iterated integral is computed from the inside out. \textbf{Inner integral:} integrate in the inner variable, holding the outer variable constant, and substitute the inner limits. \textbf{Outer integral:} integrate the result in the outer variable and substitute the outer limits.
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Evaluate \(\int_0^2 \int_0^1 4xy \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_0^1 4xy \dd x = 4y \left[\frac{x^2}{2}\right]_0^1 = 4y \cdot \frac12 = 2y .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_0^2 2y \dd y = \Big[y^2\Big]_0^2 = 4 - 0 = \boxed{4}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Evaluate \(\int_1^2 \int_0^1 (3x^2 + 4y^3) \dd y \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(y\), \(x\) constant, so \(3x^2\) is a constant):
+
+\[
+\int_0^1 (3x^2 + 4y^3) \dd y = \Big[3x^2 y + y^4\Big]_0^1 = (3x^2 + 1) - 0 = 3x^2 + 1 .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^2 (3x^2 + 1) \dd x = \Big[x^3 + x\Big]_1^2 = (8 + 2) - (1 + 1) = \boxed{8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Evaluate \(\int_1^3 \int_0^2 x^2 y \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_0^2 x^2 y \dd x = y \left[\frac{x^3}{3}\right]_0^2 = y \cdot \frac{8}{3} = \frac{8y}{3} .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^3 \frac{8y}{3} \dd y = \frac83 \left[\frac{y^2}{2}\right]_1^3 = \frac83 \cdot \frac{9 - 1}{2} = \frac83 \cdot 4 = \boxed{\frac{32}{3}} \approx 10.67
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Evaluate \(\int_0^3 \int_{-2}^{1} (2x + 3y) \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_{-2}^{1} (2x + 3y) \dd x = \Big[x^2 + 3xy\Big]_{-2}^{1} = (1 + 3y) - (4 - 6y) = 9y - 3 .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_0^3 (9y - 3) \dd y = \left[\frac{9y^2}{2} - 3y\right]_0^3 = \frac{81}{2} - 9 = \boxed{\frac{63}{2}} = 31.5
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Evaluate \(\int_1^3 \int_0^{\pi/2} x \sin y \dd y \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(y\), \(x\) constant):
+
+\[
+\int_0^{\pi/2} x \sin y \dd y = x \Big[-\cos y\Big]_0^{\pi/2} = x\left(-\cos\frac{\pi}{2} + \cos 0\right) = x(0 + 1) = x .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^3 x \dd x = \left[\frac{x^2}{2}\right]_1^3 = \frac{9 - 1}{2} = \boxed{4}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Evaluate \(\int_1^3 \int_1^2 (y^2 + y) \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\); the integrand does not contain \(x\), so it is a constant):
+
+\[
+\int_1^2 (y^2 + y) \dd x = (y^2 + y)\Big[x\Big]_1^2 = (y^2 + y)(2 - 1) = y^2 + y .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^3 (y^2 + y) \dd y = \left[\frac{y^3}{3} + \frac{y^2}{2}\right]_1^3 = \left(9 + \frac92\right) - \left(\frac13 + \frac12\right) = \frac{27}{2} - \frac56 = \frac{81 - 5}{6} = \frac{76}{6} = \boxed{\frac{38}{3}} \approx 12.67
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Evaluate \(\int_1^4 \int_0^4 \sqrt{uv} \dd u \dd v\).
+\end{exercise}
+\begin{solution}
+For \(u \ge 0\), \(v \ge 0\): \(\sqrt{uv} = \sqrt u \sqrt v = u^{1/2} v^{1/2}\).
+
+\textbf{Inner integral} (in \(u\), \(v\) constant):
+
+\[
+\int_0^4 u^{1/2} v^{1/2} \dd u = v^{1/2} \left[\frac{2}{3} u^{3/2}\right]_0^4 = v^{1/2} \cdot \frac23 \cdot 8 = \frac{16}{3} v^{1/2} .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^4 \frac{16}{3} v^{1/2} \dd v = \frac{16}{3} \left[\frac23 v^{3/2}\right]_1^4 = \frac{16}{3} \cdot \frac23 (8 - 1) = \boxed{\frac{224}{9}} \approx 24.89
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Evaluate \(\int_0^{\pi/4} \int_0^3 r \sec\theta \dd r \dd\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(r\), \(\theta\) constant):
+
+\[
+\int_0^3 r \sec\theta \dd r = \sec\theta \left[\frac{r^2}{2}\right]_0^3 = \frac92 \sec\theta .
+\]
+
+\textbf{Outer integral.} An antiderivative of \(\sec\theta\) is \(\ln\norm{\sec\theta + \tan\theta}\). On \([0, \pi/4]\) the secant and tangent are positive or zero, so
+
+\[
+\int_0^{\pi/4} \frac92 \sec\theta \dd\theta = \frac92 \Big[\ln(\sec\theta + \tan\theta)\Big]_0^{\pi/4} = \frac92 \left(\ln(\sqrt2 + 1) - \ln(1 + 0)\right) = \boxed{\frac92 \ln\left(1 + \sqrt2\right)} \approx 3.97
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Evaluate \(\int_1^{\ln 5} \int_0^{\ln 3} e^{x + y} \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+Write \(e^{x + y} = e^x e^y\).
+
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_0^{\ln 3} e^x e^y \dd x = e^y \Big[e^x\Big]_0^{\ln 3} = e^y(3 - 1) = 2e^y .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^{\ln 5} 2e^y \dd y = 2\Big[e^y\Big]_1^{\ln 5} = 2(5 - e) = \boxed{10 - 2e} \approx 4.56
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Evaluate \(\int_0^{\pi/2} \int_0^1 uv \cos(u^2 v) \dd u \dd v\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(u\), \(v\) constant). For \(v = 0\) the integrand is \(0\) and the inner integral is \(0\). For \(0 < v \le \pi/2\) substitute
+
+\[
+w = u^2 v, \qquad \dd w = 2uv \dd u, \qquad uv \dd u = \frac12 \dd w; \qquad u = 0 \Rightarrow w = 0, \quad u = 1 \Rightarrow w = v .
+\]
+
+\[
+\int_0^1 uv \cos(u^2 v) \dd u = \frac12 \int_0^{v} \cos w \dd w = \frac12 \Big[\sin w\Big]_0^{v} = \frac12 \sin v .
+\]
+
+This formula also gives \(0\) at \(v = 0\), so it holds on the whole interval.
+
+\textbf{Outer integral:}
+
+\[
+\int_0^{\pi/2} \frac12 \sin v \dd v = \frac12 \Big[-\cos v\Big]_0^{\pi/2} = \frac12 (0 + 1) = \boxed{\frac12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Evaluate \(\int_0^1 \int_0^1 t^2 e^{st} \dd s \dd t\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(s\), \(t\) constant). For \(t = 0\) the integrand is \(0\). For \(t > 0\), an antiderivative of \(e^{st}\) in \(s\) is \(\frac{1}{t} e^{st}\) (Chain Rule: \(\frac{\partial}{\partial s} e^{st} = t e^{st}\)):
+
+\[
+\int_0^1 t^2 e^{st} \dd s = t^2 \left[\frac{e^{st}}{t}\right]_{s=0}^{s=1} = t\left(e^t - 1\right) .
+\]
+
+This also gives \(0\) at \(t = 0\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^1 \left(t e^t - t\right) \dd t = \int_0^1 t e^t \dd t - \int_0^1 t \dd t .
+\]
+
+For the first part use integration by parts with \(p = t\), \(\dd q = e^t \dd t\), so \(\dd p = \dd t\), \(q = e^t\):
+
+\[
+\int_0^1 t e^t \dd t = \Big[t e^t\Big]_0^1 - \int_0^1 e^t \dd t = (e - 0) - (e - 1) = 1 .
+\]
+
+The second part is \(\left[\frac{t^2}{2}\right]_0^1 = \frac12\). So
+
+\[
+\int_0^1 \int_0^1 t^2 e^{st} \dd s \dd t = 1 - \frac12 = \boxed{\frac12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Evaluate \(\int_0^2 \int_0^1 \frac{8xy}{1 + x^4} \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_0^1 \frac{8xy}{1 + x^4} \dd x = 8y \int_0^1 \frac{x}{1 + x^4} \dd x .
+\]
+
+Substitute \(w = x^2\), \(\dd w = 2x \dd x\), so \(x \dd x = \frac12 \dd w\); \(x = 0 \Rightarrow w = 0\), \(x = 1 \Rightarrow w = 1\); and \(x^4 = w^2\):
+
+\[
+\int_0^1 \frac{x}{1 + x^4} \dd x = \frac12 \int_0^1 \frac{\dd w}{1 + w^2} = \frac12 \Big[\tan^{-1} w\Big]_0^1 = \frac12 \cdot \frac{\pi}{4} = \frac{\pi}{8} .
+\]
+
+So the inner integral is \(8y \cdot \frac{\pi}{8} = \pi y\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^2 \pi y \dd y = \pi \left[\frac{y^2}{2}\right]_0^2 = \boxed{2\pi} \approx 6.28
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Evaluate \(\int_1^e \int_0^1 4(p + q) \ln q \dd p \dd q\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(p\), \(q\) constant, so \(\ln q\) is a constant):
+
+\[
+\int_0^1 4(p + q) \ln q \dd p = 4 \ln q \left[\frac{p^2}{2} + qp\right]_0^1 = 4 \ln q \left(\frac12 + q\right) = (2 + 4q) \ln q .
+\]
+
+\textbf{Outer integral.} Integration by parts with \(m = \ln q\), \(\dd n = (2 + 4q) \dd q\), so \(\dd m = \frac{1}{q} \dd q\), \(n = 2q + 2q^2\):
+
+\[
+\begin{aligned} \int (2 + 4q) \ln q \dd q &= (2q + 2q^2) \ln q - \int \frac{2q + 2q^2}{q} \dd q \\ &= (2q + 2q^2) \ln q - \int (2 + 2q) \dd q = (2q + 2q^2) \ln q - 2q - q^2 . \end{aligned}
+\]
+
+Limits (\(\ln e = 1\), \(\ln 1 = 0\)):
+
+\[
+\Big[(2q + 2q^2) \ln q - 2q - q^2\Big]_1^e = \left(2e + 2e^2 - 2e - e^2\right) - (0 - 2 - 1) = e^2 + 3 .
+\]
+
+\[
+\boxed{e^2 + 3} \approx 10.39
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Evaluate \(\int_0^1 \int_0^{\pi} y^2 \cos xy \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\), \(y\) constant). For \(y = 0\) the integrand is \(0\). For \(y > 0\), an antiderivative of \(\cos xy\) in \(x\) is \(\frac{1}{y}\sin xy\):
+
+\[
+\int_0^{\pi} y^2 \cos xy \dd x = y^2 \left[\frac{\sin xy}{y}\right]_{x=0}^{x=\pi} = y \sin(\pi y) ,
+\]
+
+which also gives \(0\) at \(y = 0\).
+
+\textbf{Outer integral.} Integration by parts with \(p = y\), \(\dd q = \sin(\pi y) \dd y\), so \(\dd p = \dd y\), \(q = -\frac{1}{\pi}\cos(\pi y)\):
+
+\[
+\int_0^1 y \sin(\pi y) \dd y = \left[-\frac{y \cos(\pi y)}{\pi}\right]_0^1 + \frac{1}{\pi} \int_0^1 \cos(\pi y) \dd y = \left(-\frac{\cos\pi}{\pi} - 0\right) + \frac{1}{\pi}\left[\frac{\sin(\pi y)}{\pi}\right]_0^1 = \frac{1}{\pi} + 0 .
+\]
+
+\[
+\boxed{\frac{1}{\pi}} \approx 0.318
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Evaluate \(\int_1^2 \int_1^2 \frac{x}{x + y} \dd y \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(y\), \(x\) constant; \(x + y > 0\) on the square):
+
+\[
+\int_1^2 \frac{x}{x + y} \dd y = x \Big[\ln(x + y)\Big]_{y=1}^{y=2} = x \ln(x + 2) - x \ln(x + 1) .
+\]
+
+\textbf{Outer integral.} Both parts have the form \(\int x \ln(x + c) \dd x\) with \(c > 0\). Integration by parts with \(m = \ln(x + c)\), \(\dd n = x \dd x\), so \(\dd m = \frac{\dd x}{x + c}\); as the antiderivative of \(x\) take \(n = \frac{x^2 - c^2}{2}\) (any constant may be added, and this one makes the next fraction cancel):
+
+\[
+\int x \ln(x + c) \dd x = \frac{x^2 - c^2}{2} \ln(x + c) - \int \frac{(x - c)(x + c)}{2(x + c)} \dd x = \frac{x^2 - c^2}{2} \ln(x + c) - \frac{(x - c)^2}{4} .
+\]
+
+With \(c = 2\):
+
+\[
+\int_1^2 x \ln(x + 2) \dd x = \left[\frac{x^2 - 4}{2} \ln(x + 2) - \frac{(x - 2)^2}{4}\right]_1^2 = (0 - 0) - \left(-\frac32 \ln 3 - \frac14\right) = \frac32 \ln 3 + \frac14 .
+\]
+
+With \(c = 1\):
+
+\[
+\int_1^2 x \ln(x + 1) \dd x = \left[\frac{x^2 - 1}{2} \ln(x + 1) - \frac{(x - 1)^2}{4}\right]_1^2 = \left(\frac32 \ln 3 - \frac14\right) - (0 - 0) = \frac32 \ln 3 - \frac14 .
+\]
+
+Subtract:
+
+\[
+\left(\frac32 \ln 3 + \frac14\right) - \left(\frac32 \ln 3 - \frac14\right) = \boxed{\frac12}
+\]
+
+\textbf{Check by symmetry.} Swapping the names \(x\) and \(y\) does not change the square, so the integrals of \(\frac{x}{x + y}\) and of \(\frac{y}{x + y}\) over the square are equal. The two add up to \(\iint 1 \dd A = 1\) (the area of the square), so each is \(\frac12\).
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Evaluate \(\int_0^2 \int_0^1 x^5 y^2 e^{x^3 y^3} \dd y \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(y\), \(x\) constant). For \(x = 0\) the integrand is \(0\). For \(x > 0\) substitute
+
+\[
+w = x^3 y^3, \qquad \dd w = 3x^3 y^2 \dd y; \qquad y = 0 \Rightarrow w = 0, \quad y = 1 \Rightarrow w = x^3 .
+\]
+
+Since \(x^5 y^2 \dd y = \frac{x^2}{3} \cdot 3x^3 y^2 \dd y = \frac{x^2}{3} \dd w\),
+
+\[
+\int_0^1 x^5 y^2 e^{x^3 y^3} \dd y = \frac{x^2}{3} \int_0^{x^3} e^w \dd w = \frac{x^2}{3}\left(e^{x^3} - 1\right) ,
+\]
+
+which is also \(0\) at \(x = 0\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^2 \frac{x^2}{3}\left(e^{x^3} - 1\right) \dd x = \frac13 \int_0^2 x^2 e^{x^3} \dd x - \frac13 \int_0^2 x^2 \dd x .
+\]
+
+In the first part substitute \(u = x^3\), \(\dd u = 3x^2 \dd x\), \(x = 0 \Rightarrow u = 0\), \(x = 2 \Rightarrow u = 8\):
+
+\[
+\frac13 \int_0^2 x^2 e^{x^3} \dd x = \frac19 \int_0^8 e^u \dd u = \frac{e^8 - 1}{9} .
+\]
+
+The second part is \(\frac13 \left[\frac{x^3}{3}\right]_0^2 = \frac89\). So
+
+\[
+\frac{e^8 - 1}{9} - \frac89 = \boxed{\frac{e^8 - 9}{9}} \approx 330.2
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Evaluate \(\int_0^1 \int_1^4 \frac{3y}{\sqrt{x + y^2}} \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\), \(y\) constant; \(x + y^2 \ge 1 > 0\)). An antiderivative of \((x + y^2)^{-1/2}\) in \(x\) is \(2(x + y^2)^{1/2}\):
+
+\[
+\int_1^4 \frac{3y}{\sqrt{x + y^2}} \dd x = 3y \Big[2\sqrt{x + y^2}\Big]_{x=1}^{x=4} = 6y\sqrt{4 + y^2} - 6y\sqrt{1 + y^2} .
+\]
+
+\textbf{Outer integral.} For \(\int_0^1 6y\sqrt{k + y^2} \dd y\) with \(k > 0\), substitute \(u = k + y^2\), \(\dd u = 2y \dd y\); \(y = 0 \Rightarrow u = k\), \(y = 1 \Rightarrow u = k + 1\):
+
+\[
+\int_0^1 6y\sqrt{k + y^2} \dd y = 3 \int_k^{k + 1} u^{1/2} \dd u = 3 \cdot \frac23 \Big[u^{3/2}\Big]_k^{k + 1} = 2\left((k + 1)^{3/2} - k^{3/2}\right) .
+\]
+
+With \(k = 4\): \(2(5\sqrt5 - 8) = 10\sqrt5 - 16\). With \(k = 1\): \(2(2\sqrt2 - 1) = 4\sqrt2 - 2\). Subtract:
+
+\[
+(10\sqrt5 - 16) - (4\sqrt2 - 2) = \boxed{10\sqrt5 - 4\sqrt2 - 14} \approx 2.704
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Evaluate \(\int_0^1 \int_0^1 x^2 y^2 e^{x^3 y} \dd x \dd y\).
+\end{exercise}
+\begin{solution}
+\textbf{Inner integral} (in \(x\), \(y\) constant). For \(y = 0\) the integrand is \(0\). For \(y > 0\) substitute
+
+\[
+w = x^3 y, \qquad \dd w = 3x^2 y \dd x; \qquad x = 0 \Rightarrow w = 0, \quad x = 1 \Rightarrow w = y .
+\]
+
+Since \(x^2 y^2 \dd x = \frac{y}{3} \cdot 3x^2 y \dd x = \frac{y}{3} \dd w\),
+
+\[
+\int_0^1 x^2 y^2 e^{x^3 y} \dd x = \frac{y}{3} \int_0^y e^w \dd w = \frac{y}{3}\left(e^y - 1\right) ,
+\]
+
+also correct (\(0\)) at \(y = 0\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^1 \frac{y}{3}\left(e^y - 1\right) \dd y = \frac13 \int_0^1 y e^y \dd y - \frac13 \int_0^1 y \dd y .
+\]
+
+By parts (\(p = y\), \(\dd q = e^y \dd y\)): \(\int_0^1 y e^y \dd y = \Big[y e^y\Big]_0^1 - \int_0^1 e^y \dd y = e - (e - 1) = 1\). Also \(\int_0^1 y \dd y = \frac12\). So
+
+\[
+\frac13 \cdot 1 - \frac13 \cdot \frac12 = \boxed{\frac16}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Evaluate \(\iint_R (x + 2y) \dd A\) with \(R = \{(x, y) : 0 \le x \le 3,\ 1 \le y \le 4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} \(x + 2y\) is a polynomial, continuous on \(R\). Both orders are easy; take \(x\) inside:
+
+\[
+\iint_R (x + 2y) \dd A = \int_1^4 \int_0^3 (x + 2y) \dd x \dd y .
+\]
+
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_0^3 (x + 2y) \dd x = \left[\frac{x^2}{2} + 2xy\right]_0^3 = \frac92 + 6y .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^4 \left(\frac92 + 6y\right) \dd y = \left[\frac{9y}{2} + 3y^2\right]_1^4 = (18 + 48) - \left(\frac92 + 3\right) = 66 - \frac{15}{2} = \boxed{\frac{117}{2}} = 58.5
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Evaluate \(\iint_R (x^2 + xy) \dd A\) with \(R = \{(x, y) : 1 \le x \le 2,\ -1 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} The integrand is a polynomial, continuous on \(R\). Take \(y\) inside, because the \(y\)-interval \([-1, 1]\) is symmetric and the term \(xy\) is odd in \(y\):
+
+\[
+\iint_R (x^2 + xy) \dd A = \int_1^2 \int_{-1}^{1} (x^2 + xy) \dd y \dd x .
+\]
+
+\textbf{Inner integral} (in \(y\), \(x\) constant):
+
+\[
+\int_{-1}^{1} (x^2 + xy) \dd y = \left[x^2 y + \frac{x y^2}{2}\right]_{-1}^{1} = \left(x^2 + \frac{x}{2}\right) - \left(-x^2 + \frac{x}{2}\right) = 2x^2 .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^2 2x^2 \dd x = \left[\frac{2x^3}{3}\right]_1^2 = \frac{16 - 2}{3} = \boxed{\frac{14}{3}} \approx 4.67
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Evaluate \(\iint_R s^2 t \sin(st^2) \dd A\) with \(R = \{(s, t) : 0 \le s \le \pi,\ 0 \le t \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} The integrand is continuous on \(R\). Take \(t\) inside: the factor \(st\) is (half) the \(t\)-derivative of \(st^2\), so a substitution works.
+
+\[
+\iint_R s^2 t \sin(st^2) \dd A = \int_0^{\pi} \int_0^1 s^2 t \sin(st^2) \dd t \dd s .
+\]
+
+\textbf{Inner integral} (in \(t\), \(s\) constant). For \(s = 0\) the integrand is \(0\). For \(s > 0\) substitute
+
+\[
+w = st^2, \qquad \dd w = 2st \dd t; \qquad t = 0 \Rightarrow w = 0, \quad t = 1 \Rightarrow w = s .
+\]
+
+Since \(s^2 t \dd t = \frac{s}{2} \cdot 2st \dd t = \frac{s}{2} \dd w\),
+
+\[
+\int_0^1 s^2 t \sin(st^2) \dd t = \frac{s}{2} \int_0^{s} \sin w \dd w = \frac{s}{2} \Big[-\cos w\Big]_0^{s} = \frac{s}{2}(1 - \cos s) ,
+\]
+
+which is also \(0\) at \(s = 0\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^{\pi} \frac{s}{2}(1 - \cos s) \dd s = \frac12 \int_0^{\pi} s \dd s - \frac12 \int_0^{\pi} s \cos s \dd s .
+\]
+
+First part: \(\frac12 \left[\frac{s^2}{2}\right]_0^{\pi} = \frac{\pi^2}{4}\). Second part, by parts with \(p = s\), \(\dd q = \cos s \dd s\), \(q = \sin s\):
+
+\[
+\int_0^{\pi} s \cos s \dd s = \Big[s \sin s\Big]_0^{\pi} - \int_0^{\pi} \sin s \dd s = 0 - \Big[-\cos s\Big]_0^{\pi} = -(1 + 1) = -2 .
+\]
+
+So
+
+\[
+\frac{\pi^2}{4} - \frac12(-2) = \boxed{\frac{\pi^2}{4} + 1} \approx 3.47
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Evaluate \(\iint_R \frac{x}{1 + xy} \dd A\) with \(R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} On \(R\), \(1 + xy \ge 1\), so the integrand is continuous. Take \(y\) inside: the factor \(x\) is the \(y\)-derivative of \(1 + xy\).
+
+\[
+\iint_R \frac{x}{1 + xy} \dd A = \int_0^1 \int_0^1 \frac{x}{1 + xy} \dd y \dd x .
+\]
+
+\textbf{Inner integral} (in \(y\), \(x\) constant). Since \(\frac{\partial}{\partial y} \ln(1 + xy) = \frac{x}{1 + xy}\),
+
+\[
+\int_0^1 \frac{x}{1 + xy} \dd y = \Big[\ln(1 + xy)\Big]_{y=0}^{y=1} = \ln(1 + x) - \ln 1 = \ln(1 + x) .
+\]
+
+\textbf{Outer integral.} By parts with \(p = \ln(1 + x)\), \(\dd q = \dd x\), taking \(q = 1 + x\):
+
+\[
+\int_0^1 \ln(1 + x) \dd x = \Big[(1 + x)\ln(1 + x)\Big]_0^1 - \int_0^1 (1 + x)\frac{1}{1 + x} \dd x = 2\ln 2 - 1 .
+\]
+
+\[
+\boxed{2\ln 2 - 1} \approx 0.386
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Evaluate \(\iint_R \sqrt{\frac{x}{y}} \dd A\) with \(R = \{(x, y) : 0 \le x \le 1,\ 1 \le y \le 4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} On \(R\), \(x \ge 0\) and \(y \ge 1\), so \(\sqrt{x/y} = x^{1/2} y^{-1/2}\) is continuous. Take \(x\) inside:
+
+\[
+\iint_R \sqrt{\frac{x}{y}} \dd A = \int_1^4 \int_0^1 x^{1/2} y^{-1/2} \dd x \dd y .
+\]
+
+\textbf{Inner integral:}
+
+\[
+\int_0^1 x^{1/2} y^{-1/2} \dd x = y^{-1/2} \left[\frac23 x^{3/2}\right]_0^1 = \frac23 y^{-1/2} .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_1^4 \frac23 y^{-1/2} \dd y = \frac23 \Big[2 y^{1/2}\Big]_1^4 = \frac23 (4 - 2) = \boxed{\frac43}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Evaluate \(\iint_R xy \sin x^2 \dd A\) with \(R = \{(x, y) : 0 \le x \le \sqrt{\pi/2},\ 0 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} The integrand is continuous. Take \(y\) inside (it appears only as the factor \(y\)):
+
+\[
+\iint_R xy \sin x^2 \dd A = \int_0^{\sqrt{\pi/2}} \int_0^1 xy \sin x^2 \dd y \dd x .
+\]
+
+\textbf{Inner integral:}
+
+\[
+\int_0^1 xy \sin x^2 \dd y = x \sin x^2 \left[\frac{y^2}{2}\right]_0^1 = \frac12 x \sin x^2 .
+\]
+
+\textbf{Outer integral.} Substitute \(u = x^2\), \(\dd u = 2x \dd x\); \(x = 0 \Rightarrow u = 0\), \(x = \sqrt{\pi/2} \Rightarrow u = \pi/2\):
+
+\[
+\int_0^{\sqrt{\pi/2}} \frac12 x \sin x^2 \dd x = \frac14 \int_0^{\pi/2} \sin u \dd u = \frac14 \Big[-\cos u\Big]_0^{\pi/2} = \frac14 (0 + 1) = \boxed{\frac14}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Evaluate \(\iint_R e^{x + 2y} \dd A\) with \(R = \{(x, y) : 0 \le x \le \ln 2,\ 1 \le y \le \ln 3\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} \(e^{x + 2y} = e^x e^{2y}\) is continuous. Take \(x\) inside:
+
+\[
+\iint_R e^{x + 2y} \dd A = \int_1^{\ln 3} \int_0^{\ln 2} e^x e^{2y} \dd x \dd y .
+\]
+
+\textbf{Inner integral:}
+
+\[
+\int_0^{\ln 2} e^x e^{2y} \dd x = e^{2y} \Big[e^x\Big]_0^{\ln 2} = e^{2y}(2 - 1) = e^{2y} .
+\]
+
+\textbf{Outer integral} (\(e^{2\ln 3} = 3^2 = 9\)):
+
+\[
+\int_1^{\ln 3} e^{2y} \dd y = \left[\frac{e^{2y}}{2}\right]_1^{\ln 3} = \frac{9 - e^2}{2} .
+\]
+
+\[
+\boxed{\frac{9 - e^2}{2}} \approx 0.805
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Evaluate \(\iint_R (x^2 - y^2)^2 \dd A\) with \(R = \{(x, y) : -1 \le x \le 2,\ 0 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Expand.} \((x^2 - y^2)^2 = x^4 - 2x^2 y^2 + y^4\), a polynomial, continuous on \(R\).
+
+\textbf{Fubini.} Take \(y\) inside:
+
+\[
+\iint_R (x^2 - y^2)^2 \dd A = \int_{-1}^{2} \int_0^1 (x^4 - 2x^2 y^2 + y^4) \dd y \dd x .
+\]
+
+\textbf{Inner integral:}
+
+\[
+\int_0^1 (x^4 - 2x^2 y^2 + y^4) \dd y = \left[x^4 y - \frac{2x^2 y^3}{3} + \frac{y^5}{5}\right]_0^1 = x^4 - \frac{2x^2}{3} + \frac15 .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_{-1}^{2} \left(x^4 - \frac{2x^2}{3} + \frac15\right) \dd x = \left[\frac{x^5}{5} - \frac{2x^3}{9} + \frac{x}{5}\right]_{-1}^{2} .
+\]
+
+At \(x = 2\): \(\frac{32}{5} - \frac{16}{9} + \frac25 = \frac{34}{5} - \frac{16}{9}\). At \(x = -1\): \(-\frac15 + \frac29 - \frac15 = -\frac25 + \frac29\). Subtract:
+
+\[
+\left(\frac{34}{5} - \frac{16}{9}\right) - \left(-\frac25 + \frac29\right) = \frac{36}{5} - \frac{18}{9} = \frac{36}{5} - 2 = \boxed{\frac{26}{5}} = 5.2
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Evaluate \(\iint_R (x^5 - y^5)^2 \dd A\) with \(R = \{(x, y) : 0 \le x \le 1,\ -1 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Expand.} \((x^5 - y^5)^2 = x^{10} - 2x^5 y^5 + y^{10}\), continuous on \(R\).
+
+\textbf{Fubini.} Take \(y\) inside (the \(y\)-interval is symmetric):
+
+\[
+\iint_R (x^5 - y^5)^2 \dd A = \int_0^1 \int_{-1}^{1} (x^{10} - 2x^5 y^5 + y^{10}) \dd y \dd x .
+\]
+
+\textbf{Inner integral:}
+
+\[
+\begin{aligned} \int_{-1}^{1} (x^{10} - 2x^5 y^5 + y^{10}) \dd y &= \left[x^{10} y - \frac{x^5 y^6}{3} + \frac{y^{11}}{11}\right]_{-1}^{1} \\ &= \left(x^{10} - \frac{x^5}{3} + \frac{1}{11}\right) - \left(-x^{10} - \frac{x^5}{3} - \frac{1}{11}\right) = 2x^{10} + \frac{2}{11} . \end{aligned}
+\]
+
+(The middle term \(-2x^5 y^5\) is odd in \(y\) and contributes \(0\).)
+
+\textbf{Outer integral:}
+
+\[
+\int_0^1 \left(2x^{10} + \frac{2}{11}\right) \dd x = \left[\frac{2x^{11}}{11} + \frac{2x}{11}\right]_0^1 = \frac{2}{11} + \frac{2}{11} = \boxed{\frac{4}{11}} \approx 0.364
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Evaluate \(\iint_R \cos(x\sqrt y) \dd A\) with \(R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le \pi^2/4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} \(\cos(x\sqrt y)\) is continuous on \(R\) (\(\sqrt y\) is continuous for \(y \ge 0\)). Take \(x\) inside, because \(\cos(x\sqrt y)\) has the simple antiderivative \(\frac{\sin(x\sqrt y)}{\sqrt y}\) in \(x\):
+
+\[
+\iint_R \cos(x\sqrt y) \dd A = \int_0^{\pi^2/4} \int_0^1 \cos(x\sqrt y) \dd x \dd y .
+\]
+
+\textbf{Inner integral.} For \(y > 0\):
+
+\[
+\int_0^1 \cos(x\sqrt y) \dd x = \left[\frac{\sin(x\sqrt y)}{\sqrt y}\right]_{x=0}^{x=1} = \frac{\sin\sqrt y}{\sqrt y} .
+\]
+
+At \(y = 0\) the integrand is \(\cos 0 = 1\) and the inner integral is \(1\); this is also the limit of \(\frac{\sin\sqrt y}{\sqrt y}\) as \(y \to 0^+\). So the outer integrand is continuous on \([0, \pi^2/4]\), and changing its value at the single point \(y = 0\) does not change the integral.
+
+\textbf{Outer integral.} Substitute \(u = \sqrt y\), \(\dd u = \frac{\dd y}{2\sqrt y}\), so \(\frac{\dd y}{\sqrt y} = 2 \dd u\); \(y = 0 \Rightarrow u = 0\), \(y = \pi^2/4 \Rightarrow u = \pi/2\):
+
+\[
+\int_0^{\pi^2/4} \frac{\sin\sqrt y}{\sqrt y} \dd y = 2 \int_0^{\pi/2} \sin u \dd u = 2\Big[-\cos u\Big]_0^{\pi/2} = 2(0 + 1) = \boxed{2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Evaluate \(\iint_R x^3 y \cos(x^2 y^2) \dd A\) with \(R = \{(x, y) : 0 \le x \le \sqrt{\pi/2},\ 0 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Fubini.} The integrand is continuous. Take \(y\) inside: \(2x^2 y\) is the \(y\)-derivative of \(x^2 y^2\).
+
+\[
+\iint_R x^3 y \cos(x^2 y^2) \dd A = \int_0^{\sqrt{\pi/2}} \int_0^1 x^3 y \cos(x^2 y^2) \dd y \dd x .
+\]
+
+\textbf{Inner integral.} For \(x = 0\) the integrand is \(0\). For \(x > 0\) substitute
+
+\[
+w = x^2 y^2, \qquad \dd w = 2x^2 y \dd y; \qquad y = 0 \Rightarrow w = 0, \quad y = 1 \Rightarrow w = x^2 .
+\]
+
+Since \(x^3 y \dd y = \frac{x}{2} \cdot 2x^2 y \dd y = \frac{x}{2} \dd w\),
+
+\[
+\int_0^1 x^3 y \cos(x^2 y^2) \dd y = \frac{x}{2} \int_0^{x^2} \cos w \dd w = \frac{x}{2} \sin x^2 ,
+\]
+
+also correct (\(0\)) at \(x = 0\).
+
+\textbf{Outer integral.} Substitute \(u = x^2\), \(\dd u = 2x \dd x\); \(x = 0 \Rightarrow u = 0\), \(x = \sqrt{\pi/2} \Rightarrow u = \pi/2\):
+
+\[
+\int_0^{\sqrt{\pi/2}} \frac{x}{2} \sin x^2 \dd x = \frac14 \int_0^{\pi/2} \sin u \dd u = \frac14 \Big[-\cos u\Big]_0^{\pi/2} = \boxed{\frac14}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 36--39}
+A solid between a rectangle \(R\) in the \(xy\)-plane and a surface \(z = f(x, y)\) with \(f \ge 0\) on \(R\) has volume \(\iint_R f \dd A\). Each solution first identifies \(R\), checks \(f \ge 0\) there, and then uses Fubini.
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Find the volume of the solid under \(f(x, y) = e^{-x}\) and above \(R = \{(x, y) : 0 \le x \le \ln 4,\ -2 \le y \le 2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} \(e^{-x} > 0\) everywhere, so
+
+\[
+V = \iint_R e^{-x} \dd A = \int_0^{\ln 4} \int_{-2}^{2} e^{-x} \dd y \dd x
+\]
+
+(Fubini; \(e^{-x}\) is continuous). The integrand does not contain \(y\), so \(y\) goes inside.
+
+\textbf{Inner integral:}
+
+\[
+\int_{-2}^{2} e^{-x} \dd y = e^{-x}\big(2 - (-2)\big) = 4e^{-x} .
+\]
+
+\textbf{Outer integral} (\(e^{-\ln 4} = \frac14\)):
+
+\[
+\int_0^{\ln 4} 4e^{-x} \dd x = 4\Big[-e^{-x}\Big]_0^{\ln 4} = 4\left(-\frac14 + 1\right) = \boxed{3}
+\]
+
+\begin{center}
+  \input{../figures/16-1-ex36}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Find the volume of the solid under the plane \(f(x, y) = 24 - 3x - 4y\) and above \(R = \{(x, y) : -1 \le x \le 3,\ 0 \le y \le 2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} \(f\) decreases as \(x\) or \(y\) increases, so its smallest value on \(R\) is at \((3, 2)\): \(f(3, 2) = 24 - 9 - 8 = 7 > 0\). So \(f > 0\) on \(R\) and
+
+\[
+V = \iint_R (24 - 3x - 4y) \dd A = \int_0^2 \int_{-1}^{3} (24 - 3x - 4y) \dd x \dd y
+\]
+
+(Fubini; a polynomial is continuous).
+
+\textbf{Inner integral:}
+
+\[
+\begin{aligned} \int_{-1}^{3} (24 - 3x - 4y) \dd x &= \left[24x - \frac{3x^2}{2} - 4xy\right]_{-1}^{3} = \left(72 - \frac{27}{2} - 12y\right) - \left(-24 - \frac32 + 4y\right) \\ &= 96 - 12 - 16y = 84 - 16y . \end{aligned}
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_0^2 (84 - 16y) \dd y = \Big[84y - 8y^2\Big]_0^2 = 168 - 32 = \boxed{136}
+\]
+
+\begin{center}
+  \input{../figures/16-1-ex37}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Find the volume of the solid in the first octant under the surface \(z = 9xy\sqrt{1 - x^2}\sqrt{4 - y^2}\) and above the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The square roots need \(x^2 \le 1\) and \(y^2 \le 4\). In the first octant \(x \ge 0\), \(y \ge 0\), so the base is
+
+\[
+R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le 2\} .
+\]
+
+On \(R\) every factor is \(\ge 0\), so \(z \ge 0\); and \(z = 0\) on the edges \(x = 0\), \(x = 1\), \(y = 0\), \(y = 2\), where the surface meets the \(xy\)-plane. So
+
+\[
+V = \iint_R 9xy\sqrt{1 - x^2}\sqrt{4 - y^2} \dd A = \int_0^1 \int_0^2 9xy\sqrt{1 - x^2}\sqrt{4 - y^2} \dd y \dd x
+\]
+
+(Fubini; the integrand is continuous on \(R\)).
+
+\textbf{Inner integral} (in \(y\); \(9x\sqrt{1 - x^2}\) is a constant). Substitute \(u = 4 - y^2\), \(\dd u = -2y \dd y\); \(y = 0 \Rightarrow u = 4\), \(y = 2 \Rightarrow u = 0\):
+
+\[
+\int_0^2 y\sqrt{4 - y^2} \dd y = -\frac12 \int_4^0 u^{1/2} \dd u = \frac12 \int_0^4 u^{1/2} \dd u = \frac12 \cdot \frac23 \Big[u^{3/2}\Big]_0^4 = \frac13 \cdot 8 = \frac83 .
+\]
+
+So the inner integral is \(9x\sqrt{1 - x^2} \cdot \frac83 = 24x\sqrt{1 - x^2}\).
+
+\textbf{Outer integral.} Substitute \(u = 1 - x^2\), \(\dd u = -2x \dd x\); \(x = 0 \Rightarrow u = 1\), \(x = 1 \Rightarrow u = 0\):
+
+\[
+\int_0^1 24x\sqrt{1 - x^2} \dd x = 24 \cdot \frac12 \int_0^1 u^{1/2} \dd u = 12 \cdot \frac23 = \boxed{8}
+\]
+
+\begin{center}
+  \input{../figures/16-1-ex38}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Find the volume of the solid in the first octant bounded by the surface \(z = xy^2\sqrt{1 - x^2}\) and the planes \(z = 0\) and \(y = 3\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The square root needs \(x \le 1\); the first octant gives \(x \ge 0\), \(y \ge 0\); the plane \(y = 3\) is the far wall. So the base is
+
+\[
+R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le 3\} ,
+\]
+
+and on \(R\), \(z = xy^2\sqrt{1 - x^2} \ge 0\) (the surface meets \(z = 0\) along \(x = 0\), \(x = 1\) and \(y = 0\)). So
+
+\[
+V = \int_0^3 \int_0^1 xy^2\sqrt{1 - x^2} \dd x \dd y
+\]
+
+(Fubini; continuous integrand).
+
+\textbf{Inner integral} (in \(x\); \(y^2\) constant). As in Exercise 38, \(u = 1 - x^2\) gives \(\int_0^1 x\sqrt{1 - x^2} \dd x = \frac12 \int_0^1 u^{1/2} \dd u = \frac12 \cdot \frac23 = \frac13\). So the inner integral is \(\frac{y^2}{3}\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^3 \frac{y^2}{3} \dd y = \left[\frac{y^3}{9}\right]_0^3 = \frac{27}{9} = \boxed{3}
+\]
+
+\begin{center}
+  \input{../figures/16-1-ex39}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 40--45}
+For each integral, the inner integral is tried in both variables. In one of them the integrand has an antiderivative found directly or with a simple substitution (the needed derivative factor is already there); in the other it would need integration by parts, or has no elementary antiderivative. Fubini allows either order, so the easy one is used.
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Choose a convenient order and evaluate \(\iint_R y \cos xy \dd A\) with \(R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le \pi/3\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Best order.} In \(x\), the factor \(y\) is exactly \(\frac{\partial}{\partial x}(xy)\), so \(\int y \cos xy \dd x = \sin xy\). In \(y\), the integral \(\int y \cos xy \dd y\) needs integration by parts. So integrate first in \(x\).
+
+\textbf{Fubini.} The integrand is continuous on \(R\):
+
+\[
+\iint_R y \cos xy \dd A = \int_0^{\pi/3} \int_0^1 y \cos xy \dd x \dd y .
+\]
+
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_0^1 y \cos xy \dd x = \Big[\sin xy\Big]_{x=0}^{x=1} = \sin y - 0 = \sin y .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_0^{\pi/3} \sin y \dd y = \Big[-\cos y\Big]_0^{\pi/3} = -\frac12 + 1 = \boxed{\frac12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Choose a convenient order and evaluate \(\iint_R (y + 1) e^{x(y + 1)} \dd A\) with \(R = \{(x, y) : 0 \le x \le 1,\ -1 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Best order.} In \(x\), the factor \(y + 1\) is \(\frac{\partial}{\partial x}\big(x(y + 1)\big)\), so \(\int (y + 1) e^{x(y + 1)} \dd x = e^{x(y + 1)}\). In \(y\), integration by parts would be needed. So integrate first in \(x\).
+
+\textbf{Fubini} (continuous integrand):
+
+\[
+\iint_R (y + 1) e^{x(y + 1)} \dd A = \int_{-1}^{1} \int_0^1 (y + 1) e^{x(y + 1)} \dd x \dd y .
+\]
+
+\textbf{Inner integral:}
+
+\[
+\int_0^1 (y + 1) e^{x(y + 1)} \dd x = \Big[e^{x(y + 1)}\Big]_{x=0}^{x=1} = e^{y + 1} - 1 .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_{-1}^{1} \left(e^{y + 1} - 1\right) \dd y = \Big[e^{y + 1} - y\Big]_{-1}^{1} = (e^2 - 1) - (e^0 + 1) = \boxed{e^2 - 3} \approx 4.39
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Choose a convenient order and evaluate \(\iint_R x \sec^2 xy \dd A\) with \(R = \{(x, y) : 0 \le x \le \pi/3,\ 0 \le y \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} On \(R\), \(0 \le xy \le \frac{\pi}{3} < \frac{\pi}{2}\), so \(\cos xy > 0\) and the integrand is continuous.
+
+\textbf{Best order.} In \(y\), the factor \(x\) is \(\frac{\partial}{\partial y}(xy)\), so \(\int x \sec^2 xy \dd y = \tan xy\). In \(x\) it would need integration by parts. So integrate first in \(y\).
+
+\textbf{Fubini:}
+
+\[
+\iint_R x \sec^2 xy \dd A = \int_0^{\pi/3} \int_0^1 x \sec^2 xy \dd y \dd x .
+\]
+
+\textbf{Inner integral:}
+
+\[
+\int_0^1 x \sec^2 xy \dd y = \Big[\tan xy\Big]_{y=0}^{y=1} = \tan x .
+\]
+
+\textbf{Outer integral.} \(\int \tan x \dd x = -\ln\norm{\cos x}\), and \(\cos x > 0\) on \([0, \pi/3]\):
+
+\[
+\int_0^{\pi/3} \tan x \dd x = \Big[-\ln \cos x\Big]_0^{\pi/3} = -\ln\frac12 + \ln 1 = \boxed{\ln 2} \approx 0.693
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Choose a convenient order and evaluate \(\iint_R 6x^5 e^{x^3 y} \dd A\) with \(R = \{(x, y) : 0 \le x \le 2,\ 0 \le y \le 2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Best order.} In \(y\), \(e^{x^3 y}\) has the antiderivative \(\frac{e^{x^3 y}}{x^3}\) (for \(x \ne 0\)). In \(x\), \(\int x^5 e^{x^3 y} \dd x\) would need a substitution and then integration by parts. So integrate first in \(y\).
+
+\textbf{Fubini} (continuous integrand):
+
+\[
+\iint_R 6x^5 e^{x^3 y} \dd A = \int_0^2 \int_0^2 6x^5 e^{x^3 y} \dd y \dd x .
+\]
+
+\textbf{Inner integral.} For \(x = 0\) the integrand is \(0\). For \(x > 0\):
+
+\[
+\int_0^2 6x^5 e^{x^3 y} \dd y = 6x^5 \left[\frac{e^{x^3 y}}{x^3}\right]_{y=0}^{y=2} = 6x^2\left(e^{2x^3} - 1\right) ,
+\]
+
+also \(0\) at \(x = 0\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^2 6x^2\left(e^{2x^3} - 1\right) \dd x = \int_0^2 6x^2 e^{2x^3} \dd x - \int_0^2 6x^2 \dd x .
+\]
+
+In the first part substitute \(u = 2x^3\), \(\dd u = 6x^2 \dd x\); \(x = 0 \Rightarrow u = 0\), \(x = 2 \Rightarrow u = 16\): \(\int_0^{16} e^u \dd u = e^{16} - 1\). The second part is \(\Big[2x^3\Big]_0^2 = 16\). So
+
+\[
+(e^{16} - 1) - 16 = \boxed{e^{16} - 17} \approx 8.886 \times 10^6
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Choose a convenient order and evaluate \(\iint_R y^3 \sin(xy^2) \dd A\) with \(R = \{(x, y) : 0 \le x \le 2,\ 0 \le y \le \sqrt{\pi/2}\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Best order.} In \(x\), \(\sin(xy^2)\) has the antiderivative \(-\frac{\cos(xy^2)}{y^2}\) (for \(y \ne 0\)). In \(y\), \(\int y^3 \sin(xy^2) \dd y\) needs a substitution and then integration by parts. So integrate first in \(x\).
+
+\textbf{Fubini} (continuous integrand):
+
+\[
+\iint_R y^3 \sin(xy^2) \dd A = \int_0^{\sqrt{\pi/2}} \int_0^2 y^3 \sin(xy^2) \dd x \dd y .
+\]
+
+\textbf{Inner integral.} For \(y = 0\) the integrand is \(0\). For \(y > 0\):
+
+\[
+\int_0^2 y^3 \sin(xy^2) \dd x = y^3 \left[-\frac{\cos(xy^2)}{y^2}\right]_{x=0}^{x=2} = y\left(1 - \cos 2y^2\right) ,
+\]
+
+also \(0\) at \(y = 0\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^{\sqrt{\pi/2}} \left(y - y\cos 2y^2\right) \dd y = \left[\frac{y^2}{2}\right]_0^{\sqrt{\pi/2}} - \int_0^{\sqrt{\pi/2}} y\cos 2y^2 \dd y .
+\]
+
+The first part is \(\frac{\pi}{4}\). In the second substitute \(u = 2y^2\), \(\dd u = 4y \dd y\); \(y = 0 \Rightarrow u = 0\), \(y = \sqrt{\pi/2} \Rightarrow u = \pi\): \(\frac14 \int_0^{\pi} \cos u \dd u = \frac14 \Big[\sin u\Big]_0^{\pi} = 0\). So
+
+\[
+\frac{\pi}{4} - 0 = \boxed{\frac{\pi}{4}} \approx 0.785
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Choose a convenient order and evaluate \(\iint_R \frac{x}{(1 + xy)^2} \dd A\) with \(R = \{(x, y) : 0 \le x \le 4,\ 1 \le y \le 2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Best order.} In \(y\), the factor \(x\) is \(\frac{\partial}{\partial y}(1 + xy)\), so the substitution \(u = 1 + xy\) works at once. In \(x\) a partial-fraction or parts computation would be needed. So integrate first in \(y\).
+
+\textbf{Fubini.} On \(R\), \(1 + xy \ge 1\), so the integrand is continuous:
+
+\[
+\iint_R \frac{x}{(1 + xy)^2} \dd A = \int_0^4 \int_1^2 \frac{x}{(1 + xy)^2} \dd y \dd x .
+\]
+
+\textbf{Inner integral.} For \(x = 0\) the integrand is \(0\). For \(x > 0\) substitute \(u = 1 + xy\), \(\dd u = x \dd y\); \(y = 1 \Rightarrow u = 1 + x\), \(y = 2 \Rightarrow u = 1 + 2x\):
+
+\[
+\int_1^2 \frac{x}{(1 + xy)^2} \dd y = \int_{1 + x}^{1 + 2x} u^{-2} \dd u = \left[-\frac{1}{u}\right]_{1 + x}^{1 + 2x} = \frac{1}{1 + x} - \frac{1}{1 + 2x} ,
+\]
+
+also \(0\) at \(x = 0\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^4 \left(\frac{1}{1 + x} - \frac{1}{1 + 2x}\right) \dd x = \left[\ln(1 + x) - \frac12 \ln(1 + 2x)\right]_0^4 = \ln 5 - \frac12 \ln 9 = \ln 5 - \ln 3 .
+\]
+
+\[
+\boxed{\ln\frac53} \approx 0.511
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 46--50}
+Average value \(= \frac{1}{\text{area of } R} \iint_R f \dd A\). The area of a rectangle \([a, b] \times [c, d]\) is \((b - a)(d - c)\); the integral is computed with Fubini.
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Find the average value of \(f(x, y) = 4 - x - y\) over \(R = \{(x, y) : 0 \le x \le 2,\ 0 \le y \le 2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Area.} \(A(R) = 2 \cdot 2 = 4\).
+
+\textbf{Integral} (Fubini; polynomial):
+
+\[
+\int_0^2 \int_0^2 (4 - x - y) \dd x \dd y .
+\]
+
+Inner:
+
+\[
+\int_0^2 (4 - x - y) \dd x = \left[4x - \frac{x^2}{2} - xy\right]_0^2 = 8 - 2 - 2y = 6 - 2y .
+\]
+
+Outer:
+
+\[
+\int_0^2 (6 - 2y) \dd y = \Big[6y - y^2\Big]_0^2 = 12 - 4 = 8 .
+\]
+
+\textbf{Average:}
+
+\[
+\bar f = \frac{8}{4} = \boxed{2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Find the average value of \(f(x, y) = e^{-y}\) over \(R = \{(x, y) : 0 \le x \le 6,\ 0 \le y \le \ln 2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Area.} \(A(R) = 6 \ln 2\).
+
+\textbf{Integral} (Fubini; continuous):
+
+\[
+\int_0^{\ln 2} \int_0^6 e^{-y} \dd x \dd y .
+\]
+
+Inner (the integrand has no \(x\)): \(\int_0^6 e^{-y} \dd x = 6e^{-y}\). Outer (\(e^{-\ln 2} = \frac12\)):
+
+\[
+\int_0^{\ln 2} 6e^{-y} \dd y = 6\Big[-e^{-y}\Big]_0^{\ln 2} = 6\left(-\frac12 + 1\right) = 3 .
+\]
+
+\textbf{Average:}
+
+\[
+\bar f = \frac{3}{6\ln 2} = \boxed{\frac{1}{2\ln 2}} \approx 0.721
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Find the average value of \(f(x, y) = \sin x \sin y\) over \(R = \{(x, y) : 0 \le x \le \pi,\ 0 \le y \le \pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Area.} \(A(R) = \pi \cdot \pi = \pi^2\).
+
+\textbf{Integral} (Fubini; continuous):
+
+\[
+\int_0^{\pi} \int_0^{\pi} \sin x \sin y \dd x \dd y .
+\]
+
+Inner (\(\sin y\) constant): \(\sin y \Big[-\cos x\Big]_0^{\pi} = \sin y\,(1 + 1) = 2\sin y\). Outer:
+
+\[
+\int_0^{\pi} 2\sin y \dd y = 2\Big[-\cos y\Big]_0^{\pi} = 2 \cdot 2 = 4 .
+\]
+
+\textbf{Average:}
+
+\[
+\bar f = \boxed{\frac{4}{\pi^2}} \approx 0.405
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Find the average squared distance from the points of \(R = \{(x, y) : -2 \le x \le 2,\ 0 \le y \le 2\}\) to the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Function.} The squared distance from \((x, y)\) to \((0, 0)\) is \(f(x, y) = x^2 + y^2\).
+
+\textbf{Area.} \(A(R) = 4 \cdot 2 = 8\).
+
+\textbf{Integral} (Fubini; polynomial):
+
+\[
+\int_0^2 \int_{-2}^{2} (x^2 + y^2) \dd x \dd y .
+\]
+
+Inner:
+
+\[
+\int_{-2}^{2} (x^2 + y^2) \dd x = \left[\frac{x^3}{3} + xy^2\right]_{-2}^{2} = \left(\frac83 + 2y^2\right) - \left(-\frac83 - 2y^2\right) = \frac{16}{3} + 4y^2 .
+\]
+
+Outer:
+
+\[
+\int_0^2 \left(\frac{16}{3} + 4y^2\right) \dd y = \left[\frac{16y}{3} + \frac{4y^3}{3}\right]_0^2 = \frac{32}{3} + \frac{32}{3} = \frac{64}{3} .
+\]
+
+\textbf{Average:}
+
+\[
+\bar f = \frac{64/3}{8} = \boxed{\frac83} \approx 2.67
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Find the average squared distance from the points of \(R = \{(x, y) : 0 \le x \le 3,\ 0 \le y \le 3\}\) to the point \((3, 3)\).
+\end{exercise}
+\begin{solution}
+\textbf{Function.} \(f(x, y) = (x - 3)^2 + (y - 3)^2\).
+
+\textbf{Area.} \(A(R) = 3 \cdot 3 = 9\).
+
+\textbf{Integral} (Fubini; polynomial):
+
+\[
+\int_0^3 \int_0^3 \left((x - 3)^2 + (y - 3)^2\right) \dd x \dd y .
+\]
+
+Inner (in \(x\); \((y - 3)^2\) is a constant):
+
+\[
+\begin{aligned} \int_0^3 \left((x - 3)^2 + (y - 3)^2\right) \dd x &= \left[\frac{(x - 3)^3}{3} + x(y - 3)^2\right]_0^3 \\ &= \Big(0 + 3(y - 3)^2\Big) - \left(\frac{-27}{3} + 0\right) = 3(y - 3)^2 + 9 . \end{aligned}
+\]
+
+Outer:
+
+\[
+\int_0^3 \left(3(y - 3)^2 + 9\right) \dd y = \Big[(y - 3)^3 + 9y\Big]_0^3 = (0 + 27) - (-27 + 0) = 54 .
+\]
+
+\textbf{Average:}
+
+\[
+\bar f = \frac{54}{9} = \boxed{6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+True or false? Explain or give a counterexample. (a) The region of integration of \(\int_4^6 \int_1^3 4 \dd x \dd y\) is a square. (b) If \(f\) is continuous on \(\R^2\), then \(\int_4^6 \int_1^3 f(x, y) \dd x \dd y = \int_4^6 \int_1^3 f(x, y) \dd y \dd x\). (c) If \(f\) is continuous on \(\R^2\), then \(\int_4^6 \int_1^3 f(x, y) \dd x \dd y = \int_1^3 \int_4^6 f(x, y) \dd y \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) True.} The inner limits go with \(\dd x\): \(1 \le x \le 3\); the outer limits go with \(\dd y\): \(4 \le y \le 6\). The region \(\{(x, y) : 1 \le x \le 3,\ 4 \le y \le 6\}\) has both sides of length \(2\), so it is a square.
+
+\textbf{(b) False.} On the left, \(1 \le x \le 3\) and \(4 \le y \le 6\). On the right, the inner differential is \(\dd y\), so \(1 \le y \le 3\), and the outer one is \(\dd x\), so \(4 \le x \le 6\). The two integrals are over different rectangles. Counterexample: \(f(x, y) = x\).
+
+\[
+\int_4^6 \int_1^3 x \dd x \dd y = \int_4^6 \left[\frac{x^2}{2}\right]_1^3 \dd y = \int_4^6 4 \dd y = 8 ,
+\]
+
+\[
+\int_4^6 \int_1^3 x \dd y \dd x = \int_4^6 x(3 - 1) \dd x = \Big[x^2\Big]_4^6 = 36 - 16 = 20 .
+\]
+
+Since \(8 \ne 20\), the statement fails.
+
+\begin{center}
+  \input{../figures/16-1-ex51}
+\end{center}
+
+\textbf{(c) True.} Both sides have \(1 \le x \le 3\) and \(4 \le y \le 6\), only in the other order. \(f\) is continuous on the rectangle \(R = \{(x, y) : 1 \le x \le 3,\ 4 \le y \le 6\}\), so by Fubini both equal \(\iint_R f \dd A\).
+
+\[
+\boxed{\text{(a) True, (b) False, (c) True}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Use symmetry to evaluate, over \(R = \{(x, y) : -a \le x \le a,\ -b \le y \le b\}\) with \(a, b > 0\): (a) \(\iint_R xy e^{-(x^2 + y^2)} \dd A\); (b) \(\iint_R \frac{\sin(x - y)}{x^2 + y^2 + 1} \dd A\).
+\end{exercise}
+\begin{solution}
+Both integrands are continuous on \(R\) (the denominator in (b) is at least \(1\)), and \(R\) is symmetric about both axes. The box \textbf{Symmetry} in the key formulas applies.
+
+\textbf{(a)} Let \(f(x, y) = xy e^{-(x^2 + y^2)}\). Replacing \(x\) by \(-x\):
+
+\[
+f(-x, y) = (-x) y e^{-((-x)^2 + y^2)} = -xy e^{-(x^2 + y^2)} = -f(x, y) .
+\]
+
+So \(f\) is odd in \(x\). Directly: with Fubini, the inner integral in \(x\) is
+
+\[
+\int_{-a}^{a} xy e^{-x^2} e^{-y^2} \dd x = y e^{-y^2} \left[-\frac12 e^{-x^2}\right]_{-a}^{a} = y e^{-y^2} \left(-\frac12 e^{-a^2} + \frac12 e^{-a^2}\right) = 0 ,
+\]
+
+so the double integral is \(\int_{-b}^{b} 0 \dd y = 0\).
+
+\[
+\boxed{\iint_R xy e^{-(x^2 + y^2)} \dd A = 0}
+\]
+
+\textbf{(b)} Let \(g(x, y) = \frac{\sin(x - y)}{x^2 + y^2 + 1}\). Replacing \((x, y)\) by \((-x, -y)\):
+
+\[
+g(-x, -y) = \frac{\sin(-x + y)}{x^2 + y^2 + 1} = \frac{-\sin(x - y)}{x^2 + y^2 + 1} = -g(x, y) ,
+\]
+
+because the sine is odd. The rectangle is carried onto itself by \((x, y) \mapsto (-x, -y)\). By the second statement of the Symmetry box (with \(F(y) = \int_{-a}^{a} g(x, y) \dd x\) odd in \(y\)):
+
+\[
+\boxed{\iint_R \frac{\sin(x - y)}{x^2 + y^2 + 1} \dd A = 0}
+\]
+
+Note that \(g\) is not odd in \(x\) alone (for example \(g(1, 1) = 0\) but \(g(-1, 1) = \frac{\sin(-2)}{3} \ne 0\)), so the half-turn symmetry is the one needed here.
+\end{solution}
+
+\subsection*{Data for Exercise 53}
+The county is the rectangle \(0 \le x \le 3\), \(0 \le y \le 2\) (miles). The lines \(x = 1\), \(x = \frac32\), \(y = \frac12\), \(y = 1\) cut it into nine districts. The population densities (people per square mile) given in the book's figure are:
+
+\[
+\boxed{\begin{array}{c|ccc}
+ & 0 \le x \le 1 & 1 \le x \le \frac32 & \frac32 \le x \le 3 \\ \hline
+1 \le y \le 2 & 250 & 200 & 150 \\
+\frac12 \le y \le 1 & 500 & 400 & 250 \\
+0 \le y \le \frac12 & 350 & 300 & 150
+\end{array}}
+\]
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Nine districts of a rectangular county have the population densities listed above. (a) Estimate the county's population using population \(=\) density \(\times\) area. (b) Explain how this computation is related to Riemann sums and double integrals.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Areas of the districts.} The column widths are \(1 - 0 = 1\), \(\frac32 - 1 = \frac12\), \(3 - \frac32 = \frac32\); the row heights are \(2 - 1 = 1\), \(1 - \frac12 = \frac12\), \(\frac12 - 0 = \frac12\). Each area is a width times a height.
+
+\textbf{Top row} (\(1 \le y \le 2\), height \(1\)):
+
+\[
+250 \cdot (1 \cdot 1) + 200 \cdot \left(\tfrac12 \cdot 1\right) + 150 \cdot \left(\tfrac32 \cdot 1\right) = 250 + 100 + 225 = 575 .
+\]
+
+\textbf{Middle row} (\(\frac12 \le y \le 1\), height \(\frac12\)):
+
+\[
+500 \cdot \left(1 \cdot \tfrac12\right) + 400 \cdot \left(\tfrac12 \cdot \tfrac12\right) + 250 \cdot \left(\tfrac32 \cdot \tfrac12\right) = 250 + 100 + 187.5 = 537.5 .
+\]
+
+\textbf{Bottom row} (\(0 \le y \le \frac12\), height \(\frac12\)):
+
+\[
+350 \cdot \left(1 \cdot \tfrac12\right) + 300 \cdot \left(\tfrac12 \cdot \tfrac12\right) + 150 \cdot \left(\tfrac32 \cdot \tfrac12\right) = 175 + 75 + 112.5 = 362.5 .
+\]
+
+\textbf{Total:}
+
+\[
+575 + 537.5 + 362.5 = \boxed{1475 \text{ people}}
+\]
+
+\textbf{(b)} Let \(\rho(x, y)\) be the population density at the point \((x, y)\) and \(R\) the county. The population is \(\iint_R \rho(x, y) \dd A\). The nine districts form a partition of \(R\) into rectangles \(R_k\) with areas \(\Delta A_k\), and the listed number for district \(k\) plays the role of \(\rho(x_k^*, y_k^*)\) at a sample point. So the computation in (a) is the Riemann sum
+
+\[
+\sum_{k=1}^{9} \rho(x_k^*, y_k^*)\, \Delta A_k \approx \iint_R \rho(x, y) \dd A .
+\]
+
+If the density is truly constant in each district the sum is exact; otherwise it is an approximation that improves as the districts get smaller.
+
+\begin{center}
+  \input{../figures/16-1-ex53}
+\end{center}
+\end{solution}
+
+\subsection*{Data for Exercise 54}
+The pool is the rectangle \(0 \le x \le 25\), \(0 \le y \le 18\) (meters), cut into \(5\) columns and \(3\) rows of equal rectangles. The depth readings (meters) given in the book's figure are:
+
+\[
+\boxed{\begin{array}{c|ccccc}
+\text{top row} & 0.75 & 1.25 & 1.75 & 2.25 & 2.75 \\
+\text{middle row} & 1 & 1.5 & 2.0 & 2.5 & 3.0 \\
+\text{bottom row} & 1 & 1.5 & 2.0 & 2.5 & 3.0
+\end{array}}
+\]
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+An \(18\) m by \(25\) m pool has the depths listed above, measured in \(15\) rectangles of equal area. Approximate the volume of water in the pool.
+\end{exercise}
+\begin{solution}
+\textbf{Partition.} \(5\) columns of width \(\frac{25}{5} = 5\) m and \(3\) rows of height \(\frac{18}{3} = 6\) m, so each rectangle has area
+
+\[
+\Delta A = 5 \cdot 6 = 30 \ \text{m}^2 .
+\]
+
+\textbf{Riemann sum.} With depth \(D(x, y)\), the volume is \(\iint_R D \dd A\), approximated by \(\sum D_k \Delta A\) with the measured depths \(D_k\). The row sums are
+
+\[
+0.75 + 1.25 + 1.75 + 2.25 + 2.75 = 8.75, \qquad 1 + 1.5 + 2.0 + 2.5 + 3.0 = 10 \quad (\text{twice}) .
+\]
+
+So
+
+\[
+V \approx 30 \cdot (8.75 + 10 + 10) = 30 \cdot 28.75 = \boxed{862.5 \ \text{m}^3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+\(S\) is the solid between the cylinder \(z = f(x)\) and the rectangle \(R = \{(x, y) : a \le x \le b,\ c \le y \le d\}\), with \(f(x) \ge 0\) on \(R\). Explain why \(\int_c^d \int_a^b f(x) \dd x \dd y\) equals the area of the (constant) cross section of \(S\) times \(d - c\), which is the volume of \(S\).
+\end{exercise}
+\begin{solution}
+\textbf{Cross sections.} The height \(z = f(x)\) does not depend on \(y\). So every slice of \(S\) by a plane \(y = y_0\) (with \(c \le y_0 \le d\)) is the same plane region: the region between the \(x\)-axis and the curve \(z = f(x)\) for \(a \le x \le b\). Since \(f \ge 0\), its area is
+
+\[
+A = \int_a^b f(x) \dd x .
+\]
+
+\textbf{Inner integral.} In \(\int_c^d \int_a^b f(x) \dd x \dd y\) the inner integral is exactly this area, and it is the same number \(A\) for every \(y\).
+
+\textbf{Outer integral.} Integrating a constant:
+
+\[
+\int_c^d A \dd y = A\,(d - c) .
+\]
+
+\textbf{Volume.} By Fubini (with \(f\) continuous) the iterated integral equals \(\iint_R f \dd A\), which is the volume of \(S\) because \(f \ge 0\). So
+
+\[
+\boxed{V(S) = \int_c^d \int_a^b f(x) \dd x \dd y = \left(\int_a^b f(x) \dd x\right)(d - c)}
+\]
+
+This is the familiar rule for a cylinder (a solid with constant cross sections): volume \(=\) area of the cross section \(\times\) length.
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Let \(f(x, y) = g(x)\,h(y)\) with \(g\) and \(h\) continuous for all real numbers. (a) Show that \(\int_c^d \int_a^b f(x, y) \dd x \dd y\) equals \(\left(\int_a^b g(x) \dd x\right)\left(\int_c^d h(y) \dd y\right)\) and interpret it geometrically. (b) Write \(\left(\int_a^b g(x) \dd x\right)^2\) as an iterated integral. (c) Use (a) to evaluate \(\int_0^{2\pi} \int_{10}^{30} e^{-4y^2} \cos x \dd y \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Inner integral.} In \(\int_a^b g(x) h(y) \dd x\) the variable \(y\) is fixed, so \(h(y)\) is a constant factor:
+
+\[
+\int_a^b g(x) h(y) \dd x = h(y) \int_a^b g(x) \dd x = h(y)\, G, \qquad G = \int_a^b g(x) \dd x .
+\]
+
+\textbf{Outer integral.} \(G\) is a number (it does not depend on \(y\)), so it comes out of the outer integral:
+
+\[
+\int_c^d h(y)\, G \dd y = G \int_c^d h(y) \dd y = \left(\int_a^b g(x) \dd x\right)\left(\int_c^d h(y) \dd y\right) .
+\]
+
+\[
+\boxed{\int_c^d \int_a^b g(x) h(y) \dd x \dd y = \left(\int_a^b g(x) \dd x\right)\left(\int_c^d h(y) \dd y\right)}
+\]
+
+\textbf{Interpretation.} When \(g \ge 0\) and \(h \ge 0\): the volume of the solid under \(z = g(x) h(y)\) over the rectangle \([a, b] \times [c, d]\) equals the product of two areas, the area under \(y = g(x)\) on \([a, b]\) and the area under the graph of \(h\) on \([c, d]\). Dividing by the area \((b - a)(d - c)\) gives another reading: the average value of \(g(x)h(y)\) over the rectangle is the average of \(g\) on \([a, b]\) times the average of \(h\) on \([c, d]\).
+
+\textbf{(b)} The name of the variable of integration does not matter, so \(\int_a^b g(x) \dd x = \int_a^b g(y) \dd y\). By (a) with \(h = g\) and \([c, d] = [a, b]\):
+
+\[
+\boxed{\left(\int_a^b g(x) \dd x\right)^2 = \left(\int_a^b g(x) \dd x\right)\left(\int_a^b g(y) \dd y\right) = \int_a^b \int_a^b g(x) g(y) \dd x \dd y}
+\]
+
+\textbf{(c)} The integrand is \(\cos x \cdot e^{-4y^2}\), a product of a continuous function of \(x\) and a continuous function of \(y\). Part (a) holds with the roles of the inner and outer variables swapped (the same proof, or Fubini), so
+
+\[
+\int_0^{2\pi} \int_{10}^{30} e^{-4y^2} \cos x \dd y \dd x = \left(\int_0^{2\pi} \cos x \dd x\right)\left(\int_{10}^{30} e^{-4y^2} \dd y\right) .
+\]
+
+The first factor is \(\Big[\sin x\Big]_0^{2\pi} = 0 - 0 = 0\). The second factor has no elementary antiderivative, but it is a finite number (a continuous function on a closed interval). A finite number times \(0\) is \(0\):
+
+\[
+\boxed{\int_0^{2\pi} \int_{10}^{30} e^{-4y^2} \cos x \dd y \dd x = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+Let \(R = \{(x, y) : 0 \le x \le \pi,\ 0 \le y \le a\}\). For which \(a\) with \(0 \le a \le \pi\) is \(\iint_R \sin(x + y) \dd A = 1\)?
+\end{exercise}
+\begin{solution}
+\textbf{Fubini} (continuous integrand):
+
+\[
+\iint_R \sin(x + y) \dd A = \int_0^a \int_0^{\pi} \sin(x + y) \dd x \dd y .
+\]
+
+\textbf{Inner integral} (in \(x\), \(y\) constant):
+
+\[
+\int_0^{\pi} \sin(x + y) \dd x = \Big[-\cos(x + y)\Big]_{x=0}^{x=\pi} = -\cos(\pi + y) + \cos y = \cos y + \cos y = 2\cos y ,
+\]
+
+using \(\cos(\pi + y) = -\cos y\).
+
+\textbf{Outer integral:}
+
+\[
+\int_0^a 2\cos y \dd y = 2\Big[\sin y\Big]_0^a = 2\sin a .
+\]
+
+\textbf{Solve.} \(2\sin a = 1\) means \(\sin a = \frac12\). On \([0, \pi]\) the solutions are
+
+\[
+\boxed{a = \frac{\pi}{6} \quad \text{or} \quad a = \frac{5\pi}{6}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 58--59}
+Over the square \(R = \{(x, y) : 0 \le x \le a,\ 0 \le y \le a\}\) the area is \(a^2\), and the average value is \(\frac{1}{a^2}\iint_R f \dd A\). The average is \(0\) exactly when the integral is \(0\).
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Find \(a > 0\) so that the average value of \(f(x, y) = x + y - 8\) over \(R = \{(x, y) : 0 \le x \le a,\ 0 \le y \le a\}\) is \(0\).
+\end{exercise}
+\begin{solution}
+\textbf{Integral} (Fubini; polynomial). Inner:
+
+\[
+\int_0^a (x + y - 8) \dd x = \left[\frac{x^2}{2} + xy - 8x\right]_0^a = \frac{a^2}{2} + ay - 8a .
+\]
+
+Outer:
+
+\[
+\int_0^a \left(\frac{a^2}{2} + ay - 8a\right) \dd y = \left[\frac{a^2 y}{2} + \frac{a y^2}{2} - 8ay\right]_0^a = \frac{a^3}{2} + \frac{a^3}{2} - 8a^2 = a^3 - 8a^2 .
+\]
+
+\textbf{Average:}
+
+\[
+\bar f = \frac{a^3 - 8a^2}{a^2} = a - 8 .
+\]
+
+\textbf{Solve.} \(a - 8 = 0\):
+
+\[
+\boxed{a = 8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+Find \(a > 0\) so that the average value of \(f(x, y) = 4 - x^2 - y^2\) over \(R = \{(x, y) : 0 \le x \le a,\ 0 \le y \le a\}\) is \(0\).
+\end{exercise}
+\begin{solution}
+\textbf{Integral} (Fubini; polynomial). Inner:
+
+\[
+\int_0^a (4 - x^2 - y^2) \dd x = \left[4x - \frac{x^3}{3} - xy^2\right]_0^a = 4a - \frac{a^3}{3} - ay^2 .
+\]
+
+Outer:
+
+\[
+\int_0^a \left(4a - \frac{a^3}{3} - ay^2\right) \dd y = \left[4ay - \frac{a^3 y}{3} - \frac{a y^3}{3}\right]_0^a = 4a^2 - \frac{a^4}{3} - \frac{a^4}{3} = 4a^2 - \frac{2a^4}{3} .
+\]
+
+\textbf{Average:}
+
+\[
+\bar f = \frac{1}{a^2}\left(4a^2 - \frac{2a^4}{3}\right) = 4 - \frac{2a^2}{3} .
+\]
+
+\textbf{Solve.} \(4 - \frac{2a^2}{3} = 0\) gives \(a^2 = 6\); with \(a > 0\):
+
+\[
+\boxed{a = \sqrt6} \approx 2.449
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+The plane \(x + 3y + z = 6\) lies over the rectangle \(R\) with corners \((0, 0)\), \((a, 0)\), \((0, b)\), \((a, b)\), where \((a, b)\) is on the line where the plane meets the \(xy\)-plane (so \(a + 3b = 6\), with \(a, b \ge 0\)). Find \((a, b)\) that makes the volume between the plane and \(R\) largest.
+\end{exercise}
+\begin{solution}
+\textbf{Height.} The plane is \(z = 6 - x - 3y\). On \(R\), \(x \le a\) and \(y \le b\), so \(z \ge 6 - a - 3b = 0\). The solid lies above the \(xy\)-plane and
+
+\[
+V = \iint_R (6 - x - 3y) \dd A = \int_0^b \int_0^a (6 - x - 3y) \dd x \dd y
+\]
+
+(Fubini; polynomial).
+
+\textbf{Inner integral:}
+
+\[
+\int_0^a (6 - x - 3y) \dd x = \left[6x - \frac{x^2}{2} - 3xy\right]_0^a = 6a - \frac{a^2}{2} - 3ay .
+\]
+
+\textbf{Outer integral:}
+
+\[
+\int_0^b \left(6a - \frac{a^2}{2} - 3ay\right) \dd y = \left[6ay - \frac{a^2 y}{2} - \frac{3ay^2}{2}\right]_0^b = 6ab - \frac{a^2 b}{2} - \frac{3ab^2}{2} = ab\left(6 - \frac{a + 3b}{2}\right) .
+\]
+
+\textbf{Use the constraint.} \(a + 3b = 6\), so \(6 - \frac{a + 3b}{2} = 6 - 3 = 3\) and \(V = 3ab\). With \(a = 6 - 3b\) and \(0 \le b \le 2\) (so that \(a \ge 0\)):
+
+\[
+V(b) = 3(6 - 3b)b = 18b - 9b^2 .
+\]
+
+\textbf{Maximize on \([0, 2]\).} \(V'(b) = 18 - 18b = 0\) gives \(b = 1\). Values: \(V(0) = 0\), \(V(1) = 18 - 9 = 9\), \(V(2) = 36 - 36 = 0\). The largest is at \(b = 1\), where \(a = 6 - 3 = 3\).
+
+\[
+\boxed{(a, b) = (3, 1), \qquad V_{\max} = 9}
+\]
+
+\begin{center}
+  \input{../figures/16-1-ex60}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+A thin plate occupies \(R = \{(x, y) : 0 \le x \le \pi/2,\ 0 \le y \le \pi\}\); its mass is \(\iint_R \rho(x, y) \dd A\), where \(\rho\) is the area density. Find the mass for (a) \(\rho = 1 + \sin x\); (b) \(\rho = 1 + \sin y\); (c) \(\rho = 1 + \sin x \sin y\).
+\end{exercise}
+\begin{solution}
+Each density is continuous, so Fubini applies.
+
+\textbf{(a)} Take \(x\) inside:
+
+\[
+\int_0^{\pi} \int_0^{\pi/2} (1 + \sin x) \dd x \dd y .
+\]
+
+Inner: \(\Big[x - \cos x\Big]_0^{\pi/2} = \left(\frac{\pi}{2} - 0\right) - (0 - 1) = \frac{\pi}{2} + 1\). Outer (a constant):
+
+\[
+\int_0^{\pi} \left(\frac{\pi}{2} + 1\right) \dd y = \pi\left(\frac{\pi}{2} + 1\right) = \boxed{\frac{\pi^2}{2} + \pi} \approx 8.08
+\]
+
+\textbf{(b)} Take \(y\) inside:
+
+\[
+\int_0^{\pi/2} \int_0^{\pi} (1 + \sin y) \dd y \dd x .
+\]
+
+Inner: \(\Big[y - \cos y\Big]_0^{\pi} = (\pi + 1) - (0 - 1) = \pi + 2\). Outer:
+
+\[
+\int_0^{\pi/2} (\pi + 2) \dd x = \frac{\pi}{2}(\pi + 2) = \boxed{\frac{\pi^2}{2} + \pi} \approx 8.08
+\]
+
+\textbf{(c)} Take \(x\) inside:
+
+\[
+\int_0^{\pi} \int_0^{\pi/2} (1 + \sin x \sin y) \dd x \dd y .
+\]
+
+Inner (\(\sin y\) constant): \(\Big[x - \sin y \cos x\Big]_0^{\pi/2} = \left(\frac{\pi}{2} - 0\right) - (0 - \sin y) = \frac{\pi}{2} + \sin y\). Outer:
+
+\[
+\int_0^{\pi} \left(\frac{\pi}{2} + \sin y\right) \dd y = \left[\frac{\pi y}{2} - \cos y\right]_0^{\pi} = \left(\frac{\pi^2}{2} + 1\right) - (0 - 1) = \boxed{\frac{\pi^2}{2} + 2} \approx 6.93
+\]
+\end{solution}
+
+\subsection*{Reading the figure for Exercise 62}
+The shed in the book's figure has a rectangular floor \(10\) ft by \(16\) ft and vertical walls \(8\) ft high. The roof rises to a peak \(12\) ft above the ground, directly above one rear corner. The drawing shows the roof as two flat triangles meeting along the edge from the peak to the opposite (front) corner: one triangle runs from the \(10\) ft front wall up to the peak, the other from the \(16\) ft side wall up to the peak. The solution uses that reading.
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+A shed has a \(10\) ft by \(16\) ft floor, walls \(8\) ft high, and a roof whose peak, \(12\) ft high, is directly above a rear corner. Propose a Riemann-sum method for its volume, carry it out, and give an estimate.
+\end{exercise}
+\begin{solution}
+\textbf{Coordinates.} Put the floor on \(R = \{(x, y) : 0 \le x \le 10,\ 0 \le y \le 16\}\) (feet): \(x\) along the \(10\) ft front wall, \(y\) from the front (\(y = 0\)) to the back (\(y = 16\)), and the peak above the rear corner \((0, 16)\). The roof meets the walls at height \(8\) along all four sides.
+
+\textbf{Height of the roof.} Each roof triangle is part of a plane.
+
+\begin{itemize}
+\item The front triangle passes through \((0, 0, 8)\), \((10, 0, 8)\) and the peak \((0, 16, 12)\). Its height does not change along \(x\) and rises \(4\) over \(16\) along \(y\): \(z = 8 + \frac{y}{4}\).
+\item The side triangle passes through \((10, 0, 8)\), \((10, 16, 8)\) and \((0, 16, 12)\). Its height does not change along \(y\) and rises \(4\) over \(10\) as \(x\) goes from \(10\) to \(0\): \(z = 8 + \frac{2}{5}(10 - x) = 12 - \frac{2x}{5}\).
+\end{itemize}
+
+The two planes meet where \(8 + \frac{y}{4} = 12 - \frac{2x}{5}\), the line from \((10, 0)\) to \((0, 16)\) under the edge of the roof. On each side of that line the lower of the two planes is the roof (it is the one that reaches the walls at height \(8\)), so the height of the shed is
+
+\[
+h(x, y) = \min\left(8 + \frac{y}{4},\ 12 - \frac{2x}{5}\right) .
+\]
+
+\textbf{Method.} The volume is \(\iint_R h \dd A\). Approximate it with a midpoint Riemann sum: cut \(R\) into \(2 \times 4\) rectangles of size \(5 \times 4\) (area \(\Delta A = 20\)), and use the height at each center.
+
+\textbf{Centers and heights.} Centers: \(x \in \{2.5,\ 7.5\}\), \(y \in \{2,\ 6,\ 10,\ 14\}\).
+
+\begin{itemize}
+\item \(x = 2.5\): \(12 - \frac{2(2.5)}{5} = 11\). Front-plane heights \(8 + \frac{y}{4}\): \(8.5,\ 9.5,\ 10.5,\ 11.5\). Minimums: \(8.5,\ 9.5,\ 10.5,\ 11\).
+\item \(x = 7.5\): \(12 - \frac{2(7.5)}{5} = 9\). Front-plane heights as above. Minimums: \(8.5,\ 9,\ 9,\ 9\).
+\end{itemize}
+
+\textbf{Riemann sum:}
+
+\[
+\sum h(x_k^*, y_k^*)\, \Delta A = 20\big[(8.5 + 9.5 + 10.5 + 11) + (8.5 + 9 + 9 + 9)\big] = 20(39.5 + 35.5) = 20 \cdot 75 = 1500 .
+\]
+
+\[
+\boxed{V \approx 1500 \ \text{ft}^3}
+\]
+
+\textbf{Check with geometry.} Below height \(8\) the shed is a box: \(10 \cdot 16 \cdot 8 = 1280\). Above height \(8\) the roof encloses a pyramid with the \(10 \times 16\) rectangle as base and height \(12 - 8 = 4\), whose volume is \(\frac13 \cdot 160 \cdot 4 = \frac{640}{3}\). The exact volume is \(1280 + \frac{640}{3} = \frac{4480}{3} \approx 1493.3\) ft\(^3\), so the estimate is off by less than \(0.5\%\). Finer grids give sums closer to \(1493.3\).
+
+\begin{center}
+  \input{../figures/16-1-ex62a}
+\end{center}
+\begin{center}
+  \input{../figures/16-1-ex62b}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+The second partial derivatives of \(f\) are continuous on \(R = \{(x, y) : 0 \le x \le a,\ 0 \le y \le b\}\). Simplify \(\iint_R \frac{\partial^2 f}{\partial x \partial y} \dd A\).
+\end{exercise}
+\begin{solution}
+\textbf{Notation.} \(\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)\). Write \(g = \frac{\partial f}{\partial y}\); then the integrand is \(\frac{\partial g}{\partial x}\), which is continuous on \(R\) by hypothesis. (By Clairaut's Theorem it also equals \(\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)\), but this is not needed.)
+
+\textbf{Fubini} with \(x\) inside:
+
+\[
+\iint_R \frac{\partial g}{\partial x} \dd A = \int_0^b \int_0^a \frac{\partial g}{\partial x}(x, y) \dd x \dd y .
+\]
+
+\textbf{Inner integral.} For fixed \(y\), \(x \mapsto g(x, y)\) has the continuous derivative \(\frac{\partial g}{\partial x}\), so by the Fundamental Theorem of Calculus
+
+\[
+\int_0^a \frac{\partial g}{\partial x}(x, y) \dd x = g(a, y) - g(0, y) = f_y(a, y) - f_y(0, y) .
+\]
+
+\textbf{Outer integral.} For fixed \(x = a\) (and \(x = 0\)), \(y \mapsto f(a, y)\) has the continuous derivative \(f_y(a, y)\) (continuous because \(f_y\) has continuous first partials on \(R\)). By the Fundamental Theorem again:
+
+\[
+\int_0^b \big(f_y(a, y) - f_y(0, y)\big) \dd y = \Big[f(a, y) - f(0, y)\Big]_{y=0}^{y=b} = f(a, b) - f(0, b) - f(a, 0) + f(0, 0) .
+\]
+
+\[
+\boxed{\iint_R \frac{\partial^2 f}{\partial x \partial y} \dd A = f(a, b) - f(a, 0) - f(0, b) + f(0, 0)}
+\]
+
+The double integral of the mixed partial depends only on the values of \(f\) at the four corners of the rectangle (with signs \(+\) at \((a, b)\) and \((0, 0)\), \(-\) at the other two).
+
+\textbf{Example (as a check).} \(f = x^2 y^3\): \(\frac{\partial^2 f}{\partial x \partial y} = 6xy^2\), and \(\int_0^b \int_0^a 6xy^2 \dd x \dd y = 3a^2 \cdot \frac{b^3}{3} = a^2 b^3\), which equals \(f(a, b) - 0 - 0 + 0\).
+\end{solution}
+
+\end{document}
