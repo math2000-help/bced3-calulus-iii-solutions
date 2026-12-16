@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, scale=1.2]
+  \draw[->, black!70] (-0.3,0) -- (4.3,0) node[right] {$x$};
+  \draw[->, black!70] (0,-0.3) -- (0,3.6) node[above] {$y$};
+  \fill[blue!15] (25:2.2) arc[start angle=25, end angle=50, radius=2.2] -- (50:3.2) arc[start angle=50, end angle=25, radius=3.2] -- cycle;
+  \draw[blue!80!black, thick] (25:2.2) arc[start angle=25, end angle=50, radius=2.2];
+  \draw[red!80!black, thick] (25:3.2) arc[start angle=25, end angle=50, radius=3.2];
+  \draw[black!50, dashed] (0,0) -- (25:3.8) (0,0) -- (50:3.8);
+  \draw[black!30] (10:2.7) arc[start angle=10, end angle=65, radius=2.7];
+  \fill (37.5:2.7) circle[radius=1.5pt] node[below, font=\scriptsize] {$(r^*, \theta^*)$};
+  \draw[<->, green!50!black] (21:2.2) -- node[below right, font=\scriptsize] {$\Delta r$} (21:3.2);
+  \draw[<->, green!50!black] (25:3.5) arc[start angle=25, end angle=50, radius=3.5] node[midway, right, font=\scriptsize] {$\approx r^*\Delta\theta$};
+  \draw[->] (25:0.8) arc[start angle=25, end angle=50, radius=0.8];
+  \node[font=\scriptsize] at (37.5:1.1) {$\Delta\theta$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.9,3.3) {$\Delta A \approx r^*\,\Delta r\,\Delta\theta$};
+\end{tikzpicture}

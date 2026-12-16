@@ -1,0 +1,18 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=1.6cm, y=1.6cm, xmin=-0.3, xmax=1.8, ymin=-0.3, ymax=2.6, xtick={1}, ytick=\empty, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \fill[blue!15] (axis cs:0,0) -- (axis cs:1,0) -- (axis cs:1,2) -- cycle;
+  \fill[red!15] (axis cs:0,0) -- (axis cs:1,2) -- (axis cs:0,2) -- cycle;
+  \addplot[black, thick] coordinates {(0,0) (1,0) (1,2) (0,2) (0,0)};
+  \addplot[black!50, thick, dashed] coordinates {(0,0) (1,2)};
+  \addplot[red!80!black, very thick] coordinates {(1,0) (1,2)};
+  \addplot[blue!80!black, very thick] coordinates {(0,2) (1,2)};
+  \node[font=\scriptsize, text=red!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.7,0.45) {$r \le \sec\theta$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.33,1.55) {$r \le a\csc\theta$};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.05,1) {$x = 1$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.5,2.05) {$y = a$};
+  \draw[->] (axis cs:0.35,0) arc[start angle=0, end angle=63.43, radius=0.35cm];
+  \node[font=\scriptsize, text=black, anchor=west, inner sep=1pt] at (axis cs:0.32,0.25) {$\theta_0$};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(1,2)};
+  \node[font=\scriptsize, text=black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1,2) {$(1, a)$};
+\end{axis}
+\end{tikzpicture}
