@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.3438cm,-0.2812cm)}, y={(0.625cm,0cm)}, z={(0cm,0.625cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.8, xmax=2.8, ymin=-2.8, ymax=2.8, zmin=-3, zmax=3.4, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.8,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,3.4)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.6, draw=black!25, line width=0.1pt, samples=36, samples y=6, domain=0:6.2832, y domain=-2.5:2.5] ({2*cos(x)}, {2*sin(x)}, {y});
+  \addplot3[black, thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({2*cos(\t)}, {2*sin(\t)}, {0});
+  \draw[red!80!black, thick] (axis cs:0,0,0) -- (axis cs:1.9107,-0.591,0);
+  \node[font=\scriptsize, text=red!80!black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1,-0.3,0) {$2$};
+\end{axis}
+\end{tikzpicture}
