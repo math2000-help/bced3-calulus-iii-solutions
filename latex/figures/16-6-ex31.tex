@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.9758cm,-0.7984cm)}, y={(1.7742cm,0cm)}, z={(0cm,1.7742cm)}, axis lines=center, trig format plots=rad, xtick={1}, ytick={-1,1}, ztick={1,2}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-1.5, xmax=1.6, ymin=-1.5, ymax=1.6, zmin=0, zmax=2.4, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:1.6,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,1.6,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.4)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=40, samples y=6, domain=0:6.2832, y domain=0:1] ({cos(x)}, {sin(x)}, {y*(1-sin(x))});
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!12) color=(red!50)}, point meta=z, opacity=0.6, draw=black!25, line width=0.1pt, samples=40, samples y=6, domain=0:6.2832, y domain=0:1] ({y*cos(x)}, {y*sin(x)}, {1-y*sin(x)});
+  \addplot3[black, thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({cos(\t)}, {sin(\t)}, {0});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,-0.25,0.625)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,-0.25,0.625) {$\left(0,-\frac14,\frac58\right)$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.0796cm,-0.0651cm)}, y={(0.1447cm,0cm)}, z={(0cm,0.1447cm)}, axis lines=center, trig format plots=rad, xtick={16}, ytick={16}, ztick={16}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-19, xmax=19, ymin=-19, ymax=19, zmin=0, zmax=19, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:19,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,19,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,19)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=36, samples y=8, domain=0:6.2832, y domain=0:16] ({y*cos(x)}, {y*sin(x)}, {16-y});
+  \addplot3[black, thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({16*cos(\t)}, {16*sin(\t)}, {0});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,4)};
+  \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,4) {$(0,0,4)$};
+\end{axis}
+\end{tikzpicture}

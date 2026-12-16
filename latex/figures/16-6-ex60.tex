@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=0.62cm, y=0.62cm, xmin=-5, xmax=5, ymin=-5, ymax=5, xtick={-4,4}, ytick={-4,4}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \fill[blue!15] (axis cs:-4,4) -- (axis cs:4,4) -- (axis cs:4,-4) -- (axis cs:2,-4) -- (axis cs:2,-2) -- (axis cs:-2,-2) -- (axis cs:-2,-4) -- (axis cs:-4,-4) -- cycle;
+  \addplot[red!80!black, thick] coordinates {(-4,4) (4,4) (4,-4) (2,-4) (2,-2) (-2,-2) (-2,-4) (-4,-4)} -- cycle;
+  \addplot[only marks, mark=o, mark size=2.2pt, red!80!black, fill=white, thick] coordinates {(-2,2)};
+  \node[font=\scriptsize, text=black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-2,2.3) {10{,}000};
+  \addplot[only marks, mark=o, mark size=2.2pt, red!80!black, fill=white, thick] coordinates {(2,3)};
+  \node[font=\scriptsize, text=black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2,3.3) {15{,}000};
+  \addplot[only marks, mark=o, mark size=2.2pt, red!80!black, fill=white, thick] coordinates {(2,0)};
+  \node[font=\scriptsize, text=black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2,-0.3) {20{,}000};
+  \addplot[only marks, mark=o, mark size=2.2pt, red!80!black, fill=white, thick] coordinates {(-3,-2)};
+  \node[font=\scriptsize, text=black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-3,-2.3) {15{,}000};
+  \addplot[only marks, mark=o, mark size=2.2pt, red!80!black, fill=white, thick] coordinates {(4,-4)};
+  \node[font=\scriptsize, text=black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:4,-4.3) {5{,}000};
+  \addplot[only marks, mark=*, mark size=2.4pt, black] coordinates {(0,0.4286)};
+  \node[font=\scriptsize, text=black, anchor=south east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-0.15,0.55) {geographic};
+  \addplot[only marks, mark=square*, mark size=2.4pt, blue!80!black] coordinates {(0.3846,0.2308)};
+  \node[font=\scriptsize, text=black, anchor=north east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.25,0.05) {population};
+\end{axis}
+\end{tikzpicture}
