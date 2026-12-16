@@ -1,0 +1,2369 @@
+% Compile from inside latex/sections:  pdflatex 16-6.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{16.6 Integrals for Mass Calculations}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Point masses on a line}
+\emph{Balance condition:} two masses \(m_1\) and \(m_2\) at distances \(d_1\) and \(d_2\) on opposite sides of a pivot (on a massless beam) balance exactly when
+
+\[
+m_1 d_1 = m_2 d_2 .
+\]
+
+\emph{Center of mass:} masses \(m_1, \dots, m_n\) at coordinates \(x_1, \dots, x_n\) on a number line balance at
+
+\[
+\bar{x} = \frac{m_1 x_1 + m_2 x_2 + \cdots + m_n x_n}{m_1 + m_2 + \cdots + m_n} = \frac{\sum_{k=1}^n m_k x_k}{\sum_{k=1}^n m_k} .
+\]
+
+The numerator is the total \emph{moment} about the origin, the denominator is the total mass. For point masses in the plane, use the same formula once for the \(x\)-coordinates and once for the \(y\)-coordinates.
+
+\emph{When to use:} Exercises 1, 7, 8, 60.
+\end{formula}
+
+\begin{formula}{Center of mass of a thin rod}
+\emph{Setting:} a thin rod lies on the interval \(a \le x \le b\) and has linear density \(\rho(x)\) (mass per length), an integrable function with positive total mass.
+
+\emph{Formulas:}
+
+\[
+m = \int_a^b \rho(x) \dd x, \qquad M = \int_a^b x\,\rho(x) \dd x, \qquad \bar{x} = \frac{M}{m} .
+\]
+
+\emph{Why:} cut the rod into short pieces; a piece near \(x\) has mass about \(\rho(x)\,\Delta x\) and moment about \(x\,\rho(x)\,\Delta x\). The point-mass formula becomes a ratio of Riemann sums, whose limits are the two integrals.
+
+\emph{When to use:} Exercises 2, 9--14, 40, 41.
+\end{formula}
+
+\begin{formula}{Center of mass of a thin plate}
+\emph{Setting:} a thin plate occupies a closed bounded region \(R\) of the \(xy\)-plane and has area density \(\rho(x, y)\) (mass per area), integrable over \(R\), with positive total mass.
+
+\emph{Formulas:}
+
+\[
+m = \iint_R \rho(x, y) \dd A, \qquad M_y = \iint_R x\,\rho(x, y) \dd A, \qquad M_x = \iint_R y\,\rho(x, y) \dd A,
+\]
+
+\[
+\bar{x} = \frac{M_y}{m}, \qquad \bar{y} = \frac{M_x}{m} .
+\]
+
+\emph{Names:} \(M_y\) is the moment about the \(y\)-axis; it contains \(x\), the signed distance from the \(y\)-axis. \(M_x\) is the moment about the \(x\)-axis; it contains \(y\).
+
+\emph{Centroid:} if the density is a constant \(\delta\), then \(m = \delta A\) (with \(A\) the area) and \(\delta\) cancels:
+
+\[
+\bar{x} = \frac{1}{A}\iint_R x \dd A, \qquad \bar{y} = \frac{1}{A}\iint_R y \dd A .
+\]
+
+This point depends only on the shape and is called the centroid.
+
+\emph{When to use:} Exercises 3, 4, 15--26, 39, 42--53, 57, 60, 61, 64, 65.
+\end{formula}
+
+\begin{formula}{Moments of a region between two graphs (constant density)}
+\emph{Setting:} \(R = \{(x, y) : a \le x \le b,\ g(x) \le y \le f(x)\}\) with \(g \le f\) continuous, constant density.
+
+\emph{Formulas:} doing the inner integral in \(y\),
+
+\[
+A = \int_a^b \bigl(f(x) - g(x)\bigr) \dd x, \qquad \iint_R x \dd A = \int_a^b x\bigl(f(x) - g(x)\bigr) \dd x,
+\]
+
+\[
+\iint_R y \dd A = \int_a^b \left[\frac{y^2}{2}\right]_{g(x)}^{f(x)} \dd x = \int_a^b \frac{f(x)^2 - g(x)^2}{2} \dd x .
+\]
+
+\emph{When to use:} Exercises 15, 17, 18, 19, 42, 52, 53.
+\end{formula}
+
+\begin{formula}{Plates in polar coordinates}
+\emph{Conversion:} \(x = r\cos\theta\), \(y = r\sin\theta\), \(\dd A = r \dd r \dd\theta\). So
+
+\[
+m = \iint \rho\, r \dd r \dd\theta, \qquad M_y = \iint r\cos\theta\, \rho\, r \dd r \dd\theta, \qquad M_x = \iint r\sin\theta\, \rho\, r \dd r \dd\theta .
+\]
+
+*Region \(0 \le r \le h(\theta)\), \(\alpha \le \theta \le \beta\), constant density:* the inner integrals give
+
+\[
+A = \int_\alpha^\beta \frac{h(\theta)^2}{2} \dd\theta, \qquad \iint_R x \dd A = \int_\alpha^\beta \frac{h(\theta)^3}{3} \cos\theta \dd\theta, \qquad \iint_R y \dd A = \int_\alpha^\beta \frac{h(\theta)^3}{3} \sin\theta \dd\theta .
+\]
+
+\emph{When to use:} Exercises 16, 20, 24, 26, 45--51, 61.
+\end{formula}
+
+\begin{formula}{Center of mass of a solid}
+\emph{Setting:} a solid occupies a closed bounded region \(D\) in \(\R^3\) with density \(\rho(x, y, z)\) (mass per volume), integrable, with positive total mass.
+
+\emph{Formulas:}
+
+\[
+m = \iiint_D \rho \dd V, \qquad M_{yz} = \iiint_D x\,\rho \dd V, \qquad M_{xz} = \iiint_D y\,\rho \dd V, \qquad M_{xy} = \iiint_D z\,\rho \dd V,
+\]
+
+\[
+\bar{x} = \frac{M_{yz}}{m}, \qquad \bar{y} = \frac{M_{xz}}{m}, \qquad \bar{z} = \frac{M_{xy}}{m} .
+\]
+
+\emph{Names:} \(M_{yz}\) is the moment with respect to the \(yz\)-plane, and \(x\) is the signed distance from that plane. In the same way \(y\) is the signed distance from the \(xz\)-plane and \(z\) from the \(xy\)-plane. With constant density the center of mass is the centroid of \(D\), and the density cancels.
+
+\emph{Coordinates:} use \(\dd V = r \dd z \dd r \dd\theta\) (cylindrical) or \(\dd V = \rho^2\sin\varphi \dd\rho \dd\varphi \dd\theta\) (spherical) as in 16.5, with \(z = \rho\cos\varphi\). When \(\rho\) is the spherical coordinate, the density gets another letter (\(f\) in Exercise 35).
+
+\emph{When to use:} Exercises 5, 6, 27--38, 54--59, 62, 63.
+\end{formula}
+
+\begin{theorem}{Symmetry of the center of mass}
+\emph{Hypotheses:} the region is symmetric about the \(y\)-axis (if \((x, y)\) is in \(R\), so is \((-x, y)\)) and the density satisfies \(\rho(-x, y) = \rho(x, y)\). For a constant density the second condition holds automatically.
+
+\emph{Conclusion:} \(\bar{x} = 0\). In the same way: symmetry about the \(x\)-axis gives \(\bar{y} = 0\); a solid symmetric about the \(yz\)-plane, \(xz\)-plane or \(xy\)-plane (with a density that is unchanged by the reflection) has \(\bar{x} = 0\), \(\bar{y} = 0\) or \(\bar{z} = 0\). Symmetry about a line such as \(y = x\) (with \(\rho(y, x) = \rho(x, y)\)) gives \(\bar{x} = \bar{y}\).
+
+\emph{Proof:} the reflection \((x, y) \mapsto (-x, y)\) maps \(R\) onto itself and keeps areas, and it changes the integrand \(x\rho(x, y)\) into \(-x\rho(x, y)\). So \(M_y = -M_y\), which means \(M_y = 0\) and \(\bar{x} = 0\). For \(y = x\), the swap \((x, y) \mapsto (y, x)\) maps \(R\) onto itself and turns \(\iint x\rho \dd A\) into \(\iint y\rho \dd A\), so \(M_y = M_x\).
+
+\emph{When to use:} Exercises 9, 15--17, 20, 23--32, 34, 35, 38, 39, 42--50, 52--65.
+\end{theorem}
+
+\begin{theorem}{Adding and removing pieces}
+\emph{Statement:} if a region is split into pieces that overlap at most along curves (or surfaces), then its mass and each of its moments are the sums of those of the pieces, because integrals add over such pieces. A hole is handled by subtraction: mass and moments of (big region) minus those of (hole).
+
+\emph{Consequence:} if piece \(k\) has mass \(m_k\) and center of mass \(\bar{x}_k\), its moment is \(m_k \bar{x}_k\), so the whole object has
+
+\[
+\bar{x} = \frac{m_1\bar{x}_1 + m_2\bar{x}_2 + \cdots}{m_1 + m_2 + \cdots}
+\]
+
+(with a minus sign in front of the mass and the moment of a hole).
+
+\emph{When to use:} Exercises 2, 13, 14, 44, 53, 60, 63, 65.
+\end{theorem}
+
+\begin{formula}{Integrals used in this section}
+\emph{Full periods:}
+
+\[
+\int_0^{2\pi} \cos\theta \dd\theta = \int_0^{2\pi} \cos^3\theta \dd\theta = 0, \qquad \int_0^{2\pi} \cos^2\theta \dd\theta = \pi, \qquad \int_0^{2\pi} \cos^4\theta \dd\theta = \frac{3\pi}{4} .
+\]
+
+\emph{Why:} \(\cos^2\theta = \frac{1 + \cos 2\theta}{2}\) and \(\cos^4\theta = \frac{3}{8} + \frac{\cos 2\theta}{2} + \frac{\cos 4\theta}{8}\); the cosine terms integrate to \(0\) over a full period. \(\cos^3\theta = \cos\theta\,(1 - \sin^2\theta)\) has antiderivative \(\sin\theta - \frac{\sin^3\theta}{3}\), which is \(0\) at both ends.
+
+\emph{Half periods:} \(\int_0^\pi \sin\theta \dd\theta = 2\), \(\int_0^\pi \sin^2\theta \dd\theta = \frac{\pi}{2}\), \(\int_{-\pi/2}^{\pi/2} \cos^4 t \dd t = \frac{3\pi}{8}\).
+
+\emph{Integration by parts:} \(\int x e^{kx} \dd x = \frac{x e^{kx}}{k} - \frac{e^{kx}}{k^2} + C\) for \(k \ne 0\).
+
+\emph{When to use:} Exercises 22, 25, 40, 42, 47--50 (and the polar exercises).
+\end{formula}
+
+\section*{Solutions}
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Explain how to find the balance point for two people sitting on opposite ends of a massless plank that rests on a pivot.
+\end{exercise}
+\begin{solution}
+Let the people have masses \(m_1\) and \(m_2\) and sit at distances \(d_1\) and \(d_2\) from the pivot, on opposite sides. The plank balances when the two turning effects (mass times distance) are equal:
+
+\[
+m_1 d_1 = m_2 d_2 .
+\]
+
+To find where the pivot must go, put the plank on a number line with the people at \(x_1\) and \(x_2\) and call the balance point \(\bar{x}\). For \(x_2 < \bar{x} < x_1\) the distances are \(d_1 = x_1 - \bar{x}\) and \(d_2 = \bar{x} - x_2\), so
+
+\[
+m_1(x_1 - \bar{x}) = m_2(\bar{x} - x_2) \quad\Longrightarrow\quad m_1 x_1 + m_2 x_2 = (m_1 + m_2)\bar{x} .
+\]
+
+\[
+\boxed{\bar{x} = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}}
+\]
+
+This is the sum of the moments divided by the total mass. It lies closer to the heavier person.
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+A thin rod \(1\) m long has density \(1\) g/cm on its left half and \(2\) g/cm on its right half. Find its mass and its center of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Measure \(x\) in centimeters from the left end, so the rod is \(0 \le x \le 100\) and
+
+\[
+\rho(x) = \begin{cases} 1, & 0 \le x \le 50, \\ 2, & 50 < x \le 100 \end{cases} \quad \text{(g/cm)}.
+\]
+
+\textbf{Mass.} Split the integral at \(x = 50\):
+
+\[
+m = \int_0^{50} 1 \dd x + \int_{50}^{100} 2 \dd x = 50 + 2(100 - 50) = 50 + 100 = 150 \text{ g}.
+\]
+
+\textbf{Moment.}
+
+\[
+M = \int_0^{50} x \dd x + \int_{50}^{100} 2x \dd x = \left[\frac{x^2}{2}\right]_0^{50} + \bigl[x^2\bigr]_{50}^{100} = 1250 + (10000 - 2500) = 8750 \text{ g-cm}.
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{M}{m} = \frac{8750}{150} = \frac{175}{3} \approx 58.3 .
+\]
+
+\[
+\boxed{m = 150 \text{ g}, \qquad \bar{x} = \frac{175}{3} \approx 58.3 \text{ cm from the left end}}
+\]
+
+Check with pieces: the left half (\(50\) g) has its center at \(25\) cm, the right half (\(100\) g) at \(75\) cm, and \(\frac{50 \cdot 25 + 100 \cdot 75}{150} = \frac{8750}{150}\). The balance point is right of the middle, on the heavier side.
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Explain how to find the center of mass of a thin plate with a variable density.
+\end{exercise}
+\begin{solution}
+Model the plate as a region \(R\) in the \(xy\)-plane with area density \(\rho(x, y)\).
+
+\begin{itemize}
+\item Find the mass \(m = \iint_R \rho(x, y) \dd A\).
+\item Find the moment about the \(y\)-axis, \(M_y = \iint_R x\,\rho(x, y) \dd A\), and the moment about the \(x\)-axis, \(M_x = \iint_R y\,\rho(x, y) \dd A\).
+\item Divide by the mass.
+\end{itemize}
+
+\[
+\boxed{\bar{x} = \frac{M_y}{m} = \frac{\iint_R x\rho \dd A}{\iint_R \rho \dd A}, \qquad \bar{y} = \frac{M_x}{m} = \frac{\iint_R y\rho \dd A}{\iint_R \rho \dd A}}
+\]
+
+Each double integral is evaluated as an iterated integral (in Cartesian or polar coordinates, whichever fits \(R\)). Symmetry of both the region and the density can show that a coordinate is \(0\) without any integration.
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+In the integral for the moment \(M_x\) of a thin plate, why does \(y\) appear in the integrand?
+\end{exercise}
+\begin{solution}
+The moment about a line is the sum of (mass) times (signed distance from the line). The signed distance from a point \((x, y)\) to the \(x\)-axis is \(y\). A small piece of the plate near \((x, y)\) has mass about \(\rho(x, y)\,\Delta A\), so its moment about the \(x\)-axis is about \(y\,\rho(x, y)\,\Delta A\). Adding the pieces and letting them shrink gives
+
+\[
+\boxed{M_x = \iint_R y\,\rho(x, y) \dd A}
+\]
+
+and \(y\) is the distance factor.
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Explain how to find the center of mass of a three-dimensional object with a variable density.
+\end{exercise}
+\begin{solution}
+Model the object as a region \(D\) in space with density \(\rho(x, y, z)\).
+
+\begin{itemize}
+\item Mass: \(m = \iiint_D \rho \dd V\).
+\item Moments with respect to the coordinate planes: \(M_{yz} = \iiint_D x\rho \dd V\), \(M_{xz} = \iiint_D y\rho \dd V\), \(M_{xy} = \iiint_D z\rho \dd V\).
+\item Divide by the mass.
+\end{itemize}
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(\frac{M_{yz}}{m},\ \frac{M_{xz}}{m},\ \frac{M_{xy}}{m}\right)}
+\]
+
+The triple integrals are done in rectangular, cylindrical or spherical coordinates, whichever describes \(D\) and \(\rho\) most simply. If \(D\) and \(\rho\) are both symmetric about a coordinate plane, the coordinate measured from that plane is \(0\).
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+In the integral for the moment \(M_{xz}\) of a solid with respect to the \(xz\)-plane, why does \(y\) appear in the integrand?
+\end{exercise}
+\begin{solution}
+The moment with respect to a plane adds up (mass) times (signed distance from the plane). The signed distance from a point \((x, y, z)\) to the \(xz\)-plane (the plane \(y = 0\)) is \(y\). A small box near \((x, y, z)\) has mass about \(\rho\,\Delta V\) and moment about \(y\,\rho\,\Delta V\), so
+
+\[
+\boxed{M_{xz} = \iiint_D y\,\rho(x, y, z) \dd V}
+\]
+
+and dividing by the mass gives \(\bar{y}\), the \(y\)-coordinate of the center of mass.
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Sketch the system and find its center of mass: \(m_1 = 10\) kg at \(x = 3\) m and \(m_2 = 3\) kg at \(x = -1\) m.
+\end{exercise}
+\begin{solution}
+\textbf{Sketch.}
+
+\begin{center}
+  \input{../figures/16-6-ex07}
+\end{center}
+
+\textbf{Center of mass.} By the point-mass formula,
+
+\[
+\bar{x} = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} = \frac{10(3) + 3(-1)}{10 + 3} = \frac{30 - 3}{13} = \frac{27}{13} \approx 2.08 .
+\]
+
+\[
+\boxed{\bar{x} = \frac{27}{13} \approx 2.08 \text{ m}}
+\]
+
+Check with the balance condition: \(10\left(3 - \frac{27}{13}\right) = 10 \cdot \frac{12}{13} = \frac{120}{13}\) and \(3\left(\frac{27}{13} + 1\right) = 3 \cdot \frac{40}{13} = \frac{120}{13}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Sketch the system and find its center of mass: \(m_1 = 8\) kg at \(x = 2\) m, \(m_2 = 4\) kg at \(x = -4\) m, \(m_3 = 1\) kg at \(x = 0\) m.
+\end{exercise}
+\begin{solution}
+\textbf{Sketch.}
+
+\begin{center}
+  \input{../figures/16-6-ex08}
+\end{center}
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{8(2) + 4(-4) + 1(0)}{8 + 4 + 1} = \frac{16 - 16 + 0}{13} = \frac{0}{13} = 0 .
+\]
+
+\[
+\boxed{\bar{x} = 0 \text{ m}}
+\]
+
+The moments of the two outer masses cancel (\(8 \cdot 2 = 4 \cdot 4\)), and the middle mass sits at the origin, so the system balances at the origin.
+\end{solution}
+
+\subsection*{Method for Exercises 9--14}
+For each rod: \textbf{Mass} \(m = \int_a^b \rho(x) \dd x\), \textbf{Moment} \(M = \int_a^b x\rho(x) \dd x\), \textbf{Center of mass} \(\bar{x} = M/m\). Mass is in units of mass, \(\bar{x}\) in units of length (no units are given in the exercises).
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+A thin rod has density \(\rho(x) = 1 + \sin x\) for \(0 \le x \le \pi\). Find its mass and center of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Mass.}
+
+\[
+m = \int_0^\pi (1 + \sin x) \dd x = \bigl[x - \cos x\bigr]_0^\pi = (\pi - (-1)) - (0 - 1) = \pi + 2 .
+\]
+
+\textbf{Moment.} \(\int_0^\pi x \dd x = \frac{\pi^2}{2}\). For \(\int_0^\pi x\sin x \dd x\) integrate by parts with \(u = x\), \(\dd v = \sin x \dd x\), so \(\dd u = \dd x\), \(v = -\cos x\):
+
+\[
+\int_0^\pi x\sin x \dd x = \bigl[-x\cos x\bigr]_0^\pi + \int_0^\pi \cos x \dd x = (-\pi\cos\pi - 0) + \bigl[\sin x\bigr]_0^\pi = \pi + 0 = \pi .
+\]
+
+So
+
+\[
+M = \int_0^\pi x(1 + \sin x) \dd x = \frac{\pi^2}{2} + \pi = \frac{\pi(\pi + 2)}{2} .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{M}{m} = \frac{\pi(\pi + 2)/2}{\pi + 2} = \frac{\pi}{2} .
+\]
+
+\[
+\boxed{m = \pi + 2, \qquad \bar{x} = \frac{\pi}{2}}
+\]
+
+Check by symmetry: \(\sin(\pi - x) = \sin x\), so the density is symmetric about the midpoint \(x = \frac{\pi}{2}\), and the rod balances there.
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+A thin rod has density \(\rho(x) = 1 + x^3\) for \(0 \le x \le 1\). Find its mass and center of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Mass.}
+
+\[
+m = \int_0^1 (1 + x^3) \dd x = \left[x + \frac{x^4}{4}\right]_0^1 = 1 + \frac14 = \frac54 .
+\]
+
+\textbf{Moment.}
+
+\[
+M = \int_0^1 x(1 + x^3) \dd x = \int_0^1 (x + x^4) \dd x = \left[\frac{x^2}{2} + \frac{x^5}{5}\right]_0^1 = \frac12 + \frac15 = \frac{7}{10} .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{7/10}{5/4} = \frac{7}{10} \cdot \frac45 = \frac{28}{50} = \frac{14}{25} .
+\]
+
+\[
+\boxed{m = \frac54, \qquad \bar{x} = \frac{14}{25} = 0.56}
+\]
+
+The density grows with \(x\), so the center of mass is right of the midpoint \(0.5\).
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+A thin rod has density \(\rho(x) = 2 - \frac{x^2}{16}\) for \(0 \le x \le 4\). Find its mass and center of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Mass.}
+
+\[
+m = \int_0^4 \left(2 - \frac{x^2}{16}\right) \dd x = \left[2x - \frac{x^3}{48}\right]_0^4 = 8 - \frac{64}{48} = 8 - \frac43 = \frac{20}{3} .
+\]
+
+\textbf{Moment.}
+
+\[
+M = \int_0^4 \left(2x - \frac{x^3}{16}\right) \dd x = \left[x^2 - \frac{x^4}{64}\right]_0^4 = 16 - \frac{256}{64} = 16 - 4 = 12 .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{12}{20/3} = \frac{36}{20} = \frac95 .
+\]
+
+\[
+\boxed{m = \frac{20}{3}, \qquad \bar{x} = \frac95 = 1.8}
+\]
+
+The density decreases from \(2\) to \(1\), so the center of mass is left of the midpoint \(2\).
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+A thin rod has density \(\rho(x) = 2 + \cos x\) for \(0 \le x \le \pi\). Find its mass and center of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Mass.}
+
+\[
+m = \int_0^\pi (2 + \cos x) \dd x = \bigl[2x + \sin x\bigr]_0^\pi = 2\pi + 0 - 0 = 2\pi .
+\]
+
+\textbf{Moment.} \(\int_0^\pi 2x \dd x = \bigl[x^2\bigr]_0^\pi = \pi^2\). For \(\int_0^\pi x\cos x \dd x\) take \(u = x\), \(\dd v = \cos x \dd x\), so \(\dd u = \dd x\), \(v = \sin x\):
+
+\[
+\int_0^\pi x\cos x \dd x = \bigl[x\sin x\bigr]_0^\pi - \int_0^\pi \sin x \dd x = 0 - \bigl[-\cos x\bigr]_0^\pi = -\bigl(1 - (-1)\bigr) = -2 .
+\]
+
+So \(M = \pi^2 - 2\).
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{\pi^2 - 2}{2\pi} = \frac{\pi}{2} - \frac{1}{\pi} \approx 1.25 .
+\]
+
+\[
+\boxed{m = 2\pi, \qquad \bar{x} = \frac{\pi^2 - 2}{2\pi} \approx 1.25}
+\]
+
+The density falls from \(3\) to \(1\), so the center of mass is left of the midpoint \(\frac{\pi}{2} \approx 1.57\).
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+A thin rod on \(0 \le x \le 4\) has density \(\rho(x) = 1\) for \(0 \le x \le 2\) and \(\rho(x) = 1 + x\) for \(2 < x \le 4\). Find its mass and center of mass.
+\end{exercise}
+\begin{solution}
+Split each integral at \(x = 2\), where the formula for \(\rho\) changes.
+
+\textbf{Mass.}
+
+\[
+m = \int_0^2 1 \dd x + \int_2^4 (1 + x) \dd x = 2 + \left[x + \frac{x^2}{2}\right]_2^4 = 2 + (4 + 8) - (2 + 2) = 2 + 8 = 10 .
+\]
+
+\textbf{Moment.}
+
+\[
+M = \int_0^2 x \dd x + \int_2^4 (x + x^2) \dd x = \left[\frac{x^2}{2}\right]_0^2 + \left[\frac{x^2}{2} + \frac{x^3}{3}\right]_2^4 = 2 + \left(8 + \frac{64}{3}\right) - \left(2 + \frac83\right) = 2 + 6 + \frac{56}{3} = \frac{80}{3} .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{80/3}{10} = \frac83 .
+\]
+
+\[
+\boxed{m = 10, \qquad \bar{x} = \frac83 \approx 2.67}
+\]
+
+The right half is heavier (mass \(8\) against \(2\)), so the center of mass is right of the midpoint.
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+A thin rod on \(0 \le x \le 2\) has density \(\rho(x) = x^2\) for \(0 \le x \le 1\) and \(\rho(x) = x(2 - x)\) for \(1 < x \le 2\). Find its mass and center of mass.
+\end{exercise}
+\begin{solution}
+Split each integral at \(x = 1\).
+
+\textbf{Mass.}
+
+\[
+\int_0^1 x^2 \dd x = \frac13, \qquad \int_1^2 (2x - x^2) \dd x = \left[x^2 - \frac{x^3}{3}\right]_1^2 = \left(4 - \frac83\right) - \left(1 - \frac13\right) = \frac43 - \frac23 = \frac23 .
+\]
+
+\[
+m = \frac13 + \frac23 = 1 .
+\]
+
+\textbf{Moment.}
+
+\[
+\int_0^1 x^3 \dd x = \frac14, \qquad \int_1^2 (2x^2 - x^3) \dd x = \left[\frac{2x^3}{3} - \frac{x^4}{4}\right]_1^2 = \left(\frac{16}{3} - 4\right) - \left(\frac23 - \frac14\right) = \frac43 - \frac{5}{12} = \frac{11}{12} .
+\]
+
+\[
+M = \frac14 + \frac{11}{12} = \frac{3}{12} + \frac{11}{12} = \frac{14}{12} = \frac76 .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{7/6}{1} = \frac76 .
+\]
+
+\[
+\boxed{m = 1, \qquad \bar{x} = \frac76 \approx 1.17}
+\]
+\end{solution}
+
+\subsection*{Density in Exercises 15--20}
+The density is a constant \(\delta\) (mass per area). Then the mass is \(m = \delta A\), where \(A\) is the area, and \(\delta\) cancels from \(\bar{x} = M_y/m\) and \(\bar{y} = M_x/m\), so the center of mass is the centroid. With \(\delta = 1\) (the density used in Exercises 27--32) the mass equals the area. In each figure the region is shaded, its boundary is red and the centroid is a black dot.
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find the mass and centroid of the plate bounded by \(y = \sin x\) and \(y = 1 - \sin x\) between \(x = \frac{\pi}{4}\) and \(x = \frac{3\pi}{4}\) (constant density). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} For \(\frac{\pi}{4} \le x \le \frac{3\pi}{4}\) we have \(\sin x \ge \frac{\sqrt2}{2} > \frac12\), so \(\sin x > 1 - \sin x\): the top is \(f(x) = \sin x\) and the bottom is \(g(x) = 1 - \sin x\). (The curves cross at \(\sin x = \frac12\), outside this interval.)
+
+\begin{center}
+  \input{../figures/16-6-ex15}
+\end{center}
+
+\textbf{Area.}
+
+\[
+A = \int_{\pi/4}^{3\pi/4} \bigl(\sin x - (1 - \sin x)\bigr) \dd x = \int_{\pi/4}^{3\pi/4} (2\sin x - 1) \dd x = \bigl[-2\cos x - x\bigr]_{\pi/4}^{3\pi/4} .
+\]
+
+\[
+A = \left(-2\cos\frac{3\pi}{4} - \frac{3\pi}{4}\right) - \left(-2\cos\frac{\pi}{4} - \frac{\pi}{4}\right) = \left(\sqrt2 - \frac{3\pi}{4}\right) - \left(-\sqrt2 - \frac{\pi}{4}\right) = 2\sqrt2 - \frac{\pi}{2} \approx 1.258 .
+\]
+
+\textbf{\(x\)-coordinate by symmetry.} Since \(\sin(\pi - x) = \sin x\), the reflection \(x \mapsto \pi - x\) maps the region onto itself, so the region is symmetric about the line \(x = \frac{\pi}{2}\). With \(u = x - \frac{\pi}{2}\) this is symmetry about the line \(u = 0\), and the symmetry theorem gives \(\iint_R \left(x - \frac{\pi}{2}\right) \dd A = 0\). So \(\bar{x} = \frac{\pi}{2}\).
+
+\textbf{Moment about the \(x\)-axis.} By the formula for a region between two graphs,
+
+\[
+\begin{aligned} \iint_R y \dd A &= \int_{\pi/4}^{3\pi/4} \frac{\sin^2 x - (1 - \sin x)^2}{2} \dd x = \int_{\pi/4}^{3\pi/4} \frac{\sin^2 x - 1 + 2\sin x - \sin^2 x}{2} \dd x \\ &= \frac12 \int_{\pi/4}^{3\pi/4} (2\sin x - 1) \dd x = \frac{A}{2} . \end{aligned}
+\]
+
+So \(\bar{y} = \frac{A/2}{A} = \frac12\).
+
+\[
+\boxed{m = \left(2\sqrt2 - \frac{\pi}{2}\right)\delta \approx 1.258\,\delta, \qquad (\bar{x}, \bar{y}) = \left(\frac{\pi}{2}, \frac12\right)}
+\]
+
+Check: the reflection \(y \mapsto 1 - y\) swaps the two curves, so the region is also symmetric about the line \(y = \frac12\).
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find the mass and centroid of the plate in the first quadrant bounded by \(x^2 + y^2 = 16\) (constant density). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The quarter disk \(0 \le r \le 4\), \(0 \le \theta \le \frac{\pi}{2}\) in polar coordinates.
+
+\begin{center}
+  \input{../figures/16-6-ex16}
+\end{center}
+
+\textbf{Area.}
+
+\[
+A = \int_0^{\pi/2} \int_0^4 r \dd r \dd\theta = \int_0^{\pi/2} \left[\frac{r^2}{2}\right]_0^4 \dd\theta = \int_0^{\pi/2} 8 \dd\theta = 4\pi .
+\]
+
+\textbf{Moment about the \(y\)-axis.} With \(x = r\cos\theta\),
+
+\[
+\iint_R x \dd A = \int_0^{\pi/2} \int_0^4 r\cos\theta \cdot r \dd r \dd\theta = \int_0^{\pi/2} \cos\theta \left[\frac{r^3}{3}\right]_0^4 \dd\theta = \frac{64}{3} \bigl[\sin\theta\bigr]_0^{\pi/2} = \frac{64}{3} .
+\]
+
+So \(\bar{x} = \frac{64/3}{4\pi} = \frac{16}{3\pi}\).
+
+\textbf{Symmetry.} The quarter disk is symmetric about the line \(y = x\), so \(\bar{y} = \bar{x}\).
+
+\[
+\boxed{m = 4\pi\delta, \qquad (\bar{x}, \bar{y}) = \left(\frac{16}{3\pi}, \frac{16}{3\pi}\right) \approx (1.70, 1.70)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Find the mass and centroid of the plate bounded by \(y = 1 - |x|\) and the \(x\)-axis (constant density). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(1 - |x| \ge 0\) means \(-1 \le x \le 1\), so the region is \(-1 \le x \le 1\), \(0 \le y \le 1 - |x|\): the triangle with corners \((-1, 0)\), \((1, 0)\), \((0, 1)\).
+
+\begin{center}
+  \input{../figures/16-6-ex17}
+\end{center}
+
+\textbf{Area.} The integrand is even, so
+
+\[
+A = \int_{-1}^1 (1 - |x|) \dd x = 2\int_0^1 (1 - x) \dd x = 2\left[x - \frac{x^2}{2}\right]_0^1 = 2 \cdot \frac12 = 1 .
+\]
+
+\textbf{Symmetry.} \(1 - |-x| = 1 - |x|\), so the region is symmetric about the \(y\)-axis and \(\bar{x} = 0\).
+
+\textbf{Moment about the \(x\)-axis.}
+
+\[
+\iint_R y \dd A = \int_{-1}^1 \frac{(1 - |x|)^2 - 0^2}{2} \dd x = 2\int_0^1 \frac{(1 - x)^2}{2} \dd x = \int_0^1 (1 - x)^2 \dd x = \left[-\frac{(1 - x)^3}{3}\right]_0^1 = \frac13 .
+\]
+
+So \(\bar{y} = \frac{1/3}{1} = \frac13\).
+
+\[
+\boxed{m = \delta, \qquad (\bar{x}, \bar{y}) = \left(0, \frac13\right)}
+\]
+
+This is the average of the three corners, \(\left(\frac{-1 + 1 + 0}{3}, \frac{0 + 0 + 1}{3}\right)\), as Exercise 64 predicts for any triangle.
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Find the mass and centroid of the plate bounded by \(y = e^x\), \(y = e^{-x}\), \(x = 0\) and \(x = \ln 2\) (constant density). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} For \(0 \le x \le \ln 2\), \(e^x \ge 1 \ge e^{-x}\), so the top is \(f(x) = e^x\) and the bottom is \(g(x) = e^{-x}\).
+
+\begin{center}
+  \input{../figures/16-6-ex18}
+\end{center}
+
+\textbf{Area.}
+
+\[
+A = \int_0^{\ln 2} (e^x - e^{-x}) \dd x = \bigl[e^x + e^{-x}\bigr]_0^{\ln 2} = \left(2 + \frac12\right) - (1 + 1) = \frac12 .
+\]
+
+\textbf{Moment about the \(y\)-axis.} By parts (\(\int x e^{kx} \dd x\) with \(k = 1\) and \(k = -1\)): \(\int x e^x \dd x = x e^x - e^x\) and \(\int x e^{-x} \dd x = -x e^{-x} - e^{-x}\). So
+
+\[
+\iint_R x \dd A = \int_0^{\ln 2} x(e^x - e^{-x}) \dd x = \bigl[x e^x - e^x + x e^{-x} + e^{-x}\bigr]_0^{\ln 2} .
+\]
+
+At \(x = \ln 2\): \(2\ln 2 - 2 + \frac{\ln 2}{2} + \frac12 = \frac{5\ln 2}{2} - \frac32\). At \(x = 0\): \(0 - 1 + 0 + 1 = 0\). So \(\iint_R x \dd A = \frac{5\ln 2 - 3}{2}\) and
+
+\[
+\bar{x} = \frac{(5\ln 2 - 3)/2}{1/2} = 5\ln 2 - 3 \approx 0.466 .
+\]
+
+\textbf{Moment about the \(x\)-axis.}
+
+\[
+\iint_R y \dd A = \int_0^{\ln 2} \frac{e^{2x} - e^{-2x}}{2} \dd x = \left[\frac{e^{2x} + e^{-2x}}{4}\right]_0^{\ln 2} = \frac{4 + \frac14}{4} - \frac{2}{4} = \frac{17}{16} - \frac{8}{16} = \frac{9}{16} .
+\]
+
+So \(\bar{y} = \frac{9/16}{1/2} = \frac98\).
+
+\[
+\boxed{m = \frac{\delta}{2}, \qquad (\bar{x}, \bar{y}) = \left(5\ln 2 - 3, \frac98\right) \approx (0.466, 1.125)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Find the mass and centroid of the plate bounded by \(y = \ln x\), the \(x\)-axis and \(x = e\) (constant density). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(\ln x = 0\) at \(x = 1\), and \(\ln x \ge 0\) for \(x \ge 1\). So the region is \(1 \le x \le e\), \(0 \le y \le \ln x\).
+
+\begin{center}
+  \input{../figures/16-6-ex19}
+\end{center}
+
+\textbf{Area.} By parts (\(u = \ln x\), \(\dd v = \dd x\)): \(\int \ln x \dd x = x\ln x - x\).
+
+\[
+A = \int_1^e \ln x \dd x = \bigl[x\ln x - x\bigr]_1^e = (e - e) - (0 - 1) = 1 .
+\]
+
+\textbf{Moment about the \(y\)-axis.} By parts with \(u = \ln x\), \(\dd v = x \dd x\), so \(\dd u = \frac{\dd x}{x}\), \(v = \frac{x^2}{2}\):
+
+\[
+\int x\ln x \dd x = \frac{x^2\ln x}{2} - \int \frac{x}{2} \dd x = \frac{x^2\ln x}{2} - \frac{x^2}{4} .
+\]
+
+\[
+\iint_R x \dd A = \int_1^e x\ln x \dd x = \left(\frac{e^2}{2} - \frac{e^2}{4}\right) - \left(0 - \frac14\right) = \frac{e^2 + 1}{4} .
+\]
+
+So \(\bar{x} = \frac{e^2 + 1}{4} \approx 2.097\).
+
+\textbf{Moment about the \(x\)-axis.} \(\iint_R y \dd A = \int_1^e \frac{(\ln x)^2}{2} \dd x\). By parts with \(u = (\ln x)^2\), \(\dd v = \dd x\), so \(\dd u = \frac{2\ln x}{x} \dd x\), \(v = x\):
+
+\[
+\int (\ln x)^2 \dd x = x(\ln x)^2 - \int 2\ln x \dd x = x(\ln x)^2 - 2(x\ln x - x) .
+\]
+
+At \(x = e\): \(e - 2(e - e) = e\). At \(x = 1\): \(0 - 2(0 - 1) = 2\). So \(\int_1^e (\ln x)^2 \dd x = e - 2\) and \(\iint_R y \dd A = \frac{e - 2}{2}\), giving \(\bar{y} = \frac{e - 2}{2} \approx 0.359\).
+
+\[
+\boxed{m = \delta, \qquad (\bar{x}, \bar{y}) = \left(\frac{e^2 + 1}{4}, \frac{e - 2}{2}\right) \approx (2.097, 0.359)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Find the mass and centroid of the plate bounded by \(x^2 + y^2 = 1\) and \(x^2 + y^2 = 9\) with \(y \ge 0\) (constant density). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The half annulus \(1 \le r \le 3\), \(0 \le \theta \le \pi\).
+
+\begin{center}
+  \input{../figures/16-6-ex20}
+\end{center}
+
+\textbf{Area.}
+
+\[
+A = \int_0^\pi \int_1^3 r \dd r \dd\theta = \int_0^\pi \left[\frac{r^2}{2}\right]_1^3 \dd\theta = \int_0^\pi 4 \dd\theta = 4\pi .
+\]
+
+\textbf{Symmetry.} The region is symmetric about the \(y\)-axis, so \(\bar{x} = 0\).
+
+\textbf{Moment about the \(x\)-axis.} With \(y = r\sin\theta\),
+
+\[
+\iint_R y \dd A = \int_0^\pi \int_1^3 r\sin\theta \cdot r \dd r \dd\theta = \int_0^\pi \sin\theta \left[\frac{r^3}{3}\right]_1^3 \dd\theta = \frac{26}{3} \bigl[-\cos\theta\bigr]_0^\pi = \frac{26}{3} \cdot 2 = \frac{52}{3} .
+\]
+
+So \(\bar{y} = \frac{52/3}{4\pi} = \frac{13}{3\pi}\).
+
+\[
+\boxed{m = 4\pi\delta, \qquad (\bar{x}, \bar{y}) = \left(0, \frac{13}{3\pi}\right) \approx (0, 1.38)}
+\]
+
+The centroid lies on the plate, because its distance from the origin, \(\frac{13}{3\pi} \approx 1.38\), is between \(1\) and \(3\).
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Find the center of mass of the plate \(R = \{(x, y) : 0 \le x \le 4,\ 0 \le y \le 2\}\) with density \(\rho(x, y) = 1 + \frac{x}{2}\). Describe the distribution of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Distribution.} The density does not depend on \(y\) and grows linearly in \(x\), from \(1\) on the left edge to \(3\) on the right edge: the plate is heavier on the right.
+
+\textbf{Mass.} Inner integral in \(y\) (with \(x\) fixed): \(\int_0^2 \left(1 + \frac{x}{2}\right) \dd y = 2 + x\). Then
+
+\[
+m = \int_0^4 (2 + x) \dd x = \left[2x + \frac{x^2}{2}\right]_0^4 = 8 + 8 = 16 .
+\]
+
+\textbf{Moment \(M_y\).} Inner: \(\int_0^2 x\left(1 + \frac{x}{2}\right) \dd y = 2x + x^2\).
+
+\[
+M_y = \int_0^4 (2x + x^2) \dd x = \left[x^2 + \frac{x^3}{3}\right]_0^4 = 16 + \frac{64}{3} = \frac{112}{3} .
+\]
+
+\textbf{Moment \(M_x\).} Inner: \(\int_0^2 y\left(1 + \frac{x}{2}\right) \dd y = \left(1 + \frac{x}{2}\right)\left[\frac{y^2}{2}\right]_0^2 = 2 + x\).
+
+\[
+M_x = \int_0^4 (2 + x) \dd x = 16 .
+\]
+
+\textbf{Center of mass.} \(\bar{x} = \frac{112/3}{16} = \frac{7}{3}\), \(\bar{y} = \frac{16}{16} = 1\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac73, 1\right)}
+\]
+
+As expected, \(\bar{y} = 1\) is the middle of the \(y\)-range (the density does not change with \(y\)), and \(\bar{x} = \frac73\) is right of the middle \(x = 2\).
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Find the center of mass of the plate \(R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le 5\}\) with density \(\rho(x, y) = 2e^{-y/2}\). Describe the distribution of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Distribution.} The density does not depend on \(x\); it decreases in \(y\), from \(2\) on the bottom edge to \(2e^{-5/2} \approx 0.16\) on the top edge. Most of the mass is near the bottom.
+
+\textbf{Mass.} Inner integral in \(y\):
+
+\[
+\int_0^5 2e^{-y/2} \dd y = \bigl[-4e^{-y/2}\bigr]_0^5 = 4 - 4e^{-5/2} .
+\]
+
+The outer integral over \(0 \le x \le 1\) multiplies by \(1\): \(m = 4\left(1 - e^{-5/2}\right)\).
+
+\textbf{\(\bar{x}\).} Inner: \(\int_0^5 x \cdot 2e^{-y/2} \dd y = x\left(4 - 4e^{-5/2}\right)\); outer: \(\left(4 - 4e^{-5/2}\right)\int_0^1 x \dd x = \frac{m}{2}\). So \(\bar{x} = \frac12\).
+
+\textbf{Moment \(M_x\).} By parts with \(k = -\frac12\): \(\int y e^{-y/2} \dd y = -2y e^{-y/2} - 4e^{-y/2}\). Then
+
+\[
+\int_0^5 2y e^{-y/2} \dd y = 2\bigl[-2y e^{-y/2} - 4e^{-y/2}\bigr]_0^5 = 2\bigl[(-10 - 4)e^{-5/2} - (0 - 4)\bigr] = 8 - 28e^{-5/2} ,
+\]
+
+and the outer integral over \(0 \le x \le 1\) multiplies by \(1\): \(M_x = 8 - 28e^{-5/2}\).
+
+\textbf{Center of mass.}
+
+\[
+\bar{y} = \frac{8 - 28e^{-5/2}}{4 - 4e^{-5/2}} = \frac{2 - 7e^{-5/2}}{1 - e^{-5/2}} = \frac{2e^{5/2} - 7}{e^{5/2} - 1} \approx 1.553 .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac12, \frac{2e^{5/2} - 7}{e^{5/2} - 1}\right) \approx (0.5, 1.553)}
+\]
+
+The center of mass is below the middle height \(2.5\), toward the heavy bottom edge.
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Find the center of mass of the triangular plate in the first quadrant bounded by \(x + y = 4\) (and the axes) with density \(\rho(x, y) = 1 + x + y\). Describe the distribution of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le x \le 4\), \(0 \le y \le 4 - x\).
+
+\textbf{Distribution.} The density is constant along each line \(x + y = c\) and grows from \(1\) at the origin to \(5\) on the edge \(x + y = 4\): the plate is heaviest along the slanted edge.
+
+\textbf{Mass.} Inner integral in \(y\):
+
+\[
+\int_0^{4 - x} (1 + x + y) \dd y = (1 + x)(4 - x) + \frac{(4 - x)^2}{2} = (4 + 3x - x^2) + \left(8 - 4x + \frac{x^2}{2}\right) = 12 - x - \frac{x^2}{2} .
+\]
+
+\[
+m = \int_0^4 \left(12 - x - \frac{x^2}{2}\right) \dd x = \left[12x - \frac{x^2}{2} - \frac{x^3}{6}\right]_0^4 = 48 - 8 - \frac{64}{6} = 40 - \frac{32}{3} = \frac{88}{3} .
+\]
+
+\textbf{Moment \(M_y\).} The inner integral of \(x(1 + x + y)\) is \(x\) times the one above:
+
+\[
+M_y = \int_0^4 \left(12x - x^2 - \frac{x^3}{2}\right) \dd x = \left[6x^2 - \frac{x^3}{3} - \frac{x^4}{8}\right]_0^4 = 96 - \frac{64}{3} - 32 = \frac{128}{3} .
+\]
+
+So \(\bar{x} = \frac{128/3}{88/3} = \frac{128}{88} = \frac{16}{11}\).
+
+\textbf{Symmetry.} Swapping \(x\) and \(y\) maps the triangle onto itself and leaves \(1 + x + y\) unchanged, so \(\bar{y} = \bar{x}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{16}{11}, \frac{16}{11}\right) \approx (1.45, 1.45)}
+\]
+
+With constant density the centroid would be \(\left(\frac43, \frac43\right)\); the heavier slanted edge pulls the center of mass toward it.
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Find the center of mass of the upper half (\(y \ge 0\)) of the disk bounded by \(x^2 + y^2 = 4\) with density \(\rho(x, y) = 1 + \frac{y}{2}\). Describe the distribution of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In polar coordinates \(0 \le r \le 2\), \(0 \le \theta \le \pi\); the density is \(1 + \frac{r\sin\theta}{2}\).
+
+\textbf{Distribution.} The density depends only on the height \(y\): it is \(1\) along the bottom edge and rises to \(2\) at the top point \((0, 2)\).
+
+\textbf{Symmetry.} The half disk is symmetric about the \(y\)-axis and \(\rho(-x, y) = \rho(x, y)\), so \(\bar{x} = 0\).
+
+\textbf{Mass.} Inner integral in \(r\):
+
+\[
+\int_0^2 \left(1 + \frac{r\sin\theta}{2}\right) r \dd r = \left[\frac{r^2}{2} + \frac{r^3\sin\theta}{6}\right]_0^2 = 2 + \frac{4}{3}\sin\theta .
+\]
+
+\[
+m = \int_0^\pi \left(2 + \frac43\sin\theta\right) \dd\theta = 2\pi + \frac43 \cdot 2 = 2\pi + \frac83 .
+\]
+
+\textbf{Moment \(M_x\).} Inner integral of \(y\rho\, r = r\sin\theta\left(1 + \frac{r\sin\theta}{2}\right) r\):
+
+\[
+\int_0^2 \left(r^2\sin\theta + \frac{r^3\sin^2\theta}{2}\right) \dd r = \frac83\sin\theta + \frac{16}{8}\sin^2\theta = \frac83\sin\theta + 2\sin^2\theta .
+\]
+
+\[
+M_x = \int_0^\pi \left(\frac83\sin\theta + 2\sin^2\theta\right) \dd\theta = \frac83 \cdot 2 + 2 \cdot \frac{\pi}{2} = \frac{16}{3} + \pi .
+\]
+
+\textbf{Center of mass.} Multiply numerator and denominator by \(3\):
+
+\[
+\bar{y} = \frac{\frac{16}{3} + \pi}{2\pi + \frac83} = \frac{16 + 3\pi}{6\pi + 8} \approx 0.947 .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(0, \frac{16 + 3\pi}{6\pi + 8}\right) \approx (0, 0.947)}
+\]
+
+For constant density the half disk has \(\bar{y} = \frac{8}{3\pi} \approx 0.849\) (Exercise 45); the heavier top raises the center of mass.
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Find the center of mass of the upper half (\(y \ge 0\)) of the plate bounded by the ellipse \(x^2 + 9y^2 = 9\) with density \(\rho(x, y) = 1 + y\). Describe the distribution of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} Solving \(x^2 + 9y^2 = 9\) for \(y \ge 0\) gives \(y = \frac13\sqrt{9 - x^2}\), so the region is \(-3 \le x \le 3\), \(0 \le y \le \frac13\sqrt{9 - x^2}\).
+
+\textbf{Distribution.} The density depends only on \(y\), from \(1\) on the bottom edge to \(2\) at the top point \((0, 1)\).
+
+\textbf{Symmetry.} The region is symmetric about the \(y\)-axis and \(\rho\) does not depend on \(x\), so \(\bar{x} = 0\).
+
+\textbf{Two integrals used below.} With \(x = 3\sin t\), \(\dd x = 3\cos t \dd t\), \(-\frac{\pi}{2} \le t \le \frac{\pi}{2}\), and \(\sqrt{9 - x^2} = 3\cos t\) (since \(\cos t \ge 0\)):
+
+\[
+\begin{aligned} \int_{-3}^3 \sqrt{9 - x^2} \dd x &= \int_{-\pi/2}^{\pi/2} 9\cos^2 t \dd t = 9 \cdot \frac{\pi}{2} = \frac{9\pi}{2}, \\ \int_{-3}^3 (9 - x^2)^{3/2} \dd x &= \int_{-\pi/2}^{\pi/2} 27\cos^3 t \cdot 3\cos t \dd t = 81 \cdot \frac{3\pi}{8} . \end{aligned}
+\]
+
+Also \(\int_{-3}^3 (9 - x^2) \dd x = \left[9x - \frac{x^3}{3}\right]_{-3}^3 = 18 - (-18) = 36\).
+
+\textbf{Mass.} Inner integral in \(y\), with \(Y = \frac13\sqrt{9 - x^2}\):
+
+\[
+\int_0^Y (1 + y) \dd y = Y + \frac{Y^2}{2} = \frac{\sqrt{9 - x^2}}{3} + \frac{9 - x^2}{18} .
+\]
+
+\[
+m = \frac13 \cdot \frac{9\pi}{2} + \frac{36}{18} = \frac{3\pi}{2} + 2 .
+\]
+
+\textbf{Moment \(M_x\).} Inner:
+
+\[
+\int_0^Y (y + y^2) \dd y = \frac{Y^2}{2} + \frac{Y^3}{3} = \frac{9 - x^2}{18} + \frac{(9 - x^2)^{3/2}}{81} .
+\]
+
+\[
+M_x = \frac{36}{18} + \frac{1}{81} \cdot 81 \cdot \frac{3\pi}{8} = 2 + \frac{3\pi}{8} .
+\]
+
+\textbf{Center of mass.} Multiply numerator and denominator by \(8\):
+
+\[
+\bar{y} = \frac{2 + \frac{3\pi}{8}}{2 + \frac{3\pi}{2}} = \frac{16 + 3\pi}{16 + 12\pi} \approx 0.473 .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(0, \frac{16 + 3\pi}{16 + 12\pi}\right) \approx (0, 0.473)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Find the center of mass of the quarter disk in the first quadrant bounded by \(x^2 + y^2 = 4\) with density \(\rho(x, y) = 1 + x^2 + y^2\). Describe the distribution of mass.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le r \le 2\), \(0 \le \theta \le \frac{\pi}{2}\); the density is \(1 + r^2\).
+
+\textbf{Distribution.} The density depends only on the distance from the origin: \(1\) at the corner, rising to \(5\) along the curved edge. The mass is concentrated toward the arc.
+
+\textbf{Mass.}
+
+\[
+m = \int_0^{\pi/2} \int_0^2 (1 + r^2) r \dd r \dd\theta = \frac{\pi}{2} \left[\frac{r^2}{2} + \frac{r^4}{4}\right]_0^2 = \frac{\pi}{2}(2 + 4) = 3\pi .
+\]
+
+\textbf{Moment \(M_y\).} With \(x = r\cos\theta\):
+
+\[
+M_y = \int_0^{\pi/2} \int_0^2 r\cos\theta\,(1 + r^2)\, r \dd r \dd\theta = \int_0^{\pi/2} \cos\theta \dd\theta \cdot \int_0^2 (r^2 + r^4) \dd r = 1 \cdot \left(\frac83 + \frac{32}{5}\right) = \frac{136}{15} .
+\]
+
+So \(\bar{x} = \frac{136/15}{3\pi} = \frac{136}{45\pi}\).
+
+\textbf{Symmetry.} The quarter disk and the density are unchanged by swapping \(x\) and \(y\), so \(\bar{y} = \bar{x}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{136}{45\pi}, \frac{136}{45\pi}\right) \approx (0.962, 0.962)}
+\]
+
+The constant-density quarter disk of radius \(2\) has \(\bar{x} = \frac{8}{3\pi} \approx 0.849\) (Exercise 46); the heavy rim moves the center of mass outward.
+\end{solution}
+
+\subsection*{Method for Exercises 27--32}
+The density is \(1\), so the mass equals the volume \(V\) and the center of mass is the centroid: \(\bar{x} = \frac{1}{V}\iiint x \dd V\), and so on. Each solid is drawn in blue with its centroid as a black dot.
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Find the centroid (density \(1\)) of the upper half of the ball \(x^2 + y^2 + z^2 \le 16\), \(z \ge 0\). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In spherical coordinates: \(0 \le \rho \le 4\), \(0 \le \varphi \le \frac{\pi}{2}\) (above the \(xy\)-plane), \(0 \le \theta \le 2\pi\).
+
+\begin{center}
+  \input{../figures/16-6-ex27}
+\end{center}
+
+\textbf{Symmetry.} The half ball is symmetric about the \(yz\)-plane and the \(xz\)-plane, so \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Volume.}
+
+\[
+\begin{aligned} V &= \int_0^{2\pi} \int_0^{\pi/2} \int_0^4 \rho^2\sin\varphi \dd\rho \dd\varphi \dd\theta = \int_0^{2\pi} \int_0^{\pi/2} \frac{64}{3}\sin\varphi \dd\varphi \dd\theta \\ &= \frac{64}{3} \bigl[-\cos\varphi\bigr]_0^{\pi/2} \cdot 2\pi = \frac{64}{3} \cdot 1 \cdot 2\pi = \frac{128\pi}{3} . \end{aligned}
+\]
+
+\textbf{Moment \(M_{xy}\).} With \(z = \rho\cos\varphi\):
+
+\[
+M_{xy} = \int_0^{2\pi} \int_0^{\pi/2} \int_0^4 \rho\cos\varphi\, \rho^2\sin\varphi \dd\rho \dd\varphi \dd\theta = \left[\frac{\rho^4}{4}\right]_0^4 \cdot \left[\frac{\sin^2\varphi}{2}\right]_0^{\pi/2} \cdot 2\pi = 64 \cdot \frac12 \cdot 2\pi = 64\pi .
+\]
+
+(The integrand is a product of a function of \(\rho\), a function of \(\varphi\) and a constant, and the limits are constants, so the triple integral is the product of three single integrals.)
+
+\textbf{Centroid.} \(\bar{z} = \frac{64\pi}{128\pi/3} = \frac{3}{2}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \frac32\right)}
+\]
+
+This is \(\frac{3}{8}\) of the radius \(4\), as in Exercise 56.
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Find the centroid (density \(1\)) of the solid bounded by the paraboloid \(z = x^2 + y^2\) and the plane \(z = 25\). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In cylindrical coordinates the paraboloid is \(z = r^2\). It meets \(z = 25\) where \(r^2 = 25\), \(r = 5\). For \(0 \le r \le 5\), \(r^2 \le 25\), so the solid is \(r^2 \le z \le 25\), \(0 \le r \le 5\), \(0 \le \theta \le 2\pi\).
+
+\begin{center}
+  \input{../figures/16-6-ex28}
+\end{center}
+
+\textbf{Symmetry.} The solid is unchanged by \(x \mapsto -x\) and \(y \mapsto -y\), so \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Volume.}
+
+\[
+V = \int_0^{2\pi} \int_0^5 \int_{r^2}^{25} r \dd z \dd r \dd\theta = 2\pi \int_0^5 (25 - r^2) r \dd r = 2\pi \left[\frac{25r^2}{2} - \frac{r^4}{4}\right]_0^5 = 2\pi\left(\frac{625}{2} - \frac{625}{4}\right) = \frac{625\pi}{2} .
+\]
+
+\textbf{Moment \(M_{xy}\).} Inner: \(\int_{r^2}^{25} z \dd z = \frac{625 - r^4}{2}\). Middle:
+
+\[
+\int_0^5 \frac{(625 - r^4) r}{2} \dd r = \frac12 \left[\frac{625r^2}{2} - \frac{r^6}{6}\right]_0^5 = \frac12\left(\frac{15625}{2} - \frac{15625}{6}\right) = \frac12 \cdot \frac{15625}{3} = \frac{15625}{6} .
+\]
+
+Outer: \(M_{xy} = 2\pi \cdot \frac{15625}{6} = \frac{15625\pi}{3}\).
+
+\textbf{Centroid.} \(\bar{z} = \frac{15625\pi/3}{625\pi/2} = \frac{25 \cdot 2}{3} = \frac{50}{3}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \frac{50}{3}\right) \approx (0, 0, 16.7)}
+\]
+
+The centroid is \(\frac23\) of the way from the vertex to the top: most of the volume is near the wide top.
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Find the centroid (density \(1\)) of the tetrahedron in the first octant bounded by \(z = 1 - x - y\) and the coordinate planes. Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le z \le 1 - x - y\) over the triangle \(0 \le x \le 1\), \(0 \le y \le 1 - x\) (where \(1 - x - y \ge 0\)). The corners are \((0, 0, 0)\), \((1, 0, 0)\), \((0, 1, 0)\), \((0, 0, 1)\).
+
+\begin{center}
+  \input{../figures/16-6-ex29}
+\end{center}
+
+\textbf{Volume.}
+
+\[
+\begin{aligned} V &= \int_0^1 \int_0^{1 - x} \int_0^{1 - x - y} \dd z \dd y \dd x = \int_0^1 \int_0^{1 - x} (1 - x - y) \dd y \dd x \\ &= \int_0^1 \left[-\frac{(1 - x - y)^2}{2}\right]_{y=0}^{y=1-x} \dd x = \int_0^1 \frac{(1 - x)^2}{2} \dd x = \frac16 . \end{aligned}
+\]
+
+\textbf{Moment \(M_{yz}\).} The inner two integrals are the same with an extra factor \(x\):
+
+\[
+M_{yz} = \int_0^1 x \cdot \frac{(1 - x)^2}{2} \dd x = \frac12 \int_0^1 (x - 2x^2 + x^3) \dd x = \frac12\left(\frac12 - \frac23 + \frac14\right) = \frac12 \cdot \frac{1}{12} = \frac{1}{24} .
+\]
+
+So \(\bar{x} = \frac{1/24}{1/6} = \frac14\).
+
+\textbf{Symmetry.} Any swap of two of the variables \(x, y, z\) maps the tetrahedron \(x, y, z \ge 0\), \(x + y + z \le 1\) onto itself, so \(\bar{x} = \bar{y} = \bar{z}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(\frac14, \frac14, \frac14\right)}
+\]
+
+This is the average of the four corners.
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Find the centroid (density \(1\)) of the solid bounded by the cone \(z = 16 - r\) and the plane \(z = 0\). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The cone meets \(z = 0\) where \(r = 16\). The solid is \(0 \le z \le 16 - r\), \(0 \le r \le 16\), \(0 \le \theta \le 2\pi\): a cone with vertex \((0, 0, 16)\), base radius \(16\) and height \(16\).
+
+\begin{center}
+  \input{../figures/16-6-ex30}
+\end{center}
+
+\textbf{Symmetry.} The solid is symmetric about the \(xz\)- and \(yz\)-planes, so \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Volume.}
+
+\[
+V = 2\pi\int_0^{16} (16 - r) r \dd r = 2\pi\left[8r^2 - \frac{r^3}{3}\right]_0^{16} = 2\pi\left(2048 - \frac{4096}{3}\right) = 2\pi \cdot \frac{2048}{3} = \frac{4096\pi}{3} .
+\]
+
+\textbf{Moment \(M_{xy}\).} Inner: \(\int_0^{16 - r} z \dd z = \frac{(16 - r)^2}{2}\). Middle, with \(u = 16 - r\), \(r = 16 - u\), \(\dd r = -\dd u\), \(r = 0 \to u = 16\), \(r = 16 \to u = 0\):
+
+\[
+\int_0^{16} \frac{(16 - r)^2}{2}\, r \dd r = \int_0^{16} \frac{u^2(16 - u)}{2} \dd u = \frac12\left[\frac{16u^3}{3} - \frac{u^4}{4}\right]_0^{16} = \frac12 \cdot 16^4\left(\frac13 - \frac14\right) = \frac{65536}{24} = \frac{8192}{3} .
+\]
+
+Outer: \(M_{xy} = 2\pi \cdot \frac{8192}{3} = \frac{16384\pi}{3}\).
+
+\textbf{Centroid.} \(\bar{z} = \frac{16384\pi/3}{4096\pi/3} = 4\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = (0, 0, 4)}
+\]
+
+This is \(\frac14\) of the height above the base, as in Exercise 55.
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Find the centroid (density \(1\)) of the sliced solid cylinder bounded by \(x^2 + y^2 = 1\), \(z = 0\) and \(y + z = 1\). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} Over the unit disk, \(z\) runs from \(0\) up to the slanted plane \(z = 1 - y\); on the disk \(y \le 1\), so \(1 - y \ge 0\). In cylindrical coordinates: \(0 \le z \le 1 - r\sin\theta\), \(0 \le r \le 1\), \(0 \le \theta \le 2\pi\).
+
+\begin{center}
+  \input{../figures/16-6-ex31}
+\end{center}
+
+\textbf{Symmetry.} The map \(x \mapsto -x\) keeps the disk and the plane, so \(\bar{x} = 0\).
+
+\textbf{Volume.} Inner: \(\int_0^{1 - r\sin\theta} \dd z = 1 - r\sin\theta\). Middle: \(\int_0^1 (r - r^2\sin\theta) \dd r = \frac12 - \frac{\sin\theta}{3}\). Outer:
+
+\[
+V = \int_0^{2\pi} \left(\frac12 - \frac{\sin\theta}{3}\right) \dd\theta = \pi - 0 = \pi .
+\]
+
+\textbf{Moment \(M_{xz}\).} With \(y = r\sin\theta\): inner \(r\sin\theta(1 - r\sin\theta)\); middle
+
+\[
+\int_0^1 \bigl(r^2\sin\theta - r^3\sin^2\theta\bigr) \dd r = \frac{\sin\theta}{3} - \frac{\sin^2\theta}{4} ;
+\]
+
+outer \(M_{xz} = 0 - \frac{\pi}{4} = -\frac{\pi}{4}\). So \(\bar{y} = -\frac14\).
+
+\textbf{Moment \(M_{xy}\).} Inner:
+
+\[
+\int_0^{1 - r\sin\theta} z \dd z = \frac{(1 - r\sin\theta)^2}{2} = \frac{1 - 2r\sin\theta + r^2\sin^2\theta}{2} .
+\]
+
+Middle: \(\frac12\int_0^1 \bigl(r - 2r^2\sin\theta + r^3\sin^2\theta\bigr) \dd r = \frac12\left(\frac12 - \frac{2\sin\theta}{3} + \frac{\sin^2\theta}{4}\right)\). Outer:
+
+\[
+M_{xy} = \frac12\left(\pi - 0 + \frac{\pi}{4}\right) = \frac{5\pi}{8} .
+\]
+
+So \(\bar{z} = \frac58\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, -\frac14, \frac58\right)}
+\]
+
+The solid is taller on the side \(y < 0\), so the centroid moves to negative \(y\).
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Find the centroid (density \(1\)) of the solid bounded by the upper half (\(z \ge 0\)) of the ellipsoid \(4x^2 + 4y^2 + z^2 = 16\). Sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In cylindrical coordinates \(4r^2 + z^2 = 16\), so the top is \(z = \sqrt{16 - 4r^2} = 2\sqrt{4 - r^2}\). It meets \(z = 0\) at \(r = 2\). The solid is \(0 \le z \le 2\sqrt{4 - r^2}\), \(0 \le r \le 2\), \(0 \le \theta \le 2\pi\).
+
+\begin{center}
+  \input{../figures/16-6-ex32}
+\end{center}
+
+\textbf{Symmetry.} \(\bar{x} = \bar{y} = 0\) (symmetric about the \(xz\)- and \(yz\)-planes).
+
+\textbf{Volume.} Inner: \(2\sqrt{4 - r^2}\). Middle, with \(u = 4 - r^2\), \(\dd u = -2r \dd r\), \(r = 0 \to u = 4\), \(r = 2 \to u = 0\):
+
+\[
+\int_0^2 2\sqrt{4 - r^2}\, r \dd r = \int_0^4 \sqrt{u} \dd u = \left[\frac{2u^{3/2}}{3}\right]_0^4 = \frac{16}{3} .
+\]
+
+Outer: \(V = 2\pi \cdot \frac{16}{3} = \frac{32\pi}{3}\).
+
+\textbf{Moment \(M_{xy}\).} Inner: \(\int_0^{2\sqrt{4 - r^2}} z \dd z = \frac{4(4 - r^2)}{2} = 8 - 2r^2\).
+
+Middle: \(\int_0^2 (8 - 2r^2) r \dd r = \left[4r^2 - \frac{r^4}{2}\right]_0^2 = 16 - 8 = 8\). Outer: \(M_{xy} = 16\pi\).
+
+\textbf{Centroid.} \(\bar{z} = \frac{16\pi}{32\pi/3} = \frac32\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \frac32\right)}
+\]
+
+This is \(\frac38\) of the height \(4\), as Exercise 59 predicts.
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Find the center of mass of the box \(0 \le x \le 4\), \(0 \le y \le 1\), \(0 \le z \le 1\) with density \(\rho(x, y, z) = 1 + \frac{x}{2}\).
+\end{exercise}
+\begin{solution}
+The limits are constants and the density depends only on \(x\), so each triple integral is a product of single integrals.
+
+\textbf{Mass.}
+
+\[
+m = \int_0^4 \left(1 + \frac{x}{2}\right) \dd x \cdot \int_0^1 \dd y \cdot \int_0^1 \dd z = \left[x + \frac{x^2}{4}\right]_0^4 = 4 + 4 = 8 .
+\]
+
+\textbf{Moments.}
+
+\[
+M_{yz} = \int_0^4 \left(x + \frac{x^2}{2}\right) \dd x = 8 + \frac{64}{6} = \frac{56}{3}, \qquad M_{xz} = 8 \cdot \int_0^1 y \dd y \cdot 1 = 4, \qquad M_{xy} = 8 \cdot 1 \cdot \int_0^1 z \dd z = 4 .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(\frac{56/3}{8}, \frac48, \frac48\right) = \left(\frac73, \frac12, \frac12\right)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Find the center of mass of the solid bounded by the paraboloid \(z = 4 - x^2 - y^2\) and \(z = 0\) with density \(\rho(x, y, z) = 5 - z\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} In cylindrical coordinates \(0 \le z \le 4 - r^2\); the paraboloid meets \(z = 0\) at \(r = 2\). So \(0 \le r \le 2\), \(0 \le \theta \le 2\pi\).
+
+\textbf{Symmetry.} The solid and the density are unchanged by \(x \mapsto -x\) and \(y \mapsto -y\), so \(\bar{x} = \bar{y} = 0\).
+
+\textbf{A substitution used twice.} Write \(w = 4 - r^2\). Then \(\dd w = -2r \dd r\), and \(r = 0 \to w = 4\), \(r = 2 \to w = 0\), so \(\int_0^2 F(4 - r^2)\, r \dd r = \frac12\int_0^4 F(w) \dd w\).
+
+\textbf{Mass.} Inner: \(\int_0^w (5 - z) \dd z = 5w - \frac{w^2}{2}\). Middle:
+
+\[
+\frac12\int_0^4 \left(5w - \frac{w^2}{2}\right) \dd w = \frac12\left[\frac{5w^2}{2} - \frac{w^3}{6}\right]_0^4 = \frac12\left(40 - \frac{32}{3}\right) = \frac{44}{3} .
+\]
+
+Outer: \(m = 2\pi \cdot \frac{44}{3} = \frac{88\pi}{3}\).
+
+\textbf{Moment \(M_{xy}\).} Inner: \(\int_0^w (5z - z^2) \dd z = \frac{5w^2}{2} - \frac{w^3}{3}\). Middle:
+
+\[
+\frac12\int_0^4 \left(\frac{5w^2}{2} - \frac{w^3}{3}\right) \dd w = \frac12\left[\frac{5w^3}{6} - \frac{w^4}{12}\right]_0^4 = \frac12\left(\frac{160}{3} - \frac{64}{3}\right) = 16 .
+\]
+
+Outer: \(M_{xy} = 32\pi\).
+
+\textbf{Center of mass.} \(\bar{z} = \frac{32\pi}{88\pi/3} = \frac{96}{88} = \frac{12}{11}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \frac{12}{11}\right) \approx (0, 0, 1.09)}
+\]
+
+With constant density the centroid would be at \(\bar{z} = \frac43\); the density is larger near the bottom, which lowers the center of mass.
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Find the center of mass of the solid bounded by the upper half of the sphere \(\rho = 6\) and \(z = 0\), with density \(f(\rho, \varphi, \theta) = 1 + \frac{\rho}{4}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le \rho \le 6\), \(0 \le \varphi \le \frac{\pi}{2}\), \(0 \le \theta \le 2\pi\).
+
+\textbf{Symmetry.} Neither the region nor the density changes under \(x \mapsto -x\) or \(y \mapsto -y\) (\(\rho\) is unchanged), so \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Mass.} The limits are constants and the integrand is a product, so
+
+\[
+m = \int_0^6 \left(1 + \frac{\rho}{4}\right)\rho^2 \dd\rho \cdot \int_0^{\pi/2} \sin\varphi \dd\varphi \cdot \int_0^{2\pi} \dd\theta = \left[\frac{\rho^3}{3} + \frac{\rho^4}{16}\right]_0^6 \cdot 1 \cdot 2\pi = (72 + 81) \cdot 2\pi = 306\pi .
+\]
+
+\textbf{Moment \(M_{xy}\).} With \(z = \rho\cos\varphi\):
+
+\[
+M_{xy} = \int_0^6 \left(\rho^3 + \frac{\rho^4}{4}\right) \dd\rho \cdot \int_0^{\pi/2} \sin\varphi\cos\varphi \dd\varphi \cdot 2\pi = \left(324 + \frac{7776}{20}\right) \cdot \frac12 \cdot 2\pi = \frac{3564}{5}\pi .
+\]
+
+(Here \(\frac{6^4}{4} = 324\), \(\frac{6^5}{20} = \frac{7776}{20} = \frac{1944}{5}\), and \(324 + \frac{1944}{5} = \frac{3564}{5}\).)
+
+\textbf{Center of mass.}
+
+\[
+\bar{z} = \frac{3564\pi/5}{306\pi} = \frac{3564}{1530} = \frac{198}{85} \approx 2.33 .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \frac{198}{85}\right) \approx (0, 0, 2.33)}
+\]
+
+The constant-density half ball has \(\bar{z} = \frac38 \cdot 6 = 2.25\); here the density grows outward, which raises the center of mass slightly.
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Find the center of mass of the cube \(0 \le x \le 1\), \(0 \le y \le 1\), \(0 \le z \le 1\) with density \(\rho(x, y, z) = 2 + x + y + z\).
+\end{exercise}
+\begin{solution}
+\textbf{Mass.} Order \(\dd z \dd y \dd x\):
+
+\[
+\int_0^1 (2 + x + y + z) \dd z = \frac52 + x + y, \qquad \int_0^1 \left(\frac52 + x + y\right) \dd y = 3 + x, \qquad m = \int_0^1 (3 + x) \dd x = \frac72 .
+\]
+
+\textbf{Moment \(M_{yz}\).} The same inner two integrals, with the extra factor \(x\):
+
+\[
+M_{yz} = \int_0^1 x(3 + x) \dd x = \frac32 + \frac13 = \frac{11}{6} .
+\]
+
+So \(\bar{x} = \frac{11/6}{7/2} = \frac{11}{21}\).
+
+\textbf{Symmetry.} Swapping any two of \(x, y, z\) maps the cube onto itself and leaves \(2 + x + y + z\) unchanged, so \(\bar{y} = \bar{z} = \bar{x}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(\frac{11}{21}, \frac{11}{21}, \frac{11}{21}\right) \approx (0.524, 0.524, 0.524)}
+\]
+
+The density is largest at the corner \((1, 1, 1)\), so the center of mass is a little past the middle \(\left(\frac12, \frac12, \frac12\right)\).
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Find the center of mass of the prism formed by the planes \(z = x\), \(x = 1\), \(y = 4\) and the coordinate planes, with density \(\rho(x, y, z) = 2 + y\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The planes \(z = 0\), \(z = x\) and \(x = 1\) cut out the triangle with corners \((0, 0)\), \((1, 0)\), \((1, 1)\) in the \(xz\)-plane, and the planes \(y = 0\), \(y = 4\) give its length. So the prism is \(0 \le x \le 1\), \(0 \le y \le 4\), \(0 \le z \le x\).
+
+\textbf{Mass.} Order \(\dd z \dd y \dd x\): inner \(\int_0^x (2 + y) \dd z = x(2 + y)\); middle \(x\left[2y + \frac{y^2}{2}\right]_0^4 = 16x\); outer \(m = \int_0^1 16x \dd x = 8\).
+
+\textbf{Moment \(M_{yz}\).} Inner and middle with the factor \(x\): \(16x^2\); outer \(\int_0^1 16x^2 \dd x = \frac{16}{3}\). So \(\bar{x} = \frac{16/3}{8} = \frac23\).
+
+\textbf{Moment \(M_{xz}\).} Inner \(\int_0^x y(2 + y) \dd z = x(2y + y^2)\); middle \(x\left[y^2 + \frac{y^3}{3}\right]_0^4 = x\left(16 + \frac{64}{3}\right) = \frac{112x}{3}\); outer \(\frac{112}{3} \cdot \frac12 = \frac{56}{3}\). So \(\bar{y} = \frac{56/3}{8} = \frac73\).
+
+\textbf{Moment \(M_{xy}\).} Inner \(\int_0^x z(2 + y) \dd z = \frac{x^2(2 + y)}{2}\); middle \(\frac{x^2}{2} \cdot 16 = 8x^2\); outer \(\int_0^1 8x^2 \dd x = \frac83\). So \(\bar{z} = \frac{8/3}{8} = \frac13\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(\frac23, \frac73, \frac13\right)}
+\]
+
+The \(x\)- and \(z\)-coordinates are those of the centroid of the triangle (average of its corners); \(\bar{y} = \frac73\) is past the middle \(2\) because the density grows with \(y\).
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Find the center of mass of the solid bounded by the cone \(z = 9 - r\) and \(z = 0\), with density \(\rho(r, \theta, z) = 1 + z\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le z \le 9 - r\), \(0 \le r \le 9\) (the cone meets \(z = 0\) at \(r = 9\)), \(0 \le \theta \le 2\pi\).
+
+\textbf{Symmetry.} The density depends only on \(z\) and the cone is symmetric about the \(z\)-axis, so \(\bar{x} = \bar{y} = 0\).
+
+\textbf{A substitution used twice.} With \(u = 9 - r\), \(r = 9 - u\), \(\dd r = -\dd u\), \(r = 0 \to u = 9\), \(r = 9 \to u = 0\): \(\int_0^9 F(9 - r)\, r \dd r = \int_0^9 F(u)(9 - u) \dd u\).
+
+\textbf{Mass.} Inner: \(\int_0^u (1 + z) \dd z = u + \frac{u^2}{2}\). Middle:
+
+\[
+\int_0^9 \left(u + \frac{u^2}{2}\right)(9 - u) \dd u = \int_0^9 \left(9u + \frac{7u^2}{2} - \frac{u^3}{2}\right) \dd u = \frac{729}{2} + \frac{7 \cdot 729}{6} - \frac{6561}{8} = \frac{3159}{8} .
+\]
+
+(Common denominator \(24\): \(\frac{8748 + 20412 - 19683}{24} = \frac{9477}{24} = \frac{3159}{8}\).) Outer: \(m = 2\pi \cdot \frac{3159}{8} = \frac{3159\pi}{4}\).
+
+\textbf{Moment \(M_{xy}\).} Inner: \(\int_0^u (z + z^2) \dd z = \frac{u^2}{2} + \frac{u^3}{3}\). Middle:
+
+\[
+\int_0^9 \left(\frac{u^2}{2} + \frac{u^3}{3}\right)(9 - u) \dd u = \int_0^9 \left(\frac{9u^2}{2} + \frac{5u^3}{2} - \frac{u^4}{3}\right) \dd u = \frac{2187}{2} + \frac{32805}{8} - \frac{59049}{15} = \frac{50301}{40} .
+\]
+
+(Common denominator \(120\): \(\frac{131220 + 492075 - 472392}{120} = \frac{150903}{120} = \frac{50301}{40}\).) Outer: \(M_{xy} = 2\pi \cdot \frac{50301}{40} = \frac{50301\pi}{20}\).
+
+\textbf{Center of mass.}
+
+\[
+\bar{z} = \frac{50301\pi/20}{3159\pi/4} = \frac{50301}{5 \cdot 3159} = \frac{50301}{15795} = \frac{207}{65} \approx 3.18 .
+\]
+
+(Both numbers are multiples of \(243\): \(50301 = 243 \cdot 207\), \(15795 = 243 \cdot 65\).)
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \frac{207}{65}\right) \approx (0, 0, 3.18)}
+\]
+
+With constant density the centroid is at \(\frac94 = 2.25\); the density grows with height, which raises the center of mass.
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+True or false? Give a reason or a counterexample. (a) A thin plate of constant density that is symmetric about the \(x\)-axis has a center of mass with \(x\)-coordinate \(0\). (b) A thin plate of constant density symmetric about both axes has its center of mass at the origin. (c) The center of mass of a thin plate must lie on the plate. (d) The center of mass of a connected solid region (all in one piece) must lie within the region.
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} Symmetry about the \(x\)-axis gives \(\bar{y} = 0\), not \(\bar{x} = 0\). Counterexample: the square \(1 \le x \le 3\), \(-1 \le y \le 1\) is symmetric about the \(x\)-axis, and its centroid is \((2, 0)\), with \(x\)-coordinate \(2 \ne 0\).
+
+\[
+\boxed{\text{(a) False}}
+\]
+
+\textbf{(b) True.} By the symmetry theorem, symmetry about the \(x\)-axis gives \(\bar{y} = 0\) and symmetry about the \(y\)-axis gives \(\bar{x} = 0\) (a constant density is unchanged by both reflections). So the center of mass is \((0, 0)\).
+
+\[
+\boxed{\text{(b) True}}
+\]
+
+\textbf{(c) False.} The ring \(1 \le x^2 + y^2 \le 4\) is symmetric about both axes, so by (b) its center of mass is the origin, which is in the hole and not on the plate.
+
+\[
+\boxed{\text{(c) False}}
+\]
+
+\textbf{(d) False.} The thick spherical shell \(1 \le x^2 + y^2 + z^2 \le 4\) is connected and symmetric about all three coordinate planes, so its center of mass is the origin, which is not in the region.
+
+\[
+\boxed{\text{(d) False}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+A thin rod of length \(L\) has density \(\rho(x) = 2e^{-x/3}\) on \(0 \le x \le L\). Find its mass and center of mass, and their behavior as \(L \to \infty\).
+\end{exercise}
+\begin{solution}
+\textbf{Mass.}
+
+\[
+m = \int_0^L 2e^{-x/3} \dd x = \bigl[-6e^{-x/3}\bigr]_0^L = 6\left(1 - e^{-L/3}\right) .
+\]
+
+\textbf{Moment.} By parts with \(k = -\frac13\): \(\int x e^{-x/3} \dd x = -3x e^{-x/3} - 9e^{-x/3}\). So
+
+\[
+M = 2\bigl[-3x e^{-x/3} - 9e^{-x/3}\bigr]_0^L = 2\bigl[(-3L - 9)e^{-L/3} + 9\bigr] = 18 - 6(L + 3)e^{-L/3} .
+\]
+
+\textbf{Center of mass.} Divide by \(m\) (cancel the factor \(6\)):
+
+\[
+\bar{x} = \frac{18 - 6(L + 3)e^{-L/3}}{6\left(1 - e^{-L/3}\right)} = \frac{3 - (L + 3)e^{-L/3}}{1 - e^{-L/3}} .
+\]
+
+\textbf{Limit.} \(e^{-L/3} \to 0\), and by l'Hôpital's rule \(\lim_{L \to \infty} \frac{L + 3}{e^{L/3}} = \lim_{L \to \infty} \frac{1}{\frac13 e^{L/3}} = 0\). So the numerator tends to \(3\) and the denominator to \(1\).
+
+\[
+\boxed{m = 6\left(1 - e^{-L/3}\right), \qquad \bar{x} = \frac{3 - (L + 3)e^{-L/3}}{1 - e^{-L/3}} \to 3 \text{ as } L \to \infty}
+\]
+
+The mass also tends to \(6\): the density decays so fast that adding more rod hardly changes anything.
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+A thin rod of length \(L\) has density \(\rho(x) = \frac{10}{1 + x^2}\) on \(0 \le x \le L\). Find its mass and center of mass, and their behavior as \(L \to \infty\).
+\end{exercise}
+\begin{solution}
+\textbf{Mass.}
+
+\[
+m = \int_0^L \frac{10}{1 + x^2} \dd x = 10\bigl[\tan^{-1} x\bigr]_0^L = 10\tan^{-1} L .
+\]
+
+\textbf{Moment.} With \(u = 1 + x^2\), \(\dd u = 2x \dd x\), \(x = 0 \to u = 1\), \(x = L \to u = 1 + L^2\):
+
+\[
+M = \int_0^L \frac{10x}{1 + x^2} \dd x = 5\int_1^{1 + L^2} \frac{\dd u}{u} = 5\ln(1 + L^2) .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{5\ln(1 + L^2)}{10\tan^{-1} L} = \frac{\ln(1 + L^2)}{2\tan^{-1} L} .
+\]
+
+\textbf{Limit.} As \(L \to \infty\), \(\tan^{-1} L \to \frac{\pi}{2}\) while \(\ln(1 + L^2) \to \infty\). So \(\bar{x} \to \infty\).
+
+\[
+\boxed{m = 10\tan^{-1} L \to 5\pi, \qquad \bar{x} = \frac{\ln(1 + L^2)}{2\tan^{-1} L} \to \infty}
+\]
+
+The total mass stays finite, but the density decays only like \(\frac{10}{x^2}\), so the moment grows without bound (like \(10\ln L\)), and the balance point moves off to infinity, slowly (like \(\frac{2}{\pi}\ln L\)).
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+A thin plate (constant density) is bounded by \(y = e^{-x}\), \(y = -e^{-x}\), \(x = 0\) and \(x = L\). Find its center of mass and its behavior as \(L \to \infty\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le x \le L\), \(-e^{-x} \le y \le e^{-x}\). The density is a constant \(\delta\), which cancels.
+
+\textbf{Symmetry.} The region is symmetric about the \(x\)-axis, so \(\bar{y} = 0\).
+
+\textbf{Area.}
+
+\[
+A = \int_0^L 2e^{-x} \dd x = \bigl[-2e^{-x}\bigr]_0^L = 2\left(1 - e^{-L}\right) .
+\]
+
+\textbf{Moment about the \(y\)-axis.} By parts with \(k = -1\): \(\int x e^{-x} \dd x = -x e^{-x} - e^{-x}\).
+
+\[
+\iint_R x \dd A = \int_0^L 2x e^{-x} \dd x = 2\bigl[-x e^{-x} - e^{-x}\bigr]_0^L = 2\bigl(1 - (L + 1)e^{-L}\bigr) .
+\]
+
+\textbf{Center of mass.}
+
+\[
+\bar{x} = \frac{1 - (L + 1)e^{-L}}{1 - e^{-L}} .
+\]
+
+\textbf{Limit.} \(e^{-L} \to 0\) and \((L + 1)e^{-L} \to 0\) (l'Hôpital: \(\frac{L + 1}{e^L} \to \frac{1}{e^L} \to 0\)), so \(\bar{x} \to 1\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{1 - (L + 1)e^{-L}}{1 - e^{-L}},\ 0\right) \to (1, 0) \text{ as } L \to \infty}
+\]
+\end{solution}
+
+\subsection*{Reading the figures in Exercises 43 and 44}
+The plates are read from the printed figures. Exercise 43: the trapezoid with corners \((-4, 0)\), \((4, 0)\), \((2, 2)\), \((-2, 2)\). Exercise 44: the rectangle with corners \((-4, 2)\), \((4, 2)\), \((4, -4)\), \((-4, -4)\), with the rectangular hole whose corners are \((-2, 0)\), \((2, 0)\), \((2, -1)\), \((-2, -1)\). The density is a constant \(\delta\), so \(m = \delta A\) (with \(\delta = 1\) the mass equals the area). The figures are redrawn below with the center of mass as a black dot.
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Find the mass and center of mass of the constant-density plate with corners \((-4, 0)\), \((4, 0)\), \((2, 2)\), \((-2, 2)\) (a trapezoid).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The left edge joins \((-4, 0)\) to \((-2, 2)\): \(x = -4 + y\). The right edge joins \((4, 0)\) to \((2, 2)\): \(x = 4 - y\). So the plate is \(0 \le y \le 2\), \(-4 + y \le x \le 4 - y\), and its width at height \(y\) is \(8 - 2y\).
+
+\begin{center}
+  \input{../figures/16-6-ex43}
+\end{center}
+
+\textbf{Area.} \(A = \int_0^2 (8 - 2y) \dd y = \bigl[8y - y^2\bigr]_0^2 = 16 - 4 = 12\), so \(m = 12\delta\).
+
+\textbf{Symmetry.} The trapezoid is symmetric about the \(y\)-axis, so \(\bar{x} = 0\).
+
+\textbf{Moment about the \(x\)-axis.} Inner integral in \(x\): \(\int_{-4+y}^{4-y} y \dd x = y(8 - 2y)\). Then
+
+\[
+\iint_R y \dd A = \int_0^2 (8y - 2y^2) \dd y = \left[4y^2 - \frac{2y^3}{3}\right]_0^2 = 16 - \frac{16}{3} = \frac{32}{3} .
+\]
+
+So \(\bar{y} = \frac{32/3}{12} = \frac{8}{9}\).
+
+\[
+\boxed{m = 12\delta, \qquad (\bar{x}, \bar{y}) = \left(0, \frac89\right)}
+\]
+
+Check: the center of mass is below the middle height \(1\), because the trapezoid is wider at the bottom.
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Find the mass and center of mass of the constant-density plate formed by the rectangle \(-4 \le x \le 4\), \(-4 \le y \le 2\) with the rectangular hole \(-2 \le x \le 2\), \(-1 \le y \le 0\) removed.
+\end{exercise}
+\begin{solution}
+\textbf{Method.} By adding and removing pieces: (plate) = (full rectangle) minus (hole), for the area and for each moment.
+
+\begin{center}
+  \input{../figures/16-6-ex44}
+\end{center}
+
+\textbf{Area.} Full rectangle \(8 \cdot 6 = 48\), hole \(4 \cdot 1 = 4\), plate \(A = 48 - 4 = 44\), so \(m = 44\delta\).
+
+\textbf{Symmetry.} Both rectangles are symmetric about the \(y\)-axis, so the plate is too, and \(\bar{x} = 0\).
+
+\textbf{Moment about the \(x\)-axis.}
+
+\[
+\int_{-4}^4 \int_{-4}^2 y \dd y \dd x = 8\left[\frac{y^2}{2}\right]_{-4}^2 = 8(2 - 8) = -48, \qquad \int_{-2}^2 \int_{-1}^0 y \dd y \dd x = 4\left[\frac{y^2}{2}\right]_{-1}^0 = 4\left(0 - \frac12\right) = -2 .
+\]
+
+So \(\iint_R y \dd A = -48 - (-2) = -46\) and \(\bar{y} = \frac{-46}{44} = -\frac{23}{22}\).
+
+\[
+\boxed{m = 44\delta, \qquad (\bar{x}, \bar{y}) = \left(0, -\frac{23}{22}\right) \approx (0, -1.045)}
+\]
+
+The full rectangle balances at \((0, -1)\); removing the hole, which lies above that point, moves the center of mass slightly down.
+\end{solution}
+
+\subsection*{Method for Exercises 45--50}
+Each region is \(0 \le r \le h(\theta)\), \(\alpha \le \theta \le \beta\), with constant density, so (formula for plates in polar coordinates)
+
+\[
+A = \int_\alpha^\beta \frac{h^2}{2} \dd\theta, \qquad \bar{x} = \frac{1}{A}\int_\alpha^\beta \frac{h^3}{3}\cos\theta \dd\theta, \qquad \bar{y} = \frac{1}{A}\int_\alpha^\beta \frac{h^3}{3}\sin\theta \dd\theta .
+\]
+
+For the cardioids and the limaçon the full-period integrals of \(\cos\theta, \cos^2\theta, \cos^3\theta, \cos^4\theta\) (\(0\), \(\pi\), \(0\), \(\frac{3\pi}{4}\)) do all the work.
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Use polar coordinates to find the centroid of the semicircular disk \(0 \le r \le 2\), \(0 \le \theta \le \pi\).
+\end{exercise}
+\begin{solution}
+\textbf{Area.} \(A = \int_0^\pi \frac{2^2}{2} \dd\theta = 2\pi\).
+
+\textbf{Symmetry.} The half disk is symmetric about the \(y\)-axis, so \(\bar{x} = 0\).
+
+\textbf{\(\bar{y}\).}
+
+\[
+\iint_R y \dd A = \int_0^\pi \int_0^2 r\sin\theta \cdot r \dd r \dd\theta = \int_0^\pi \frac83\sin\theta \dd\theta = \frac83 \cdot 2 = \frac{16}{3}, \qquad \bar{y} = \frac{16/3}{2\pi} = \frac{8}{3\pi} .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(0, \frac{8}{3\pi}\right) \approx (0, 0.849)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Use polar coordinates to find the centroid of the quarter disk \(0 \le r \le 2\), \(0 \le \theta \le \frac{\pi}{2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Area.} \(A = \int_0^{\pi/2} 2 \dd\theta = \pi\).
+
+\textbf{\(\bar{x}\).}
+
+\[
+\iint_R x \dd A = \int_0^{\pi/2} \int_0^2 r\cos\theta \cdot r \dd r \dd\theta = \frac83 \int_0^{\pi/2} \cos\theta \dd\theta = \frac83 \bigl[\sin\theta\bigr]_0^{\pi/2} = \frac83, \qquad \bar{x} = \frac{8}{3\pi} .
+\]
+
+\textbf{Symmetry.} The quarter disk is symmetric about \(y = x\), so \(\bar{y} = \bar{x}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{8}{3\pi}, \frac{8}{3\pi}\right) \approx (0.849, 0.849)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Use polar coordinates to find the centroid of the region bounded by the cardioid \(r = 1 + \cos\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le r \le 1 + \cos\theta\), \(0 \le \theta \le 2\pi\) (\(1 + \cos\theta \ge 0\) for every \(\theta\)).
+
+\begin{center}
+  \input{../figures/16-6-ex47}
+\end{center}
+
+\textbf{Symmetry.} \(1 + \cos(-\theta) = 1 + \cos\theta\), so the region is symmetric about the \(x\)-axis and \(\bar{y} = 0\).
+
+\textbf{Area.}
+
+\[
+A = \frac12 \int_0^{2\pi} (1 + \cos\theta)^2 \dd\theta = \frac12 \int_0^{2\pi} (1 + 2\cos\theta + \cos^2\theta) \dd\theta = \frac12(2\pi + 0 + \pi) = \frac{3\pi}{2} .
+\]
+
+\textbf{\(\bar{x}\).} Expand \((1 + \cos\theta)^3\cos\theta = \cos\theta + 3\cos^2\theta + 3\cos^3\theta + \cos^4\theta\). Then
+
+\[
+\iint_R x \dd A = \frac13 \int_0^{2\pi} (1 + \cos\theta)^3 \cos\theta \dd\theta = \frac13\left(0 + 3\pi + 0 + \frac{3\pi}{4}\right) = \frac13 \cdot \frac{15\pi}{4} = \frac{5\pi}{4} .
+\]
+
+\[
+\bar{x} = \frac{5\pi/4}{3\pi/2} = \frac56 .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac56, 0\right)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Use polar coordinates to find the centroid of the region bounded by the cardioid \(r = 3 - 3\cos\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le r \le 3(1 - \cos\theta)\), \(0 \le \theta \le 2\pi\).
+
+\begin{center}
+  \input{../figures/16-6-ex48}
+\end{center}
+
+\textbf{Symmetry.} \(r(-\theta) = r(\theta)\), so the region is symmetric about the \(x\)-axis and \(\bar{y} = 0\).
+
+\textbf{Area.}
+
+\[
+A = \frac12 \int_0^{2\pi} 9(1 - \cos\theta)^2 \dd\theta = \frac92 \int_0^{2\pi} (1 - 2\cos\theta + \cos^2\theta) \dd\theta = \frac92(2\pi + \pi) = \frac{27\pi}{2} .
+\]
+
+\textbf{\(\bar{x}\).} Expand \((1 - \cos\theta)^3\cos\theta = \cos\theta - 3\cos^2\theta + 3\cos^3\theta - \cos^4\theta\). Then
+
+\[
+\iint_R x \dd A = \frac13 \int_0^{2\pi} 27(1 - \cos\theta)^3\cos\theta \dd\theta = 9\left(0 - 3\pi + 0 - \frac{3\pi}{4}\right) = 9 \cdot \left(-\frac{15\pi}{4}\right) = -\frac{135\pi}{4} .
+\]
+
+\[
+\bar{x} = \frac{-135\pi/4}{27\pi/2} = -\frac{135 \cdot 2}{4 \cdot 27} = -\frac52 .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(-\frac52, 0\right)}
+\]
+
+Check: this cardioid is the one of Exercise 47 reflected in the \(y\)-axis (\(\theta \mapsto \pi - \theta\) turns \(1 + \cos\theta\) into \(1 - \cos\theta\)) and scaled by \(3\), so its centroid is \(3 \cdot \left(-\frac56\right) = -\frac52\).
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Use polar coordinates to find the centroid of the region bounded by one leaf of the rose \(r = \sin 2\theta\), \(0 \le \theta \le \frac{\pi}{2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le r \le \sin 2\theta\), \(0 \le \theta \le \frac{\pi}{2}\) (\(\sin 2\theta \ge 0\) there).
+
+\begin{center}
+  \input{../figures/16-6-ex49}
+\end{center}
+
+\textbf{Area.} With \(\sin^2 2\theta = \frac{1 - \cos 4\theta}{2}\):
+
+\[
+A = \frac12 \int_0^{\pi/2} \sin^2 2\theta \dd\theta = \frac12 \left[\frac{\theta}{2} - \frac{\sin 4\theta}{8}\right]_0^{\pi/2} = \frac12 \cdot \frac{\pi}{4} = \frac{\pi}{8} .
+\]
+
+\textbf{\(\bar{x}\).} Using \(\sin 2\theta = 2\sin\theta\cos\theta\), \(\sin^3 2\theta\cos\theta = 8\sin^3\theta\cos^4\theta\). Substitute \(u = \cos\theta\), \(\dd u = -\sin\theta \dd\theta\), \(\theta = 0 \to u = 1\), \(\theta = \frac{\pi}{2} \to u = 0\), and \(\sin^2\theta = 1 - u^2\):
+
+\[
+\int_0^{\pi/2} \sin^3\theta\cos^4\theta \dd\theta = \int_0^1 (1 - u^2)u^4 \dd u = \frac15 - \frac17 = \frac{2}{35} .
+\]
+
+\[
+\iint_R x \dd A = \frac13 \int_0^{\pi/2} \sin^3 2\theta\cos\theta \dd\theta = \frac83 \cdot \frac{2}{35} = \frac{16}{105}, \qquad \bar{x} = \frac{16/105}{\pi/8} = \frac{128}{105\pi} .
+\]
+
+\textbf{Symmetry.} \(\sin 2\left(\frac{\pi}{2} - \theta\right) = \sin(\pi - 2\theta) = \sin 2\theta\), so the leaf is symmetric about the ray \(\theta = \frac{\pi}{4}\), that is, about \(y = x\). So \(\bar{y} = \bar{x}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{128}{105\pi}, \frac{128}{105\pi}\right) \approx (0.388, 0.388)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Use polar coordinates to find the centroid of the region bounded by the limaçon \(r = 2 + \cos\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(0 \le r \le 2 + \cos\theta\), \(0 \le \theta \le 2\pi\) (\(2 + \cos\theta \ge 1 > 0\)).
+
+\begin{center}
+  \input{../figures/16-6-ex50}
+\end{center}
+
+\textbf{Symmetry.} \(r(-\theta) = r(\theta)\), so \(\bar{y} = 0\).
+
+\textbf{Area.}
+
+\[
+A = \frac12 \int_0^{2\pi} (4 + 4\cos\theta + \cos^2\theta) \dd\theta = \frac12(8\pi + 0 + \pi) = \frac{9\pi}{2} .
+\]
+
+\textbf{\(\bar{x}\).} \((2 + \cos\theta)^3 = 8 + 12\cos\theta + 6\cos^2\theta + \cos^3\theta\), so \((2 + \cos\theta)^3\cos\theta = 8\cos\theta + 12\cos^2\theta + 6\cos^3\theta + \cos^4\theta\) and
+
+\[
+\iint_R x \dd A = \frac13\left(0 + 12\pi + 0 + \frac{3\pi}{4}\right) = \frac13 \cdot \frac{51\pi}{4} = \frac{17\pi}{4}, \qquad \bar{x} = \frac{17\pi/4}{9\pi/2} = \frac{17}{18} .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{17}{18}, 0\right) \approx (0.944, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+A thin wire of constant density is bent into a semicircle of radius \(r\). Find its center of mass, by treating it as a thin half-annulus of width \(\Delta a\) and letting \(\Delta a \to 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Put the center of the semicircle at the origin with the wire in \(y \ge 0\). To keep \(r\) for the given radius, call the polar radius \(s\). The half-annulus is \(r \le s \le r + \Delta a\), \(0 \le \theta \le \pi\). Write \(c = r + \Delta a\).
+
+\begin{center}
+  \input{../figures/16-6-ex51}
+\end{center}
+
+\textbf{Symmetry.} Symmetric about the \(y\)-axis, so \(\bar{x} = 0\).
+
+\textbf{Area and moment of the half-annulus.}
+
+\[
+A = \int_0^\pi \int_r^c s \dd s \dd\theta = \frac{\pi}{2}(c^2 - r^2), \qquad \iint y \dd A = \int_0^\pi \sin\theta \dd\theta \int_r^c s^2 \dd s = 2 \cdot \frac{c^3 - r^3}{3} .
+\]
+
+So, factoring \(c^3 - r^3 = (c - r)(c^2 + cr + r^2)\) and \(c^2 - r^2 = (c - r)(c + r)\) with \(c - r = \Delta a \ne 0\):
+
+\[
+\bar{y} = \frac{\frac23(c^3 - r^3)}{\frac{\pi}{2}(c^2 - r^2)} = \frac{4}{3\pi} \cdot \frac{c^2 + cr + r^2}{c + r} .
+\]
+
+\textbf{Limit.} As \(\Delta a \to 0\), \(c \to r\) and the fraction tends to \(\frac{3r^2}{2r} = \frac{3r}{2}\). So
+
+\[
+\bar{y} \to \frac{4}{3\pi} \cdot \frac{3r}{2} = \frac{2r}{\pi} .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(0, \frac{2r}{\pi}\right) \approx (0, 0.637r)}
+\]
+
+measured from the center of the semicircle along its axis of symmetry. Check with arc length: the wire has length \(\pi r\) and \(\int_0^\pi (r\sin\theta)\, r \dd\theta = 2r^2\), so \(\bar{y} = \frac{2r^2}{\pi r} = \frac{2r}{\pi}\). The center of mass is not on the wire.
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+A plate of unit density occupies the region between \(y = ax^2\) and \(y = b\) (\(a > 0\), \(b > 0\)). Show that its center of mass is \(\left(0, \frac{3b}{5}\right)\), independent of \(a\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(ax^2 = b\) at \(x = \pm c\) with \(c = \sqrt{b/a}\), so \(ac^2 = b\). The region is \(-c \le x \le c\), \(ax^2 \le y \le b\).
+
+\textbf{Symmetry.} Symmetric about the \(y\)-axis, so \(\bar{x} = 0\).
+
+\textbf{Area.}
+
+\[
+A = \int_{-c}^c (b - ax^2) \dd x = 2bc - \frac{2ac^3}{3} = 2bc - \frac{2bc}{3} = \frac{4bc}{3}
+\]
+
+(using \(ac^3 = (ac^2)c = bc\)).
+
+\textbf{Moment about the \(x\)-axis.} By the formula for a region between two graphs,
+
+\[
+\iint_R y \dd A = \int_{-c}^c \frac{b^2 - a^2x^4}{2} \dd x = \frac12\left(2b^2c - \frac{2a^2c^5}{5}\right) = b^2c - \frac{b^2c}{5} = \frac{4b^2c}{5}
+\]
+
+(using \(a^2c^5 = (ac^2)^2 c = b^2c\)).
+
+\textbf{Center of mass.}
+
+\[
+\bar{y} = \frac{4b^2c/5}{4bc/3} = \frac{3b}{5} .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(0, \frac{3b}{5}\right)}
+\]
+
+The number \(a\) entered only through \(c\), which canceled, so the center of mass does not depend on \(a\).
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Find the center of mass (constant density) of the region in the first quadrant bounded by the circle \(x^2 + y^2 = a^2\) and the lines \(x = a\) and \(y = a\), where \(a > 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The part of the square \(0 \le x \le a\), \(0 \le y \le a\) that lies outside the circle: \(0 \le x \le a\), \(\sqrt{a^2 - x^2} \le y \le a\).
+
+\begin{center}
+  \input{../figures/16-6-ex53}
+\end{center}
+
+\textbf{Area.} Square minus quarter disk: \(A = a^2 - \frac{\pi a^2}{4} = \frac{(4 - \pi)a^2}{4}\).
+
+\textbf{Moment about the \(y\)-axis.}
+
+\[
+\iint_R x \dd A = \int_0^a x\left(a - \sqrt{a^2 - x^2}\right) \dd x = \frac{a^3}{2} - \int_0^a x\sqrt{a^2 - x^2} \dd x .
+\]
+
+With \(u = a^2 - x^2\), \(\dd u = -2x \dd x\), \(x = 0 \to u = a^2\), \(x = a \to u = 0\):
+
+\[
+\int_0^a x\sqrt{a^2 - x^2} \dd x = \frac12\int_0^{a^2} \sqrt{u} \dd u = \frac12 \cdot \frac23 a^3 = \frac{a^3}{3} .
+\]
+
+So \(\iint_R x \dd A = \frac{a^3}{2} - \frac{a^3}{3} = \frac{a^3}{6}\) and
+
+\[
+\bar{x} = \frac{a^3/6}{(4 - \pi)a^2/4} = \frac{2a}{3(4 - \pi)} \approx 0.777a .
+\]
+
+\textbf{Symmetry.} The region is symmetric about \(y = x\), so \(\bar{y} = \bar{x}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{2a}{3(4 - \pi)}, \frac{2a}{3(4 - \pi)}\right) \approx (0.777a, 0.777a)}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 54--59}
+Each object has constant density, which cancels, so the center of mass is the centroid. Each solution places the object in coordinates, names the bounding surfaces or curves, and then computes the volume (or area) and the one moment that symmetry does not settle.
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+A solid rectangular box has sides of lengths \(a\), \(b\) and \(c\). Where is its center of mass relative to its faces?
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Place the box as \(0 \le x \le a\), \(0 \le y \le b\), \(0 \le z \le c\); it is bounded by the six planes \(x = 0\), \(x = a\), \(y = 0\), \(y = b\), \(z = 0\), \(z = c\). Rectangular coordinates fit.
+
+\textbf{Volume.} \(V = abc\).
+
+\textbf{Moments.} The limits are constant, so
+
+\[
+M_{yz} = \int_0^a x \dd x \cdot b \cdot c = \frac{a^2bc}{2}, \qquad M_{xz} = a \cdot \frac{b^2}{2} \cdot c, \qquad M_{xy} = a \cdot b \cdot \frac{c^2}{2} .
+\]
+
+\textbf{Center of mass.} \(\bar{x} = \frac{a^2bc/2}{abc} = \frac{a}{2}\), \(\bar{y} = \frac{b}{2}\), \(\bar{z} = \frac{c}{2}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(\frac{a}{2}, \frac{b}{2}, \frac{c}{2}\right)}
+\]
+
+It is the center of the box: a distance \(\frac{a}{2}\) from each of the two faces perpendicular to the edges of length \(a\), \(\frac{b}{2}\) and \(\frac{c}{2}\) from the other pairs.
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+A solid cone has base radius \(a\) and height \(h\). How far from the base is its center of mass?
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Base on the \(xy\)-plane, vertex at \((0, 0, h)\). The side is the cone \(z = h\left(1 - \frac{r}{a}\right)\) (it passes through \(r = 0, z = h\) and \(r = a, z = 0\)), so in cylindrical coordinates the solid is \(0 \le z \le h\left(1 - \frac{r}{a}\right)\), \(0 \le r \le a\), \(0 \le \theta \le 2\pi\). By symmetry \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Volume.}
+
+\[
+V = 2\pi\int_0^a h\left(1 - \frac{r}{a}\right) r \dd r = 2\pi h\left(\frac{a^2}{2} - \frac{a^2}{3}\right) = \frac{\pi a^2 h}{3} .
+\]
+
+\textbf{Moment \(M_{xy}\).} Inner: \(\int_0^{h(1 - r/a)} z \dd z = \frac{h^2}{2}\left(1 - \frac{r}{a}\right)^2\). Middle and outer:
+
+\[
+M_{xy} = 2\pi \cdot \frac{h^2}{2}\int_0^a \left(1 - \frac{2r}{a} + \frac{r^2}{a^2}\right) r \dd r = \pi h^2\left(\frac{a^2}{2} - \frac{2a^2}{3} + \frac{a^2}{4}\right) = \frac{\pi a^2 h^2}{12} .
+\]
+
+\textbf{Center of mass.} \(\bar{z} = \frac{\pi a^2h^2/12}{\pi a^2 h/3} = \frac{h}{4}\).
+
+\[
+\boxed{\bar{z} = \frac{h}{4} \text{ above the base, on the axis}}
+\]
+
+It does not depend on the radius \(a\).
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+A solid is enclosed by a hemisphere of radius \(a\). How far from the base is its center of mass?
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Base on the \(xy\)-plane: the solid is \(0 \le \rho \le a\), \(0 \le \varphi \le \frac{\pi}{2}\), \(0 \le \theta \le 2\pi\) in spherical coordinates, bounded by the sphere \(\rho = a\) and the plane \(z = 0\). By symmetry \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Volume.}
+
+\[
+V = \int_0^a \rho^2 \dd\rho \cdot \int_0^{\pi/2} \sin\varphi \dd\varphi \cdot \int_0^{2\pi} \dd\theta = \frac{a^3}{3} \cdot 1 \cdot 2\pi = \frac{2\pi a^3}{3} .
+\]
+
+\textbf{Moment \(M_{xy}\).} With \(z = \rho\cos\varphi\):
+
+\[
+M_{xy} = \int_0^a \rho^3 \dd\rho \cdot \int_0^{\pi/2} \sin\varphi\cos\varphi \dd\varphi \cdot 2\pi = \frac{a^4}{4} \cdot \frac12 \cdot 2\pi = \frac{\pi a^4}{4} .
+\]
+
+\textbf{Center of mass.} \(\bar{z} = \frac{\pi a^4/4}{2\pi a^3/3} = \frac{3a}{8}\).
+
+\[
+\boxed{\bar{z} = \frac{3a}{8} \text{ above the base, on the axis}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+A region is enclosed by an isosceles triangle with two sides of length \(s\) and a base of length \(b\). How far from the base is its center of mass?
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Put the base on the \(x\)-axis from \(\left(-\frac{b}{2}, 0\right)\) to \(\left(\frac{b}{2}, 0\right)\) and the apex at \((0, H)\). The half-triangle is a right triangle with legs \(\frac{b}{2}\), \(H\) and hypotenuse \(s\), so by Pythagoras
+
+\[
+H = \sqrt{s^2 - \frac{b^2}{4}} = \frac{\sqrt{4s^2 - b^2}}{2} \qquad (\text{a triangle needs } 2s > b).
+\]
+
+The two equal sides are the lines \(|x| = \frac{b}{2}\left(1 - \frac{y}{H}\right)\), so the region is \(0 \le y \le H\), \(|x| \le \frac{b}{2}\left(1 - \frac{y}{H}\right)\), and its width at height \(y\) is \(b\left(1 - \frac{y}{H}\right)\).
+
+\textbf{Symmetry.} \(\bar{x} = 0\).
+
+\textbf{Area and moment.}
+
+\[
+\begin{aligned} A &= \int_0^H b\left(1 - \frac{y}{H}\right) \dd y = b\left(H - \frac{H}{2}\right) = \frac{bH}{2}, \\ \iint_R y \dd A &= \int_0^H b\left(y - \frac{y^2}{H}\right) \dd y = b\left(\frac{H^2}{2} - \frac{H^2}{3}\right) = \frac{bH^2}{6} . \end{aligned}
+\]
+
+\textbf{Center of mass.} \(\bar{y} = \frac{bH^2/6}{bH/2} = \frac{H}{3}\).
+
+\[
+\boxed{\bar{y} = \frac{H}{3} = \frac{\sqrt{4s^2 - b^2}}{6} \text{ above the base}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+A tetrahedron is bounded by the coordinate planes and the plane \(\frac{x}{a} + \frac{y}{a} + \frac{z}{a} = 1\). Find its center of mass (constant density).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The plane is \(x + y + z = a\), so the solid is \(0 \le z \le a - x - y\) over the triangle \(0 \le x \le a\), \(0 \le y \le a - x\).
+
+\textbf{Volume.} Inner: \(a - x - y\). Middle: \(\int_0^{a - x} (a - x - y) \dd y = \frac{(a - x)^2}{2}\). Outer:
+
+\[
+V = \int_0^a \frac{(a - x)^2}{2} \dd x = \left[-\frac{(a - x)^3}{6}\right]_0^a = \frac{a^3}{6} .
+\]
+
+\textbf{Moment \(M_{yz}\).}
+
+\[
+M_{yz} = \int_0^a x \cdot \frac{(a - x)^2}{2} \dd x = \frac12\int_0^a (a^2x - 2ax^2 + x^3) \dd x = \frac12\left(\frac{a^4}{2} - \frac{2a^4}{3} + \frac{a^4}{4}\right) = \frac12 \cdot \frac{a^4}{12} = \frac{a^4}{24} .
+\]
+
+So \(\bar{x} = \frac{a^4/24}{a^3/6} = \frac{a}{4}\).
+
+\textbf{Symmetry.} Swapping any two of \(x, y, z\) maps the tetrahedron onto itself, so \(\bar{y} = \bar{z} = \bar{x}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(\frac{a}{4}, \frac{a}{4}, \frac{a}{4}\right)}
+\]
+
+This is Exercise 29 scaled by \(a\).
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+A solid is enclosed by the upper half of an ellipsoid with a circular base of radius \(r\) and height \(a\). How far from the base is its center of mass?
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} The ellipsoid is \(\frac{x^2 + y^2}{r^2} + \frac{z^2}{a^2} = 1\), with the base in the \(xy\)-plane. To keep \(r\) for the given radius, call the polar radius \(s\). The top surface is \(z = a\sqrt{1 - \frac{s^2}{r^2}}\), so the solid is \(0 \le z \le a\sqrt{1 - s^2/r^2}\), \(0 \le s \le r\), \(0 \le \theta \le 2\pi\), with \(\dd V = s \dd z \dd s \dd\theta\). By symmetry \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Volume.} With \(u = 1 - \frac{s^2}{r^2}\), \(\dd u = -\frac{2s}{r^2} \dd s\), \(s = 0 \to u = 1\), \(s = r \to u = 0\):
+
+\[
+V = 2\pi\int_0^r a\sqrt{1 - \frac{s^2}{r^2}}\, s \dd s = 2\pi a \cdot \frac{r^2}{2}\int_0^1 \sqrt{u} \dd u = \pi a r^2 \cdot \frac23 = \frac{2\pi a r^2}{3} .
+\]
+
+\textbf{Moment \(M_{xy}\).} Inner: \(\int_0^{a\sqrt{1 - s^2/r^2}} z \dd z = \frac{a^2}{2}\left(1 - \frac{s^2}{r^2}\right)\).
+
+Middle: \(\frac{a^2}{2}\int_0^r \left(s - \frac{s^3}{r^2}\right) \dd s = \frac{a^2}{2}\left(\frac{r^2}{2} - \frac{r^2}{4}\right) = \frac{a^2r^2}{8}\). Outer: \(M_{xy} = \frac{\pi a^2 r^2}{4}\).
+
+\textbf{Center of mass.} \(\bar{z} = \frac{\pi a^2 r^2/4}{2\pi a r^2/3} = \frac{3a}{8}\).
+
+\[
+\boxed{\bar{z} = \frac{3a}{8} \text{ above the base}}
+\]
+
+It does not depend on \(r\); with \(r = a\) this is the hemisphere of Exercise 56.
+\end{solution}
+
+\subsection*{Reading the map in Exercise 60}
+Read from the printed figure: the country is the square \(-4 \le x \le 4\), \(-4 \le y \le 4\) with the rectangle \(-2 \le x \le 2\), \(-4 \le y \le -2\) cut out of the bottom edge (the corners of the cut are \((-2, -2)\), \((2, -2)\) and the points below them on \(y = -4\)). The towns are \((-2, 2)\) with \(10{,}000\) people, \((2, 3)\) with \(15{,}000\), \((2, 0)\) with \(20{,}000\), \((-3, -2)\) with \(15{,}000\), and \((4, -4)\) with \(5{,}000\).
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+For the country and towns read above, find the geographical center (the centroid of the country) and the population center (the center of mass of the towns' populations, nobody living outside the towns).
+\end{exercise}
+\begin{solution}
+\begin{center}
+  \input{../figures/16-6-ex60}
+\end{center}
+
+\textbf{Geographical center.} By adding and removing pieces: (country) = (square) minus (notch).
+
+\begin{itemize}
+\item Areas: square \(8 \cdot 8 = 64\), notch \(4 \cdot 2 = 8\), country \(A = 56\).
+\item Both pieces are symmetric about the \(y\)-axis, so \(\bar{x} = 0\).
+\item The square is symmetric about the \(x\)-axis, so \(\iint_{\text{square}} y \dd A = 0\). For the notch, \(\int_{-2}^2 \int_{-4}^{-2} y \dd y \dd x\) equals \(4\left[\frac{y^2}{2}\right]_{-4}^{-2} = 4(2 - 8) = -24\).
+\item Country: \(\iint y \dd A = 0 - (-24) = 24\), so \(\bar{y} = \frac{24}{56} = \frac37\).
+\end{itemize}
+
+\[
+\boxed{\text{geographical center } \left(0, \frac37\right) \approx (0, 0.43)}
+\]
+
+\textbf{Population center.} The towns are point masses. In thousands of people: total \(10 + 15 + 20 + 15 + 5 = 65\).
+
+\[
+\bar{x} = \frac{10(-2) + 15(2) + 20(2) + 15(-3) + 5(4)}{65} = \frac{-20 + 30 + 40 - 45 + 20}{65} = \frac{25}{65} = \frac{5}{13},
+\]
+
+\[
+\bar{y} = \frac{10(2) + 15(3) + 20(0) + 15(-2) + 5(-4)}{65} = \frac{20 + 45 + 0 - 30 - 20}{65} = \frac{15}{65} = \frac{3}{13} .
+\]
+
+\[
+\boxed{\text{population center } \left(\frac{5}{13}, \frac{3}{13}\right) \approx (0.38, 0.23)}
+\]
+
+The population center lies to the right of and slightly below the geographical center, pulled by the large towns at \((2, 0)\) and \((2, 3)\).
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+The thin constant-density plate \(\{(r, \theta) : 0 < a \le r \le 1,\ 0 \le \theta \le \pi\}\) is bounded by two semicircles and the \(x\)-axis. (a) Find and graph the \(y\)-coordinate of its center of mass as a function of \(a\). (b) For what value of \(a\) is the center of mass on the edge of the plate?
+\end{exercise}
+\begin{solution}
+\textbf{(a) Area.} \(A = \int_0^\pi \int_a^1 r \dd r \dd\theta = \pi \cdot \frac{1 - a^2}{2}\).
+
+\textbf{Symmetry.} \(\bar{x} = 0\).
+
+\textbf{Moment.} \(\iint y \dd A = \int_0^\pi \sin\theta \dd\theta \int_a^1 r^2 \dd r = 2 \cdot \frac{1 - a^3}{3}\).
+
+\textbf{\(\bar{y}\).} Using \(1 - a^3 = (1 - a)(1 + a + a^2)\) and \(1 - a^2 = (1 - a)(1 + a)\), with \(a < 1\):
+
+\[
+\bar{y}(a) = \frac{\frac23(1 - a^3)}{\frac{\pi}{2}(1 - a^2)} = \frac{4(1 - a^3)}{3\pi(1 - a^2)} = \frac{4(1 + a + a^2)}{3\pi(1 + a)} .
+\]
+
+\[
+\boxed{\bar{y}(a) = \frac{4(1 + a + a^2)}{3\pi(1 + a)}, \quad 0 < a < 1}
+\]
+
+\textbf{Graph.} The derivative of \(\frac{1 + a + a^2}{1 + a}\) is \(\frac{(1 + 2a)(1 + a) - (1 + a + a^2)}{(1 + a)^2} = \frac{2a + a^2}{(1 + a)^2} > 0\), so \(\bar{y}\) increases, from \(\frac{4}{3\pi} \approx 0.424\) (as \(a \to 0\), the half disk) to \(\frac{2}{\pi} \approx 0.637\) (as \(a \to 1\), the semicircular wire of Exercise 51 with \(r = 1\)).
+
+\begin{center}
+  \input{../figures/16-6-ex61}
+\end{center}
+
+\textbf{(b)} The center of mass is \((0, \bar{y})\). It cannot be on the outer semicircle (\(\bar{y} < \frac{2}{\pi} < 1\)) or on the \(x\)-axis (\(\bar{y} > 0\)), so it is on the edge exactly when it is on the inner semicircle, that is, when \(\bar{y} = a\):
+
+\[
+4(1 + a + a^2) = 3\pi a(1 + a) \quad\Longrightarrow\quad (3\pi - 4)a^2 + (3\pi - 4)a - 4 = 0 \quad\Longrightarrow\quad a^2 + a - \frac{4}{3\pi - 4} = 0 .
+\]
+
+The positive root is
+
+\[
+a = \frac{-1 + \sqrt{1 + \frac{16}{3\pi - 4}}}{2} = \frac{-1 + \sqrt{\frac{3\pi + 12}{3\pi - 4}}}{2} .
+\]
+
+\[
+\boxed{a = \frac12\left(\sqrt{\frac{3\pi + 12}{3\pi - 4}} - 1\right) \approx 0.494}
+\]
+
+For smaller \(a\) the center of mass is on the plate; for larger \(a\) it lies in the hole.
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+The constant-density solid \(\{(\rho, \varphi, \theta) : 0 < a \le \rho \le 1,\ 0 \le \varphi \le \frac{\pi}{2},\ 0 \le \theta \le 2\pi\}\) is bounded by two hemispheres and the \(xy\)-plane. (a) Find and graph the \(z\)-coordinate of its center of mass as a function of \(a\). (b) For what value of \(a\) is the center of mass on the edge of the solid?
+\end{exercise}
+\begin{solution}
+(The printed part (a) says ``plate''; the object is the solid described.)
+
+\textbf{(a) Volume.}
+
+\[
+V = \int_a^1 \rho^2 \dd\rho \cdot \int_0^{\pi/2} \sin\varphi \dd\varphi \cdot 2\pi = \frac{1 - a^3}{3} \cdot 1 \cdot 2\pi = \frac{2\pi(1 - a^3)}{3} .
+\]
+
+\textbf{Symmetry.} \(\bar{x} = \bar{y} = 0\).
+
+\textbf{Moment.}
+
+\[
+M_{xy} = \int_a^1 \rho^3 \dd\rho \cdot \int_0^{\pi/2} \sin\varphi\cos\varphi \dd\varphi \cdot 2\pi = \frac{1 - a^4}{4} \cdot \frac12 \cdot 2\pi = \frac{\pi(1 - a^4)}{4} .
+\]
+
+\textbf{\(\bar{z}\).} Using \(1 - a^4 = (1 - a)(1 + a)(1 + a^2)\) and \(1 - a^3 = (1 - a)(1 + a + a^2)\):
+
+\[
+\bar{z}(a) = \frac{\pi(1 - a^4)/4}{2\pi(1 - a^3)/3} = \frac{3(1 - a^4)}{8(1 - a^3)} = \frac{3(1 + a)(1 + a^2)}{8(1 + a + a^2)} .
+\]
+
+\[
+\boxed{\bar{z}(a) = \frac{3(1 + a)(1 + a^2)}{8(1 + a + a^2)}, \quad 0 < a < 1}
+\]
+
+\textbf{Graph.} \(\bar{z}\) rises from \(\frac38\) (as \(a \to 0\), the solid hemisphere of Exercise 56) to \(\frac{3 \cdot 2 \cdot 2}{8 \cdot 3} = \frac12\) (as \(a \to 1\), a thin hemispherical shell).
+
+\begin{center}
+  \input{../figures/16-6-ex62}
+\end{center}
+
+\textbf{(b)} As in Exercise 61, the point \((0, 0, \bar{z})\) cannot be on the outer hemisphere (\(\bar{z} < 1\)) or on the base (\(\bar{z} > 0\)), so it is on the edge exactly when \(\bar{z} = a\):
+
+\[
+\begin{gathered} 3(1 + a)(1 + a^2) = 8a(1 + a + a^2) \\ 3 + 3a + 3a^2 + 3a^3 = 8a + 8a^2 + 8a^3 \\ 5a^3 + 5a^2 + 5a - 3 = 0 . \end{gathered}
+\]
+
+The cubic \(g(a) = 5a^3 + 5a^2 + 5a - 3\) has \(g'(a) = 15a^2 + 10a + 5 > 0\), so it has exactly one real root; \(g(0) = -3 < 0\) and \(g(1) = 12 > 0\) place it in \((0, 1)\). Newton's method gives \(a \approx 0.3894\) (\(g(0.3893) < 0 < g(0.3894)\)).
+
+\[
+\boxed{a \approx 0.389, \text{ the root of } 5a^3 + 5a^2 + 5a - 3 = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+A cylindrical can of radius \(4\) cm and height \(12\) cm holds soda (density \(1\) g/cm\(^3\)) to depth \(x\) and air (density \(0.001\) g/cm\(^3\)) above it; the mass of the can is neglected. Find the depth \(x\) for which the center of mass of the contents is lowest.
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Base of the can on the \(xy\)-plane, axis along the \(z\)-axis. The soda is \(0 \le z \le x\) and the air \(x \le z \le 12\), both over the disk \(r \le 4\) (area \(16\pi\)). By symmetry the center of mass is on the axis; only \(\bar{z}\) is needed. Use adding pieces: soda plus air.
+
+\textbf{Masses.} Soda: \(1 \cdot 16\pi x = 16\pi x\). Air: \(0.001 \cdot 16\pi(12 - x) = 0.016\pi(12 - x)\).
+
+\textbf{Moments.} In cylindrical coordinates,
+
+\[
+\begin{aligned} M_{\text{soda}} &= \int_0^{2\pi} \int_0^4 \int_0^x z \dd z\, r \dd r \dd\theta = 16\pi \cdot \frac{x^2}{2} = 8\pi x^2, \\ M_{\text{air}} &= 0.001 \int_0^{2\pi} \int_0^4 \int_x^{12} z \dd z\, r \dd r \dd\theta = 0.001 \cdot 16\pi \cdot \frac{144 - x^2}{2} . \end{aligned}
+\]
+
+So \(M_{\text{air}} = 0.008\pi(144 - x^2)\).
+
+\textbf{Center of mass.} Divide numerator and denominator by \(8\pi\):
+
+\[
+\bar{z}(x) = \frac{8\pi x^2 + 0.008\pi(144 - x^2)}{16\pi x + 0.016\pi(12 - x)} = \frac{0.999x^2 + 0.144}{1.998x + 0.024}, \qquad 0 \le x \le 12 .
+\]
+
+Check of the endpoints: \(\bar{z}(0) = \frac{0.144}{0.024} = 6\) and \(\bar{z}(12) = \frac{143.856 + 0.144}{23.976 + 0.024} = \frac{144}{24} = 6\), as stated.
+
+\begin{center}
+  \input{../figures/16-6-ex63}
+\end{center}
+
+\textbf{Derivative.} With \(N = 0.999x^2 + 0.144\), \(D = 1.998x + 0.024\), \(N' = 1.998x\), \(D' = 1.998\):
+
+\[
+N'D - ND' = 1.998x(1.998x + 0.024) - 1.998(0.999x^2 + 0.144) = 1.998\,(0.999x^2 + 0.024x - 0.144) .
+\]
+
+So \(\bar{z}'(x) = 0\) when \(0.999x^2 + 0.024x - 0.144 = 0\). By the quadratic formula (positive root), with \(0.024^2 + 4(0.999)(0.144) = 0.000576 + 0.575424 = 0.576\) and \(\sqrt{0.576} = 0.24\sqrt{10}\):
+
+\[
+x = \frac{-0.024 + 0.24\sqrt{10}}{1.998} = \frac{0.024(10\sqrt{10} - 1)}{1.998} = \frac{4(10\sqrt{10} - 1)}{333} \approx 0.368 .
+\]
+
+\textbf{Minimum.} The quadratic \(0.999x^2 + 0.024x - 0.144\) is negative below this root and positive above it (on \(0 \le x \le 12\)), so \(\bar{z}\) decreases and then increases: the critical point is the absolute minimum.
+
+\[
+\boxed{x = \frac{4(10\sqrt{10} - 1)}{333} \approx 0.368 \text{ cm of soda}}
+\]
+
+At this depth \(N'D = ND'\), so \(\bar{z} = \frac{N}{D} = \frac{N'}{D'} = \frac{1.998x}{1.998} = x\): the lowest center of mass is exactly at the surface of the soda, about \(0.368\) cm above the base.
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+A triangular region has vertices \((0, 0)\), \((b, 0)\) and \((a, h)\), with \(a > 0\), \(b > 0\), \(h > 0\) (constant density). (a) Show that its centroid is \(\left(\frac{a + b}{3}, \frac{h}{3}\right)\). (b) The three medians (each from a vertex to the midpoint of the opposite side) meet at a point \(M\), and each median bisects the triangle. Conclude that the centroid is \(M\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Region.} The side from \((0, 0)\) to \((a, h)\) is \(x = \frac{ay}{h}\); the side from \((b, 0)\) to \((a, h)\) is \(x = b + \frac{(a - b)y}{h}\). So the triangle is \(0 \le y \le h\), \(\frac{ay}{h} \le x \le b + \frac{(a - b)y}{h}\), and its width at height \(y\) is \(b\left(1 - \frac{y}{h}\right) \ge 0\).
+
+\begin{center}
+  \input{../figures/16-6-ex64}
+\end{center}
+
+\textbf{Area.} \(A = \int_0^h b\left(1 - \frac{y}{h}\right) \dd y = \frac{bh}{2}\).
+
+\textbf{\(\bar{y}\).} \(\iint y \dd A = \int_0^h b\left(y - \frac{y^2}{h}\right) \dd y = b\left(\frac{h^2}{2} - \frac{h^2}{3}\right) = \frac{bh^2}{6}\), so \(\bar{y} = \frac{bh^2/6}{bh/2} = \frac{h}{3}\).
+
+\textbf{\(\bar{x}\).} The inner integral is \(\int x \dd x = \frac12\bigl[x^2\bigr]\) between the two sides. Substitute \(t = \frac{y}{h}\), \(\dd y = h \dd t\):
+
+\[
+\iint x \dd A = \int_0^h \frac{\bigl(b + (a - b)\frac{y}{h}\bigr)^2 - \bigl(\frac{ay}{h}\bigr)^2}{2} \dd y = \frac{h}{2}\int_0^1 \bigl[b^2 + 2b(a - b)t + (b^2 - 2ab)t^2\bigr] \dd t ,
+\]
+
+because \((a - b)^2 - a^2 = b^2 - 2ab\). Integrating,
+
+\[
+\frac{h}{2}\left[b^2 + b(a - b) + \frac{b^2 - 2ab}{3}\right] = \frac{h}{2} \cdot \frac{3ab + b^2 - 2ab}{3} = \frac{h}{2} \cdot \frac{b(a + b)}{3} = \frac{bh(a + b)}{6} .
+\]
+
+So \(\bar{x} = \frac{bh(a + b)/6}{bh/2} = \frac{a + b}{3}\).
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(\frac{a + b}{3}, \frac{h}{3}\right)}
+\]
+
+This is the average of the three vertices.
+
+\textbf{(b)} Equal areas on the two sides of a line are not enough by themselves to put the centroid on that line. For example, the horizontal line \(y = \left(1 - \frac{1}{\sqrt2}\right)h \approx 0.293h\) also cuts the triangle into two pieces of equal area (the piece above it is similar to the whole triangle with ratio \(\frac{1}{\sqrt2}\)), but it misses the centroid at height \(\frac{h}{3}\). What works for a median is that it bisects every strip parallel to the opposite side.
+
+\emph{Each strip is centered on the median.} Take the median from \((a, h)\) to the midpoint \(\left(\frac{b}{2}, 0\right)\) of the base. Its points are \(x = \frac{b}{2} + \left(a - \frac{b}{2}\right)\frac{y}{h}\). The horizontal strip at height \(y\) runs between the two sides, and its midpoint is
+
+\[
+\frac12\left(\frac{ay}{h} + b + \frac{(a - b)y}{h}\right) = \frac{b}{2} + \left(a - \frac{b}{2}\right)\frac{y}{h},
+\]
+
+which is on the median.
+
+\emph{The centroid is on the median.} In the computation of \(\bar{x}\), the inner integral equals (width) times (midpoint), since \(\frac{R^2 - L^2}{2} = (R - L)\frac{R + L}{2}\). So
+
+\[
+\bar{x} = \frac{1}{A}\int_0^h w(y)\left[\frac{b}{2} + \left(a - \frac{b}{2}\right)\frac{y}{h}\right] \dd y = \frac{b}{2} + \left(a - \frac{b}{2}\right)\frac{1}{h} \cdot \frac{1}{A}\int_0^h y\, w(y) \dd y = \frac{b}{2} + \left(a - \frac{b}{2}\right)\frac{\bar{y}}{h},
+\]
+
+where \(w(y)\) is the width. This says \((\bar{x}, \bar{y})\) satisfies the equation of the median.
+
+\emph{All three medians.} Any side can be placed on the \(x\)-axis with its left end at the origin (by a rotation and a translation, which move the centroid along with the triangle), so the same argument puts the centroid on each of the three medians. The only point on all three is their meeting point \(M\).
+
+\[
+\boxed{\text{centroid} = M}
+\]
+
+Check with (a): the median from \((a, h)\) passes through \(\left(\frac{a + b}{3}, \frac{h}{3}\right)\), since \(\frac{b}{2} + \left(a - \frac{b}{2}\right)\frac13 = \frac{a + b}{3}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+A disk of radius \(r\) is removed from a larger disk of radius \(R\) to form a thin earring of uniform density; the small disk touches the edge of the large one at a point \(Q\), and \(P\) is the point of the small circle opposite \(Q\). (a) Find the center of mass in terms of \(r\) and \(R\). (b) Show that the center of mass lies at \(P\) exactly when \(\frac{R}{r}\) is the golden mean \(\frac{1 + \sqrt5}{2} \approx 1.618\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup} (from the figure). Origin at the center \(O\) of the large disk, \(Q = (R, 0)\). The small disk touches the large circle at \(Q\) from inside, so its center is \(C = (R - r, 0)\), and \(P = (R - 2r, 0)\). Here \(0 < r < R\). The earring is (large disk) minus (small disk).
+
+\begin{center}
+  \input{../figures/16-6-ex65}
+\end{center}
+
+\textbf{(a) Symmetry.} Both disks are symmetric about the \(x\)-axis, so \(\bar{y} = 0\).
+
+\textbf{Areas.} Large disk \(\pi R^2\), small disk \(\pi r^2\), earring \(\pi(R^2 - r^2)\).
+
+\textbf{Moments about the \(y\)-axis.} The large disk is symmetric about the \(y\)-axis: \(\iint x \dd A = 0\). For the small disk, write \(x = (R - r) + u\), where \(u\) is measured from \(C\); the small disk is symmetric about \(u = 0\), so \(\iint u \dd A = 0\) and
+
+\[
+\iint_{\text{small}} x \dd A = (R - r)\iint_{\text{small}} \dd A + \iint_{\text{small}} u \dd A = (R - r)\pi r^2 .
+\]
+
+Earring: \(\iint x \dd A = 0 - (R - r)\pi r^2\).
+
+\textbf{Center of mass.} With \(R^2 - r^2 = (R - r)(R + r)\) and \(R - r \ne 0\):
+
+\[
+\bar{x} = \frac{-(R - r)\pi r^2}{\pi(R - r)(R + r)} = -\frac{r^2}{R + r} .
+\]
+
+\[
+\boxed{(\bar{x}, \bar{y}) = \left(-\frac{r^2}{R + r}, 0\right)}
+\]
+
+This is a distance \(\frac{r^2}{R + r}\) from the center of the large disk, on the side away from \(Q\).
+
+\textbf{(b)} The center of mass is at \(P\) when \(-\frac{r^2}{R + r} = R - 2r\):
+
+\[
+-r^2 = (R - 2r)(R + r) = R^2 - Rr - 2r^2 \quad\Longrightarrow\quad R^2 - Rr - r^2 = 0 .
+\]
+
+Divide by \(r^2\) and write \(k = \frac{R}{r}\): \(k^2 - k - 1 = 0\), so \(k = \frac{1 \pm \sqrt5}{2}\). Since \(k > 0\), only the plus sign is possible.
+
+\[
+\boxed{\frac{R}{r} = \frac{1 + \sqrt5}{2} \approx 1.618}
+\]
+
+Check: for this ratio \(R - 2r = r(k - 2) < 0\), so \(P\) is on the side of \(O\) away from \(Q\), where the center of mass lies.
+\end{solution}
+
+\end{document}
