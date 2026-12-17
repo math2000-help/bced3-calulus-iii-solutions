@@ -1,0 +1,3055 @@
+% Compile from inside latex/sections:  pdflatex 17-4.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{17.4 Green's Theorem}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Setting: simple closed curves and their orientation}
+\emph{Assumptions for the whole section} (unless an exercise says otherwise):
+
+\begin{itemize}
+\item \(C\) is a \textbf{simple closed piecewise-smooth} curve in the plane. By the Jordan Curve Theorem it splits the plane into an inside and an outside; \(R\) is the inside together with \(C\).
+\item \(R\) is \textbf{connected and simply connected} (one piece, no holes).
+\item The \textbf{positive orientation} of \(C\) is \textbf{counterclockwise}: walking along \(C\) in this direction, the region \(R\) is always on your \textbf{left}.
+\end{itemize}
+
+\emph{Unit tangent and outward normal.} If \(\vb{r}(t) = \ang{x(t), y(t)}\) traces \(C\) counterclockwise, the unit tangent is \(\vb{T} = \ang{x', y'}/\norm{\vb{r}'}\), and the \textbf{outward} unit normal points to the \textbf{right} of the direction of travel:
+
+\[
+\vb{n} = \vb{T} \times \vb{k} = \frac{\ang{y'(t), -x'(t)}}{\norm{\vb{r}'(t)}}, \qquad \text{so} \qquad \vb{n} \dd s = \ang{dy, -dx}, \qquad \vb{T} \dd s = d\vb{r} = \ang{dx, dy} .
+\]
+
+\emph{Reversing the orientation} (clockwise) changes the sign of every line integral below.
+
+\emph{When to use:} every exercise.
+\end{formula}
+
+\begin{formula}{Circulation and outward flux (from Section 17.2)}
+For \(\vb{F} = \ang{f, g}\) and a closed curve \(C\) oriented counterclockwise:
+
+\[
+\text{circulation} = \oint_C \vb{F} \cdot \vb{T} \dd s = \oint_C \vb{F} \cdot d\vb{r} = \oint_C f \dd x + g \dd y ,
+\]
+
+\[
+\text{outward flux} = \oint_C \vb{F} \cdot \vb{n} \dd s = \oint_C f \dd y - g \dd x .
+\]
+
+\emph{Evaluating with a parameterization} \(\vb{r}(t)\), \(a \le t \le b\): replace \(dx\) by \(x'(t) \dd t\) and \(dy\) by \(y'(t) \dd t\):
+
+\[
+\oint_C f \dd x + g \dd y = \int_a^b \bigl(f\, x'(t) + g\, y'(t)\bigr) \dd t, \qquad \oint_C f \dd y - g \dd x = \int_a^b \bigl(f\, y'(t) - g\, x'(t)\bigr) \dd t ,
+\]
+
+with \(f\) and \(g\) evaluated at \(\bigl(x(t), y(t)\bigr)\). A piecewise-smooth curve is split into its smooth pieces and the results are added.
+
+\emph{When to use:} the ``line integral'' side of every exercise from 15 on.
+\end{formula}
+
+\begin{formula}{Two-dimensional curl and divergence}
+For \(\vb{F} = \ang{f, g}\) with continuous first partial derivatives:
+
+\[
+\text{curl (2D)} = \pd{g}{x} - \pd{f}{y}, \qquad \text{divergence (2D)} = \pd{f}{x} + \pd{g}{y} .
+\]
+
+\begin{itemize}
+\item \textbf{Curl} measures rotation: a tiny paddle wheel placed at the point spins counterclockwise where the curl is positive and clockwise where it is negative. \(\vb{F}\) is \textbf{irrotational} on a region if the curl is 0 at every point of it.
+\item \textbf{Divergence} measures expansion: where it is positive the point acts as a \textbf{source} (more fluid leaves a small circle around it than enters), where it is negative as a \textbf{sink}. \(\vb{F}\) is \textbf{source free} on a region if the divergence is 0 at every point of it.
+\end{itemize}
+
+\emph{Examples:} the radial field \(\ang{x, y}\) has curl \(0 - 0 = 0\) and divergence \(1 + 1 = 2\); the rotation field \(\ang{-y, x}\) has curl \(1 - (-1) = 2\) and divergence \(0 + 0 = 0\).
+
+\emph{When to use:} Exercises 4--20, 27--30, 41--48, 55--63, 66--68, 72.
+\end{formula}
+
+\begin{theorem}{Green's Theorem, circulation form (Theorem 17.7)}
+\emph{Hypotheses:}
+
+\begin{itemize}
+\item \(C\) is a simple closed piecewise-smooth curve, oriented \textbf{counterclockwise};
+\item \(C\) encloses a connected and simply connected region \(R\);
+\item \(\vb{F} = \ang{f, g}\), where \(f\) and \(g\) have \textbf{continuous first partial derivatives on all of \(R\)} (including the inside, not just on \(C\)).
+\end{itemize}
+
+\emph{Conclusion:}
+
+\[
+\oint_C \vb{F} \cdot d\vb{r} = \oint_C f \dd x + g \dd y = \iint_R \Bigl(\pd{g}{x} - \pd{f}{y}\Bigr) \dd A .
+\]
+
+\emph{In words:} the circulation along the boundary equals the total rotation (the integral of the curl) inside.
+
+\emph{Consequences:}
+
+\begin{itemize}
+\item If \(\vb{F}\) is irrotational on \(R\), the circulation on \(C\) is 0. (For a conservative field this agrees with Theorem 17.6.)
+\item If the curl is a constant \(k\), the circulation is \(k \cdot (\text{area of } R)\).
+\end{itemize}
+
+\emph{When to use:} Exercises 1, 2, 4, 15--26, 31--39, 41--51, 53, 54, 63, 64, 66, 72. The theorem can be used in either direction: to replace a line integral by a double integral, or the other way round.
+\end{theorem}
+
+\begin{theorem}{Green's Theorem, flux form (Theorem 17.9)}
+\emph{Hypotheses:} the same as for the circulation form (simple closed piecewise-smooth \(C\), counterclockwise; \(R\) connected and simply connected; \(f\), \(g\) with continuous first partial derivatives on \(R\)). \(\vb{n}\) is the outward unit normal on \(C\).
+
+\emph{Conclusion:}
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \oint_C f \dd y - g \dd x = \iint_R \Bigl(\pd{f}{x} + \pd{g}{y}\Bigr) \dd A .
+\]
+
+\emph{In words:} the outward flux across the boundary equals the total expansion (the integral of the divergence) inside.
+
+\emph{Connection with the circulation form:} the flux form for \(\ang{f, g}\) is the circulation form applied to the field \(\ang{-g, f}\): its circulation is \(\oint_C (-g) \dd x + f \dd y\) and its curl is \(\pd{f}{x} - \pd{(-g)}{y} = f_x + g_y\).
+
+\emph{Consequences:}
+
+\begin{itemize}
+\item If \(\vb{F}\) is source free on \(R\), the outward flux across \(C\) is 0.
+\item If the divergence is a constant \(k\), the outward flux is \(k \cdot (\text{area of } R)\).
+\end{itemize}
+
+\emph{When to use:} Exercises 1, 2, 5, 15, 16, 27--30, 35--38, 40--48, 52, 63, 65, 67--69.
+\end{theorem}
+
+\begin{theorem}{Area of a plane region by line integrals (Theorem 17.8)}
+\emph{Hypotheses:} \(C\) and \(R\) as in Green's Theorem, \(C\) counterclockwise.
+
+\emph{Conclusion:}
+
+\[
+\text{area of } R = \oint_C x \dd y = -\oint_C y \dd x = \frac{1}{2} \oint_C \bigl(x \dd y - y \dd x\bigr) .
+\]
+
+\emph{Reason:} apply the circulation form to \(\ang{0, x}\) (curl \(1 - 0 = 1\)), to \(\ang{-y, 0}\) (curl \(0 - (-1) = 1\)), and to \(\tfrac12\ang{-y, x}\) (curl \(\tfrac12 + \tfrac12 = 1\)). In each case \(\iint_R 1 \dd A\) is the area.
+
+\emph{With a parameterization:} \(\tfrac12 \oint_C (x \dd y - y \dd x) = \tfrac12 \int_a^b \bigl(x(t)\,y'(t) - y(t)\,x'(t)\bigr) \dd t\). If this comes out negative, the parameterization runs clockwise, and the area is the absolute value.
+
+\emph{When to use:} Exercises 3, 21--26, 53, 54.
+\end{theorem}
+
+\begin{formula}{Regions with holes}
+\emph{Setting:} \(R\) lies between an outer curve \(C_{\text{out}}\) and an inner curve \(C_{\text{in}}\) (for example an annulus \(1 \le r \le 3\)). \(R\) is not simply connected, so Green's Theorem does not apply to it directly.
+
+\emph{Fix:} cut \(R\) by two segments into pieces that are simply connected, apply Green's Theorem to each piece and add. Each cut is crossed once in each direction, so the cut integrals cancel. What is left:
+
+\[
+\iint_R \Bigl(\pd{g}{x} - \pd{f}{y}\Bigr) \dd A = \oint_{C_{\text{out}}} f \dd x + g \dd y \;-\; \oint_{C_{\text{in}}} f \dd x + g \dd y ,
+\]
+
+where \textbf{both} circles are taken counterclockwise. Equivalently: the boundary of \(R\) is oriented so that \(R\) is on the left, which means counterclockwise on the outer curve and \textbf{clockwise} on the inner curve. The flux form changes in the same way. The field must still have continuous first partial derivatives on all of \(R\) (a hole may contain a point where \(\vb{F}\) is undefined).
+
+\emph{When to use:} Exercises 42, 66--68. (The half-, quarter- and eighth-annuli in 41, 43, 45, 46 have no hole: they are simply connected, and their boundary is one closed curve.)
+\end{formula}
+
+\begin{formula}{Stream functions and potential functions}
+\emph{Stream function:} if \(\vb{F} = \ang{f, g}\) is source free (\(f_x + g_y = 0\)) on a simply connected region, there is a function \(\psi\), a \textbf{stream function}, with
+
+\[
+\pd{\psi}{y} = f, \qquad \pd{\psi}{x} = -g .
+\]
+
+It is found like a potential function: integrate \(\psi_y = f\) with respect to \(y\) (the ``constant'' is a function \(d(x)\)), then compare \(\psi_x\) with \(-g\). The level curves \(\psi = \text{const}\) are the \textbf{streamlines}; the field is tangent to them (Exercise 70).
+
+\emph{Potential function (Section 17.3):} if \(\vb{F}\) is irrotational (\(g_x - f_y = 0\)) on a simply connected region, there is \(\varphi\) with \(\varphi_x = f\), \(\varphi_y = g\).
+
+\emph{Why a source-free field has a stream function:} the condition \(f_x + g_y = 0\) is exactly the cross-partial test of Section 17.3 for the field \(\ang{-g, f}\) (whose test is \((-g)_y = f_x\)), so \(\ang{-g, f}\) has a potential, and that potential is \(\psi\).
+
+\emph{Flux along any curve} (Exercise 69): for a smooth curve from \(A\) to \(B\), with \(\vb{n}\) to the right of the direction of travel,
+
+\[
+\int_C \vb{F} \cdot \vb{n} \dd s = \psi(B) - \psi(A) ,
+\]
+
+just as \(\int_C \vb{F} \cdot d\vb{r} = \varphi(B) - \varphi(A)\) for a potential.
+
+\emph{Ideal flow:} a field that is both irrotational and source free has both \(\varphi\) and \(\psi\); both satisfy \textbf{Laplace's equation}, because
+
+\[
+\varphi_{xx} + \varphi_{yy} = f_x + g_y = 0, \qquad \psi_{xx} + \psi_{yy} = (-g)_x + f_y = -(g_x - f_y) = 0 ,
+\]
+
+and their level curves cross at right angles (Exercise 71), because \(\nabla\varphi \cdot \nabla\psi = \ang{f, g} \cdot \ang{-g, f} = 0\).
+
+\emph{When to use:} Exercises 8, 55--63, 69--72.
+\end{formula}
+
+\begin{formula}{Parallel between conservative and source-free fields}
+Each property of an irrotational (conservative) field has a source-free twin:
+
+\begin{itemize}
+\item \textbf{Condition:} \(g_x - f_y = 0\) (irrotational) versus \(f_x + g_y = 0\) (source free).
+\item \textbf{Scalar function:} a potential \(\varphi\) with \(f = \varphi_x\), \(g = \varphi_y\), versus a stream function \(\psi\) with \(f = \psi_y\), \(g = -\psi_x\).
+\item \textbf{Closed curves:} circulation \(\oint_C \vb{F} \cdot d\vb{r} = 0\), versus outward flux \(\oint_C \vb{F} \cdot \vb{n} \dd s = 0\).
+\item \textbf{Curves from \(A\) to \(B\):} \(\int_C \vb{F} \cdot d\vb{r} = \varphi(B) - \varphi(A)\), versus \(\int_C \vb{F} \cdot \vb{n} \dd s = \psi(B) - \psi(A)\).
+\item \textbf{Level curves:} \(\vb{F}\) is normal to the equipotential curves \(\varphi = c\), versus tangent to the streamlines \(\psi = c\).
+\end{itemize}
+
+\emph{When to use:} Exercises 8, 69--71.
+\end{formula}
+
+\subsection*{Exercises 1--8: concepts}
+These questions are answered in words with the key formula. The two forms of Green's Theorem and their hypotheses are in the key formulas above.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Explain why the two forms of Green's Theorem are analogs of the Fundamental Theorem of Calculus.
+\end{exercise}
+\begin{solution}
+\textbf{The Fundamental Theorem of Calculus.} For a function \(f\) with a continuous derivative on \([a, b]\),
+
+\[
+\int_a^b \frac{df}{dx} \dd x = f(b) - f(a) .
+\]
+
+The left side integrates a \textbf{derivative} over a one-dimensional region, the interval \([a, b]\). The right side uses only the values of \(f\) on the \textbf{boundary} of that region, the two endpoints \(a\) and \(b\) (with a minus sign at the left end, which is the ``orientation'' of the boundary).
+
+\textbf{Green's Theorem, circulation form.}
+
+\[
+\oint_C f \dd x + g \dd y = \iint_R \Bigl(\pd{g}{x} - \pd{f}{y}\Bigr) \dd A .
+\]
+
+The right side integrates a combination of \textbf{derivatives} of \(f\) and \(g\) (the curl) over a two-dimensional region \(R\). The left side uses only the values of \(f\) and \(g\) on the \textbf{boundary} \(C\) of \(R\), traversed with an orientation (counterclockwise).
+
+\textbf{Green's Theorem, flux form.}
+
+\[
+\oint_C f \dd y - g \dd x = \iint_R \Bigl(\pd{f}{x} + \pd{g}{y}\Bigr) \dd A ,
+\]
+
+again a region integral of derivatives (the divergence) on one side and boundary values on the other.
+
+\textbf{The common pattern.} In all three statements, ``the integral of a derivative over a region equals a sum of function values over the boundary of the region''. The interval is replaced by a plane region, its two endpoints by a closed curve, and the single derivative by the curl or the divergence. Exercises 64 and 65 make the analogy exact: applying the two forms of Green's Theorem to a rectangle and a field that depends only on \(x\) gives back the Fundamental Theorem of Calculus.
+
+\[
+\boxed{\text{integral of a derivative over } R \;=\; \text{values on the boundary of } R \text{, in all three theorems}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Match the ideas: line integral for flux; line integral for circulation; double integral of the curl; double integral of the divergence.
+\end{exercise}
+\begin{solution}
+\textbf{Circulation form} (Theorem 17.7): the circulation \(\oint_C f \dd x + g \dd y\) equals \(\iint_R (g_x - f_y) \dd A\), and \(g_x - f_y\) is the two-dimensional curl.
+
+\textbf{Flux form} (Theorem 17.9): the outward flux \(\oint_C f \dd y - g \dd x\) equals \(\iint_R (f_x + g_y) \dd A\), and \(f_x + g_y\) is the two-dimensional divergence.
+
+\[
+\boxed{\begin{gathered}\text{line integral for flux} \;\longleftrightarrow\; \text{double integral of the divergence} \\ \text{line integral for circulation} \;\longleftrightarrow\; \text{double integral of the curl}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+How is a line integral used to compute the area of a plane region?
+\end{exercise}
+\begin{solution}
+\textbf{Idea.} Green's Theorem turns \(\iint_R (g_x - f_y) \dd A\) into a line integral. If we choose \(f\) and \(g\) so that \(g_x - f_y = 1\), the double integral becomes \(\iint_R 1 \dd A\), which is the area of \(R\).
+
+\textbf{Three choices that work.}
+
+\begin{itemize}
+\item \(f = 0\), \(g = x\): \(g_x - f_y = 1 - 0 = 1\). Line integral \(\oint_C x \dd y\).
+\item \(f = -y\), \(g = 0\): \(g_x - f_y = 0 - (-1) = 1\). Line integral \(-\oint_C y \dd x\).
+\item \(f = -\tfrac12 y\), \(g = \tfrac12 x\): \(g_x - f_y = \tfrac12 + \tfrac12 = 1\). Line integral \(\tfrac12 \oint_C (x \dd y - y \dd x)\).
+\end{itemize}
+
+\textbf{How to use it.} Parameterize the boundary \(C\) counterclockwise (piece by piece if needed), substitute \(x(t)\), \(y(t)\), \(dx = x'(t) \dd t\), \(dy = y'(t) \dd t\), and integrate. The third form is often the most convenient, for example for a circle or an ellipse, because \(x y' - y x'\) simplifies.
+
+\[
+\boxed{\text{area of } R = \oint_C x \dd y = -\oint_C y \dd x = \frac12 \oint_C \bigl(x \dd y - y \dd x\bigr), \quad C \text{ counterclockwise}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Why does a two-dimensional vector field with zero curl on a region have zero circulation on a closed curve that bounds the region?
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(C\) is a simple closed piecewise-smooth curve, counterclockwise, bounding a connected and simply connected region \(R\), and \(\vb{F} = \ang{f, g}\) has continuous first partial derivatives on \(R\). These are the hypotheses of Green's Theorem.
+
+\textbf{Argument.} By the circulation form of Green's Theorem,
+
+\[
+\oint_C \vb{F} \cdot d\vb{r} = \iint_R \Bigl(\pd{g}{x} - \pd{f}{y}\Bigr) \dd A .
+\]
+
+The integrand is the curl, which is 0 at every point of \(R\). The double integral of the zero function is 0. Hence the circulation is 0. (With the clockwise orientation it is \(-0 = 0\) as well.)
+
+\textbf{Why the assumptions matter.} The curl must be zero, and the partial derivatives continuous, at \textbf{every} point of \(R\), including points inside \(C\). Exercise 66 shows a field whose curl is zero wherever it is defined but which is undefined at the origin; its circulation on the unit circle is \(2\pi\), not 0.
+
+\[
+\boxed{\oint_C \vb{F} \cdot d\vb{r} = \iint_R \underbrace{(g_x - f_y)}_{0} \dd A = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Why does a two-dimensional vector field with zero divergence on a region have zero outward flux across a closed curve that bounds the region?
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} As in Exercise 4: \(C\) simple, closed, piecewise smooth and counterclockwise, bounding a connected and simply connected region \(R\), and \(f\), \(g\) have continuous first partial derivatives on \(R\).
+
+\textbf{Argument.} By the flux form of Green's Theorem,
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \iint_R \Bigl(\pd{f}{x} + \pd{g}{y}\Bigr) \dd A .
+\]
+
+The integrand is the divergence, which is 0 at every point of \(R\), so the double integral, and therefore the outward flux, is 0.
+
+\textbf{Meaning.} Inside \(R\) there are no sources and no sinks, so whatever fluid enters \(R\) across one part of \(C\) must leave across another part. Exercise 67 shows that the hypotheses matter: \(\ang{x, y}/(x^2 + y^2)\) has zero divergence wherever it is defined, but it is undefined at the origin and its outward flux across the unit circle is \(2\pi\).
+
+\[
+\boxed{\oint_C \vb{F} \cdot \vb{n} \dd s = \iint_R \underbrace{(f_x + g_y)}_{0} \dd A = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Sketch a two-dimensional vector field that has zero curl everywhere in the plane.
+\end{exercise}
+\begin{solution}
+\textbf{Choice.} Take the radial field \(\vb{F} = \ang{x, y}\), so \(f = x\) and \(g = y\).
+
+\textbf{Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = \pd{}{x}(y) - \pd{}{y}(x) = 0 - 0 = 0
+\]
+
+at every point of \(\R^2\).
+
+\textbf{Sketch.} At each point the arrow points straight away from the origin, and its length equals the distance from the origin (the figure shows the arrows at 0.3 times their length). A small paddle wheel placed anywhere is pushed equally on all sides and does not spin, which matches the zero curl. (A constant field such as \(\ang{1, 2}\), or any gradient field, would also do.)
+
+\[
+\boxed{\vb{F} = \ang{x, y}: \quad g_x - f_y = 0 \text{ everywhere}}
+\]
+\begin{center}
+  \input{../figures/17-4-ex06}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Sketch a two-dimensional vector field that has zero divergence everywhere in the plane.
+\end{exercise}
+\begin{solution}
+\textbf{Choice.} Take the rotation field \(\vb{F} = \ang{-y, x}\), so \(f = -y\) and \(g = x\).
+
+\textbf{Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = \pd{}{x}(-y) + \pd{}{y}(x) = 0 + 0 = 0
+\]
+
+at every point of \(\R^2\).
+
+\textbf{Sketch.} At each point the arrow is perpendicular to the line from the origin and points counterclockwise; its length equals the distance from the origin (arrows at 0.3 times their length). The fluid moves around in circles: across any circle centered at the origin nothing flows in or out, which matches the zero divergence. (A constant field would also do.)
+
+\[
+\boxed{\vb{F} = \ang{-y, x}: \quad f_x + g_y = 0 \text{ everywhere}}
+\]
+\begin{center}
+  \input{../figures/17-4-ex07}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Discuss one of the parallels between a conservative vector field and a source-free vector field.
+\end{exercise}
+\begin{solution}
+\textbf{The parallel: a scalar function that turns the integral into an endpoint difference.}
+
+\begin{itemize}
+\item A \textbf{conservative} field has a \textbf{potential function} \(\varphi\) with \(\vb{F} = \ang{\varphi_x, \varphi_y}\). Then the line integral along a curve from \(A\) to \(B\) depends only on the endpoints: \(\int_C \vb{F} \cdot d\vb{r} = \varphi(B) - \varphi(A)\) (Theorem 17.4).
+\item A \textbf{source-free} field has a \textbf{stream function} \(\psi\) with \(\vb{F} = \ang{\psi_y, -\psi_x}\). Then the \textbf{flux} integral along a curve from \(A\) to \(B\) depends only on the endpoints: \(\int_C \vb{F} \cdot \vb{n} \dd s = \psi(B) - \psi(A)\) (Exercise 69).
+\end{itemize}
+
+\textbf{Consequence on closed curves.} If \(A = B\), both differences are 0: a conservative field has zero circulation on every closed curve, and a source-free field has zero outward flux across every closed curve. In Green's Theorem this is the statement ``zero curl gives zero circulation'' and ``zero divergence gives zero flux'' (Exercises 4 and 5).
+
+\textbf{Other parallels} (see the list ``Parallel between conservative and source-free fields'' in the key formulas): the tests \(g_x - f_y = 0\) and \(f_x + g_y = 0\); \(\vb{F}\) is normal to the level curves of \(\varphi\) and tangent to the level curves of \(\psi\).
+
+\[
+\boxed{\int_C \vb{F} \cdot d\vb{r} = \varphi(B) - \varphi(A) \quad\text{and}\quad \int_C \vb{F} \cdot \vb{n} \dd s = \psi(B) - \psi(A)}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 9--14}
+\(C\) is a circle centered at the origin, counterclockwise, and \(R\) is the disk it encloses. For each field \(\vb{F} = \ang{f, g}\):
+
+\begin{itemize}
+\item \textbf{(a)} the curl is \(g_x - f_y\);
+\item \textbf{(b)} the divergence is \(f_x + g_y\);
+\item \textbf{(c)} \(\vb{F}\) is irrotational on \(R\) only if the curl is 0 at \textbf{every} point of \(R\);
+\item \textbf{(d)} \(\vb{F}\) is source free on \(R\) only if the divergence is 0 at \textbf{every} point of \(R\).
+\end{itemize}
+
+A disk centered at the origin contains a neighborhood of the origin, so a function that is not identically zero near the origin (such as \(y^2\) or \(x + y\)) fails (c) or (d), whatever the radius.
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+\(\vb{F} = \ang{x, y}\); \(R\) a disk centered at the origin. Find the curl and divergence; is \(\vb{F}\) irrotational, source free?
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x\), \(g = y\). The partial derivatives are \(f_x = 1\), \(f_y = 0\), \(g_x = 0\), \(g_y = 1\).
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = 0 - 0 = 0 .
+\]
+
+\textbf{(b) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 1 + 1 = 2 .
+\]
+
+\textbf{(c)} The curl is 0 at every point, so \(\vb{F}\) is irrotational.
+
+\textbf{(d)} The divergence is \(2 \ne 0\), so \(\vb{F}\) is not source free (every point is a source).
+
+\[
+\boxed{\text{curl} = 0, \ \text{div} = 2; \ \text{irrotational: yes; source free: no}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+\(\vb{F} = \ang{y, -x}\); \(R\) a disk centered at the origin. Find the curl and divergence; is \(\vb{F}\) irrotational, source free?
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = y\), \(g = -x\). The partial derivatives are \(f_x = 0\), \(f_y = 1\), \(g_x = -1\), \(g_y = 0\).
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = -1 - 1 = -2 .
+\]
+
+\textbf{(b) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 0 + 0 = 0 .
+\]
+
+\textbf{(c)} The curl is \(-2 \ne 0\), so \(\vb{F}\) is not irrotational. (The negative sign means clockwise rotation: this is the clockwise rotation field.)
+
+\textbf{(d)} The divergence is 0 everywhere, so \(\vb{F}\) is source free.
+
+\[
+\boxed{\text{curl} = -2, \ \text{div} = 0; \ \text{irrotational: no; source free: yes}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+\(\vb{F} = \ang{y, -3x}\); \(R\) a disk centered at the origin. Find the curl and divergence; is \(\vb{F}\) irrotational, source free?
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = y\), \(g = -3x\). The partial derivatives are \(f_x = 0\), \(f_y = 1\), \(g_x = -3\), \(g_y = 0\).
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = -3 - 1 = -4 .
+\]
+
+\textbf{(b) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 0 + 0 = 0 .
+\]
+
+\textbf{(c)} The curl is \(-4 \ne 0\), so \(\vb{F}\) is not irrotational.
+
+\textbf{(d)} The divergence is 0 everywhere, so \(\vb{F}\) is source free.
+
+\[
+\boxed{\text{curl} = -4, \ \text{div} = 0; \ \text{irrotational: no; source free: yes}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+\(\vb{F} = \ang{x^2 + 2xy, -2xy - y^2}\); \(R\) a disk centered at the origin. Find the curl and divergence; is \(\vb{F}\) irrotational, source free?
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x^2 + 2xy\), \(g = -2xy - y^2\).
+
+\[
+f_x = 2x + 2y, \qquad f_y = 2x, \qquad g_x = -2y, \qquad g_y = -2x - 2y .
+\]
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = -2y - 2x = -2(x + y) .
+\]
+
+\textbf{(b) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = (2x + 2y) + (-2x - 2y) = 0 .
+\]
+
+\textbf{(c)} The curl \(-2(x + y)\) is 0 only on the line \(y = -x\). Every disk centered at the origin contains points off this line, for example a point \((\varepsilon, 0)\) with small \(\varepsilon > 0\), where the curl is \(-2\varepsilon \ne 0\). So \(\vb{F}\) is not irrotational on \(R\).
+
+\textbf{(d)} The divergence is 0 everywhere, so \(\vb{F}\) is source free.
+
+\[
+\boxed{\text{curl} = -2(x + y), \ \text{div} = 0; \ \text{irrotational: no; source free: yes}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+\(\vb{F} = \ang{4x^3 y, xy^2 + x^4}\); \(R\) a disk centered at the origin. Find the curl and divergence; is \(\vb{F}\) irrotational, source free?
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = 4x^3 y\), \(g = xy^2 + x^4\).
+
+\[
+f_x = 12x^2 y, \qquad f_y = 4x^3, \qquad g_x = y^2 + 4x^3, \qquad g_y = 2xy .
+\]
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = (y^2 + 4x^3) - 4x^3 = y^2 .
+\]
+
+\textbf{(b) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 12x^2 y + 2xy = 2xy(6x + 1) .
+\]
+
+\textbf{(c)} The curl \(y^2\) is positive at every point with \(y \ne 0\), for example at \((0, \varepsilon)\), which lies in every disk centered at the origin for small \(\varepsilon\). So \(\vb{F}\) is not irrotational on \(R\).
+
+\textbf{(d)} The divergence is 0 only where \(x = 0\), \(y = 0\) or \(x = -\tfrac16\). At \((\varepsilon, \varepsilon)\) with small \(\varepsilon > 0\) it is \(2\varepsilon^2(6\varepsilon + 1) \ne 0\). So \(\vb{F}\) is not source free on \(R\).
+
+\[
+\boxed{\text{curl} = y^2, \ \text{div} = 2xy(6x + 1); \ \text{irrotational: no; source free: no}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+\(\vb{F} = \ang{4x^3 + y, 12xy}\); \(R\) a disk centered at the origin. Find the curl and divergence; is \(\vb{F}\) irrotational, source free?
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = 4x^3 + y\), \(g = 12xy\).
+
+\[
+f_x = 12x^2, \qquad f_y = 1, \qquad g_x = 12y, \qquad g_y = 12x .
+\]
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = 12y - 1 .
+\]
+
+\textbf{(b) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 12x^2 + 12x = 12x(x + 1) .
+\]
+
+\textbf{(c)} At the center \((0, 0)\) the curl is \(12 \cdot 0 - 1 = -1 \ne 0\). So \(\vb{F}\) is not irrotational on any disk centered at the origin.
+
+\textbf{(d)} At \((\varepsilon, 0)\) with small \(\varepsilon > 0\) the divergence is \(12\varepsilon(\varepsilon + 1) \ne 0\). So \(\vb{F}\) is not source free on \(R\).
+
+\[
+\boxed{\text{curl} = 12y - 1, \ \text{div} = 12x(x + 1); \ \text{irrotational: no; source free: no}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+\(R = \{(x, y) : x^2 \le y \le x \le 1\}\) with boundary \(C\) counterclockwise (\(C_1\) along the parabola, \(C_2\) along the line \(y = x\)); \(\vb{F} = \ang{1, x}\). (a) Find the curl; is \(\vb{F}\) irrotational? (b) Parameterize \(C_1\), \(C_2\). (c) Evaluate both sides of the circulation form. (d) Find the divergence and explain why the outward flux is 0.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The parabola \(y = x^2\) and the line \(y = x\) meet where \(x^2 = x\), that is at \(x = 0\) and \(x = 1\), so at \((0, 0)\) and \((1, 1)\). For \(0 \le x \le 1\) we have \(x^2 \le x\), so \(R\) lies above the parabola and below the line:
+
+\[
+R = \{(x, y) : 0 \le x \le 1, \ x^2 \le y \le x\} .
+\]
+
+Counterclockwise means: along the parabola \(C_1\) from \((0, 0)\) up to \((1, 1)\), then back along the line \(C_2\) from \((1, 1)\) to \((0, 0)\). (Walking this way, \(R\) is on the left.)
+
+\begin{center}
+  \input{../figures/17-4-ex15}
+\end{center}
+
+\textbf{(a) Curl.} \(f = 1\), \(g = x\):
+
+\[
+\pd{g}{x} - \pd{f}{y} = 1 - 0 = 1 .
+\]
+
+The curl is never 0, so \(\vb{F}\) is \textbf{not} irrotational.
+
+\textbf{(b) Parameterizations.}
+
+\[
+C_1: \ \vb{r}_1(t) = \ang{t, t^2}, \quad 0 \le t \le 1; \qquad C_2: \ \vb{r}_2(t) = \ang{1 - t, 1 - t}, \quad 0 \le t \le 1 .
+\]
+
+\emph{Endpoints:} \(\vb{r}_1(0) = (0, 0)\), \(\vb{r}_1(1) = (1, 1)\); \(\vb{r}_2(0) = (1, 1)\), \(\vb{r}_2(1) = (0, 0)\). Each piece is smooth (\(\vb{r}_1' = \ang{1, 2t} \ne \vb{0}\), \(\vb{r}_2' = \ang{-1, -1} \ne \vb{0}\)).
+
+\textbf{(c) Line integral.} The circulation is \(\oint_C f \dd x + g \dd y = \oint_C 1 \dd x + x \dd y\).
+
+*On \(C_1\):* \(x = t\), \(y = t^2\), \(dx = dt\), \(dy = 2t \dd t\):
+
+\[
+\int_{C_1} 1 \dd x + x \dd y = \int_0^1 \bigl(1 + t \cdot 2t\bigr) \dd t = \int_0^1 (1 + 2t^2) \dd t = \Bigl[t + \frac{2t^3}{3}\Bigr]_0^1 = 1 + \frac23 = \frac53 .
+\]
+
+*On \(C_2\):* \(x = 1 - t\), \(y = 1 - t\), \(dx = -dt\), \(dy = -dt\):
+
+\[
+\int_{C_2} 1 \dd x + x \dd y = \int_0^1 \bigl(1 \cdot (-1) + (1 - t)(-1)\bigr) \dd t = \int_0^1 (-2 + t) \dd t = \Bigl[-2t + \frac{t^2}{2}\Bigr]_0^1 = -2 + \frac12 = -\frac32 .
+\]
+
+\emph{Total:}
+
+\[
+\oint_C \vb{F} \cdot d\vb{r} = \frac53 - \frac32 = \frac{10}{6} - \frac{9}{6} = \frac16 .
+\]
+
+\textbf{(c) Double integral.} Green's Theorem applies: \(C\) is simple, closed, piecewise smooth and counterclockwise; \(R\) has no holes; \(f = 1\) and \(g = x\) have continuous partial derivatives everywhere. With curl 1,
+
+\[
+\iint_R 1 \dd A = \int_0^1 \int_{x^2}^{x} 1 \dd y \dd x = \int_0^1 (x - x^2) \dd x = \Bigl[\frac{x^2}{2} - \frac{x^3}{3}\Bigr]_0^1 = \frac12 - \frac13 = \frac16 .
+\]
+
+\textbf{Consistency.} Both sides equal \(\tfrac16\), as Green's Theorem says.
+
+\textbf{(d) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = \pd{}{x}(1) + \pd{}{y}(x) = 0 + 0 = 0 .
+\]
+
+By the flux form of Green's Theorem (same hypotheses as above), the outward flux is \(\iint_R 0 \dd A = 0\).
+
+\[
+\boxed{\text{(a) curl} = 1\text{, not irrotational; (c) both sides} = \tfrac16\text{; (d) div} = 0\text{, so the outward flux is } 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+\(R = \{(x, y) : 2x^2 - 2x \le y \le 0\}\) with boundary \(C\) counterclockwise (\(C_1\) along the parabola, \(C_2\) along the \(x\)-axis); \(\vb{F} = \ang{x, 1}\). (a) Use the curl and the circulation form to explain why the circulation is 0. (b) Find the divergence; is \(\vb{F}\) source free? (c) Parameterize \(C_1\), \(C_2\). (d) Evaluate both sides of the flux form.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The parabola \(y = 2x^2 - 2x = 2x(x - 1)\) meets the \(x\)-axis at \(x = 0\) and \(x = 1\), and is negative between them (minimum \(-\tfrac12\) at \(x = \tfrac12\)). So
+
+\[
+R = \{(x, y) : 0 \le x \le 1, \ 2x^2 - 2x \le y \le 0\} ,
+\]
+
+the region between the parabola (below) and the \(x\)-axis (above). Counterclockwise means: along the parabola \(C_1\) from \((0, 0)\) to \((1, 0)\), then back along the \(x\)-axis \(C_2\) from \((1, 0)\) to \((0, 0)\).
+
+\begin{center}
+  \input{../figures/17-4-ex16}
+\end{center}
+
+\textbf{(a) Curl.} \(f = x\), \(g = 1\):
+
+\[
+\pd{g}{x} - \pd{f}{y} = 0 - 0 = 0 .
+\]
+
+The hypotheses of Green's Theorem hold (\(C\) simple, closed, piecewise smooth, counterclockwise; \(R\) without holes; \(f\), \(g\) with continuous partial derivatives). So the circulation is \(\iint_R 0 \dd A = 0\).
+
+\textbf{(b) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 1 + 0 = 1 .
+\]
+
+It is not 0, so \(\vb{F}\) is \textbf{not} source free.
+
+\textbf{(c) Parameterizations.}
+
+\[
+C_1: \ \vb{r}_1(t) = \ang{t, 2t^2 - 2t}, \quad 0 \le t \le 1; \qquad C_2: \ \vb{r}_2(t) = \ang{1 - t, 0}, \quad 0 \le t \le 1 .
+\]
+
+\emph{Endpoints:} \(\vb{r}_1(0) = (0, 0)\), \(\vb{r}_1(1) = (1, 0)\); \(\vb{r}_2(0) = (1, 0)\), \(\vb{r}_2(1) = (0, 0)\). Both pieces are smooth (\(\vb{r}_1' = \ang{1, 4t - 2}\), \(\vb{r}_2' = \ang{-1, 0}\), never \(\vb{0}\)).
+
+\textbf{(d) Line integral.} The outward flux is \(\oint_C f \dd y - g \dd x = \oint_C x \dd y - 1 \dd x\).
+
+*On \(C_1\):* \(x = t\), \(dx = dt\), \(dy = (4t - 2) \dd t\):
+
+\[
+\int_{C_1} x \dd y - dx = \int_0^1 \bigl(t(4t - 2) - 1\bigr) \dd t = \int_0^1 (4t^2 - 2t - 1) \dd t = \Bigl[\frac{4t^3}{3} - t^2 - t\Bigr]_0^1 = \frac43 - 1 - 1 = -\frac23 .
+\]
+
+*On \(C_2\):* \(x = 1 - t\), \(dx = -dt\), \(dy = 0\):
+
+\[
+\int_{C_2} x \dd y - dx = \int_0^1 \bigl((1 - t) \cdot 0 - (-1)\bigr) \dd t = \int_0^1 1 \dd t = 1 .
+\]
+
+\emph{Total:}
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = -\frac23 + 1 = \frac13 .
+\]
+
+(The field \(\ang{x, 1}\) points upward-ish: it enters through the bottom curve, giving the negative part, and leaves through the top, giving the positive part.)
+
+\textbf{(d) Double integral.} With divergence 1,
+
+\[
+\iint_R 1 \dd A = \int_0^1 \int_{2x^2 - 2x}^{0} 1 \dd y \dd x = \int_0^1 \bigl(0 - (2x^2 - 2x)\bigr) \dd x = \int_0^1 (2x - 2x^2) \dd x ,
+\]
+
+\[
+\int_0^1 (2x - 2x^2) \dd x = \Bigl[x^2 - \frac{2x^3}{3}\Bigr]_0^1 = 1 - \frac23 = \frac13 .
+\]
+
+\textbf{Consistency.} Both sides equal \(\tfrac13\).
+
+\[
+\boxed{\text{(a) curl} = 0 \text{, circulation } 0\text{; (b) div} = 1\text{, not source free; (d) both sides} = \tfrac13}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 17--20}
+For \(\vb{F} = \ang{f, g}\) and the region \(R\):
+
+\begin{itemize}
+\item \textbf{Hypotheses.} Check that the boundary \(C\) is simple, closed and piecewise smooth, that \(R\) has no holes, and that \(f\), \(g\) have continuous first partial derivatives on \(R\). Then Green's Theorem (circulation form) applies with \(C\) counterclockwise.
+\item \textbf{(a) Curl.} Compute \(g_x - f_y\).
+\item \textbf{(b) Double integral.} Integrate the curl over \(R\), with limits read from a sketch.
+\item \textbf{(b) Line integral.} Split \(C\) into smooth pieces, parameterize each piece in the counterclockwise direction (checking both endpoints), substitute \(x(t)\), \(y(t)\), \(dx = x'(t) \dd t\), \(dy = y'(t) \dd t\) into \(f \dd x + g \dd y\), integrate, and add.
+\item \textbf{Consistency.} The two numbers must agree.
+\end{itemize}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+\(\vb{F} = \ang{2y, -2x}\); \(R\) is bounded by \(y = \sin x\) and \(y = 0\), \(0 \le x \le \pi\). (a) Find the curl. (b) Evaluate both integrals in the circulation form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} For \(0 \le x \le \pi\), \(\sin x \ge 0\), so \(R = \{(x, y) : 0 \le x \le \pi, \ 0 \le y \le \sin x\}\): one arch of the sine curve above the \(x\)-axis.
+
+\textbf{Hypotheses.} The boundary consists of a segment of the \(x\)-axis and one arch of the sine curve: simple, closed, piecewise smooth. \(R\) has no holes. \(f = 2y\) and \(g = -2x\) are polynomials, so their partial derivatives are continuous everywhere.
+
+\begin{center}
+  \input{../figures/17-4-ex17}
+\end{center}
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = \pd{}{x}(-2x) - \pd{}{y}(2y) = -2 - 2 = -4 .
+\]
+
+The field rotates clockwise everywhere (negative curl).
+
+\textbf{(b) Double integral.} The curl is the constant \(-4\):
+
+\[
+\iint_R (-4) \dd A = -4 \int_0^{\pi} \int_0^{\sin x} 1 \dd y \dd x = -4 \int_0^{\pi} \sin x \dd x ,
+\]
+
+\[
+-4 \int_0^{\pi} \sin x \dd x = -4 \Bigl[-\cos x\Bigr]_0^{\pi} = -4\bigl(-\cos\pi + \cos 0\bigr) = -4(1 + 1) = -8 .
+\]
+
+\textbf{(b) Line integral.} \(\oint_C f \dd x + g \dd y = \oint_C 2y \dd x - 2x \dd y\).
+
+*\(C_1\), the \(x\)-axis from \((0, 0)\) to \((\pi, 0)\):* \(\vb{r}_1(t) = \ang{t, 0}\), \(0 \le t \le \pi\). Here \(y = 0\) and \(dy = 0\), so
+
+\[
+\int_{C_1} 2y \dd x - 2x \dd y = \int_0^{\pi} \bigl(2 \cdot 0 \cdot 1 - 2t \cdot 0\bigr) \dd t = 0 .
+\]
+
+*\(C_2\), the sine arch from \((\pi, 0)\) back to \((0, 0)\):* use \(x = \pi - t\), so that \(x\) decreases from \(\pi\) to 0 as \(t\) goes from 0 to \(\pi\). Then \(y = \sin(\pi - t) = \sin t\):
+
+\[
+\vb{r}_2(t) = \ang{\pi - t, \sin t}, \quad 0 \le t \le \pi; \qquad \vb{r}_2(0) = (\pi, 0), \quad \vb{r}_2(\pi) = (0, 0) .
+\]
+
+\(dx = -dt\), \(dy = \cos t \dd t\). Substituting:
+
+\[
+2y \dd x - 2x \dd y = \bigl(2\sin t \cdot (-1) - 2(\pi - t)\cos t\bigr) \dd t = \bigl(-2\sin t - 2(\pi - t)\cos t\bigr) \dd t .
+\]
+
+First part:
+
+\[
+\int_0^{\pi} -2\sin t \dd t = \Bigl[2\cos t\Bigr]_0^{\pi} = 2\cos\pi - 2\cos 0 = -2 - 2 = -4 .
+\]
+
+Second part, by parts with \(u = \pi - t\), \(dv = \cos t \dd t\), so \(du = -dt\), \(v = \sin t\):
+
+\[
+\int_0^{\pi} (\pi - t)\cos t \dd t = \Bigl[(\pi - t)\sin t\Bigr]_0^{\pi} - \int_0^{\pi} \sin t \cdot (-1) \dd t = (0 - 0) + \Bigl[-\cos t\Bigr]_0^{\pi} = 1 + 1 = 2 ,
+\]
+
+so \(\int_0^{\pi} -2(\pi - t)\cos t \dd t = -4\). Hence \(\int_{C_2} = -4 - 4 = -8\).
+
+\emph{Total:} \(\oint_C \vb{F} \cdot d\vb{r} = 0 + (-8) = -8\).
+
+\textbf{Consistency.} Both integrals equal \(-8\).
+
+\[
+\boxed{\text{(a) curl} = -4; \quad \text{(b) } \oint_C \vb{F} \cdot d\vb{r} = \iint_R (-4) \dd A = -8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+\(\vb{F} = \ang{-3y, 3x}\); \(R\) is the triangle with vertices \((0, 0)\), \((1, 0)\), \((0, 2)\). (a) Find the curl. (b) Evaluate both integrals in the circulation form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The side from \((1, 0)\) to \((0, 2)\) lies on the line \(y = 2 - 2x\), so \(R = \{(x, y) : 0 \le x \le 1, \ 0 \le y \le 2 - 2x\}\). Counterclockwise order of the vertices: \((0, 0) \to (1, 0) \to (0, 2) \to (0, 0)\).
+
+\textbf{Hypotheses.} The boundary is a triangle: simple, closed, piecewise smooth (three segments). \(R\) has no holes. \(f = -3y\), \(g = 3x\) are polynomials.
+
+\begin{center}
+  \input{../figures/17-4-ex18}
+\end{center}
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = \pd{}{x}(3x) - \pd{}{y}(-3y) = 3 - (-3) = 6 .
+\]
+
+\textbf{(b) Double integral.} The area of the triangle is \(\tfrac12 \cdot \text{base} \cdot \text{height} = \tfrac12 \cdot 1 \cdot 2 = 1\). With the integral written out:
+
+\[
+\iint_R 6 \dd A = 6 \int_0^1 \int_0^{2 - 2x} 1 \dd y \dd x = 6 \int_0^1 (2 - 2x) \dd x = 6 \Bigl[2x - x^2\Bigr]_0^1 = 6(2 - 1) = 6 .
+\]
+
+\textbf{(b) Line integral.} \(\oint_C -3y \dd x + 3x \dd y\).
+
+*\(C_1\): \((0, 0) \to (1, 0)\).* \(\vb{r}_1(t) = \ang{t, 0}\), \(0 \le t \le 1\); \(dx = dt\), \(dy = 0\), \(y = 0\):
+
+\[
+\int_{C_1} = \int_0^1 \bigl(-3 \cdot 0 \cdot 1 + 3t \cdot 0\bigr) \dd t = 0 .
+\]
+
+*\(C_2\): \((1, 0) \to (0, 2)\).* \(\vb{r}_2(t) = (1, 0) + t\bigl((0, 2) - (1, 0)\bigr) = \ang{1 - t, 2t}\), \(0 \le t \le 1\); \(dx = -dt\), \(dy = 2 \dd t\):
+
+\[
+\int_{C_2} = \int_0^1 \bigl(-3(2t)(-1) + 3(1 - t)(2)\bigr) \dd t = \int_0^1 (6t + 6 - 6t) \dd t = \int_0^1 6 \dd t = 6 .
+\]
+
+*\(C_3\): \((0, 2) \to (0, 0)\).* \(\vb{r}_3(t) = \ang{0, 2 - 2t}\), \(0 \le t \le 1\); \(x = 0\), \(dx = 0\), \(dy = -2 \dd t\):
+
+\[
+\int_{C_3} = \int_0^1 \bigl(-3(2 - 2t) \cdot 0 + 3 \cdot 0 \cdot (-2)\bigr) \dd t = 0 .
+\]
+
+\emph{Total:} \(0 + 6 + 0 = 6\).
+
+\textbf{Consistency.} Both integrals equal 6.
+
+\[
+\boxed{\text{(a) curl} = 6; \quad \text{(b) } \oint_C \vb{F} \cdot d\vb{r} = \iint_R 6 \dd A = 6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+\(\vb{F} = \ang{-2xy, x^2}\); \(R\) is bounded by \(y = x(2 - x)\) and \(y = 0\). (a) Find the curl. (b) Evaluate both integrals in the circulation form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The parabola \(y = x(2 - x)\) meets \(y = 0\) at \(x = 0\) and \(x = 2\) and is positive between them (maximum 1 at \(x = 1\)). So \(R = \{(x, y) : 0 \le x \le 2, \ 0 \le y \le x(2 - x)\}\).
+
+\textbf{Hypotheses.} The boundary (a segment and a parabolic arc) is simple, closed and piecewise smooth; \(R\) has no holes; \(f = -2xy\) and \(g = x^2\) are polynomials.
+
+\begin{center}
+  \input{../figures/17-4-ex19}
+\end{center}
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = \pd{}{x}(x^2) - \pd{}{y}(-2xy) = 2x - (-2x) = 4x .
+\]
+
+\textbf{(b) Double integral.}
+
+\[
+\iint_R 4x \dd A = \int_0^2 \int_0^{x(2 - x)} 4x \dd y \dd x = \int_0^2 4x \cdot x(2 - x) \dd x = \int_0^2 (8x^2 - 4x^3) \dd x ,
+\]
+
+\[
+\int_0^2 (8x^2 - 4x^3) \dd x = \Bigl[\frac{8x^3}{3} - x^4\Bigr]_0^2 = \frac{64}{3} - 16 = \frac{16}{3} .
+\]
+
+\textbf{(b) Line integral.} \(\oint_C -2xy \dd x + x^2 \dd y\).
+
+*\(C_1\): the \(x\)-axis from \((0, 0)\) to \((2, 0)\).* \(\vb{r}_1(t) = \ang{t, 0}\), \(0 \le t \le 2\); \(y = 0\), \(dy = 0\):
+
+\[
+\int_{C_1} = \int_0^2 \bigl(-2t \cdot 0 \cdot 1 + t^2 \cdot 0\bigr) \dd t = 0 .
+\]
+
+*\(C_2\): the parabola from \((2, 0)\) back to \((0, 0)\).* Let \(x = 2 - t\); then \(y = x(2 - x) = (2 - t)t\):
+
+\[
+\vb{r}_2(t) = \ang{2 - t, (2 - t)t}, \quad 0 \le t \le 2; \qquad \vb{r}_2(0) = (2, 0), \quad \vb{r}_2(2) = (0, 0) .
+\]
+
+\(dx = -dt\) and, since \(y = 2t - t^2\), \(dy = (2 - 2t) \dd t\). Substituting:
+
+\[
+-2xy \dd x = -2(2 - t)\cdot t(2 - t) \cdot (-1) \dd t = 2t(2 - t)^2 \dd t ,
+\]
+
+\[
+x^2 \dd y = (2 - t)^2 (2 - 2t) \dd t .
+\]
+
+Adding, with the common factor \((2 - t)^2\):
+
+\[
+(2 - t)^2\bigl(2t + 2 - 2t\bigr) \dd t = 2(2 - t)^2 \dd t .
+\]
+
+\[
+\int_{C_2} = \int_0^2 2(2 - t)^2 \dd t = \Bigl[-\frac{2(2 - t)^3}{3}\Bigr]_0^2 = 0 - \Bigl(-\frac{2 \cdot 8}{3}\Bigr) = \frac{16}{3} .
+\]
+
+\emph{Total:} \(0 + \tfrac{16}{3} = \tfrac{16}{3}\).
+
+\textbf{Consistency.} Both integrals equal \(\tfrac{16}{3}\).
+
+\[
+\boxed{\text{(a) curl} = 4x; \quad \text{(b) } \oint_C \vb{F} \cdot d\vb{r} = \iint_R 4x \dd A = \frac{16}{3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+\(\vb{F} = \ang{0, x^2 + y^2}\); \(R = \{(x, y) : x^2 + y^2 \le 1\}\). (a) Find the curl. (b) Evaluate both integrals in the circulation form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} \(C\) is the unit circle (simple, closed, smooth), \(R\) the unit disk (no holes), \(f = 0\) and \(g = x^2 + y^2\) are polynomials.
+
+\textbf{(a) Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = 2x - 0 = 2x .
+\]
+
+\textbf{(b) Double integral.} In polar coordinates \(x = r\cos\theta\), \(dA = r \dd r \dd\theta\), \(0 \le r \le 1\), \(0 \le \theta \le 2\pi\):
+
+\[
+\iint_R 2x \dd A = \int_0^{2\pi} \int_0^1 2r\cos\theta \cdot r \dd r \dd\theta = \int_0^{2\pi} \cos\theta \Bigl[\frac{2r^3}{3}\Bigr]_0^1 \dd\theta = \frac23 \int_0^{2\pi} \cos\theta \dd\theta = \frac23 \Bigl[\sin\theta\Bigr]_0^{2\pi} = 0 .
+\]
+
+(This also follows from symmetry: \(2x\) is odd in \(x\) and the disk is symmetric about the \(y\)-axis.)
+
+\textbf{(b) Line integral.} \(\vb{r}(t) = \ang{\cos t, \sin t}\), \(0 \le t \le 2\pi\), counterclockwise. On \(C\), \(x^2 + y^2 = 1\) and \(dy = \cos t \dd t\):
+
+\[
+\oint_C 0 \dd x + (x^2 + y^2) \dd y = \int_0^{2\pi} 1 \cdot \cos t \dd t = \Bigl[\sin t\Bigr]_0^{2\pi} = 0 .
+\]
+
+\textbf{Consistency.} Both integrals are 0.
+
+\[
+\boxed{\text{(a) curl} = 2x; \quad \text{(b) } \oint_C \vb{F} \cdot d\vb{r} = \iint_R 2x \dd A = 0}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 21--26}
+By Theorem 17.8, with \(C\) the boundary of \(R\) traversed counterclockwise,
+
+\[
+\text{area of } R = \frac12 \oint_C \bigl(x \dd y - y \dd x\bigr) = \frac12 \int_a^b \bigl(x(t)\,y'(t) - y(t)\,x'(t)\bigr) \dd t .
+\]
+
+Each solution parameterizes the boundary, computes \(x y' - y x'\), and integrates. This is the circulation form of Green's Theorem for \(\vb{F} = \tfrac12\ang{-y, x}\), whose curl is 1; the hypotheses hold because the components are polynomials and each boundary is a simple closed piecewise-smooth curve around a region without holes.
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Use a line integral on the boundary to find the area of a disk of radius 5.
+\end{exercise}
+\begin{solution}
+\textbf{Boundary.} Center the disk at the origin (the area does not depend on where it is). \(\vb{r}(t) = \ang{5\cos t, 5\sin t}\), \(0 \le t \le 2\pi\), traces the circle once counterclockwise.
+
+\textbf{Integrand.} \(x = 5\cos t\), \(y = 5\sin t\), \(x' = -5\sin t\), \(y' = 5\cos t\):
+
+\[
+x y' - y x' = 5\cos t \cdot 5\cos t - 5\sin t \cdot (-5\sin t) = 25\cos^2 t + 25\sin^2 t = 25 .
+\]
+
+\textbf{Area.}
+
+\[
+\frac12 \int_0^{2\pi} 25 \dd t = \frac12 \cdot 25 \cdot 2\pi = 25\pi .
+\]
+
+This agrees with \(\pi r^2 = 25\pi\).
+
+\[
+\boxed{\text{area} = 25\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Use a line integral on the boundary to find the area of the region bounded by an ellipse with major and minor axes of lengths 12 and 8.
+\end{exercise}
+\begin{solution}
+\textbf{Boundary.} The semi-axes are \(a = 12/2 = 6\) and \(b = 8/2 = 4\). Place the ellipse with center at the origin and major axis along the \(x\)-axis: \(\frac{x^2}{36} + \frac{y^2}{16} = 1\). It is traced once counterclockwise by
+
+\[
+\vb{r}(t) = \ang{6\cos t, 4\sin t}, \quad 0 \le t \le 2\pi ,
+\]
+
+since \(\frac{36\cos^2 t}{36} + \frac{16\sin^2 t}{16} = 1\).
+
+\textbf{Integrand.} \(x' = -6\sin t\), \(y' = 4\cos t\):
+
+\[
+x y' - y x' = 6\cos t \cdot 4\cos t - 4\sin t \cdot (-6\sin t) = 24\cos^2 t + 24\sin^2 t = 24 .
+\]
+
+\textbf{Area.}
+
+\[
+\frac12 \int_0^{2\pi} 24 \dd t = \frac12 \cdot 24 \cdot 2\pi = 24\pi .
+\]
+
+(This is \(\pi a b = \pi \cdot 6 \cdot 4\).)
+
+\[
+\boxed{\text{area} = 24\pi \approx 75.40}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Use a line integral on the boundary to find the area of \(\{(x, y) : x^2 + y^2 \le 16\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Boundary.} The disk of radius 4 centered at the origin; \(\vb{r}(t) = \ang{4\cos t, 4\sin t}\), \(0 \le t \le 2\pi\), counterclockwise.
+
+\textbf{Integrand.} \(x' = -4\sin t\), \(y' = 4\cos t\):
+
+\[
+x y' - y x' = 16\cos^2 t + 16\sin^2 t = 16 .
+\]
+
+\textbf{Area.}
+
+\[
+\frac12 \int_0^{2\pi} 16 \dd t = \frac12 \cdot 16 \cdot 2\pi = 16\pi .
+\]
+
+\[
+\boxed{\text{area} = 16\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Use a line integral on the boundary to find the area of the region inside the unit circle and above the chord from \(\bigl(-\frac{\sqrt2}{2}, \frac{\sqrt2}{2}\bigr)\) to \(\bigl(\frac{\sqrt2}{2}, \frac{\sqrt2}{2}\bigr)\) (boundary: \(C_1\) along the chord, \(C_2\) along the arc).
+\end{exercise}
+\begin{solution}
+\textbf{Reading the figure.} The region lies inside \(x^2 + y^2 = 1\) and above the horizontal line \(y = \frac{\sqrt2}{2}\). The line meets the circle at \(\bigl(\pm\frac{\sqrt2}{2}, \frac{\sqrt2}{2}\bigr)\), the points with polar angles \(\theta = \frac{\pi}{4}\) and \(\theta = \frac{3\pi}{4}\). Counterclockwise: along the chord \(C_1\) from left to right, then along the arc \(C_2\) from \(\theta = \frac{\pi}{4}\) to \(\theta = \frac{3\pi}{4}\).
+
+\begin{center}
+  \input{../figures/17-4-ex24}
+\end{center}
+
+\textbf{\(C_1\), the chord.} \(\vb{r}_1(t) = \ang{t, \frac{\sqrt2}{2}}\), \(-\frac{\sqrt2}{2} \le t \le \frac{\sqrt2}{2}\). Then \(x' = 1\), \(y' = 0\):
+
+\[
+x y' - y x' = t \cdot 0 - \frac{\sqrt2}{2} \cdot 1 = -\frac{\sqrt2}{2} ,
+\]
+
+\[
+\frac12 \int_{-\sqrt2/2}^{\sqrt2/2} \Bigl(-\frac{\sqrt2}{2}\Bigr) \dd t = \frac12 \cdot \Bigl(-\frac{\sqrt2}{2}\Bigr) \cdot \Bigl(\frac{\sqrt2}{2} + \frac{\sqrt2}{2}\Bigr) = \frac12 \cdot \Bigl(-\frac{\sqrt2}{2}\Bigr) \cdot \sqrt2 = -\frac12 .
+\]
+
+\textbf{\(C_2\), the arc.} \(\vb{r}_2(t) = \ang{\cos t, \sin t}\), \(\frac{\pi}{4} \le t \le \frac{3\pi}{4}\). Then \(x y' - y x' = \cos t \cos t - \sin t(-\sin t) = 1\):
+
+\[
+\frac12 \int_{\pi/4}^{3\pi/4} 1 \dd t = \frac12 \Bigl(\frac{3\pi}{4} - \frac{\pi}{4}\Bigr) = \frac12 \cdot \frac{\pi}{2} = \frac{\pi}{4} .
+\]
+
+\textbf{Area.} Adding the two pieces:
+
+\[
+\text{area} = \frac{\pi}{4} - \frac12 .
+\]
+
+\textbf{Check by geometry.} The sector of the unit circle between \(\theta = \frac{\pi}{4}\) and \(\frac{3\pi}{4}\) has area \(\frac12 \cdot 1^2 \cdot \frac{\pi}{2} = \frac{\pi}{4}\). Removing the triangle with vertices \((0, 0)\), \(\bigl(\pm\frac{\sqrt2}{2}, \frac{\sqrt2}{2}\bigr)\), of area \(\frac12 \cdot \sqrt2 \cdot \frac{\sqrt2}{2} = \frac12\), leaves \(\frac{\pi}{4} - \frac12\).
+
+\[
+\boxed{\text{area} = \frac{\pi}{4} - \frac12 \approx 0.285}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Use a line integral on the boundary to find the area of the region bounded by the parabolas \(\vb{r}(t) = \ang{t, 2t^2}\) and \(\vb{r}(t) = \ang{t, 12 - t^2}\), \(-2 \le t \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The curves are \(y = 2x^2\) and \(y = 12 - x^2\). They meet where \(2x^2 = 12 - x^2\), so \(3x^2 = 12\), \(x = \pm 2\), at \((\pm 2, 8)\). Between them \(2x^2 \le 12 - x^2\) (at \(x = 0\): \(0 \le 12\)), so \(R\) lies above \(y = 2x^2\) and below \(y = 12 - x^2\).
+
+\begin{center}
+  \input{../figures/17-4-ex25}
+\end{center}
+
+\textbf{Orientation.} Counterclockwise: along the lower parabola from \((-2, 8)\) to \((2, 8)\), then along the upper parabola from \((2, 8)\) back to \((-2, 8)\).
+
+\textbf{\(C_1\), lower parabola.} \(\vb{r}_1(t) = \ang{t, 2t^2}\), \(-2 \le t \le 2\) (left to right, as needed). \(x' = 1\), \(y' = 4t\):
+
+\[
+x y' - y x' = t \cdot 4t - 2t^2 \cdot 1 = 2t^2, \qquad \int_{-2}^{2} 2t^2 \dd t = \Bigl[\frac{2t^3}{3}\Bigr]_{-2}^{2} = \frac{16}{3} + \frac{16}{3} = \frac{32}{3} .
+\]
+
+\textbf{\(C_2\), upper parabola, right to left.} The given parameterization \(\ang{t, 12 - t^2}\) runs left to right, so reverse it with \(t \to -t\): \(\vb{r}_2(t) = \ang{-t, 12 - t^2}\), \(-2 \le t \le 2\), with \(\vb{r}_2(-2) = (2, 8)\) and \(\vb{r}_2(2) = (-2, 8)\). \(x' = -1\), \(y' = -2t\):
+
+\[
+x y' - y x' = (-t)(-2t) - (12 - t^2)(-1) = 2t^2 + 12 - t^2 = t^2 + 12 ,
+\]
+
+\[
+\int_{-2}^{2} (t^2 + 12) \dd t = \Bigl[\frac{t^3}{3} + 12t\Bigr]_{-2}^{2} = \Bigl(\frac83 + 24\Bigr) - \Bigl(-\frac83 - 24\Bigr) = \frac{16}{3} + 48 = \frac{160}{3} .
+\]
+
+\textbf{Area.}
+
+\[
+\text{area} = \frac12\Bigl(\frac{32}{3} + \frac{160}{3}\Bigr) = \frac12 \cdot \frac{192}{3} = \frac12 \cdot 64 = 32 .
+\]
+
+\textbf{Check.} As an ordinary integral, \(\int_{-2}^{2} \bigl((12 - x^2) - 2x^2\bigr) \dd x = \int_{-2}^{2} (12 - 3x^2) \dd x = \bigl[12x - x^3\bigr]_{-2}^{2} = 16 - (-16) = 32\).
+
+\[
+\boxed{\text{area} = 32}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Use a line integral on the boundary to find the area of the region bounded by \(\vb{r}(t) = \ang{t(1 - t^2), 1 - t^2}\), \(-1 \le t \le 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Plot of the curve.} \(x = t(1 - t^2)\), \(y = 1 - t^2\).
+
+\begin{itemize}
+\item \(t = -1\): \((0, 0)\). \(t = -\frac12\): \((-\frac38, \frac34)\). \(t = 0\): \((0, 1)\). \(t = \frac12\): \((\frac38, \frac34)\). \(t = 1\): \((0, 0)\).
+\item The curve starts and ends at the origin, so it is closed. For \(-1 < t < 1\), \(y > 0\) and \(x/y = t\), so different values of \(t\) give different points: the curve is simple.
+\item For \(t < 0\) the point is on the left (\(x < 0\)); for \(t > 0\) on the right. So the curve goes from the origin up the \textbf{left} side to \((0, 1)\) and down the \textbf{right} side: at the top it moves to the right. This is \textbf{clockwise}.
+\end{itemize}
+
+\begin{center}
+  \input{../figures/17-4-ex26}
+\end{center}
+
+\textbf{Integrand.} \(x' = 1 - 3t^2\), \(y' = -2t\):
+
+\[
+x y' - y x' = t(1 - t^2)(-2t) - (1 - t^2)(1 - 3t^2) .
+\]
+
+First product: \(-2t^2 + 2t^4\). Second product: \((1 - t^2)(1 - 3t^2) = 1 - 3t^2 - t^2 + 3t^4 = 1 - 4t^2 + 3t^4\). So
+
+\[
+x y' - y x' = -2t^2 + 2t^4 - 1 + 4t^2 - 3t^4 = -1 + 2t^2 - t^4 = -(1 - t^2)^2 .
+\]
+
+\textbf{The line integral along the given (clockwise) direction.}
+
+\[
+\frac12 \int_{-1}^{1} -(1 - t^2)^2 \dd t = -\frac12 \int_{-1}^{1} (1 - 2t^2 + t^4) \dd t = -\frac12 \Bigl[t - \frac{2t^3}{3} + \frac{t^5}{5}\Bigr]_{-1}^{1} = -\frac12 \cdot 2\Bigl(1 - \frac23 + \frac15\Bigr) = -\frac{8}{15} .
+\]
+
+\textbf{Area.} The negative sign confirms that the parameterization is clockwise. Theorem 17.8 needs the counterclockwise direction, which changes the sign: the area is \(\frac{8}{15}\).
+
+\textbf{Check.} For \(0 \le y \le 1\), the curve has \(t = \pm\sqrt{1 - y}\) and \(x = \pm y\sqrt{1 - y}\), so the width at height \(y\) is \(2y\sqrt{1 - y}\). With \(u = 1 - y\), \(du = -dy\):
+
+\[
+\int_0^1 2y\sqrt{1 - y} \dd y = \int_0^1 2(1 - u)\sqrt{u} \dd u = 2\Bigl[\frac{2u^{3/2}}{3} - \frac{2u^{5/2}}{5}\Bigr]_0^1 = 2\Bigl(\frac23 - \frac25\Bigr) = \frac{8}{15} .
+\]
+
+\[
+\boxed{\text{area} = \frac{8}{15}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 27--30}
+For the flux form: \textbf{(a)} the divergence is \(f_x + g_y\); \textbf{(b)} the double integral \(\iint_R (f_x + g_y) \dd A\) is compared with the line integral \(\oint_C f \dd y - g \dd x\) over the counterclockwise boundary, computed piece by piece with \(dx = x'(t) \dd t\), \(dy = y'(t) \dd t\). In every exercise the components are polynomials and the boundary is a simple closed piecewise-smooth curve around a region without holes, so the flux form of Green's Theorem applies.
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+\(\vb{F} = \ang{x, y}\); \(R = \{(x, y) : x^2 + y^2 \le 4\}\). (a) Find the divergence. (b) Evaluate both integrals in the flux form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 1 + 1 = 2 .
+\]
+
+\textbf{(b) Double integral.} The disk has radius 2, area \(4\pi\):
+
+\[
+\iint_R 2 \dd A = 2 \cdot 4\pi = 8\pi .
+\]
+
+\textbf{(b) Line integral.} \(\vb{r}(t) = \ang{2\cos t, 2\sin t}\), \(0 \le t \le 2\pi\); \(dx = -2\sin t \dd t\), \(dy = 2\cos t \dd t\):
+
+\[
+f \dd y - g \dd x = x \dd y - y \dd x = \bigl(2\cos t \cdot 2\cos t - 2\sin t \cdot (-2\sin t)\bigr) \dd t = 4(\cos^2 t + \sin^2 t) \dd t = 4 \dd t ,
+\]
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \int_0^{2\pi} 4 \dd t = 8\pi .
+\]
+
+\textbf{Consistency.} Both equal \(8\pi\). (On the circle the field \(\ang{x, y}\) points straight outward with length 2, so the flux is \(2 \cdot \text{circumference} = 2 \cdot 4\pi\).)
+
+\[
+\boxed{\text{(a) div} = 2; \quad \text{(b) both integrals} = 8\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+\(\vb{F} = \ang{x, -3y}\); \(R\) is the triangle with vertices \((0, 0)\), \((1, 2)\), \((0, 2)\). (a) Find the divergence. (b) Evaluate both integrals in the flux form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The side from \((0, 0)\) to \((1, 2)\) lies on \(y = 2x\), i.e. \(x = y/2\). So \(R = \{(x, y) : 0 \le y \le 2, \ 0 \le x \le y/2\}\). Counterclockwise order: \((0, 0) \to (1, 2) \to (0, 2) \to (0, 0)\). (Check: the region is to the left when going from \((0, 0)\) to \((1, 2)\).)
+
+\begin{center}
+  \input{../figures/17-4-ex28}
+\end{center}
+
+\textbf{(a) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 1 + (-3) = -2 .
+\]
+
+\textbf{(b) Double integral.}
+
+\[
+\iint_R (-2) \dd A = -2 \int_0^2 \int_0^{y/2} 1 \dd x \dd y = -2 \int_0^2 \frac{y}{2} \dd y = -2 \Bigl[\frac{y^2}{4}\Bigr]_0^2 = -2 \cdot 1 = -2 .
+\]
+
+\textbf{(b) Line integral.} \(\oint_C f \dd y - g \dd x = \oint_C x \dd y - (-3y) \dd x = \oint_C x \dd y + 3y \dd x\).
+
+*\(C_1\): \((0, 0) \to (1, 2)\).* \(\vb{r}_1(t) = \ang{t, 2t}\), \(0 \le t \le 1\); \(dx = dt\), \(dy = 2 \dd t\):
+
+\[
+\int_{C_1} = \int_0^1 \bigl(t \cdot 2 + 3(2t) \cdot 1\bigr) \dd t = \int_0^1 8t \dd t = 4 .
+\]
+
+*\(C_2\): \((1, 2) \to (0, 2)\).* \(\vb{r}_2(t) = \ang{1 - t, 2}\), \(0 \le t \le 1\); \(dx = -dt\), \(dy = 0\):
+
+\[
+\int_{C_2} = \int_0^1 \bigl((1 - t) \cdot 0 + 3 \cdot 2 \cdot (-1)\bigr) \dd t = \int_0^1 (-6) \dd t = -6 .
+\]
+
+*\(C_3\): \((0, 2) \to (0, 0)\).* \(\vb{r}_3(t) = \ang{0, 2 - 2t}\), \(0 \le t \le 1\); \(x = 0\), \(dx = 0\):
+
+\[
+\int_{C_3} = \int_0^1 \bigl(0 \cdot (-2) + 3(2 - 2t) \cdot 0\bigr) \dd t = 0 .
+\]
+
+\emph{Total:} \(4 - 6 + 0 = -2\).
+
+\textbf{Consistency.} Both equal \(-2\); the negative divergence (a sink) gives a net inward flux.
+
+\[
+\boxed{\text{(a) div} = -2; \quad \text{(b) both integrals} = -2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+\(\vb{F} = \ang{2xy, x^2}\); \(R = \{(x, y) : 0 \le y \le x(2 - x)\}\). (a) Find the divergence. (b) Evaluate both integrals in the flux form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{The region} is the same as in Exercise 19: \(0 \le x \le 2\), \(0 \le y \le x(2 - x)\), with boundary \(C_1\) (the \(x\)-axis from \((0, 0)\) to \((2, 0)\)) and \(C_2\) (the parabola back to the origin). See the figure for Exercise 19.
+
+\textbf{(a) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = \pd{}{x}(2xy) + \pd{}{y}(x^2) = 2y + 0 = 2y .
+\]
+
+\textbf{(b) Double integral.}
+
+\[
+\iint_R 2y \dd A = \int_0^2 \int_0^{x(2 - x)} 2y \dd y \dd x = \int_0^2 \Bigl[y^2\Bigr]_0^{x(2 - x)} \dd x = \int_0^2 x^2(2 - x)^2 \dd x .
+\]
+
+Expand \(x^2(2 - x)^2 = x^2(4 - 4x + x^2) = 4x^2 - 4x^3 + x^4\):
+
+\[
+\int_0^2 (4x^2 - 4x^3 + x^4) \dd x = \Bigl[\frac{4x^3}{3} - x^4 + \frac{x^5}{5}\Bigr]_0^2 = \frac{32}{3} - 16 + \frac{32}{5} = \frac{160 - 240 + 96}{15} = \frac{16}{15} .
+\]
+
+\textbf{(b) Line integral.} \(\oint_C f \dd y - g \dd x = \oint_C 2xy \dd y - x^2 \dd x\).
+
+*\(C_1\):* \(\vb{r}_1(t) = \ang{t, 0}\), \(0 \le t \le 2\); \(y = 0\), \(dy = 0\), \(dx = dt\):
+
+\[
+\int_{C_1} = \int_0^2 \bigl(0 - t^2\bigr) \dd t = -\frac{8}{3} .
+\]
+
+*\(C_2\):* \(\vb{r}_2(t) = \ang{2 - t, (2 - t)t}\), \(0 \le t \le 2\) (as in Exercise 19); \(dx = -dt\), \(dy = (2 - 2t) \dd t\).
+
+\[
+2xy \dd y = 2(2 - t) \cdot t(2 - t) \cdot (2 - 2t) \dd t = 4t(1 - t)(2 - t)^2 \dd t ,
+\]
+
+\[
+-x^2 \dd x = -(2 - t)^2 (-1) \dd t = (2 - t)^2 \dd t .
+\]
+
+Sum: \((2 - t)^2\bigl(4t(1 - t) + 1\bigr) = (4 - 4t + t^2)(1 + 4t - 4t^2)\). Multiplying out term by term:
+
+\[
+4 + 16t - 16t^2 - 4t - 16t^2 + 16t^3 + t^2 + 4t^3 - 4t^4 = 4 + 12t - 31t^2 + 20t^3 - 4t^4 .
+\]
+
+\[
+\int_{C_2} = \int_0^2 (4 + 12t - 31t^2 + 20t^3 - 4t^4) \dd t = \Bigl[4t + 6t^2 - \frac{31t^3}{3} + 5t^4 - \frac{4t^5}{5}\Bigr]_0^2 = 8 + 24 - \frac{248}{3} + 80 - \frac{128}{5} .
+\]
+
+With denominator 15: \(\frac{1680 - 1240 - 384}{15} = \frac{56}{15}\).
+
+\emph{Total:} \(-\frac{8}{3} + \frac{56}{15} = -\frac{40}{15} + \frac{56}{15} = \frac{16}{15}\).
+
+\textbf{Consistency.} Both equal \(\frac{16}{15}\).
+
+\[
+\boxed{\text{(a) div} = 2y; \quad \text{(b) both integrals} = \frac{16}{15}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+\(\vb{F} = \ang{x^2 + y^2, 0}\); \(R = \{(x, y) : x^2 + y^2 \le 1\}\). (a) Find the divergence. (b) Evaluate both integrals in the flux form of Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 2x + 0 = 2x .
+\]
+
+\textbf{(b) Double integral.} Polar coordinates, \(dA = r \dd r \dd\theta\):
+
+\[
+\iint_R 2x \dd A = \int_0^{2\pi} \int_0^1 2r\cos\theta \cdot r \dd r \dd\theta = \frac23 \int_0^{2\pi} \cos\theta \dd\theta = \frac23 \Bigl[\sin\theta\Bigr]_0^{2\pi} = 0 .
+\]
+
+\textbf{(b) Line integral.} \(\vb{r}(t) = \ang{\cos t, \sin t}\), \(0 \le t \le 2\pi\). On \(C\), \(f = x^2 + y^2 = 1\), \(g = 0\), \(dy = \cos t \dd t\):
+
+\[
+\oint_C f \dd y - g \dd x = \int_0^{2\pi} \bigl(1 \cdot \cos t - 0\bigr) \dd t = \Bigl[\sin t\Bigr]_0^{2\pi} = 0 .
+\]
+
+\textbf{Consistency.} Both are 0: the flow out through the right half of the circle (\(x > 0\), source) is balanced by the flow in through the left half.
+
+\[
+\boxed{\text{(a) div} = 2x; \quad \text{(b) both integrals} = 0}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 31--40}
+Each line integral is written in one of the two forms of Green's Theorem and replaced by a double integral:
+
+\begin{itemize}
+\item \(\oint_C f \dd x + g \dd y\) (circulation form) becomes \(\iint_R (g_x - f_y) \dd A\);
+\item \(\oint_C f \dd y - g \dd x\) (flux form) becomes \(\iint_R (f_x + g_y) \dd A\).
+\end{itemize}
+
+The two forms are the same theorem (the flux form for \(\ang{f, g}\) is the circulation form for \(\ang{-g, f}\)), so either may be used; the solutions say which one and name \(f\) and \(g\). The hypotheses (simple closed piecewise-smooth boundary, no holes, continuous first partial derivatives) are checked each time. All curves are counterclockwise unless the exercise says otherwise; reversing the direction changes the sign.
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Use Green's Theorem to evaluate \(\oint_C \ang{3y + 1, 4x^2 + 3} \cdot d\vb{r}\), where \(C\) is the boundary of the rectangle with vertices \((0, 0)\), \((4, 0)\), \((4, 2)\), \((0, 2)\).
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Circulation form with \(f = 3y + 1\), \(g = 4x^2 + 3\).
+
+\textbf{Hypotheses.} The rectangle's boundary is simple, closed and piecewise smooth; the rectangle has no holes; \(f\) and \(g\) are polynomials.
+
+\begin{center}
+  \input{../figures/17-4-ex31}
+\end{center}
+
+\textbf{Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = 8x - 3 .
+\]
+
+\textbf{Double integral} over \(R = [0, 4] \times [0, 2]\):
+
+\[
+\int_0^2 \int_0^4 (8x - 3) \dd x \dd y = \int_0^2 \Bigl[4x^2 - 3x\Bigr]_0^4 \dd y = \int_0^2 (64 - 12) \dd y = 52 \cdot 2 = 104 .
+\]
+
+\[
+\boxed{\oint_C \vb{F} \cdot d\vb{r} = 104}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Use Green's Theorem to evaluate \(\oint_C \ang{\sin y, x} \cdot d\vb{r}\), where \(C\) is the boundary of the triangle with vertices \((0, 0)\), \(\bigl(\frac{\pi}{2}, 0\bigr)\), \(\bigl(\frac{\pi}{2}, \frac{\pi}{2}\bigr)\).
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Circulation form with \(f = \sin y\), \(g = x\).
+
+\textbf{The region.} The hypotenuse joins \((0, 0)\) and \(\bigl(\frac{\pi}{2}, \frac{\pi}{2}\bigr)\), so it lies on \(y = x\). The triangle is \(\{(x, y) : 0 \le y \le \frac{\pi}{2}, \ y \le x \le \frac{\pi}{2}\}\).
+
+\textbf{Hypotheses.} Triangle boundary: simple, closed, piecewise smooth; no holes; \(\sin y\) and \(x\) have continuous partial derivatives everywhere.
+
+\begin{center}
+  \input{../figures/17-4-ex32}
+\end{center}
+
+\textbf{Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = 1 - \cos y .
+\]
+
+\textbf{Double integral.} The integrand depends only on \(y\), so integrate in \(x\) first (for fixed \(y\), \(x\) runs from \(y\) to \(\frac{\pi}{2}\)):
+
+\[
+\iint_R (1 - \cos y) \dd A = \int_0^{\pi/2} (1 - \cos y)\Bigl(\frac{\pi}{2} - y\Bigr) \dd y = \int_0^{\pi/2} \Bigl(\frac{\pi}{2} - y\Bigr) \dd y - \int_0^{\pi/2} \Bigl(\frac{\pi}{2} - y\Bigr)\cos y \dd y .
+\]
+
+First integral:
+
+\[
+\int_0^{\pi/2} \Bigl(\frac{\pi}{2} - y\Bigr) \dd y = \Bigl[\frac{\pi y}{2} - \frac{y^2}{2}\Bigr]_0^{\pi/2} = \frac{\pi^2}{4} - \frac{\pi^2}{8} = \frac{\pi^2}{8} .
+\]
+
+Second integral, by parts with \(u = \frac{\pi}{2} - y\), \(dv = \cos y \dd y\), \(du = -dy\), \(v = \sin y\):
+
+\[
+\int_0^{\pi/2} \Bigl(\frac{\pi}{2} - y\Bigr)\cos y \dd y = \Bigl[\Bigl(\frac{\pi}{2} - y\Bigr)\sin y\Bigr]_0^{\pi/2} + \int_0^{\pi/2} \sin y \dd y = 0 + \Bigl[-\cos y\Bigr]_0^{\pi/2} = 0 + 1 = 1 .
+\]
+
+So the double integral is \(\frac{\pi^2}{8} - 1\).
+
+\[
+\boxed{\oint_C \vb{F} \cdot d\vb{r} = \frac{\pi^2}{8} - 1 \approx 0.234}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Use Green's Theorem to evaluate \(\oint_C x e^y \dd x + x \dd y\), where \(C\) is the boundary of the region bounded by \(y = x^2\), \(x = 2\) and the \(x\)-axis.
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Circulation form with \(f = x e^y\), \(g = x\).
+
+\textbf{The region.} Under the parabola \(y = x^2\), above the \(x\)-axis, left of \(x = 2\): \(R = \{(x, y) : 0 \le x \le 2, \ 0 \le y \le x^2\}\). The parabola starts at the origin, where it touches the \(x\)-axis, so the region has corners at \((0, 0)\), \((2, 0)\), \((2, 4)\).
+
+\textbf{Hypotheses.} The boundary (segment, segment, parabolic arc) is simple, closed and piecewise smooth; no holes; \(x e^y\) and \(x\) have continuous partial derivatives everywhere.
+
+\begin{center}
+  \input{../figures/17-4-ex33}
+\end{center}
+
+\textbf{Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = 1 - x e^y .
+\]
+
+\textbf{Inner integral} (in \(y\), \(x\) fixed):
+
+\[
+\int_0^{x^2} (1 - x e^y) \dd y = \Bigl[y - x e^y\Bigr]_0^{x^2} = \bigl(x^2 - x e^{x^2}\bigr) - \bigl(0 - x e^0\bigr) = x^2 - x e^{x^2} + x .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^2 \bigl(x^2 + x - x e^{x^2}\bigr) \dd x = \Bigl[\frac{x^3}{3} + \frac{x^2}{2}\Bigr]_0^2 - \int_0^2 x e^{x^2} \dd x = \frac83 + 2 - \int_0^2 x e^{x^2} \dd x .
+\]
+
+For the last integral substitute \(u = x^2\), \(du = 2x \dd x\); \(x = 0 \Rightarrow u = 0\), \(x = 2 \Rightarrow u = 4\):
+
+\[
+\int_0^2 x e^{x^2} \dd x = \frac12 \int_0^4 e^u \dd u = \frac12 (e^4 - 1) .
+\]
+
+\textbf{Result.}
+
+\[
+\frac83 + 2 - \frac{e^4 - 1}{2} = \frac{16}{6} + \frac{12}{6} + \frac{3}{6} - \frac{e^4}{2} = \frac{31}{6} - \frac{e^4}{2} .
+\]
+
+\[
+\boxed{\oint_C x e^y \dd x + x \dd y = \frac{31}{6} - \frac{e^4}{2} \approx -22.13}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Use Green's Theorem to evaluate \(\oint_C \frac{1}{1 + y^2} \dd x + y \dd y\), where \(C\) is the boundary of the triangle with vertices \((0, 0)\), \((1, 0)\), \((1, 1)\).
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Circulation form with \(f = \frac{1}{1 + y^2}\), \(g = y\).
+
+\textbf{The region.} The hypotenuse joins \((0, 0)\) and \((1, 1)\), so it is \(y = x\): \(R = \{(x, y) : 0 \le x \le 1, \ 0 \le y \le x\}\).
+
+\textbf{Hypotheses.} Triangle boundary: simple, closed, piecewise smooth; no holes; \(1 + y^2 \ge 1\) is never 0, so \(f\) and its partial derivatives are continuous everywhere, and so are those of \(g\).
+
+\begin{center}
+  \input{../figures/17-4-ex34}
+\end{center}
+
+\textbf{Curl.} By the Chain Rule, \(\pd{}{y}(1 + y^2)^{-1} = -(1 + y^2)^{-2} \cdot 2y\), so
+
+\[
+\pd{g}{x} - \pd{f}{y} = 0 - \Bigl(-\frac{2y}{(1 + y^2)^2}\Bigr) = \frac{2y}{(1 + y^2)^2} .
+\]
+
+\textbf{Inner integral} (in \(y\) from 0 to \(x\)). Substitute \(u = 1 + y^2\), \(du = 2y \dd y\); \(y = 0 \Rightarrow u = 1\), \(y = x \Rightarrow u = 1 + x^2\):
+
+\[
+\int_0^x \frac{2y}{(1 + y^2)^2} \dd y = \int_1^{1 + x^2} \frac{du}{u^2} = \Bigl[-\frac{1}{u}\Bigr]_1^{1 + x^2} = 1 - \frac{1}{1 + x^2} .
+\]
+
+\textbf{Outer integral.}
+
+\[
+\int_0^1 \Bigl(1 - \frac{1}{1 + x^2}\Bigr) \dd x = \Bigl[x - \tan^{-1} x\Bigr]_0^1 = 1 - \frac{\pi}{4} .
+\]
+
+\[
+\boxed{\oint_C \frac{dx}{1 + y^2} + y \dd y = 1 - \frac{\pi}{4} \approx 0.215}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Use Green's Theorem to evaluate \(\oint_C (2x + e^{y^2}) \dd y - (4y^2 + e^{x^2}) \dd x\), where \(C\) is the boundary of the square with vertices \((0, 0)\), \((1, 0)\), \((1, 1)\), \((0, 1)\).
+\end{exercise}
+\begin{solution}
+\textbf{Form.} The integral has the shape \(\oint_C f \dd y - g \dd x\) (flux form) with
+
+\[
+f = 2x + e^{y^2}, \qquad g = 4y^2 + e^{x^2} .
+\]
+
+(Direct evaluation would need \(\int e^{x^2} \dd x\), which has no elementary antiderivative; Green's Theorem avoids it.)
+
+\textbf{Hypotheses.} The square's boundary is simple, closed and piecewise smooth; the square has no holes; \(f\) and \(g\) are built from polynomials and the exponential, so their partial derivatives are continuous.
+
+\textbf{Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = \pd{}{x}\bigl(2x + e^{y^2}\bigr) + \pd{}{y}\bigl(4y^2 + e^{x^2}\bigr) = 2 + 8y .
+\]
+
+(The terms \(e^{y^2}\) in \(f\) and \(e^{x^2}\) in \(g\) do not depend on the variable being differentiated, so they drop out.)
+
+\textbf{Double integral} over \([0, 1] \times [0, 1]\):
+
+\[
+\int_0^1 \int_0^1 (2 + 8y) \dd y \dd x = \int_0^1 \Bigl[2y + 4y^2\Bigr]_0^1 \dd x = \int_0^1 6 \dd x = 6 .
+\]
+
+(The circulation form, with \(f = -(4y^2 + e^{x^2})\) and \(g = 2x + e^{y^2}\), gives the same integrand: \(g_x - f_y = 2 + 8y\).)
+
+\[
+\boxed{\oint_C (2x + e^{y^2}) \dd y - (4y^2 + e^{x^2}) \dd x = 6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Use Green's Theorem to evaluate \(\oint_C (2x - 3y) \dd y - (3x + 4y) \dd x\), where \(C\) is the unit circle.
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Flux form \(\oint_C f \dd y - g \dd x\) with \(f = 2x - 3y\), \(g = 3x + 4y\).
+
+\textbf{Hypotheses.} The unit circle is simple, closed and smooth; the unit disk has no holes; \(f\), \(g\) are polynomials.
+
+\textbf{Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 2 + 4 = 6 .
+\]
+
+\textbf{Double integral.} The unit disk has area \(\pi\):
+
+\[
+\iint_R 6 \dd A = 6\pi .
+\]
+
+\[
+\boxed{\oint_C (2x - 3y) \dd y - (3x + 4y) \dd x = 6\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Use Green's Theorem to evaluate \(\oint_C f \dd y - g \dd x\), where \(\ang{f, g} = \ang{0, xy}\) and \(C\) is the triangle with vertices \((0, 0)\), \((2, 0)\), \((0, 4)\).
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Flux form with \(f = 0\), \(g = xy\).
+
+\textbf{The region.} The side from \((2, 0)\) to \((0, 4)\) lies on the line through those points: slope \(\frac{4 - 0}{0 - 2} = -2\), so \(y = 4 - 2x\). \(R = \{(x, y) : 0 \le x \le 2, \ 0 \le y \le 4 - 2x\}\).
+
+\textbf{Hypotheses.} Triangle boundary, no holes, polynomial components.
+
+\begin{center}
+  \input{../figures/17-4-ex37}
+\end{center}
+
+\textbf{Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 0 + x = x .
+\]
+
+\textbf{Double integral.}
+
+\[
+\iint_R x \dd A = \int_0^2 \int_0^{4 - 2x} x \dd y \dd x = \int_0^2 x(4 - 2x) \dd x = \Bigl[2x^2 - \frac{2x^3}{3}\Bigr]_0^2 = 8 - \frac{16}{3} = \frac83 .
+\]
+
+\[
+\boxed{\oint_C f \dd y - g \dd x = \frac83}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Use Green's Theorem to evaluate \(\oint_C f \dd y - g \dd x\), where \(\ang{f, g} = \ang{x^2, 2y^2}\) and \(C\) is the upper half of the unit circle together with the segment \(-1 \le x \le 1\) of the \(x\)-axis, oriented \textbf{clockwise}.
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Flux form with \(f = x^2\), \(g = 2y^2\).
+
+\textbf{Orientation.} Green's Theorem is stated for counterclockwise curves. Let \(C^+\) be the same curve traversed counterclockwise. Reversing the direction changes the sign of a line integral, so
+
+\[
+\oint_C f \dd y - g \dd x = -\oint_{C^+} f \dd y - g \dd x .
+\]
+
+\textbf{Hypotheses} (for \(C^+\)). The half-disk boundary (a segment and a semicircle) is simple, closed and piecewise smooth; the half-disk \(R = \{(r, \theta) : 0 \le r \le 1, \ 0 \le \theta \le \pi\}\) has no holes; \(f\), \(g\) are polynomials.
+
+\begin{center}
+  \input{../figures/17-4-ex38}
+\end{center}
+
+\textbf{Divergence.}
+
+\[
+\pd{f}{x} + \pd{g}{y} = 2x + 4y .
+\]
+
+\textbf{Double integral} over the half-disk, in polar coordinates (\(x = r\cos\theta\), \(y = r\sin\theta\), \(dA = r \dd r \dd\theta\)):
+
+\[
+\int_0^{\pi} \int_0^1 (2r\cos\theta + 4r\sin\theta)\, r \dd r \dd\theta = \int_0^{\pi} (2\cos\theta + 4\sin\theta) \Bigl[\frac{r^3}{3}\Bigr]_0^1 \dd\theta = \frac13 \Bigl[2\sin\theta - 4\cos\theta\Bigr]_0^{\pi} .
+\]
+
+\[
+\frac13\bigl((0 - 4(-1)) - (0 - 4 \cdot 1)\bigr) = \frac13 (4 + 4) = \frac83 .
+\]
+
+So \(\oint_{C^+} = \frac83\) and, for the clockwise curve \(C\), the value is \(-\frac83\).
+
+\[
+\boxed{\oint_C f \dd y - g \dd x = -\frac83 \quad (\text{clockwise})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Use Green's Theorem to evaluate the circulation of \(\vb{F} = \ang{x^2 + y^2, 4x + y^3}\) on the boundary of \(\{(x, y) : 0 \le y \le \sin x, \ 0 \le x \le \pi\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Circulation form with \(f = x^2 + y^2\), \(g = 4x + y^3\).
+
+\textbf{Hypotheses.} The region is the sine arch of Exercise 17 (see that figure): simple closed piecewise-smooth boundary, no holes; \(f\), \(g\) are polynomials.
+
+\textbf{Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = 4 - 2y .
+\]
+
+\textbf{Inner integral.}
+
+\[
+\int_0^{\sin x} (4 - 2y) \dd y = \Bigl[4y - y^2\Bigr]_0^{\sin x} = 4\sin x - \sin^2 x .
+\]
+
+\textbf{Outer integral.} Use \(\sin^2 x = \frac{1 - \cos 2x}{2}\):
+
+\[
+\int_0^{\pi} 4\sin x \dd x = 4\Bigl[-\cos x\Bigr]_0^{\pi} = 4 \cdot 2 = 8, \qquad \int_0^{\pi} \sin^2 x \dd x = \Bigl[\frac{x}{2} - \frac{\sin 2x}{4}\Bigr]_0^{\pi} = \frac{\pi}{2} .
+\]
+
+\[
+\oint_C \vb{F} \cdot d\vb{r} = 8 - \frac{\pi}{2} .
+\]
+
+\[
+\boxed{\text{circulation} = 8 - \frac{\pi}{2} \approx 6.43}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Use Green's Theorem to evaluate the outward flux of \(\vb{F} = \ang{e^{x - y}, e^{y - x}}\) across the boundary of \(\{(x, y) : 0 \le y \le x, \ 0 \le x \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Form.} Flux form with \(f = e^{x - y}\), \(g = e^{y - x}\).
+
+\textbf{The region.} The triangle with vertices \((0, 0)\), \((1, 0)\), \((1, 1)\) (below the line \(y = x\)).
+
+\textbf{Hypotheses.} Triangle boundary, no holes; exponentials have continuous partial derivatives everywhere.
+
+\begin{center}
+  \input{../figures/17-4-ex40}
+\end{center}
+
+\textbf{Divergence.} By the Chain Rule,
+
+\[
+\pd{f}{x} + \pd{g}{y} = e^{x - y} \cdot 1 + e^{y - x} \cdot 1 = e^{x - y} + e^{y - x} .
+\]
+
+\textbf{Inner integral} (in \(y\) from 0 to \(x\)):
+
+\[
+\int_0^x e^{x - y} \dd y = \Bigl[-e^{x - y}\Bigr]_0^x = -e^0 + e^x = e^x - 1, \qquad \int_0^x e^{y - x} \dd y = \Bigl[e^{y - x}\Bigr]_0^x = e^0 - e^{-x} = 1 - e^{-x} .
+\]
+
+Sum: \(e^x - e^{-x}\).
+
+\textbf{Outer integral.}
+
+\[
+\int_0^1 (e^x - e^{-x}) \dd x = \Bigl[e^x + e^{-x}\Bigr]_0^1 = (e + e^{-1}) - (1 + 1) = e + \frac1e - 2 .
+\]
+
+\[
+\boxed{\text{outward flux} = e + \frac1e - 2 \approx 1.086}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 41--48}
+For each field \(\vb{F} = \ang{f, g}\) and region \(R\), with the boundary oriented so that \(R\) is on the left (counterclockwise on the outside):
+
+\begin{itemize}
+\item \textbf{(a) Circulation} \(= \iint_R (g_x - f_y) \dd A\) (circulation form of Green's Theorem).
+\item \textbf{(b) Outward flux} \(= \iint_R (f_x + g_y) \dd A\) (flux form).
+\end{itemize}
+
+The half-, quarter- and eighth-annuli are bounded by one simple closed curve (two arcs and two segments) and have no hole, so Green's Theorem applies to them directly. The full annulus in Exercise 42 has a hole, and the version for regions with holes is used. Regions given in polar form are integrated in polar coordinates with \(dA = r \dd r \dd\theta\). When the curl or divergence is constant, the double integral is that constant times the area; the area of the part of an annulus \(a \le r \le b\) with angle \(\alpha\) is \(\frac12 \alpha (b^2 - a^2)\).
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+\(\vb{F} = \ang{x, y}\); \(R\) is the half-annulus \(\{(r, \theta) : 1 \le r \le 2, \ 0 \le \theta \le \pi\}\). Find (a) the circulation on and (b) the outward flux across the boundary of \(R\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The boundary of the half-annulus is one simple closed curve made of four smooth pieces: the segment from \((1, 0)\) to \((2, 0)\), the outer semicircle \(r = 2\), the segment from \((-2, 0)\) to \((-1, 0)\), and the inner semicircle \(r = 1\) (traversed clockwise, from \((-1, 0)\) back to \((1, 0)\)). The region has no hole. \(f = x\), \(g = y\) are polynomials.
+
+\begin{center}
+  \input{../figures/17-4-ex41}
+\end{center}
+
+\textbf{Area.} \(\frac12 \cdot \pi \cdot (2^2 - 1^2) = \frac{3\pi}{2}\).
+
+\textbf{(a) Circulation.} \(g_x - f_y = 0 - 0 = 0\), so
+
+\[
+\oint_C \vb{F} \cdot d\vb{r} = \iint_R 0 \dd A = 0 .
+\]
+
+\textbf{(b) Outward flux.} \(f_x + g_y = 1 + 1 = 2\), so
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \iint_R 2 \dd A = 2 \cdot \frac{3\pi}{2} = 3\pi .
+\]
+
+\textbf{Check on the boundary.} On a circle of radius \(r\) the field \(\ang{x, y}\) points straight away from the origin with length \(r\).
+
+\begin{itemize}
+\item Outer semicircle: \(\vb{n}\) points away from the origin, \(\vb{F} \cdot \vb{n} = 2\), length \(2\pi\): contribution \(4\pi\).
+\item Inner semicircle: the outward normal of \(R\) points \textbf{toward} the origin, \(\vb{F} \cdot \vb{n} = -1\), length \(\pi\): contribution \(-\pi\).
+\item The two segments lie on the \(x\)-axis, where \(\vb{F} = \ang{x, 0}\) is horizontal and \(\vb{n} = \ang{0, -1}\): contribution 0.
+\end{itemize}
+
+Total \(4\pi - \pi = 3\pi\).
+
+\[
+\boxed{\text{(a) circulation} = 0; \quad \text{(b) outward flux} = 3\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+\(\vb{F} = \ang{-y, x}\); \(R\) is the annulus \(\{(r, \theta) : 1 \le r \le 3, \ 0 \le \theta \le 2\pi\}\). Find (a) the circulation on and (b) the outward flux across the boundary of \(R\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The annulus has a hole, so it is not simply connected. Its boundary is two circles: \(r = 3\) traversed counterclockwise and \(r = 1\) traversed clockwise (so that \(R\) is on the left). By the version of Green's Theorem for regions with holes (key formulas), the circulation and the flux are still given by the double integrals over \(R\). \(f = -y\), \(g = x\) are polynomials, smooth on all of \(R\).
+
+\begin{center}
+  \input{../figures/17-4-ex42}
+\end{center}
+
+\textbf{Area.} \(\pi(3^2 - 1^2) = 8\pi\).
+
+\textbf{(a) Circulation.} \(g_x - f_y = 1 - (-1) = 2\):
+
+\[
+\iint_R 2 \dd A = 2 \cdot 8\pi = 16\pi .
+\]
+
+\emph{Check on the boundary:} on a circle of radius \(r\), \(\ang{-y, x}\) is tangent, counterclockwise, with length \(r\). Outer circle (counterclockwise): \(\vb{F} \cdot \vb{T} = 3\), length \(6\pi\), contribution \(18\pi\). Inner circle (clockwise): \(\vb{F} \cdot \vb{T} = -1\), length \(2\pi\), contribution \(-2\pi\). Total \(16\pi\).
+
+\textbf{(b) Outward flux.} \(f_x + g_y = 0 + 0 = 0\):
+
+\[
+\iint_R 0 \dd A = 0 .
+\]
+
+\emph{Check:} the field is tangent to both circles, so \(\vb{F} \cdot \vb{n} = 0\) everywhere on the boundary.
+
+\[
+\boxed{\text{(a) circulation} = 16\pi; \quad \text{(b) outward flux} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+\(\vb{F} = \ang{2x + y, x - 4y}\); \(R\) is the quarter-annulus \(\{(r, \theta) : 1 \le r \le 4, \ 0 \le \theta \le \pi/2\}\). Find (a) the circulation and (b) the outward flux.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The quarter-annulus is bounded by one simple closed piecewise-smooth curve (two arcs, two segments) and has no hole; \(f = 2x + y\), \(g = x - 4y\) are polynomials.
+
+\begin{center}
+  \input{../figures/17-4-ex43}
+\end{center}
+
+\textbf{Area.} \(\frac12 \cdot \frac{\pi}{2} \cdot (4^2 - 1^2) = \frac{15\pi}{4}\).
+
+\textbf{(a) Circulation.} \(g_x - f_y = 1 - 1 = 0\), so the circulation is \(\iint_R 0 \dd A = 0\).
+
+\textbf{(b) Outward flux.} \(f_x + g_y = 2 + (-4) = -2\):
+
+\[
+\iint_R (-2) \dd A = -2 \cdot \frac{15\pi}{4} = -\frac{15\pi}{2} .
+\]
+
+The negative flux means a net inflow: every point of \(R\) is a sink.
+
+\[
+\boxed{\text{(a) circulation} = 0; \quad \text{(b) outward flux} = -\frac{15\pi}{2} \approx -23.56}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+\(\vb{F} = \ang{x - y, -x + 2y}\); \(R\) is the parallelogram \(\{(x, y) : 1 - x \le y \le 3 - x, \ 0 \le x \le 1\}\). Find (a) the circulation and (b) the outward flux.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} For \(0 \le x \le 1\), \(y\) runs between the parallel lines \(y = 1 - x\) and \(y = 3 - x\). The corners are \((0, 1)\), \((1, 0)\), \((1, 2)\), \((0, 3)\).
+
+\textbf{Hypotheses.} Parallelogram boundary: simple, closed, piecewise smooth; no holes; polynomial components.
+
+\begin{center}
+  \input{../figures/17-4-ex44}
+\end{center}
+
+\textbf{Area.}
+
+\[
+\int_0^1 \bigl((3 - x) - (1 - x)\bigr) \dd x = \int_0^1 2 \dd x = 2 .
+\]
+
+\textbf{(a) Circulation.} \(g_x - f_y = -1 - (-1) = 0\), so the circulation is 0.
+
+\textbf{(b) Outward flux.} \(f_x + g_y = 1 + 2 = 3\):
+
+\[
+\iint_R 3 \dd A = 3 \cdot 2 = 6 .
+\]
+
+\[
+\boxed{\text{(a) circulation} = 0; \quad \text{(b) outward flux} = 6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+\(\vb{F} = \nabla\bigl(\sqrt{x^2 + y^2}\bigr)\); \(R\) is the half-annulus \(\{(r, \theta) : 1 \le r \le 3, \ 0 \le \theta \le \pi\}\). Find (a) the circulation and (b) the outward flux.
+\end{exercise}
+\begin{solution}
+\textbf{The field.} Write \(r = \sqrt{x^2 + y^2}\). By the Chain Rule, \(\pd{r}{x} = \frac{2x}{2\sqrt{x^2 + y^2}} = \frac{x}{r}\) and \(\pd{r}{y} = \frac{y}{r}\), so
+
+\[
+\vb{F} = \ang{f, g} = \Bigl\langle \frac{x}{r}, \frac{y}{r} \Bigr\rangle ,
+\]
+
+the unit vector pointing away from the origin. It is undefined only at the origin, which is not in \(R\) (there \(r \ge 1\)).
+
+\textbf{Hypotheses.} The half-annulus is bounded by one simple closed piecewise-smooth curve and has no hole; on \(R\), \(r \ge 1\), so \(f\), \(g\) and their partial derivatives are continuous.
+
+\begin{center}
+  \input{../figures/17-4-ex45}
+\end{center}
+
+\textbf{Partial derivatives.} Using \(\pd{r}{x} = \frac{x}{r}\) and the Quotient Rule:
+
+\[
+f_x = \frac{r - x \cdot \frac{x}{r}}{r^2} = \frac{r^2 - x^2}{r^3} = \frac{y^2}{r^3}, \qquad g_y = \frac{r - y \cdot \frac{y}{r}}{r^2} = \frac{x^2}{r^3},
+\]
+
+\[
+f_y = x \cdot \Bigl(-\frac{1}{r^2}\Bigr)\frac{y}{r} = -\frac{xy}{r^3}, \qquad g_x = y \cdot \Bigl(-\frac{1}{r^2}\Bigr)\frac{x}{r} = -\frac{xy}{r^3} .
+\]
+
+\textbf{(a) Circulation.} \(g_x - f_y = -\frac{xy}{r^3} + \frac{xy}{r^3} = 0\) (as expected for a gradient field), so the circulation is 0.
+
+\textbf{(b) Outward flux.} \(f_x + g_y = \frac{y^2 + x^2}{r^3} = \frac{r^2}{r^3} = \frac1r\). In polar coordinates:
+
+\[
+\iint_R \frac1r \dd A = \int_0^{\pi} \int_1^3 \frac1r \cdot r \dd r \dd\theta = \int_0^{\pi} \int_1^3 1 \dd r \dd\theta = \pi \cdot 2 = 2\pi .
+\]
+
+\textbf{Check on the boundary.} \(\vb{F}\) is a unit vector pointing away from the origin. Outer semicircle: \(\vb{F} \cdot \vb{n} = 1\), length \(3\pi\). Inner semicircle: outward normal of \(R\) points toward the origin, \(\vb{F} \cdot \vb{n} = -1\), length \(\pi\). Segments on the \(x\)-axis: \(\vb{F}\) horizontal, \(\vb{n}\) vertical, contribution 0. Total \(3\pi - \pi = 2\pi\).
+
+\[
+\boxed{\text{(a) circulation} = 0; \quad \text{(b) outward flux} = 2\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+\(\vb{F} = \bigl\langle \ln(x^2 + y^2), \tan^{-1}\frac{y}{x} \bigr\rangle\); \(R\) is the eighth-annulus \(\{(r, \theta) : 1 \le r \le 2, \ 0 \le \theta \le \pi/4\}\). Find (a) the circulation and (b) the outward flux.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} On \(R\), \(r \ge 1\) and \(0 \le \theta \le \frac{\pi}{4}\), so \(x = r\cos\theta \ge \cos\frac{\pi}{4} > 0\). Hence \(x^2 + y^2 > 0\) and \(x \ne 0\): both components and their partial derivatives are continuous on \(R\). The region is bounded by one simple closed piecewise-smooth curve (two arcs, two segments) and has no hole.
+
+\begin{center}
+  \input{../figures/17-4-ex46}
+\end{center}
+
+\textbf{Partial derivatives.} \(f = \ln(x^2 + y^2)\), \(g = \tan^{-1}\frac{y}{x}\). With \(\frac{d}{du}\tan^{-1} u = \frac{1}{1 + u^2}\) and \(\frac{1}{1 + y^2/x^2} = \frac{x^2}{x^2 + y^2}\):
+
+\[
+f_x = \frac{2x}{x^2 + y^2}, \qquad f_y = \frac{2y}{x^2 + y^2},
+\]
+
+\[
+g_x = \frac{x^2}{x^2 + y^2} \cdot \Bigl(-\frac{y}{x^2}\Bigr) = -\frac{y}{x^2 + y^2}, \qquad g_y = \frac{x^2}{x^2 + y^2} \cdot \frac{1}{x} = \frac{x}{x^2 + y^2} .
+\]
+
+\textbf{(a) Circulation.}
+
+\[
+g_x - f_y = -\frac{y}{x^2 + y^2} - \frac{2y}{x^2 + y^2} = -\frac{3y}{x^2 + y^2} = -\frac{3r\sin\theta}{r^2} .
+\]
+
+\[
+\iint_R -\frac{3\sin\theta}{r} \, r \dd r \dd\theta = -3 \int_0^{\pi/4} \sin\theta \dd\theta \int_1^2 1 \dd r = -3 \Bigl[-\cos\theta\Bigr]_0^{\pi/4} \cdot 1 = -3\Bigl(1 - \frac{\sqrt2}{2}\Bigr) = \frac{3\sqrt2}{2} - 3 .
+\]
+
+\textbf{(b) Outward flux.}
+
+\[
+f_x + g_y = \frac{2x}{x^2 + y^2} + \frac{x}{x^2 + y^2} = \frac{3x}{x^2 + y^2} = \frac{3\cos\theta}{r} .
+\]
+
+\[
+\iint_R \frac{3\cos\theta}{r} \, r \dd r \dd\theta = 3 \int_0^{\pi/4} \cos\theta \dd\theta \int_1^2 1 \dd r = 3 \Bigl[\sin\theta\Bigr]_0^{\pi/4} = \frac{3\sqrt2}{2} .
+\]
+
+\[
+\boxed{\text{(a) circulation} = \frac{3\sqrt2}{2} - 3 \approx -0.879; \quad \text{(b) outward flux} = \frac{3\sqrt2}{2} \approx 2.121}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+\(\vb{F} = \ang{x + y^2, x^2 - y}\); \(R = \{(x, y) : y^2 \le x \le 2 - y^2\}\). Find (a) the circulation and (b) the outward flux.
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The parabolas \(x = y^2\) (opening right) and \(x = 2 - y^2\) (opening left) meet where \(y^2 = 2 - y^2\), so \(y = \pm 1\), at \((1, \pm 1)\). For \(-1 \le y \le 1\), \(y^2 \le 2 - y^2\), so \(R = \{(x, y) : -1 \le y \le 1, \ y^2 \le x \le 2 - y^2\}\), a lens shape.
+
+\textbf{Hypotheses.} Two parabolic arcs form a simple closed piecewise-smooth curve; no holes; polynomial components.
+
+\begin{center}
+  \input{../figures/17-4-ex47}
+\end{center}
+
+\textbf{(a) Circulation.}
+
+\[
+g_x - f_y = 2x - 2y .
+\]
+
+Inner integral (in \(x\), \(y\) fixed):
+
+\[
+\int_{y^2}^{2 - y^2} (2x - 2y) \dd x = \Bigl[x^2 - 2xy\Bigr]_{y^2}^{2 - y^2} = \bigl((2 - y^2)^2 - y^4\bigr) - 2y\bigl((2 - y^2) - y^2\bigr) .
+\]
+
+\((2 - y^2)^2 - y^4 = 4 - 4y^2 + y^4 - y^4 = 4 - 4y^2\) and \(2y(2 - 2y^2) = 4y - 4y^3\), so the inner integral is \(4 - 4y^2 - 4y + 4y^3\).
+
+Outer integral. The terms \(-4y\) and \(4y^3\) are odd and integrate to 0 over \([-1, 1]\):
+
+\[
+\int_{-1}^{1} (4 - 4y^2 - 4y + 4y^3) \dd y = \Bigl[4y - \frac{4y^3}{3}\Bigr]_{-1}^{1} + 0 = 2\Bigl(4 - \frac43\Bigr) = \frac{16}{3} .
+\]
+
+\textbf{(b) Outward flux.} \(f_x + g_y = 1 + (-1) = 0\), so the outward flux is 0.
+
+\[
+\boxed{\text{(a) circulation} = \frac{16}{3}; \quad \text{(b) outward flux} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+\(\vb{F} = \ang{y\cos x, -\sin x}\); \(R\) is the square \(\{(x, y) : 0 \le x \le \pi/2, \ 0 \le y \le \pi/2\}\). Find (a) the circulation and (b) the outward flux.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Square boundary: simple, closed, piecewise smooth; no holes; products of polynomials and trigonometric functions have continuous partial derivatives.
+
+\textbf{(a) Circulation.}
+
+\[
+g_x - f_y = \pd{}{x}(-\sin x) - \pd{}{y}(y\cos x) = -\cos x - \cos x = -2\cos x .
+\]
+
+\[
+\int_0^{\pi/2} \int_0^{\pi/2} (-2\cos x) \dd x \dd y = \int_0^{\pi/2} \Bigl[-2\sin x\Bigr]_0^{\pi/2} \dd y = \int_0^{\pi/2} (-2) \dd y = -\pi .
+\]
+
+\textbf{(b) Outward flux.}
+
+\[
+f_x + g_y = \pd{}{x}(y\cos x) + \pd{}{y}(-\sin x) = -y\sin x + 0 = -y\sin x .
+\]
+
+The integrand is a product of a function of \(y\) and a function of \(x\), and the limits are constants, so the integral splits:
+
+\[
+\int_0^{\pi/2} \int_0^{\pi/2} (-y\sin x) \dd x \dd y = -\Bigl(\int_0^{\pi/2} y \dd y\Bigr)\Bigl(\int_0^{\pi/2} \sin x \dd x\Bigr) ,
+\]
+
+\[
+-\Bigl(\int_0^{\pi/2} y \dd y\Bigr)\Bigl(\int_0^{\pi/2} \sin x \dd x\Bigr) = -\Bigl[\frac{y^2}{2}\Bigr]_0^{\pi/2} \Bigl[-\cos x\Bigr]_0^{\pi/2} = -\frac{\pi^2}{8} \cdot 1 = -\frac{\pi^2}{8} .
+\]
+
+\[
+\boxed{\text{(a) circulation} = -\pi; \quad \text{(b) outward flux} = -\frac{\pi^2}{8} \approx -1.234}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+True or false? Explain or give a counterexample. (a) The work required to move an object around a closed curve \(C\) in a force field is the circulation of the force field on the curve. (b) If a vector field has zero divergence throughout a region (where Green's Theorem applies), then the circulation on the boundary is zero. (c) If the two-dimensional curl of a vector field is positive throughout a region (where Green's Theorem applies), then the counterclockwise circulation on the boundary is positive.
+\end{exercise}
+\begin{solution}
+\textbf{(a) True.} In Section 17.2 the work done by a force field \(\vb{F}\) along \(C\) is defined as \(W = \int_C \vb{F} \cdot d\vb{r}\). When \(C\) is closed this is \(\oint_C \vb{F} \cdot d\vb{r}\), which is exactly the circulation. (As in Sections 17.2 and 17.3, this is the work done \textbf{by} the field; the work done against the field is its negative. With the book's usage ``work'' means \(\int_C \vb{F} \cdot d\vb{r}\), so the statement is true.)
+
+\textbf{(b) False.} Zero divergence controls the \textbf{flux}, not the circulation. Counterexample: \(\vb{F} = \ang{-y, x}\) on the unit disk. Its divergence is \(0 + 0 = 0\) everywhere, but its curl is \(1 - (-1) = 2\), so by the circulation form the circulation on the unit circle is
+
+\[
+\iint_R 2 \dd A = 2\pi \ne 0 .
+\]
+
+(Directly: \(\vb{r} = \ang{\cos t, \sin t}\), \(\vb{F} \cdot \vb{r}' = \sin^2 t + \cos^2 t = 1\), \(\int_0^{2\pi} 1 \dd t = 2\pi\).)
+
+\textbf{(c) True.} By the circulation form, the counterclockwise circulation is \(\iint_R (g_x - f_y) \dd A\). The integrand is continuous (the hypotheses of Green's Theorem) and positive at every point of \(R\), and \(R\) has positive area, so the double integral is positive. (If the curl is positive and continuous, it is at least some positive number on a small disk inside \(R\), which already gives a positive contribution, and nothing negative is added.)
+
+\[
+\boxed{\text{(a) True; (b) False, e.g. } \ang{-y, x} \text{ has div } 0 \text{ but circulation } 2\pi \text{; (c) True}}
+\]
+\end{solution}
+
+\subsection*{Exercises 50--54: special line integrals}
+In these exercises \(C\) is a simple closed smooth curve, oriented counterclockwise, enclosing a region \(R\) (so Green's Theorem applies whenever the field has continuous first partial derivatives on \(R\)). For the clockwise direction every result changes sign; a result of 0 stays 0.
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Prove that \(\oint_C dx = \oint_C dy = 0\) for a simple closed smooth curve \(C\).
+\end{exercise}
+\begin{solution}
+\textbf{First integral.} \(\oint_C dx = \oint_C 1 \dd x + 0 \dd y\), the circulation of \(\vb{F} = \ang{1, 0}\). Both components are constants, so their partial derivatives exist and are continuous (they are 0). The curl is
+
+\[
+\pd{g}{x} - \pd{f}{y} = \pd{}{x}(0) - \pd{}{y}(1) = 0 - 0 = 0 ,
+\]
+
+so by Green's Theorem \(\oint_C dx = \iint_R 0 \dd A = 0\).
+
+\textbf{Second integral.} \(\oint_C dy = \oint_C 0 \dd x + 1 \dd y\), the circulation of \(\ang{0, 1}\). Its curl is \(\pd{}{x}(1) - \pd{}{y}(0) = 0\), so \(\oint_C dy = 0\).
+
+\textbf{Direct check.} If \(\vb{r}(t) = \ang{x(t), y(t)}\), \(a \le t \le b\), traces \(C\), then by the Fundamental Theorem of Calculus
+
+\[
+\oint_C dx = \int_a^b x'(t) \dd t = x(b) - x(a) = 0, \qquad \oint_C dy = \int_a^b y'(t) \dd t = y(b) - y(a) = 0 ,
+\]
+
+because a closed curve ends where it starts.
+
+\[
+\boxed{\oint_C dx = \oint_C dy = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Prove that \(\oint_C f(x) \dd x + g(y) \dd y = 0\), where \(f\) and \(g\) have continuous derivatives on the region enclosed by \(C\).
+\end{exercise}
+\begin{solution}
+\textbf{The field.} \(\vb{F} = \ang{f(x), g(y)}\): the first component depends only on \(x\), the second only on \(y\).
+
+\textbf{Hypotheses.} The partial derivatives of the components are
+
+\[
+\pd{}{x} f(x) = f'(x), \quad \pd{}{y} f(x) = 0, \quad \pd{}{x} g(y) = 0, \quad \pd{}{y} g(y) = g'(y) ,
+\]
+
+all continuous on \(R\) because \(f'\) and \(g'\) are. \(C\) is simple, closed and smooth.
+
+\textbf{Curl.}
+
+\[
+\pd{}{x} g(y) - \pd{}{y} f(x) = 0 - 0 = 0 .
+\]
+
+\textbf{Conclusion.} By the circulation form of Green's Theorem,
+
+\[
+\oint_C f(x) \dd x + g(y) \dd y = \iint_R 0 \dd A = 0 .
+\]
+
+(Another view: \(\vb{F} = \nabla\varphi\) with \(\varphi = F(x) + G(y)\), where \(F' = f\) and \(G' = g\), so the integral over a closed curve is 0 by Theorem 17.6.)
+
+\[
+\boxed{\oint_C f(x) \dd x + g(y) \dd y = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Use the flux form of Green's Theorem to evaluate \(\iint_R (2xy + 4y^3) \dd A\), where \(R\) is the triangle with vertices \((0, 0)\), \((1, 0)\), \((0, 1)\).
+\end{exercise}
+\begin{solution}
+\textbf{Idea.} Choose a field \(\ang{f, g}\) whose divergence is the integrand, then compute the flux line integral instead of the double integral.
+
+\textbf{Choice of field.} We need \(f_x + g_y = 2xy + 4y^3\). Take \(f_x = 2xy\) and \(g_y = 4y^3\):
+
+\[
+f = x^2 y, \qquad g = y^4 .
+\]
+
+Check: \(f_x = 2xy\), \(g_y = 4y^3\). (Many other choices work.)
+
+\textbf{Hypotheses.} The triangle's boundary is simple, closed and piecewise smooth; no holes; polynomial components. By the flux form,
+
+\[
+\iint_R (2xy + 4y^3) \dd A = \oint_C f \dd y - g \dd x = \oint_C x^2 y \dd y - y^4 \dd x .
+\]
+
+\textbf{Boundary, counterclockwise:} \((0, 0) \to (1, 0) \to (0, 1) \to (0, 0)\).
+
+*\(C_1\): \(\ang{t, 0}\), \(0 \le t \le 1\).* \(y = 0\), \(dy = 0\): \(x^2 y \dd y - y^4 \dd x = 0 - 0 = 0\). Contribution 0.
+
+*\(C_2\): \(\ang{1 - t, t}\), \(0 \le t \le 1\).* \(dx = -dt\), \(dy = dt\):
+
+\[
+x^2 y \dd y - y^4 \dd x = (1 - t)^2 t \dd t + t^4 \dd t .
+\]
+
+With \((1 - t)^2 t = t - 2t^2 + t^3\):
+
+\[
+\int_0^1 (t - 2t^2 + t^3 + t^4) \dd t = \frac12 - \frac23 + \frac14 + \frac15 = \frac{30 - 40 + 15 + 12}{60} = \frac{17}{60} .
+\]
+
+*\(C_3\): \(\ang{0, 1 - t}\), \(0 \le t \le 1\).* \(x = 0\), \(dx = 0\): \(0 \cdot y \dd y - y^4 \cdot 0 = 0\). Contribution 0.
+
+\textbf{Result.} \(0 + \frac{17}{60} + 0 = \frac{17}{60}\).
+
+\textbf{Check by direct integration} (\(R = \{0 \le x \le 1, \ 0 \le y \le 1 - x\}\)):
+
+\[
+\int_0^1 \int_0^{1 - x} 2xy \dd y \dd x = \int_0^1 x(1 - x)^2 \dd x = \frac12 - \frac23 + \frac14 = \frac{1}{12},
+\]
+
+\[
+\int_0^1 \int_0^{1 - y} 4y^3 \dd x \dd y = \int_0^1 (4y^3 - 4y^4) \dd y = 1 - \frac45 = \frac15 ,
+\]
+
+and \(\frac{1}{12} + \frac15 = \frac{5 + 12}{60} = \frac{17}{60}\).
+
+\[
+\boxed{\iint_R (2xy + 4y^3) \dd A = \frac{17}{60}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Show that the value of \(\oint_C xy^2 \dd x + (x^2 y + 2x) \dd y\) depends only on the area of the region enclosed by \(C\).
+\end{exercise}
+\begin{solution}
+\textbf{Setting.} \(C\) is a simple closed piecewise-smooth curve, counterclockwise, enclosing a region \(R\) without holes. \(f = xy^2\) and \(g = x^2 y + 2x\) are polynomials, so Green's Theorem applies.
+
+\textbf{Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = (2xy + 2) - 2xy = 2 .
+\]
+
+\textbf{Conclusion.}
+
+\[
+\oint_C xy^2 \dd x + (x^2 y + 2x) \dd y = \iint_R 2 \dd A = 2 \cdot (\text{area of } R) .
+\]
+
+The value is twice the area, whatever the shape or position of \(R\). (For the clockwise direction it is \(-2\) times the area.)
+
+\[
+\boxed{\oint_C xy^2 \dd x + (x^2 y + 2x) \dd y = 2 \cdot \text{area of } R}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+How is \(\oint_C ay \dd x + bx \dd y\) related to the area of the region enclosed by \(C\) (counterclockwise), in terms of the parameters \(a\) and \(b\)?
+\end{exercise}
+\begin{solution}
+\textbf{Setting.} As in Exercise 53, with \(f = ay\), \(g = bx\) (constants \(a\), \(b\)); polynomial components, so Green's Theorem applies.
+
+\textbf{Curl.}
+
+\[
+\pd{g}{x} - \pd{f}{y} = b - a .
+\]
+
+\textbf{Conclusion.}
+
+\[
+\oint_C ay \dd x + bx \dd y = \iint_R (b - a) \dd A = (b - a) \cdot (\text{area of } R) .
+\]
+
+\emph{Special cases:} \(a = 0\), \(b = 1\) gives \(\oint_C x \dd y = \text{area}\); \(a = -\frac12\), \(b = \frac12\) gives the formula \(\frac12\oint_C (x \dd y - y \dd x)\); \(a = b\) gives 0 (then \(\ang{ay, ax} = \nabla(axy)\) is conservative).
+
+\[
+\boxed{\oint_C ay \dd x + bx \dd y = (b - a) \cdot \text{area of } R}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 55--58}
+A source-free field \(\vb{F} = \ang{f, g}\) on \(\R^2\) (simply connected) has a stream function \(\psi\) with \(\psi_y = f\) and \(\psi_x = -g\).
+
+\begin{itemize}
+\item \textbf{(a)} Check \(f_x + g_y = 0\).
+\item \textbf{(b) Step 1.} Integrate \(\psi_y = f\) with respect to \(y\), holding \(x\) fixed: \(\psi = \int f \dd y + d(x)\).
+\item \textbf{Step 2.} Differentiate this \(\psi\) with respect to \(x\) and set it equal to \(-g\); this gives \(d'(x)\). (Every \(y\) must cancel; that is where the zero divergence is used.)
+\item \textbf{Step 3.} Integrate to get \(d(x)\) (constant taken as 0).
+\item \textbf{Check.} \(\psi_y = f\) and \(-\psi_x = g\).
+\end{itemize}
+
+Any \(\psi + K\) (\(K\) a constant) is also a stream function.
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+\(\vb{F} = \ang{4, 2}\). (a) Verify that the divergence is zero. (b) Find a stream function.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Divergence.} \(f = 4\), \(g = 2\): \(f_x + g_y = 0 + 0 = 0\).
+
+\textbf{(b) Step 1.} \(\psi_y = 4\), so \(\psi = \int 4 \dd y = 4y + d(x)\).
+
+\textbf{Step 2.} \(\psi_x = d'(x)\) must equal \(-g = -2\), so \(d'(x) = -2\).
+
+\textbf{Step 3.} \(d(x) = -2x\).
+
+\[
+\psi = 4y - 2x .
+\]
+
+\textbf{Check.} \(\psi_y = 4 = f\); \(-\psi_x = -(-2) = 2 = g\). The streamlines \(4y - 2x = c\) are lines of slope \(\frac12\), parallel to \(\ang{4, 2}\), as they should be.
+
+\[
+\boxed{\text{div} = 0; \quad \psi(x, y) = 4y - 2x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+\(\vb{F} = \ang{y^2, x^2}\). (a) Verify that the divergence is zero. (b) Find a stream function.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Divergence.} \(f = y^2\), \(g = x^2\): \(f_x + g_y = 0 + 0 = 0\).
+
+\textbf{(b) Step 1.} \(\psi_y = y^2\), so \(\psi = \frac{y^3}{3} + d(x)\).
+
+\textbf{Step 2.} \(\psi_x = d'(x)\) must equal \(-g = -x^2\).
+
+\textbf{Step 3.} \(d(x) = -\frac{x^3}{3}\).
+
+\[
+\psi = \frac{y^3 - x^3}{3} .
+\]
+
+\textbf{Check.} \(\psi_y = y^2 = f\); \(-\psi_x = -(-x^2) = x^2 = g\).
+
+\[
+\boxed{\text{div} = 0; \quad \psi(x, y) = \frac{y^3 - x^3}{3}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+\(\vb{F} = \ang{-e^{-x}\sin y, e^{-x}\cos y}\). (a) Verify that the divergence is zero. (b) Find a stream function.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Divergence.} \(f = -e^{-x}\sin y\), \(g = e^{-x}\cos y\):
+
+\[
+f_x = -(-e^{-x})\sin y = e^{-x}\sin y, \qquad g_y = e^{-x}(-\sin y) = -e^{-x}\sin y ,
+\]
+
+so \(f_x + g_y = 0\).
+
+\textbf{(b) Step 1.} \(\psi_y = -e^{-x}\sin y\). Integrating in \(y\) (\(e^{-x}\) is a constant factor): \(\int -\sin y \dd y = \cos y\), so
+
+\[
+\psi = e^{-x}\cos y + d(x) .
+\]
+
+\textbf{Step 2.} \(\psi_x = -e^{-x}\cos y + d'(x)\) must equal \(-g = -e^{-x}\cos y\). The terms \(-e^{-x}\cos y\) cancel, leaving \(d'(x) = 0\).
+
+\textbf{Step 3.} \(d(x) = 0\).
+
+\[
+\psi = e^{-x}\cos y .
+\]
+
+\textbf{Check.} \(\psi_y = -e^{-x}\sin y = f\); \(-\psi_x = -(-e^{-x}\cos y) = e^{-x}\cos y = g\).
+
+\[
+\boxed{\text{div} = 0; \quad \psi(x, y) = e^{-x}\cos y}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+\(\vb{F} = \ang{x^2, -2xy}\). (a) Verify that the divergence is zero. (b) Find a stream function.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Divergence.} \(f = x^2\), \(g = -2xy\): \(f_x + g_y = 2x + (-2x) = 0\).
+
+\textbf{(b) Step 1.} \(\psi_y = x^2\), so \(\psi = x^2 y + d(x)\).
+
+\textbf{Step 2.} \(\psi_x = 2xy + d'(x)\) must equal \(-g = 2xy\). So \(d'(x) = 0\).
+
+\textbf{Step 3.} \(d(x) = 0\).
+
+\[
+\psi = x^2 y .
+\]
+
+\textbf{Check.} \(\psi_y = x^2 = f\); \(-\psi_x = -2xy = g\).
+
+\[
+\boxed{\text{div} = 0; \quad \psi(x, y) = x^2 y}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 59--62}
+A field is an \textbf{ideal flow} if its curl and its divergence are both 0 on a simply connected region. For \(\vb{F} = \ang{f, g}\):
+
+\begin{itemize}
+\item \textbf{(a)} Compute \(g_x - f_y\) and \(f_x + g_y\).
+\item \textbf{(b) Potential} \(\varphi\) (\(\varphi_x = f\), \(\varphi_y = g\)): integrate \(f\) in \(x\) with a ``constant'' \(c(y)\), then compare \(\varphi_y\) with \(g\) (the Section 17.3 procedure). \textbf{Stream function} \(\psi\) (\(\psi_y = f\), \(\psi_x = -g\)): integrate \(f\) in \(y\) with a ``constant'' \(d(x)\), then compare \(\psi_x\) with \(-g\).
+\item \textbf{(c) Laplace's equation.} Because \(\varphi_x = f\), \(\varphi_y = g\), \(\psi_x = -g\), \(\psi_y = f\), the second derivatives are \(\varphi_{xx} = f_x\), \(\varphi_{yy} = g_y\), \(\psi_{xx} = -g_x\), \(\psi_{yy} = f_y\). So \(\varphi_{xx} + \varphi_{yy}\) is the divergence and \(\psi_{xx} + \psi_{yy}\) is minus the curl; both are 0 by (a). Each solution also writes the second derivatives out.
+\end{itemize}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+\(\vb{F} = \ang{e^x\cos y, -e^x\sin y}\) (ideal flow). (a) Verify that the curl and divergence are zero. (b) Find a potential function \(\varphi\) and a stream function \(\psi\). (c) Verify that \(\varphi\) and \(\psi\) satisfy Laplace's equation.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(f\) and \(g\) are defined and smooth on all of \(\R^2\), which is simply connected.
+
+\textbf{(a)} \(f = e^x\cos y\), \(g = -e^x\sin y\):
+
+\[
+f_x = e^x\cos y, \quad f_y = -e^x\sin y, \quad g_x = -e^x\sin y, \quad g_y = -e^x\cos y .
+\]
+
+\[
+\text{curl} = g_x - f_y = -e^x\sin y - (-e^x\sin y) = 0, \qquad \text{div} = f_x + g_y = e^x\cos y - e^x\cos y = 0 .
+\]
+
+\textbf{(b) Potential.} Step 1: \(\varphi = \int e^x\cos y \dd x = e^x\cos y + c(y)\). Step 2: \(\varphi_y = -e^x\sin y + c'(y)\) must equal \(g = -e^x\sin y\), so \(c'(y) = 0\) and \(c = 0\):
+
+\[
+\varphi = e^x\cos y .
+\]
+
+\emph{Check:} \(\varphi_x = e^x\cos y = f\), \(\varphi_y = -e^x\sin y = g\).
+
+\textbf{(b) Stream function.} Step 1: \(\psi = \int e^x\cos y \dd y = e^x\sin y + d(x)\). Step 2: \(\psi_x = e^x\sin y + d'(x)\) must equal \(-g = e^x\sin y\), so \(d'(x) = 0\) and \(d = 0\):
+
+\[
+\psi = e^x\sin y .
+\]
+
+\emph{Check:} \(\psi_y = e^x\cos y = f\), \(-\psi_x = -e^x\sin y = g\).
+
+\textbf{(c) Laplace's equation.}
+
+\[
+\varphi_{xx} + \varphi_{yy} = e^x\cos y + (-e^x\cos y) = 0, \qquad \psi_{xx} + \psi_{yy} = e^x\sin y + (-e^x\sin y) = 0 .
+\]
+
+\[
+\boxed{\text{curl} = \text{div} = 0; \quad \varphi = e^x\cos y, \quad \psi = e^x\sin y; \quad \text{both satisfy Laplace's equation}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+\(\vb{F} = \ang{x^3 - 3xy^2, y^3 - 3x^2 y}\) (ideal flow). (a) Verify that the curl and divergence are zero. (b) Find \(\varphi\) and \(\psi\). (c) Verify that they satisfy Laplace's equation.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} Polynomial components on \(\R^2\), simply connected.
+
+\textbf{(a)} \(f = x^3 - 3xy^2\), \(g = y^3 - 3x^2 y\):
+
+\[
+f_x = 3x^2 - 3y^2, \quad f_y = -6xy, \quad g_x = -6xy, \quad g_y = 3y^2 - 3x^2 .
+\]
+
+\[
+\text{curl} = -6xy - (-6xy) = 0, \qquad \text{div} = (3x^2 - 3y^2) + (3y^2 - 3x^2) = 0 .
+\]
+
+\textbf{(b) Potential.} Step 1:
+
+\[
+\varphi = \int (x^3 - 3xy^2) \dd x = \frac{x^4}{4} - \frac{3x^2 y^2}{2} + c(y) .
+\]
+
+Step 2: \(\varphi_y = -3x^2 y + c'(y)\) must equal \(g = y^3 - 3x^2 y\), so \(c'(y) = y^3\). Step 3: \(c(y) = \frac{y^4}{4}\).
+
+\[
+\varphi = \frac{x^4}{4} - \frac{3x^2 y^2}{2} + \frac{y^4}{4} = \frac{x^4 - 6x^2 y^2 + y^4}{4} .
+\]
+
+\emph{Check:} \(\varphi_x = x^3 - 3xy^2 = f\), \(\varphi_y = -3x^2 y + y^3 = g\).
+
+\textbf{(b) Stream function.} Step 1:
+
+\[
+\psi = \int (x^3 - 3xy^2) \dd y = x^3 y - xy^3 + d(x) .
+\]
+
+Step 2: \(\psi_x = 3x^2 y - y^3 + d'(x)\) must equal \(-g = -y^3 + 3x^2 y\), so \(d'(x) = 0\), \(d = 0\):
+
+\[
+\psi = x^3 y - xy^3 .
+\]
+
+\emph{Check:} \(\psi_y = x^3 - 3xy^2 = f\), \(-\psi_x = -3x^2 y + y^3 = g\).
+
+\textbf{(c) Laplace's equation.}
+
+\[
+\varphi_{xx} = 3x^2 - 3y^2, \quad \varphi_{yy} = -3x^2 + 3y^2, \quad \varphi_{xx} + \varphi_{yy} = 0 ;
+\]
+
+\[
+\psi_{xx} = 6xy, \quad \psi_{yy} = -6xy, \quad \psi_{xx} + \psi_{yy} = 0 .
+\]
+
+\[
+\boxed{\varphi = \frac{x^4 - 6x^2 y^2 + y^4}{4}, \quad \psi = x^3 y - xy^3; \quad \text{both satisfy Laplace's equation}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+\(\vb{F} = \bigl\langle \tan^{-1}\frac{y}{x}, \frac12\ln(x^2 + y^2) \bigr\rangle\) for \(x > 0\) (ideal flow). (a) Verify that the curl and divergence are zero. (b) Find \(\varphi\) and \(\psi\). (c) Verify that they satisfy Laplace's equation.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The half-plane \(x > 0\) is simply connected, and there \(x \ne 0\) and \(x^2 + y^2 > 0\), so both components are smooth.
+
+\textbf{(a) Partial derivatives.} With \(\frac{1}{1 + (y/x)^2} = \frac{x^2}{x^2 + y^2}\):
+
+\[
+f_x = \frac{x^2}{x^2 + y^2}\Bigl(-\frac{y}{x^2}\Bigr) = -\frac{y}{x^2 + y^2}, \qquad f_y = \frac{x^2}{x^2 + y^2} \cdot \frac1x = \frac{x}{x^2 + y^2},
+\]
+
+\[
+g_x = \frac12 \cdot \frac{2x}{x^2 + y^2} = \frac{x}{x^2 + y^2}, \qquad g_y = \frac12 \cdot \frac{2y}{x^2 + y^2} = \frac{y}{x^2 + y^2} .
+\]
+
+\[
+\text{curl} = g_x - f_y = \frac{x}{x^2 + y^2} - \frac{x}{x^2 + y^2} = 0, \qquad \text{div} = f_x + g_y = -\frac{y}{x^2 + y^2} + \frac{y}{x^2 + y^2} = 0 .
+\]
+
+\textbf{(b) Potential.} Step 1: integrate \(\tan^{-1}\frac{y}{x}\) in \(x\) by parts, with \(u = \tan^{-1}\frac{y}{x}\), \(dv = dx\), so \(du = f_x \dd x = -\frac{y}{x^2 + y^2} \dd x\), \(v = x\):
+
+\[
+\int \tan^{-1}\frac{y}{x} \dd x = x\tan^{-1}\frac{y}{x} + \int \frac{xy}{x^2 + y^2} \dd x = x\tan^{-1}\frac{y}{x} + \frac{y}{2}\ln(x^2 + y^2) ,
+\]
+
+(the last integral by \(w = x^2 + y^2\), \(dw = 2x \dd x\)). So \(\varphi = x\tan^{-1}\frac{y}{x} + \frac{y}{2}\ln(x^2 + y^2) + c(y)\).
+
+Step 2: differentiate in \(y\):
+
+\[
+\begin{gathered}\varphi_y = x \cdot \frac{x}{x^2 + y^2} + \frac12\ln(x^2 + y^2) + \frac{y}{2} \cdot \frac{2y}{x^2 + y^2} + c'(y) \\ = \frac{x^2 + y^2}{x^2 + y^2} + \frac12\ln(x^2 + y^2) + c'(y) = 1 + \frac12\ln(x^2 + y^2) + c'(y) .\end{gathered}
+\]
+
+This must equal \(g = \frac12\ln(x^2 + y^2)\), so \(c'(y) = -1\). Step 3: \(c(y) = -y\).
+
+\[
+\varphi = x\tan^{-1}\frac{y}{x} + \frac{y}{2}\ln(x^2 + y^2) - y .
+\]
+
+*Check of \(\varphi_x\):* \(\tan^{-1}\frac{y}{x} + x \cdot \bigl(-\frac{y}{x^2 + y^2}\bigr) + \frac{y}{2} \cdot \frac{2x}{x^2 + y^2} = \tan^{-1}\frac{y}{x} = f\).
+
+\textbf{(b) Stream function.} Step 1: integrate \(\tan^{-1}\frac{y}{x}\) in \(y\) by parts, with \(u = \tan^{-1}\frac{y}{x}\), \(dv = dy\), \(du = \frac{x}{x^2 + y^2} \dd y\), \(v = y\):
+
+\[
+\int \tan^{-1}\frac{y}{x} \dd y = y\tan^{-1}\frac{y}{x} - \int \frac{xy}{x^2 + y^2} \dd y = y\tan^{-1}\frac{y}{x} - \frac{x}{2}\ln(x^2 + y^2) .
+\]
+
+So \(\psi = y\tan^{-1}\frac{y}{x} - \frac{x}{2}\ln(x^2 + y^2) + d(x)\).
+
+Step 2: differentiate in \(x\):
+
+\[
+\psi_x = y\Bigl(-\frac{y}{x^2 + y^2}\Bigr) - \frac12\ln(x^2 + y^2) - \frac{x}{2} \cdot \frac{2x}{x^2 + y^2} + d'(x) = -1 - \frac12\ln(x^2 + y^2) + d'(x) .
+\]
+
+This must equal \(-g = -\frac12\ln(x^2 + y^2)\), so \(d'(x) = 1\). Step 3: \(d(x) = x\).
+
+\[
+\psi = y\tan^{-1}\frac{y}{x} - \frac{x}{2}\ln(x^2 + y^2) + x .
+\]
+
+*Check of \(\psi_y\):* \(\tan^{-1}\frac{y}{x} + y \cdot \frac{x}{x^2 + y^2} - \frac{x}{2} \cdot \frac{2y}{x^2 + y^2} = \tan^{-1}\frac{y}{x} = f\).
+
+\textbf{(c) Laplace's equation.} Since \(\varphi_x = f\), \(\varphi_y = g\), \(\psi_x = -g\), \(\psi_y = f\), the partial derivatives from (a) give
+
+\[
+\varphi_{xx} + \varphi_{yy} = f_x + g_y = -\frac{y}{x^2 + y^2} + \frac{y}{x^2 + y^2} = 0, \qquad \psi_{xx} + \psi_{yy} = -g_x + f_y = -\frac{x}{x^2 + y^2} + \frac{x}{x^2 + y^2} = 0 .
+\]
+
+\[
+\boxed{\begin{gathered}\varphi = x\tan^{-1}\tfrac{y}{x} + \tfrac{y}{2}\ln(x^2 + y^2) - y, \\ \psi = y\tan^{-1}\tfrac{y}{x} - \tfrac{x}{2}\ln(x^2 + y^2) + x; \quad \text{both satisfy Laplace's equation}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+\(\vb{F} = \frac{\ang{x, y}}{x^2 + y^2}\) for \(x > 0\), \(y > 0\) (ideal flow). (a) Verify that the curl and divergence are zero. (b) Find \(\varphi\) and \(\psi\). (c) Verify that they satisfy Laplace's equation.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} The open first quadrant is simply connected and does not contain the origin, so \(\vb{F}\) is smooth there.
+
+\textbf{(a) Partial derivatives} (Quotient Rule, \(f = \frac{x}{x^2 + y^2}\), \(g = \frac{y}{x^2 + y^2}\)):
+
+\[
+f_x = \frac{(x^2 + y^2) - x \cdot 2x}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \qquad f_y = \frac{-2xy}{(x^2 + y^2)^2},
+\]
+
+\[
+g_x = \frac{-2xy}{(x^2 + y^2)^2}, \qquad g_y = \frac{(x^2 + y^2) - y \cdot 2y}{(x^2 + y^2)^2} = \frac{x^2 - y^2}{(x^2 + y^2)^2} .
+\]
+
+\[
+\text{curl} = g_x - f_y = 0, \qquad \text{div} = f_x + g_y = \frac{y^2 - x^2 + x^2 - y^2}{(x^2 + y^2)^2} = 0 .
+\]
+
+\textbf{(b) Potential.} Step 1: with \(w = x^2 + y^2\), \(dw = 2x \dd x\),
+
+\[
+\varphi = \int \frac{x}{x^2 + y^2} \dd x = \frac12\ln(x^2 + y^2) + c(y) .
+\]
+
+Step 2: \(\varphi_y = \frac{y}{x^2 + y^2} + c'(y)\) must equal \(g = \frac{y}{x^2 + y^2}\), so \(c' = 0\):
+
+\[
+\varphi = \frac12\ln(x^2 + y^2) .
+\]
+
+\textbf{(b) Stream function.} Step 1: integrate \(\frac{x}{x^2 + y^2}\) in \(y\). With \(x\) fixed, \(\int \frac{x}{x^2 + y^2} \dd y = \tan^{-1}\frac{y}{x}\) (substitute \(y = xu\), \(dy = x \dd u\): \(\int \frac{x \cdot x}{x^2(1 + u^2)} \dd u = \tan^{-1} u\)). So
+
+\[
+\psi = \tan^{-1}\frac{y}{x} + d(x) .
+\]
+
+Step 2: \(\psi_x = \frac{x^2}{x^2 + y^2}\bigl(-\frac{y}{x^2}\bigr) + d'(x) = -\frac{y}{x^2 + y^2} + d'(x)\) must equal \(-g = -\frac{y}{x^2 + y^2}\), so \(d' = 0\):
+
+\[
+\psi = \tan^{-1}\frac{y}{x} .
+\]
+
+(In polar coordinates \(\varphi = \ln r\) and \(\psi = \theta\): the equipotential curves are circles and the streamlines are rays from the origin.)
+
+\textbf{(c) Laplace's equation.}
+
+\[
+\varphi_{xx} + \varphi_{yy} = f_x + g_y = \frac{y^2 - x^2}{(x^2 + y^2)^2} + \frac{x^2 - y^2}{(x^2 + y^2)^2} = 0 ,
+\]
+
+\[
+\psi_{xx} + \psi_{yy} = (-g)_x + f_y = \frac{2xy}{(x^2 + y^2)^2} - \frac{2xy}{(x^2 + y^2)^2} = 0 .
+\]
+
+\[
+\boxed{\varphi = \frac12\ln(x^2 + y^2), \quad \psi = \tan^{-1}\frac{y}{x}; \quad \text{both satisfy Laplace's equation}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Ocean basin \(R = [-\frac{\pi}{2}, \frac{\pi}{2}] \times [-\frac{\pi}{2}, \frac{\pi}{2}]\) with boundary \(C\); stream function \(\psi(x, y) = 4\cos x\cos y\); velocity \(u = \psi_y\) (east-west), \(v = -\psi_x\) (north-south). (a) Sketch velocity vectors and show the flow is counterclockwise. (b) Is the velocity field source free? (c) Is it irrotational? (d) Find the outward flux across \(C\). (e) Find the counterclockwise circulation on \(C\).
+\end{exercise}
+\begin{solution}
+\textbf{The velocity field.}
+
+\[
+u = \psi_y = -4\cos x\sin y, \qquad v = -\psi_x = -(-4\sin x\cos y) = 4\sin x\cos y ,
+\]
+
+so \(\vb{F} = \ang{u, v} = \ang{-4\cos x\sin y, \ 4\sin x\cos y}\).
+
+\textbf{(a) Direction of the flow.} On \(R\), \(\cos x \ge 0\) and \(\cos y \ge 0\) (since \(|x|, |y| \le \frac{\pi}{2}\)).
+
+\begin{itemize}
+\item Right half (\(x > 0\)): \(\sin x > 0\), so \(v > 0\) wherever \(\cos y > 0\): the flow moves \textbf{north}.
+\item Left half (\(x < 0\)): \(v < 0\): the flow moves \textbf{south}.
+\item Upper half (\(y > 0\)): \(u = -4\cos x\sin y < 0\) wherever \(\cos x > 0\): the flow moves \textbf{west}.
+\item Lower half (\(y < 0\)): \(u > 0\): the flow moves \textbf{east}.
+\end{itemize}
+
+North on the right, west at the top, south on the left, east at the bottom: the flow goes around the center \textbf{counterclockwise}. Sample vectors:
+
+\[
+\vb{F}\bigl(\tfrac{\pi}{4}, 0\bigr) = \ang{0, 2\sqrt2}, \quad \vb{F}\bigl(0, \tfrac{\pi}{4}\bigr) = \ang{-2\sqrt2, 0}, \quad \vb{F}\bigl(-\tfrac{\pi}{4}, 0\bigr) = \ang{0, -2\sqrt2}, \quad \vb{F}\bigl(0, -\tfrac{\pi}{4}\bigr) = \ang{2\sqrt2, 0} .
+\]
+
+The streamlines are the level curves \(4\cos x\cos y = c\) (closed loops around the origin, where \(\psi\) has its maximum 4), and the vectors are tangent to them (Exercise 70).
+
+\begin{center}
+  \input{../figures/17-4-ex63}
+\end{center}
+
+\textbf{(b) Source free?}
+
+\[
+u_x + v_y = \pd{}{x}(-4\cos x\sin y) + \pd{}{y}(4\sin x\cos y) = 4\sin x\sin y - 4\sin x\sin y = 0 .
+\]
+
+Yes, the field is source free (as every field built from a stream function is: \(u_x + v_y = \psi_{yx} - \psi_{xy} = 0\)).
+
+\textbf{(c) Irrotational?}
+
+\[
+v_x - u_y = \pd{}{x}(4\sin x\cos y) - \pd{}{y}(-4\cos x\sin y) = 4\cos x\cos y + 4\cos x\cos y = 8\cos x\cos y .
+\]
+
+This is positive at every interior point of \(R\) (for example 8 at the origin), so the field is \textbf{not} irrotational: it rotates counterclockwise everywhere inside the basin.
+
+\textbf{(d) Outward flux.} \(C\) is the square's boundary (simple, closed, piecewise smooth), \(R\) has no holes, and \(u\), \(v\) are smooth. By the flux form and (b):
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \iint_R 0 \dd A = 0 .
+\]
+
+(Also directly: on \(x = \pm\frac{\pi}{2}\), \(u = -4\cos(\pm\frac{\pi}{2})\sin y = 0\), and on \(y = \pm\frac{\pi}{2}\), \(v = 0\). The velocity has no normal component on any side: no water crosses the coast.)
+
+\textbf{(e) Circulation.} By the circulation form and (c):
+
+\[
+\oint_C \vb{F} \cdot d\vb{r} = \iint_R 8\cos x\cos y \dd A = 8\Bigl(\int_{-\pi/2}^{\pi/2} \cos x \dd x\Bigr)\Bigl(\int_{-\pi/2}^{\pi/2} \cos y \dd y\Bigr) = 8 \cdot 2 \cdot 2 = 32 ,
+\]
+
+since \(\int_{-\pi/2}^{\pi/2} \cos x \dd x = \bigl[\sin x\bigr]_{-\pi/2}^{\pi/2} = 1 - (-1) = 2\).
+
+\emph{Check along the sides} (counterclockwise):
+
+\begin{itemize}
+\item Right side \(x = \frac{\pi}{2}\), \(y\) from \(-\frac{\pi}{2}\) to \(\frac{\pi}{2}\): \(dx = 0\), \(v = 4\cos y\): \(\int_{-\pi/2}^{\pi/2} 4\cos y \dd y = 8\).
+\item Top \(y = \frac{\pi}{2}\), \(x\) from \(\frac{\pi}{2}\) to \(-\frac{\pi}{2}\): \(dy = 0\), \(u = -4\cos x\): \(\int_{\pi/2}^{-\pi/2} (-4\cos x) \dd x = 4\int_{-\pi/2}^{\pi/2} \cos x \dd x = 8\).
+\item Left side \(x = -\frac{\pi}{2}\), \(y\) from \(\frac{\pi}{2}\) to \(-\frac{\pi}{2}\): \(v = -4\cos y\): \(\int_{\pi/2}^{-\pi/2} (-4\cos y) \dd y = 8\).
+\item Bottom \(y = -\frac{\pi}{2}\), \(x\) from \(-\frac{\pi}{2}\) to \(\frac{\pi}{2}\): \(u = 4\cos x\): \(\int_{-\pi/2}^{\pi/2} 4\cos x \dd x = 8\).
+\end{itemize}
+
+Total \(4 \cdot 8 = 32\).
+
+\[
+\boxed{\begin{gathered}\text{(a) counterclockwise; (b) yes, div} = 0\text{; (c) no, curl} = 8\cos x\cos y\text{;} \\ \text{(d) flux} = 0\text{; (e) circulation} = 32\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Show that applying the circulation form of Green's Theorem to \(\bigl\langle 0, \frac{f(x)}{c} \bigr\rangle\), \(c > 0\), on \(R = \{(x, y) : a \le x \le b, \ 0 \le y \le c\}\) gives the Fundamental Theorem of Calculus \(\int_a^b \frac{df}{dx} \dd x = f(b) - f(a)\).
+\end{exercise}
+\begin{solution}
+\textbf{Notation.} The letter \(f\) is already used for the given function, so write the field as \(\vb{F} = \ang{P, Q}\) with \(P = 0\) and \(Q = \frac{f(x)}{c}\).
+
+\textbf{Hypotheses.} Assume \(f\) has a continuous derivative on \([a, b]\). Then \(P\) and \(Q\) have continuous first partial derivatives on the rectangle \(R\) (\(Q_x = f'(x)/c\), all others 0). The boundary of the rectangle is simple, closed and piecewise smooth, and the rectangle has no holes.
+
+\textbf{Double integral side.} The curl is
+
+\[
+Q_x - P_y = \frac{f'(x)}{c} - 0 = \frac{f'(x)}{c} .
+\]
+
+\[
+\iint_R \frac{f'(x)}{c} \dd A = \int_a^b \int_0^c \frac{f'(x)}{c} \dd y \dd x = \int_a^b \frac{f'(x)}{c} \cdot c \dd x = \int_a^b f'(x) \dd x .
+\]
+
+\textbf{Line integral side.} \(\oint_C P \dd x + Q \dd y = \oint_C \frac{f(x)}{c} \dd y\). Counterclockwise, the four sides are:
+
+\begin{itemize}
+\item Bottom, \(y = 0\), \(x\) from \(a\) to \(b\): \(dy = 0\), contribution 0.
+\item Right, \(x = b\), \(y\) from 0 to \(c\): \(\int_0^c \frac{f(b)}{c} \dd y = f(b)\).
+\item Top, \(y = c\), \(x\) from \(b\) to \(a\): \(dy = 0\), contribution 0.
+\item Left, \(x = a\), \(y\) from \(c\) to 0: \(\int_c^0 \frac{f(a)}{c} \dd y = -f(a)\).
+\end{itemize}
+
+Total: \(f(b) - f(a)\).
+
+\textbf{Conclusion.} Green's Theorem says the two sides are equal:
+
+\[
+\int_a^b f'(x) \dd x = f(b) - f(a) ,
+\]
+
+which is the Fundamental Theorem of Calculus. The bottom and top sides contribute nothing, and the right and left sides play the roles of the endpoints \(b\) and \(a\).
+
+\[
+\boxed{\iint_R \frac{f'(x)}{c} \dd A = \int_a^b f'(x) \dd x \quad\text{and}\quad \oint_C \frac{f(x)}{c} \dd y = f(b) - f(a)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Show that applying the flux form of Green's Theorem to \(\bigl\langle \frac{f(x)}{c}, 0 \bigr\rangle\), \(c > 0\), on \(R = \{(x, y) : a \le x \le b, \ 0 \le y \le c\}\) gives the Fundamental Theorem of Calculus.
+\end{exercise}
+\begin{solution}
+\textbf{Notation.} Write \(\vb{F} = \ang{P, Q}\) with \(P = \frac{f(x)}{c}\), \(Q = 0\).
+
+\textbf{Hypotheses.} As in Exercise 64: \(f'\) continuous on \([a, b]\), so \(P\), \(Q\) have continuous first partial derivatives on the rectangle; the boundary is simple, closed and piecewise smooth.
+
+\textbf{Double integral side.} The divergence is
+
+\[
+P_x + Q_y = \frac{f'(x)}{c} + 0 .
+\]
+
+\[
+\iint_R \frac{f'(x)}{c} \dd A = \int_a^b \int_0^c \frac{f'(x)}{c} \dd y \dd x = \int_a^b f'(x) \dd x .
+\]
+
+\textbf{Line integral side.} The outward flux is \(\oint_C P \dd y - Q \dd x = \oint_C \frac{f(x)}{c} \dd y\), the same line integral as in Exercise 64. Counterclockwise:
+
+\begin{itemize}
+\item Bottom and top: \(dy = 0\), contribution 0.
+\item Right, \(x = b\), \(y\) from 0 to \(c\): \(\int_0^c \frac{f(b)}{c} \dd y = f(b)\).
+\item Left, \(x = a\), \(y\) from \(c\) to 0: \(\int_c^0 \frac{f(a)}{c} \dd y = -f(a)\).
+\end{itemize}
+
+Total: \(f(b) - f(a)\). (Physically: the field \(\ang{f(x)/c, 0}\) flows horizontally, so only the vertical sides are crossed; the outward normal is \(\ang{1, 0}\) on the right and \(\ang{-1, 0}\) on the left.)
+
+\textbf{Conclusion.} Green's Theorem gives \(\int_a^b f'(x) \dd x = f(b) - f(a)\).
+
+\[
+\boxed{\iint_R \frac{f'(x)}{c} \dd A = \int_a^b f'(x) \dd x = f(b) - f(a) = \oint_C \vb{F} \cdot \vb{n} \dd s}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+\(\vb{F} = \frac{\ang{-y, x}}{x^2 + y^2}\). (a) Verify that the curl is zero. (b) Use a line integral to verify that the circulation on the unit circle is \(2\pi\). (c) Explain why (a) and (b) do not contradict Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Curl.} \(f = -\frac{y}{x^2 + y^2}\), \(g = \frac{x}{x^2 + y^2}\), for \((x, y) \ne (0, 0)\). Quotient Rule:
+
+\[
+g_x = \frac{(x^2 + y^2) - x \cdot 2x}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \qquad f_y = -\frac{(x^2 + y^2) - y \cdot 2y}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2} .
+\]
+
+\[
+g_x - f_y = 0 \quad \text{at every point except the origin.}
+\]
+
+If Green's Theorem applied on the unit disk, the circulation would be \(\iint_R 0 \dd A = 0\).
+
+\textbf{(b) Circulation.} \(\vb{r}(t) = \ang{\cos t, \sin t}\), \(0 \le t \le 2\pi\). On the unit circle \(x^2 + y^2 = 1\), so \(\vb{F} = \ang{-\sin t, \cos t}\), and \(\vb{r}'(t) = \ang{-\sin t, \cos t}\):
+
+\[
+\vb{F} \cdot \vb{r}'(t) = \sin^2 t + \cos^2 t = 1, \qquad \oint_C \vb{F} \cdot d\vb{r} = \int_0^{2\pi} 1 \dd t = 2\pi .
+\]
+
+\begin{center}
+  \input{../figures/17-4-ex66}
+\end{center}
+
+\textbf{(c) Why there is no contradiction.} Green's Theorem requires \(f\) and \(g\) to have continuous first partial derivatives at \textbf{every} point of the region enclosed by \(C\). The unit disk contains the origin, where \(\vb{F}\) is not defined at all (and \(|\vb{F}| = \frac{1}{r}\) grows without bound near it). So the hypotheses fail and the theorem says nothing about this disk; the computation in (a) only shows the curl is 0 on the punctured disk. All of the circulation is caused by the singularity at the origin: by the version for regions with holes, the circulation on \textbf{every} counterclockwise circle around the origin is the same \(2\pi\).
+
+\[
+\boxed{\begin{gathered}\text{(a) curl} = 0 \ (\text{origin excluded}); \ \text{(b) } 2\pi; \\ \text{(c) } \vb{F} \text{ is undefined at the origin, inside } C\text{, so Green's Theorem does not apply}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+\(\vb{F} = \frac{\ang{x, y}}{x^2 + y^2}\). (a) Verify that the divergence is zero. (b) Use a line integral to verify that the outward flux across the unit circle is \(2\pi\). (c) Explain why (a) and (b) do not contradict Green's Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Divergence.} \(f = \frac{x}{x^2 + y^2}\), \(g = \frac{y}{x^2 + y^2}\), for \((x, y) \ne (0, 0)\):
+
+\[
+f_x = \frac{(x^2 + y^2) - 2x^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \qquad g_y = \frac{(x^2 + y^2) - 2y^2}{(x^2 + y^2)^2} = \frac{x^2 - y^2}{(x^2 + y^2)^2} ,
+\]
+
+\[
+f_x + g_y = 0 \quad \text{at every point except the origin.}
+\]
+
+\textbf{(b) Outward flux.} \(\vb{r}(t) = \ang{\cos t, \sin t}\); on the circle \(f = \cos t\), \(g = \sin t\), \(dx = -\sin t \dd t\), \(dy = \cos t \dd t\):
+
+\[
+\oint_C f \dd y - g \dd x = \int_0^{2\pi} \bigl(\cos t \cos t - \sin t(-\sin t)\bigr) \dd t = \int_0^{2\pi} 1 \dd t = 2\pi .
+\]
+
+\begin{center}
+  \input{../figures/17-4-ex67}
+\end{center}
+
+\textbf{(c) Why there is no contradiction.} The flux form of Green's Theorem needs continuous first partial derivatives on all of the unit disk, but \(\vb{F}\) is undefined at the origin, which lies inside \(C\) (and \(|\vb{F}| = \frac1r\) is unbounded near it). So the theorem does not apply to the unit disk. The origin acts as a point source: every circle around it has outward flux \(2\pi\), although the divergence is 0 everywhere else.
+
+\[
+\boxed{\begin{gathered}\text{(a) div} = 0 \ (\text{origin excluded}); \ \text{(b) } 2\pi; \\ \text{(c) } \vb{F} \text{ is undefined at the origin, inside } C\text{, so Green's Theorem does not apply}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+\(\vb{F} = \ang{f, g} = \frac{\ang{x, y}}{\sqrt{x^2 + y^2}} = \frac{\vb{r}}{|\vb{r}|}\). (a) Explain why Green's Theorem does not apply to \(\vb{F}\) on a region containing the origin. (b) For the unit disk \(R\), compute \(\iint_R (f_x + g_y) \dd A\). (c) Evaluate the flux line integral on the boundary of \(R\). (d) Do (b) and (c) agree? Explain.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(\vb{F}\) is the unit vector pointing away from the origin; at the origin \(\frac{\ang{0, 0}}{0}\) is undefined. It cannot even be given a value there that makes it continuous: along the positive \(x\)-axis \(\vb{F} = \ang{1, 0}\), along the negative \(x\)-axis \(\vb{F} = \ang{-1, 0}\), so there is no single limit at the origin. Its partial derivatives (computed in (b)) behave like \(\frac1r\) and are unbounded near the origin. So \(f\) and \(g\) do not have continuous first partial derivatives on a region containing the origin, which Green's Theorem requires.
+
+\textbf{(b) Divergence.} With \(r = \sqrt{x^2 + y^2}\) and \(\pd{r}{x} = \frac{x}{r}\), \(\pd{r}{y} = \frac{y}{r}\) (as in Exercise 45):
+
+\[
+f_x = \frac{r - x \cdot \frac{x}{r}}{r^2} = \frac{y^2}{r^3}, \qquad g_y = \frac{r - y \cdot \frac{y}{r}}{r^2} = \frac{x^2}{r^3}, \qquad f_x + g_y = \frac{x^2 + y^2}{r^3} = \frac1r .
+\]
+
+The integrand is undefined at the origin, so the double integral is improper: integrate over \(\varepsilon \le r \le 1\) and let \(\varepsilon \to 0^+\). In polar coordinates (\(dA = r \dd r \dd\theta\)):
+
+\[
+\int_0^{2\pi} \int_{\varepsilon}^1 \frac1r \cdot r \dd r \dd\theta = \int_0^{2\pi} (1 - \varepsilon) \dd\theta = 2\pi(1 - \varepsilon) \;\longrightarrow\; 2\pi \quad (\varepsilon \to 0^+) .
+\]
+
+So \(\iint_R (f_x + g_y) \dd A = 2\pi\) (a convergent improper integral).
+
+\textbf{(c) Flux line integral.} \(\vb{r}(t) = \ang{\cos t, \sin t}\); on the unit circle \(\vb{F} = \ang{\cos t, \sin t}\):
+
+\[
+\oint_C f \dd y - g \dd x = \int_0^{2\pi} \bigl(\cos t \cdot \cos t - \sin t \cdot (-\sin t)\bigr) \dd t = \int_0^{2\pi} 1 \dd t = 2\pi .
+\]
+
+\textbf{(d) Yes, both are \(2\pi\).} Green's Theorem does not apply to the whole disk, but it does apply to the annulus \(R_\varepsilon = \{\varepsilon \le r \le 1\}\), where \(\vb{F}\) is smooth. The version for regions with holes gives
+
+\[
+\iint_{R_\varepsilon} (f_x + g_y) \dd A = (\text{flux out across } r = 1) - (\text{flux out across } r = \varepsilon) = 2\pi - 2\pi\varepsilon ,
+\]
+
+because on the small circle \(\vb{F} \cdot \vb{n} = 1\) (for the normal pointing away from the origin) and the circle has length \(2\pi\varepsilon\). As \(\varepsilon \to 0^+\), the flux across the small circle tends to 0, because \(\vb{F}\) stays bounded (\(|\vb{F}| = 1\)) while the circle shrinks. So the two sides still agree in the limit. Compare with Exercise 67, where \(|\vb{F}| = \frac1r\): there the flux across a small circle is \(2\pi\) for every \(\varepsilon\), and the two sides do not agree.
+
+\[
+\boxed{\begin{gathered}\text{(b) } \iint_R \frac1r \dd A = 2\pi \ (\text{improper}); \ \text{(c) } 2\pi; \\ \text{(d) they agree, because the flux across small circles} \to 0\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+\(\vb{F} = \ang{f, g}\) is source free with stream function \(\psi\). Let \(C\) be a smooth simple curve from \(A\) to a different point \(B\). Show that \(\int_C \vb{F} \cdot \vb{n} \dd s = \psi(B) - \psi(A)\), so the flux integral is independent of path.
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(\psi\) has continuous first partial derivatives with \(\psi_y = f\) and \(\psi_x = -g\). \(C\) is traced by \(\vb{r}(t) = \ang{x(t), y(t)}\), \(a \le t \le b\), with \(\vb{r}(a) = A\) and \(\vb{r}(b) = B\). As for closed curves, the normal \(\vb{n}\) points to the right of the direction of travel, \(\vb{n} = \vb{T} \times \vb{k}\), so that \(\vb{n} \dd s = \ang{dy, -dx}\).
+
+\textbf{Step 1: write the flux as an ordinary integral.}
+
+\[
+\int_C \vb{F} \cdot \vb{n} \dd s = \int_C f \dd y - g \dd x = \int_a^b \bigl(f\, y'(t) - g\, x'(t)\bigr) \dd t .
+\]
+
+\textbf{Step 2: replace \(f\) and \(g\) by derivatives of \(\psi\).} With \(f = \psi_y\) and \(-g = \psi_x\):
+
+\[
+f\, y'(t) - g\, x'(t) = \psi_x\, x'(t) + \psi_y\, y'(t) .
+\]
+
+\textbf{Step 3: recognize a Chain Rule derivative.} By the Chain Rule,
+
+\[
+\frac{d}{dt}\,\psi\bigl(x(t), y(t)\bigr) = \psi_x\, x'(t) + \psi_y\, y'(t) .
+\]
+
+\textbf{Step 4: Fundamental Theorem of Calculus.}
+
+\[
+\int_a^b \frac{d}{dt}\,\psi\bigl(\vb{r}(t)\bigr) \dd t = \psi\bigl(\vb{r}(b)\bigr) - \psi\bigl(\vb{r}(a)\bigr) = \psi(B) - \psi(A) .
+\]
+
+\textbf{Conclusion.} The flux depends only on the endpoints, not on the curve between them: it is independent of path. (This is the flux version of Theorem 17.4; it also shows the outward flux across a closed curve is \(\psi(A) - \psi(A) = 0\).)
+
+\[
+\boxed{\int_C \vb{F} \cdot \vb{n} \dd s = \int_a^b \frac{d}{dt}\,\psi\bigl(\vb{r}(t)\bigr) \dd t = \psi(B) - \psi(A)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+\(\vb{F} = \ang{f, g}\) has stream function \(\psi\) (\(\psi_y = f\), \(\psi_x = -g\)) on a region \(R\). Prove that at every point of \(R\) the vector field is tangent to the streamlines (the level curves of \(\psi\)).
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(\psi\) is differentiable on \(R\). A streamline through a point is the level curve \(\psi(x, y) = k\) through it; at a point where \(\nabla\psi \ne \vb{0}\), this level curve is a smooth curve and \(\nabla\psi\) is normal to it (Section 15.5).
+
+\textbf{The gradient of \(\psi\).}
+
+\[
+\nabla\psi = \ang{\psi_x, \psi_y} = \ang{-g, f} .
+\]
+
+\textbf{\(\vb{F}\) is perpendicular to the normal.}
+
+\[
+\vb{F} \cdot \nabla\psi = \ang{f, g} \cdot \ang{-g, f} = -fg + gf = 0 .
+\]
+
+So \(\vb{F}\) is perpendicular to the normal vector of the streamline. In the plane, a vector perpendicular to the normal of a curve points along the curve: \(\vb{F}\) is tangent to the streamline.
+
+\textbf{Same argument with a parameterization.} Let \(\vb{r}(t) = \ang{x(t), y(t)}\) trace a streamline, so \(\psi\bigl(x(t), y(t)\bigr) = k\). Differentiating with the Chain Rule:
+
+\[
+\psi_x x' + \psi_y y' = 0 \quad\Longrightarrow\quad -g\, x' + f\, y' = 0 \quad\Longrightarrow\quad f\, y' = g\, x' .
+\]
+
+This says \(\ang{f, g}\) and \(\ang{x', y'}\) are parallel (their ``2D cross product'' \(f y' - g x'\) is 0), so \(\vb{F}\) points along the tangent vector \(\vb{r}'(t)\).
+
+\textbf{At points where \(\nabla\psi = \vb{0}\):} then \(f = \psi_y = 0\) and \(g = -\psi_x = 0\), so \(\vb{F} = \vb{0}\), and there is nothing to prove.
+
+\[
+\boxed{\vb{F} \cdot \nabla\psi = f(-g) + g f = 0, \text{ so } \vb{F} \text{ is tangent to the level curves of } \psi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+On \(\R^2\), \(\vb{F} = \ang{f, g}\) has a potential \(\varphi\) (\(f = \varphi_x\), \(g = \varphi_y\)) and a stream function \(\psi\) (\(f = \psi_y\), \(g = -\psi_x\)). Show that the equipotential curves and the streamlines are everywhere orthogonal.
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(\varphi\) and \(\psi\) are differentiable. At a point where \(\vb{F} \ne \vb{0}\), the gradients \(\nabla\varphi = \ang{f, g}\) and \(\nabla\psi = \ang{-g, f}\) are both nonzero, so the level curves of \(\varphi\) and \(\psi\) through the point are smooth curves, each normal to its gradient.
+
+\textbf{The two normals are perpendicular.}
+
+\[
+\nabla\varphi \cdot \nabla\psi = \ang{\varphi_x, \varphi_y} \cdot \ang{\psi_x, \psi_y} = \ang{f, g} \cdot \ang{-g, f} = -fg + gf = 0 .
+\]
+
+\textbf{The curves are perpendicular.} In the plane, the tangent of a level curve is the normal turned by \(90^\circ\). If the two normals are perpendicular, the two tangents (each turned by the same \(90^\circ\)) are also perpendicular. So an equipotential curve and a streamline cross at a right angle.
+
+\textbf{At points where \(\vb{F} = \vb{0}\)} both gradients vanish; the level curves need not be smooth there (for example, they may cross), so the statement is about the points where \(\vb{F} \ne \vb{0}\). (Example: \(\varphi = \frac12\ln(x^2 + y^2)\), \(\psi = \tan^{-1}\frac{y}{x}\) from Exercise 62 give circles and rays, which are perpendicular.)
+
+\[
+\boxed{\nabla\varphi \cdot \nabla\psi = \ang{f, g} \cdot \ang{-g, f} = 0 \text{, so the level curves are orthogonal wherever } \vb{F} \ne \vb{0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+Channel flow \(\vb{F} = \ang{0, 1 - x^2}\) on \(R = \{(x, y) : |x| \le 1, \ |y| < 5\}\). (a) Sketch \(R\) and several streamlines. (b) Evaluate the curl on the lines \(x = 0\), \(x = \frac14\), \(x = \frac12\), \(x = 1\). (c) Compute the circulation on the boundary of \(R\). (d) Explain why the curl is nonzero at points of \(R\) but the circulation is zero.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Streamlines.} The velocity \(\ang{0, 1 - x^2}\) is vertical at every point (pointing north, since \(1 - x^2 \ge 0\) for \(|x| \le 1\)). So the streamlines are the vertical lines \(x = \text{const}\). The speed \(1 - x^2\) is largest (1) in the middle \(x = 0\) and drops to 0 at the walls \(x = \pm 1\).
+
+\emph{Stream function check:} \(\psi = \frac{x^3}{3} - x\) has \(\psi_y = 0 = f\) and \(-\psi_x = -(x^2 - 1) = 1 - x^2 = g\); its level curves are the vertical lines \(x = \text{const}\), as found.
+
+\begin{center}
+  \input{../figures/17-4-ex72}
+\end{center}
+
+\textbf{(b) Curl.} \(f = 0\), \(g = 1 - x^2\):
+
+\[
+\pd{g}{x} - \pd{f}{y} = -2x - 0 = -2x .
+\]
+
+\[
+x = 0: \ 0; \qquad x = \tfrac14: \ -\tfrac12; \qquad x = \tfrac12: \ -1; \qquad x = 1: \ -2 .
+\]
+
+(On the left half the curl is positive: \(-2x > 0\) for \(x < 0\).)
+
+\textbf{(c) Circulation.} The boundary of \(R\) is the rectangle with sides \(x = \pm 1\), \(y = \pm 5\), traversed counterclockwise. (\(R\) as written leaves out the lines \(y = \pm 5\); its boundary is still this rectangle.) \(\oint_C 0 \dd x + (1 - x^2) \dd y\):
+
+\begin{itemize}
+\item Bottom \(y = -5\) and top \(y = 5\): \(dy = 0\), contribution 0.
+\item Right wall \(x = 1\), \(y\) from \(-5\) to 5: \(1 - 1^2 = 0\), contribution \(\int_{-5}^{5} 0 \dd y = 0\).
+\item Left wall \(x = -1\), \(y\) from 5 to \(-5\): \(1 - (-1)^2 = 0\), contribution 0.
+\end{itemize}
+
+The circulation is 0. By Green's Theorem (rectangle, polynomial field) the same value is
+
+\[
+\iint_R (-2x) \dd A = \int_{-5}^{5} \int_{-1}^{1} (-2x) \dd x \dd y = \int_{-5}^{5} \Bigl[-x^2\Bigr]_{-1}^{1} \dd y = \int_{-5}^{5} 0 \dd y = 0 .
+\]
+
+\textbf{(d) Explanation.} The curl measures the spin of a small paddle wheel. In the right half (\(x > 0\)) the water on the wheel's left side (nearer the middle) moves faster than on its right side, so the wheel turns \textbf{clockwise} (curl \(-2x < 0\)). In the left half it turns \textbf{counterclockwise} (curl \(> 0\)). The rotation is nonzero at every point except on \(x = 0\), but the clockwise spin on the right exactly cancels the counterclockwise spin on the left: the curl \(-2x\) is an odd function of \(x\) and \(R\) is symmetric about \(x = 0\), so \(\iint_R (-2x) \dd A = 0\). Green's Theorem says the circulation equals this total, so it is 0. (On the boundary itself the field vanishes on the walls and is perpendicular to the ends, so nothing contributes.)
+
+\[
+\boxed{\text{(b) curl} = -2x\text{: } 0, -\tfrac12, -1, -2; \quad \text{(c) circulation} = 0; \quad \text{(d) positive and negative curl cancel}}
+\]
+\end{solution}
+
+\end{document}
