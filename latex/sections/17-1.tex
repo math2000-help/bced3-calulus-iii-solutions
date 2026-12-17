@@ -1,0 +1,2094 @@
+% Compile from inside latex/sections:  pdflatex 17-1.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{17.1 Vector Fields}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Vector field in the plane}
+\emph{Definition:} let \(f\) and \(g\) be functions defined on a region \(R\) of \(\R^2\). A vector field on \(R\) is a rule \(\vb{F}\) that attaches to every point \((x, y)\) of \(R\) one vector
+
+\[
+\vb{F}(x, y) = \ang{f(x, y), g(x, y)} = f(x, y)\,\vb{i} + g(x, y)\,\vb{j} .
+\]
+
+\emph{Continuity and differentiability:} \(\vb{F}\) is continuous (differentiable) on \(R\) exactly when both component functions \(f\) and \(g\) are continuous (differentiable) on \(R\).
+
+\emph{Two useful numbers at each point:} the length \(\norm{\vb{F}} = \sqrt{f^2 + g^2}\), and, when \(f \ne 0\), the slope \(\dfrac{g}{f}\) of the arrow. When \(f = 0\) and \(g \ne 0\) the arrow is vertical.
+
+\emph{When to use:} every exercise of this section.
+\end{formula}
+
+\begin{formula}{Vector field in space}
+\emph{Definition:} for functions \(f\), \(g\), \(h\) defined on a region \(D\) of \(\R^3\), a vector field on \(D\) attaches to each point \((x, y, z)\) the vector
+
+\[
+\vb{F}(x, y, z) = \ang{f, g, h} = f\,\vb{i} + g\,\vb{j} + h\,\vb{k},
+\]
+
+where \(f\), \(g\), \(h\) are evaluated at \((x, y, z)\). It is continuous or differentiable when \(f\), \(g\) and \(h\) are. Its length is \(\norm{\vb{F}} = \sqrt{f^2 + g^2 + h^2}\).
+
+\emph{Physical reading:} if \(\vb{F}\) is a velocity field (wind, water), the arrow at a point gives the direction in which the material at that point is moving, and its length is the speed there.
+
+\emph{When to use:} Exercises 1, 20--23, 39--42, 56.
+\end{formula}
+
+\begin{formula}{How to sketch a vector field}
+\emph{Steps:}
+
+\begin{itemize}
+\item Choose a grid of sample points (for example all integer points with \(-3 \le x, y \le 3\)).
+\item At each point compute \(\vb{F}\) and draw the arrow with its tail at the point.
+\item Use proportional scaling: every arrow is multiplied by the same positive number \(s\) so that arrows do not overlap. Directions and relative lengths are unchanged. Each figure caption states \(s\).
+\item Look first at special lines: the axes, the lines \(y = \pm x\), and the points where \(\vb{F} = \vb{0}\). Then decide how the length \(\norm{\vb{F}}\) changes (for example with the distance from the origin).
+\end{itemize}
+
+\emph{Colors in this section:} vectors of the field blue, given curves and level curves red, flow curves green, special points black dots. In 3D figures the \(x\)-axis points toward the reader (down and to the left), \(y\) to the right and \(z\) up.
+
+\emph{When to use:} Exercises 2, 3, 7--23, 25--34, 47, 48, 64--67.
+\end{formula}
+
+\begin{formula}{Radial fields and rotation fields}
+\emph{Radial field:} a field of the form \(\vb{F} = f(x, y)\,\vb{r}\), where \(\vb{r} = \ang{x, y}\) is the position vector. Its arrows lie on lines through the origin. The important family is
+
+\[
+\vb{F} = \frac{\vb{r}}{\norm{\vb{r}}^{p}} = \frac{\ang{x, y}}{\left(x^2 + y^2\right)^{p/2}}, \qquad \norm{\vb{F}} = \frac{\norm{\vb{r}}}{\norm{\vb{r}}^{p}} = \frac{1}{\norm{\vb{r}}^{p - 1}} \quad (\vb{r} \ne \vb{0}).
+\]
+
+For \(p = 1\) all arrows have length 1; for \(p = 3\) the length is \(1/\norm{\vb{r}}^2\) (an inverse square law). The same formulas hold in space with \(\vb{r} = \ang{x, y, z}\).
+
+\emph{Test for radial:} at a point \((x, y) \ne (0, 0)\), \(\ang{f, g}\) is parallel to \(\ang{x, y}\) exactly when \(f\,y - g\,x = 0\).
+
+\emph{Rotation field:} the field \(\ang{-y, x}\) is perpendicular to \(\vb{r}\) because \(\ang{-y, x} \cdot \ang{x, y} = -xy + xy = 0\), so its arrows are tangent to the circles centered at the origin. At \((1, 0)\) it equals \(\ang{0, 1}\) (pointing up), so it turns counterclockwise. The field \(\ang{y, -x}\) turns clockwise. Both have length \(\sqrt{x^2 + y^2}\). In this section a field is called a rotation field when all its arrows are tangent to circles centered at the origin, that is, \(\vb{F} \cdot \vb{r} = 0\).
+
+\emph{When to use:} Exercises 2, 6, 12, 15, 18, 22, 23, 33, 34, 53, 54--56, 64--67.
+\end{formula}
+
+\begin{formula}{Tangent and normal vectors to a curve}
+\emph{Setup:} write the curve \(C\) as a level curve \(G(x, y) = c\) of a differentiable function \(G\) with \(\nabla G \ne \vb{0}\) on \(C\). Then \(\nabla G\) is a normal vector of \(C\) at each point (Theorem 15.12), and \(\ang{G_y, -G_x}\) is a tangent vector.
+
+\emph{Tangent test:} a nonzero vector \(\vb{F}\) is tangent to \(C\) at a point exactly when it is perpendicular to the normal:
+
+\[
+\vb{F} \cdot \nabla G = f\,G_x + g\,G_y = 0 .
+\]
+
+\emph{Normal test:} a nonzero vector \(\vb{F}\) is normal to \(C\) exactly when it is parallel to \(\nabla G\), which for plane vectors means
+
+\[
+f\,G_y - g\,G_x = 0 .
+\]
+
+(Two plane vectors \(\ang{a, b}\) and \(\ang{c, d}\) are parallel exactly when \(ad - bc = 0\).)
+
+\emph{Convention:} a zero vector has no direction, so at a point where \(\vb{F} = \vb{0}\) the field is called neither tangent nor normal. Each solution checks that \(\vb{F} \ne \vb{0}\) at the points it finds.
+
+\emph{When to use:} Exercises 25--32, 43--46, 49--52.
+\end{formula}
+
+\begin{formula}{Gradient fields and potential functions}
+\emph{Definition:} if \(\varphi\) is differentiable on a region of \(\R^2\) or \(\R^3\), the vector field
+
+\[
+\vb{F} = \nabla\varphi = \ang{\varphi_x, \varphi_y} \quad \text{or} \quad \vb{F} = \nabla\varphi = \ang{\varphi_x, \varphi_y, \varphi_z}
+\]
+
+is a gradient field, and \(\varphi\) is a potential function for \(\vb{F}\).
+
+\emph{Not unique:} if \(\varphi\) is a potential function, so is \(\varphi + C\) for any constant \(C\), because the derivative of a constant is 0. A potential plays the role of an antiderivative.
+
+\emph{Physics sign:} in physics the field is often written \(\vb{F} = -\nabla\varphi\) (electric field, gravity in Exercises 54--56). The minus sign just reverses every arrow.
+
+\emph{Meaning:} \(\nabla\varphi\) points in the direction of fastest increase of \(\varphi\), and \(\norm{\nabla\varphi}\) is that fastest rate (Section 15.5).
+
+\emph{When to use:} Exercises 4, 5, 35--56.
+\end{formula}
+
+\begin{theorem}{Gradient fields are orthogonal to level curves and level surfaces}
+\emph{Hypotheses:} \(\varphi\) is differentiable at a point \(P\) on the level curve \(\varphi(x, y) = c\) (or the level surface \(\varphi(x, y, z) = c\)), and \(\nabla\varphi(P) \ne \vb{0}\).
+
+\emph{Conclusion:} \(\nabla\varphi(P)\) is orthogonal to the line tangent to the level curve at \(P\) (to the tangent plane of the level surface at \(P\)).
+
+\emph{Reason:} if \(\vb{r}(t)\) is a smooth curve on the level set with \(\vb{r}(t_0) = P\), then \(\varphi\bigl(\vb{r}(t)\bigr) = c\) for all \(t\). Differentiating with the Chain Rule gives \(\nabla\varphi(P) \cdot \vb{r}'(t_0) = 0\).
+
+\emph{Names:} level curves (surfaces) of a potential are called equipotential curves (surfaces). So a gradient field crosses its equipotential curves at right angles.
+
+\emph{When to use:} Exercises 43--56.
+\end{theorem}
+
+\begin{formula}{Flow curves (streamlines)}
+\emph{Definition:} a flow curve of \(\vb{F} = \ang{f, g}\) is a curve that is tangent to \(\vb{F}\) at every one of its points. If \(\vb{F}\) is a velocity field, flow curves are the paths of particles carried by the flow.
+
+\emph{Differential equation:} where \(f \ne 0\), a flow curve written as \(y = y(x)\) satisfies
+
+\[
+y'(x) = \frac{g(x, y)}{f(x, y)} .
+\]
+
+\emph{Solving it:} when the right side separates as \(a(x)\,b(y)\), write \(\dfrac{dy}{b(y)} = a(x)\dd x\) and integrate both sides (separation of variables). Also check the solutions lost by dividing, such as \(y = 0\), and the lines where \(f = 0\).
+
+\emph{Direction of motion:} the arrow \(\vb{F}\) tells which way a particle moves along the curve: to the right where \(f > 0\), to the left where \(f < 0\).
+
+\emph{When to use:} Exercises 49--52 (part d), 57--61.
+\end{formula}
+
+\begin{formula}{Polar unit vectors}
+\emph{Definition:} at a point with polar coordinates \((r, \theta)\), \(r > 0\),
+
+\[
+\vb{u}_r = \cos\theta\,\vb{i} + \sin\theta\,\vb{j}, \qquad \vb{u}_\theta = -\sin\theta\,\vb{i} + \cos\theta\,\vb{j} .
+\]
+
+\(\vb{u}_r\) points away from the origin, \(\vb{u}_\theta\) points in the direction of increasing \(\theta\) (counterclockwise); they are perpendicular unit vectors. Solving for \(\vb{i}\) and \(\vb{j}\):
+
+\[
+\vb{i} = \cos\theta\,\vb{u}_r - \sin\theta\,\vb{u}_\theta, \qquad \vb{j} = \sin\theta\,\vb{u}_r + \cos\theta\,\vb{u}_\theta .
+\]
+
+\emph{Converting:} use \(x = r\cos\theta\), \(y = r\sin\theta\), \(r = \sqrt{x^2 + y^2}\), so \(\cos\theta = \dfrac{x}{r}\) and \(\sin\theta = \dfrac{y}{r}\).
+
+\emph{When to use:} Exercises 62--67.
+\end{formula}
+
+\section*{Solutions}
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Explain how a vector field \(\vb{F} = \ang{f, g, h}\) describes the motion of air at one instant.
+\end{exercise}
+\begin{solution}
+\textbf{Idea.} A vector field attaches a vector to every point. Here the point is a location \((x, y, z)\) in the air, and the vector is the velocity of the air at that location at the chosen instant.
+
+\textbf{Components.} With \(x\) east, \(y\) north and \(z\) up:
+
+\begin{itemize}
+\item \(f(x, y, z)\) is the east--west part of the velocity (positive means the air at that point moves east),
+\item \(g(x, y, z)\) is the north--south part (positive means north),
+\item \(h(x, y, z)\) is the vertical part (positive means rising).
+\end{itemize}
+
+\textbf{Direction and speed.} The arrow \(\vb{F}(x, y, z)\) points in the direction in which the air at that point is moving, and its length
+
+\[
+\norm{\vb{F}(x, y, z)} = \sqrt{f^2 + g^2 + h^2}
+\]
+
+is the wind speed there.
+
+\[
+\boxed{\begin{gathered}\text{At each point } (x, y, z),\ \vb{F}(x, y, z) \text{ is the velocity of the air there:} \\ \text{direction of motion and speed } \norm{\vb{F}}.\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Sketch the vector field \(\vb{F} = \ang{x, y}\).
+\end{exercise}
+\begin{solution}
+\textbf{Values at sample points.} Since \(\vb{F}(x, y) = \ang{x, y}\), the arrow at a point is the position vector of that point:
+
+\[
+\vb{F}(1, 0) = \ang{1, 0}, \quad \vb{F}(0, 1) = \ang{0, 1}, \quad \vb{F}(1, 1) = \ang{1, 1}, \quad \vb{F}(-2, 1) = \ang{-2, 1}, \quad \vb{F}(0, 0) = \ang{0, 0} .
+\]
+
+\textbf{Direction.} \(\vb{F}(x, y) = \ang{x, y}\) points from the origin through the point, so every arrow points straight away from the origin. This is a radial field (\(p = 0\) in the family \(\vb{r}/\norm{\vb{r}}^p\)).
+
+\textbf{Length.} \(\norm{\vb{F}(x, y)} = \sqrt{x^2 + y^2}\), the distance from the origin. So the arrows grow longer farther out, and \(\vb{F} = \vb{0}\) only at the origin.
+
+\begin{center}
+  \input{../figures/17-1-ex02}
+\end{center}
+
+\[
+\boxed{\text{Arrows point directly away from the origin, with length } \sqrt{x^2 + y^2}.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Explain how to graph a vector field \(\vb{F} = \ang{f(x, y), g(x, y)}\).
+\end{exercise}
+\begin{solution}
+A vector field cannot be drawn completely (there is an arrow at every point), so we draw a representative sample:
+
+\begin{itemize}
+\item Choose a set of sample points, usually a grid.
+\item At each sample point \((a, b)\), compute the vector \(\vb{F}(a, b) = \ang{f(a, b), g(a, b)}\).
+\item Draw that vector as an arrow whose tail is at \((a, b)\).
+\item If the arrows are too long and overlap, multiply all of them by the same positive constant (proportional scaling). This keeps the directions and the relative lengths.
+\end{itemize}
+
+Helpful shortcuts: look at the field on the coordinate axes first (put \(y = 0\), then \(x = 0\)), find where \(\vb{F} = \vb{0}\), note where the arrows are horizontal (\(g = 0\)) or vertical (\(f = 0\)), and describe how the length \(\sqrt{f^2 + g^2}\) changes.
+
+\[
+\boxed{\text{Draw } \vb{F}(a, b) \text{ as an arrow with its tail at } (a, b) \text{ for a grid of points } (a, b)\text{, all scaled by one factor.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Explain why the gradient of a differentiable scalar function \(\varphi\) is a vector field.
+\end{exercise}
+\begin{solution}
+\textbf{What a vector field needs.} A vector field on a region is a rule that gives one vector at each point of the region.
+
+\textbf{What the gradient gives.} Because \(\varphi\) is differentiable, its partial derivatives exist at every point of the region. So at each point \((x, y)\) the gradient
+
+\[
+\nabla\varphi(x, y) = \ang{\varphi_x(x, y), \varphi_y(x, y)}
+\]
+
+is one well-defined vector (in three variables, \(\ang{\varphi_x, \varphi_y, \varphi_z}\)). Its components \(f = \varphi_x\) and \(g = \varphi_y\) are functions of the point, exactly as in the definition of a vector field.
+
+\[
+\boxed{\nabla\varphi \text{ assigns the vector } \ang{\varphi_x, \varphi_y} \text{ (or } \ang{\varphi_x, \varphi_y, \varphi_z}\text{) to every point, so it is a vector field.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Interpret the gradient field of a temperature function \(T = f(x, y)\).
+\end{exercise}
+\begin{solution}
+\textbf{Direction.} At each point, \(\nabla T\) points in the direction in which the temperature increases fastest (Theorem on the gradient, Section 15.5).
+
+\textbf{Length.} \(\norm{\nabla T}\) is that largest rate of increase, in degrees per unit distance.
+
+\textbf{Level curves.} \(\nabla T\) is orthogonal to the isotherms (level curves \(T = \text{constant}\)) wherever \(\nabla T \ne \vb{0}\).
+
+\textbf{Heat flow.} Heat moves from hot to cold, so it flows in the direction of \(-\nabla T\), the direction of fastest decrease of temperature.
+
+\[
+\boxed{\begin{gathered}\nabla T \text{ points toward fastest warming, has length equal to that rate,} \\ \text{crosses isotherms at right angles; heat flows along } -\nabla T.\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Show that all vectors of \(\vb{F} = \dfrac{\sqrt{2}\,\ang{x, y}}{\sqrt{x^2 + y^2}}\) have the same length, and find it.
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} The denominator is 0 only at \((0, 0)\), so \(\vb{F}\) is defined at every point except the origin.
+
+\textbf{Length.} Take the constant \(\dfrac{\sqrt2}{\sqrt{x^2 + y^2}} > 0\) out of the length (\(\norm{c\,\vb{v}} = \norm{c}\,\norm{\vb{v}}\)):
+
+\[
+\norm{\vb{F}} = \frac{\sqrt{2}}{\sqrt{x^2 + y^2}}\,\norm{\ang{x, y}} = \frac{\sqrt{2}}{\sqrt{x^2 + y^2}} \cdot \sqrt{x^2 + y^2} = \sqrt{2} .
+\]
+
+The answer does not depend on \((x, y)\), so all vectors have the same length.
+
+\[
+\boxed{\norm{\vb{F}(x, y)} = \sqrt{2} \text{ for every } (x, y) \ne (0, 0)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Sketch a few vectors of \(\vb{F} = \ang{0, 1}\) along the line \(y = 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Values.} \(\vb{F}\) does not depend on the point: at every point of the line \(y = 2\), for example \((-2, 2)\), \((-1, 2)\), \((0, 2)\), \((1, 2)\), \((2, 2)\),
+
+\[
+\vb{F} = \ang{0, 1} = \vb{j} .
+\]
+
+\textbf{Picture.} Each arrow starts on the line, points straight up (no \(x\)-component) and has length \(\sqrt{0^2 + 1^2} = 1\).
+
+\begin{center}
+  \input{../figures/17-1-ex07}
+\end{center}
+
+\[
+\boxed{\text{Along } y = 2 \text{ every vector is } \vb{j}\text{: vertical, pointing up, length } 1.}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 8--23}
+Each sketch is made as in the box ``How to sketch a vector field'': the field is evaluated on the integer grid \(-3 \le x, y \le 3\) (in 3D on a few points of space), special lines are examined first, and then the length \(\norm{\vb{F}}\) is described. Figures use proportional scaling; the factor is in each caption. Exercises 21--23 are marked for technology in the book; their figures were drawn by a short program that computes every arrow from the formula.
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Sketch \(\vb{F} = \ang{1, 0}\).
+\end{exercise}
+\begin{solution}
+\textbf{Values.} \(\vb{F}(x, y) = \ang{1, 0} = \vb{i}\) at every point, a constant field.
+
+\textbf{Direction and length.} Every arrow points to the right (positive \(x\)-direction), is horizontal, and has length \(\sqrt{1^2 + 0^2} = 1\).
+
+\begin{center}
+  \input{../figures/17-1-ex08}
+\end{center}
+
+\[
+\boxed{\text{Identical horizontal arrows of length } 1 \text{ pointing right at every point.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Sketch \(\vb{F} = \ang{-1, 1}\).
+\end{exercise}
+\begin{solution}
+\textbf{Values.} \(\vb{F}(x, y) = \ang{-1, 1}\) at every point, a constant field.
+
+\textbf{Direction.} The arrow goes 1 unit left and 1 unit up, so its slope is \(\dfrac{1}{-1} = -1\) and it makes the angle \(135^\circ\) with the positive \(x\)-axis (up and to the left).
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{(-1)^2 + 1^2} = \sqrt{2}\) everywhere.
+
+\begin{center}
+  \input{../figures/17-1-ex09}
+\end{center}
+
+\[
+\boxed{\text{Identical arrows of length } \sqrt2 \text{ pointing up and to the left (angle } 135^\circ\text{).}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Sketch \(\vb{F} = \ang{1, y}\).
+\end{exercise}
+\begin{solution}
+\textbf{Independent of \(x\).} The formula has no \(x\), so along every horizontal line \(y = b\) all arrows are equal to \(\ang{1, b}\).
+
+\textbf{On the \(x\)-axis} (\(y = 0\)): \(\vb{F} = \ang{1, 0}\), horizontal, pointing right.
+
+\textbf{Above the axis} (\(y > 0\)): \(\vb{F} = \ang{1, y}\) points right and up with slope \(\dfrac{y}{1} = y\); the arrows get steeper as \(y\) grows. For example \(\vb{F}(x, 2) = \ang{1, 2}\).
+
+\textbf{Below the axis} (\(y < 0\)): right and down, slope \(y < 0\). For example \(\vb{F}(x, -2) = \ang{1, -2}\).
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{1 + y^2} \ge 1\), growing with \(\norm{y}\); the field is never zero.
+
+\begin{center}
+  \input{../figures/17-1-ex10}
+\end{center}
+
+\[
+\boxed{\begin{gathered}\text{Arrows point right with slope } y\text{: horizontal on the } x\text{-axis,} \\ \text{tilted up above it, down below it; length } \sqrt{1 + y^2}.\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Sketch \(\vb{F} = \ang{x, 0}\).
+\end{exercise}
+\begin{solution}
+\textbf{Direction.} The \(y\)-component is 0, so every nonzero arrow is horizontal.
+
+\begin{itemize}
+\item For \(x > 0\): \(\vb{F} = \ang{x, 0}\) points right.
+\item For \(x < 0\): it points left.
+\item On the \(y\)-axis (\(x = 0\)): \(\vb{F} = \vb{0}\).
+\end{itemize}
+
+So the arrows point away from the \(y\)-axis.
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{x^2} = \norm{x}\), the distance from the \(y\)-axis. The field does not depend on \(y\).
+
+\begin{center}
+  \input{../figures/17-1-ex11}
+\end{center}
+
+\[
+\boxed{\text{Horizontal arrows pointing away from the } y\text{-axis, length } \norm{x}\text{; zero on the } y\text{-axis.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Sketch \(\vb{F} = \ang{-x, -y}\).
+\end{exercise}
+\begin{solution}
+\textbf{Direction.} \(\vb{F}(x, y) = -\ang{x, y}\) is the negative of the position vector, so every arrow points straight toward the origin. Examples: \(\vb{F}(2, 0) = \ang{-2, 0}\) (left), \(\vb{F}(0, 2) = \ang{0, -2}\) (down), \(\vb{F}(1, 1) = \ang{-1, -1}\).
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{x^2 + y^2}\), the distance to the origin; \(\vb{F} = \vb{0}\) only at the origin.
+
+\begin{center}
+  \input{../figures/17-1-ex12}
+\end{center}
+
+\[
+\boxed{\text{Radial arrows pointing toward the origin, length } \sqrt{x^2 + y^2}.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Sketch \(\vb{F} = \ang{x, -y}\).
+\end{exercise}
+\begin{solution}
+\textbf{On the \(x\)-axis} (\(y = 0\)): \(\vb{F} = \ang{x, 0}\), pointing away from the origin along the axis.
+
+\textbf{On the \(y\)-axis} (\(x = 0\)): \(\vb{F} = \ang{0, -y}\), pointing toward the origin along the axis (down when \(y > 0\), up when \(y < 0\)).
+
+\textbf{In the quadrants.} The \(x\)-component has the sign of \(x\) (away from the \(y\)-axis) and the \(y\)-component has the sign opposite to \(y\) (toward the \(x\)-axis). For example \(\vb{F}(1, 1) = \ang{1, -1}\) and \(\vb{F}(-2, 1) = \ang{-2, -1}\). Arrows come in along the \(y\)-axis and leave along the \(x\)-axis, the pattern of a saddle.
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{x^2 + y^2}\); \(\vb{F} = \vb{0}\) only at the origin.
+
+\begin{center}
+  \input{../figures/17-1-ex13}
+\end{center}
+
+\[
+\boxed{\text{Arrows move toward the } x\text{-axis and away from the } y\text{-axis (saddle pattern), length } \sqrt{x^2 + y^2}.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Sketch \(\vb{F} = \ang{2x, 3y}\).
+\end{exercise}
+\begin{solution}
+\textbf{On the axes.} For \(y = 0\): \(\vb{F} = \ang{2x, 0}\), pointing away from the origin along the \(x\)-axis. For \(x = 0\): \(\vb{F} = \ang{0, 3y}\), pointing away from the origin along the \(y\)-axis.
+
+\textbf{Elsewhere.} Both components have the same signs as \(x\) and \(y\), so every arrow points away from the origin, into the same quadrant as the point. But the field is not radial: the slope of the arrow is \(\dfrac{3y}{2x}\), while the slope of the line to the origin is \(\dfrac{y}{x}\). For example \(\vb{F}(1, 1) = \ang{2, 3}\) is steeper than \(\ang{1, 1}\). The arrows bend toward the vertical.
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{4x^2 + 9y^2}\), which grows faster in the \(y\)-direction; \(\vb{F} = \vb{0}\) only at the origin.
+
+\begin{center}
+  \input{../figures/17-1-ex14}
+\end{center}
+
+\[
+\boxed{\begin{gathered}\text{Arrows point away from the origin, steeper than the radial direction} \\ \text{(slope } \tfrac{3y}{2x}\text{), length } \sqrt{4x^2 + 9y^2}.\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Sketch \(\vb{F} = \ang{y, -x}\).
+\end{exercise}
+\begin{solution}
+\textbf{Tangent to circles.} Dot with the position vector:
+
+\[
+\ang{y, -x} \cdot \ang{x, y} = yx - xy = 0 .
+\]
+
+So each arrow is perpendicular to the radius, that is, tangent to the circle through the point centered at the origin.
+
+\textbf{Sense of rotation.} \(\vb{F}(1, 0) = \ang{0, -1}\) points down at the right side of the circle, and \(\vb{F}(0, 1) = \ang{1, 0}\) points right at the top. Moving down on the right and right on the top is clockwise.
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{y^2 + x^2}\), the radius of the circle; \(\vb{F} = \vb{0}\) only at the origin.
+
+\begin{center}
+  \input{../figures/17-1-ex15}
+\end{center}
+
+\[
+\boxed{\text{Clockwise rotation about the origin; arrows tangent to circles } x^2 + y^2 = a^2 \text{ with length } a.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Sketch \(\vb{F} = \ang{x + y, y}\).
+\end{exercise}
+\begin{solution}
+\textbf{Zeros.} \(\vb{F} = \vb{0}\) requires \(y = 0\) and \(x + y = 0\), so only at the origin.
+
+\textbf{On the \(x\)-axis} (\(y = 0\)): \(\vb{F} = \ang{x, 0}\), horizontal, pointing away from the origin.
+
+\textbf{On the \(y\)-axis} (\(x = 0\)): \(\vb{F} = \ang{y, y}\), along the direction \(\ang{1, 1}\) (up and right when \(y > 0\), down and left when \(y < 0\)).
+
+\textbf{On the line \(y = -x\)}: \(\vb{F} = \ang{x - x, y} = \ang{0, y}\), vertical.
+
+\textbf{Other samples.} \(\vb{F}(1, 1) = \ang{2, 1}\), \(\vb{F}(-1, 2) = \ang{1, 2}\), \(\vb{F}(2, -1) = \ang{1, -1}\), \(\vb{F}(-2, -1) = \ang{-3, -1}\).
+
+\textbf{Pattern.} The \(y\)-component always has the sign of \(y\), so the arrows move away from the \(x\)-axis; the \(x\)-component \(x + y\) pushes right above the line \(y = -x\) and left below it.
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{(x + y)^2 + y^2}\).
+
+\begin{center}
+  \input{../figures/17-1-ex16}
+\end{center}
+
+\[
+\boxed{\begin{gathered}\text{Arrows move away from the } x\text{-axis; right of the line } y = -x \text{ they lean right,} \\ \text{left of it they lean left; zero only at } (0,0).\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Sketch \(\vb{F} = \ang{x, y - x}\).
+\end{exercise}
+\begin{solution}
+\textbf{Zeros.} \(x = 0\) and \(y - x = 0\) give only the origin.
+
+\textbf{On the \(y\)-axis} (\(x = 0\)): \(\vb{F} = \ang{0, y}\), vertical, pointing away from the origin.
+
+\textbf{On the \(x\)-axis} (\(y = 0\)): \(\vb{F} = \ang{x, -x}\), along \(\ang{1, -1}\) (right and down for \(x > 0\), left and up for \(x < 0\)).
+
+\textbf{On the line \(y = x\)}: \(\vb{F} = \ang{x, 0}\), horizontal, pointing away from the \(y\)-axis.
+
+\textbf{Other samples.} \(\vb{F}(1, 2) = \ang{1, 1}\), \(\vb{F}(-1, 1) = \ang{-1, 2}\), \(\vb{F}(2, -1) = \ang{2, -3}\).
+
+\textbf{Pattern.} The \(x\)-component has the sign of \(x\) (away from the \(y\)-axis). The \(y\)-component \(y - x\) is positive above the line \(y = x\) (arrows tilt up) and negative below it (arrows tilt down).
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{x^2 + (y - x)^2}\).
+
+\begin{center}
+  \input{../figures/17-1-ex17}
+\end{center}
+
+\[
+\boxed{\begin{gathered}\text{Arrows move away from the } y\text{-axis, tilting up above } y = x \\ \text{and down below it; horizontal on } y = x.\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Sketch \(\vb{F} = \left\langle \dfrac{x}{\sqrt{x^2 + y^2}}, \dfrac{y}{\sqrt{x^2 + y^2}} \right\rangle\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} Defined for \((x, y) \ne (0, 0)\).
+
+\textbf{Direction.} \(\vb{F} = \dfrac{1}{\sqrt{x^2 + y^2}}\,\ang{x, y}\) is a positive multiple of the position vector, so it points directly away from the origin. It is the radial field \(\vb{r}/\norm{\vb{r}}^p\) with \(p = 1\).
+
+\textbf{Length.}
+
+\[
+\norm{\vb{F}} = \frac{\sqrt{x^2 + y^2}}{\sqrt{x^2 + y^2}} = 1 .
+\]
+
+So all arrows have length 1 (a unit vector field).
+
+\begin{center}
+  \input{../figures/17-1-ex18}
+\end{center}
+
+\[
+\boxed{\text{Unit arrows pointing directly away from the origin; not defined at } (0, 0).}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Sketch \(\vb{F} = \ang{e^{-x}, 0}\).
+\end{exercise}
+\begin{solution}
+\textbf{Direction.} The \(y\)-component is 0 and \(e^{-x} > 0\) for every \(x\), so every arrow is horizontal and points to the right. The field does not depend on \(y\).
+
+\textbf{Length.} \(\norm{\vb{F}} = e^{-x}\), which decreases as \(x\) increases:
+
+\[
+\begin{gathered} x = -2: \ e^{2} \approx 7.39, \qquad x = -1: \ e \approx 2.72, \qquad x = 0: \ 1, \\ x = 1: \ e^{-1} \approx 0.37, \qquad x = 2: \ e^{-2} \approx 0.14 . \end{gathered}
+\]
+
+\begin{center}
+  \input{../figures/17-1-ex19}
+\end{center}
+
+\[
+\boxed{\text{Horizontal arrows pointing right, of length } e^{-x}\text{: long for } x < 0\text{, short for } x > 0.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Sketch \(\vb{F} = \ang{0, 0, 1}\).
+\end{exercise}
+\begin{solution}
+\textbf{Values.} \(\vb{F} = \vb{k}\) at every point of space, a constant field.
+
+\textbf{Direction and length.} Every arrow points straight up (positive \(z\)-direction) and has length 1.
+
+\begin{center}
+  \input{../figures/17-1-ex20}
+\end{center}
+
+\[
+\boxed{\text{Identical vertical arrows of length } 1 \text{ pointing up at every point.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Sketch \(\vb{F} = \ang{1, 0, z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Independent of \(x\) and \(y\).} The field depends only on the height \(z\), so in each horizontal plane \(z = c\) all arrows equal \(\ang{1, 0, c}\).
+
+\textbf{Direction.} There is no \(y\)-component, so each arrow lies in a plane parallel to the \(xz\)-plane. In the \(xy\)-plane (\(z = 0\)): \(\vb{F} = \ang{1, 0, 0}\), horizontal in the positive \(x\)-direction. Above it (\(z > 0\)) the arrows tilt upward, below it they tilt downward; the angle of elevation \(\alpha\) satisfies \(\tan\alpha = \dfrac{z}{1} = z\).
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{1 + z^2}\), growing with distance from the \(xy\)-plane.
+
+\begin{center}
+  \input{../figures/17-1-ex21}
+\end{center}
+
+\[
+\boxed{\text{Arrows point in the } +x \text{ direction, tilting up for } z > 0 \text{ and down for } z < 0\text{; length } \sqrt{1 + z^2}.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Sketch \(\vb{F} = \dfrac{\ang{x, y, z}}{\sqrt{x^2 + y^2 + z^2}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} All points except the origin.
+
+\textbf{Direction.} \(\vb{F}\) is the position vector \(\vb{r} = \ang{x, y, z}\) divided by its length \(\norm{\vb{r}} = \sqrt{x^2 + y^2 + z^2} > 0\), so it points directly away from the origin. It is the radial field with \(p = 1\).
+
+\textbf{Length.}
+
+\[
+\norm{\vb{F}} = \frac{\norm{\vb{r}}}{\norm{\vb{r}}} = 1 .
+\]
+
+\begin{center}
+  \input{../figures/17-1-ex22}
+\end{center}
+
+\[
+\boxed{\text{Unit arrows pointing directly away from the origin in every direction; not defined at the origin.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Sketch \(\vb{F} = \ang{y, -x, 0}\).
+\end{exercise}
+\begin{solution}
+\textbf{Horizontal.} The \(z\)-component is 0, so every arrow is parallel to the \(xy\)-plane. The formula does not contain \(z\), so every horizontal plane shows the same picture.
+
+\textbf{In each horizontal plane} the field is the plane field \(\ang{y, -x}\) of Exercise 15: \(\ang{y, -x} \cdot \ang{x, y} = 0\), so the arrows are tangent to circles centered on the \(z\)-axis, and \(\vb{F}(1, 0, z) = \ang{0, -1, 0}\) shows the turning is clockwise when viewed from above (from the positive \(z\)-axis).
+
+\textbf{Length.} \(\norm{\vb{F}} = \sqrt{x^2 + y^2}\), the distance from the \(z\)-axis; \(\vb{F} = \vb{0}\) on the \(z\)-axis.
+
+\begin{center}
+  \input{../figures/17-1-ex23}
+\end{center}
+
+\[
+\boxed{\text{Horizontal arrows turning clockwise (seen from above) around the } z\text{-axis, length } \sqrt{x^2 + y^2}.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Match the fields (a) \(\ang{0, x^2}\), (b) \(\ang{x - y, x}\), (c) \(\ang{2x, -y}\), (d) \(\ang{y, x}\) with the printed graphs A--D.
+\end{exercise}
+\begin{solution}
+\textbf{Method.} For each field compute the arrows at a few test points and compare with the features of the printed graphs: graph A has arrows pointing up-right in the first quadrant and up-left in the fourth; graph B has horizontal arrows on the \(x\)-axis pointing away from the origin and arrows on the \(y\)-axis pointing toward it; graph C spirals counterclockwise; graph D has only vertical arrows pointing up.
+
+\textbf{(a) \(\ang{0, x^2}\).} The \(x\)-component is always 0 and \(x^2 \ge 0\), so every arrow is vertical and points up (zero on the \(y\)-axis), longer farther from the \(y\)-axis. Only graph D has only vertical upward arrows.
+
+\[
+\boxed{\text{(a)} \to \text{D}}
+\]
+
+\textbf{(b) \(\ang{x - y, x}\).} Test points: \(\vb{F}(1, 0) = \ang{1, 1}\), \(\vb{F}(0, 1) = \ang{-1, 0}\), \(\vb{F}(-1, 0) = \ang{-1, -1}\), \(\vb{F}(0, -1) = \ang{1, 0}\). Going around the origin, the arrows point up on the right, left at the top, down on the left, right at the bottom: counterclockwise turning, with an outward part (on the positive \(x\)-axis \(\ang{1, 1}\) has a positive radial part). This is the spiral of graph C.
+
+\[
+\boxed{\text{(b)} \to \text{C}}
+\]
+
+\textbf{(c) \(\ang{2x, -y}\).} On the \(x\)-axis \(\vb{F} = \ang{2x, 0}\) points away from the origin; on the \(y\)-axis \(\vb{F} = \ang{0, -y}\) points toward the origin. This is graph B.
+
+\[
+\boxed{\text{(c)} \to \text{B}}
+\]
+
+\textbf{(d) \(\ang{y, x}\).} \(\vb{F}(1, 1) = \ang{1, 1}\) (up-right), \(\vb{F}(1, -1) = \ang{-1, 1}\) (up-left), \(\vb{F}(-1, -1) = \ang{-1, -1}\) (down-left), \(\vb{F}(-1, 1) = \ang{1, -1}\) (down-right). On the \(x\)-axis \(\vb{F} = \ang{0, x}\) is vertical. This matches graph A.
+
+\[
+\boxed{\text{(d)} \to \text{A}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 25--30}
+Each curve \(C\) is written as a level curve \(G(x, y) = c\), so \(\nabla G\) is normal to \(C\) (box ``Tangent and normal vectors to a curve''). \textbf{Normal vector} computes \(\nabla G\) and checks it is never \(\vb{0}\) on \(C\). \textbf{(a) Tangent} solves \(\vb{F} \cdot \nabla G = 0\) together with the equation of \(C\). \textbf{(b) Normal} solves \(f\,G_y - g\,G_x = 0\) (the parallel test) together with the equation of \(C\). Every point found is checked: it lies on \(C\) and \(\vb{F} \ne \vb{0}\) there. \textbf{(c)} is the figure: \(C\) red, vectors of \(\vb{F}\) blue (scaled as stated), tangent and normal points as black dots.
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+For \(\vb{F} = \ang{\frac12, 0}\) and \(C: y - x^2 = 1\), find the points of \(C\) where \(\vb{F}\) is (a) tangent to \(C\), (b) normal to \(C\); (c) sketch.
+\end{exercise}
+\begin{solution}
+\textbf{Normal vector.} Take \(G(x, y) = y - x^2\), so \(C\) is \(G = 1\) (the parabola \(y = 1 + x^2\)). Then
+
+\[
+G_x = -2x, \qquad G_y = 1, \qquad \nabla G = \ang{-2x, 1} .
+\]
+
+Its second component is 1, so \(\nabla G \ne \vb{0}\) everywhere. Also \(\vb{F} = \ang{\frac12, 0} \ne \vb{0}\) everywhere.
+
+\textbf{(a) Tangent.} Solve \(\vb{F} \cdot \nabla G = 0\):
+
+\[
+\ang{\tfrac12, 0} \cdot \ang{-2x, 1} = \tfrac12(-2x) + 0 \cdot 1 = -x = 0 \quad\Longrightarrow\quad x = 0 .
+\]
+
+On \(C\), \(y = 1 + 0^2 = 1\). Check: at \((0, 1)\) the tangent direction \(\ang{G_y, -G_x} = \ang{1, 0}\) is horizontal, and \(\vb{F}\) is horizontal too.
+
+\[
+\boxed{\text{(a) } \vb{F} \text{ is tangent to } C \text{ only at } (0, 1).}
+\]
+
+\textbf{(b) Normal.} Solve \(f\,G_y - g\,G_x = 0\) with \(f = \frac12\), \(g = 0\):
+
+\[
+\tfrac12 \cdot 1 - 0 \cdot (-2x) = \tfrac12 .
+\]
+
+This is never 0, so \(\vb{F}\) is never parallel to \(\nabla G\). (Geometrically: \(\vb{F}\) is horizontal, and a horizontal normal would need a vertical tangent, but the parabola \(y = 1 + x^2\) has slope \(2x\), never vertical.)
+
+\[
+\boxed{\text{(b) There are no points where } \vb{F} \text{ is normal to } C.}
+\]
+
+\textbf{(c) Sketch.}
+
+\begin{center}
+  \input{../figures/17-1-ex25}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+For \(\vb{F} = \ang{\frac{y}{2}, -\frac{x}{2}}\) and \(C: y - x^2 = 1\), find the points where \(\vb{F}\) is (a) tangent, (b) normal to \(C\); (c) sketch.
+\end{exercise}
+\begin{solution}
+\textbf{Normal vector.} As in Exercise 25, \(G(x, y) = y - x^2\), \(C\) is \(G = 1\), and \(\nabla G = \ang{-2x, 1} \ne \vb{0}\).
+
+\textbf{Where \(\vb{F} = \vb{0}\).} \(\vb{F} = \vb{0}\) only when \(x = y = 0\), and \((0, 0)\) is not on \(C\) (\(0 - 0 = 0 \ne 1\)). So \(\vb{F} \ne \vb{0}\) on \(C\).
+
+\textbf{(a) Tangent.}
+
+\[
+\vb{F} \cdot \nabla G = \frac{y}{2}(-2x) + \left(-\frac{x}{2}\right)(1) = -xy - \frac{x}{2} = -x\left(y + \frac12\right) = 0 .
+\]
+
+So \(x = 0\) or \(y = -\frac12\). On \(C\), \(y = 1 + x^2 \ge 1\), so \(y = -\frac12\) is impossible. Hence \(x = 0\) and \(y = 1\). Check: \(\vb{F}(0, 1) = \ang{\frac12, 0}\), horizontal, and the parabola has a horizontal tangent at its vertex.
+
+\[
+\boxed{\text{(a) Tangent only at } (0, 1).}
+\]
+
+\textbf{(b) Normal.} With \(f = \frac{y}{2}\), \(g = -\frac{x}{2}\), \(G_x = -2x\), \(G_y = 1\):
+
+\[
+f\,G_y - g\,G_x = \frac{y}{2} \cdot 1 - \left(-\frac{x}{2}\right)(-2x) = \frac{y}{2} - x^2 = 0 \quad\Longrightarrow\quad y = 2x^2 .
+\]
+
+Combine with the equation of \(C\), \(y = 1 + x^2\):
+
+\[
+2x^2 = 1 + x^2 \quad\Longrightarrow\quad x^2 = 1 \quad\Longrightarrow\quad x = \pm 1, \quad y = 2 .
+\]
+
+Check at \((1, 2)\): \(\vb{F} = \ang{1, -\frac12}\) and \(\nabla G = \ang{-2, 1} = -2\,\ang{1, -\frac12}\), parallel. At \((-1, 2)\): \(\vb{F} = \ang{1, \frac12}\) and \(\nabla G = \ang{2, 1} = 2\,\ang{1, \frac12}\), parallel.
+
+\[
+\boxed{\text{(b) Normal at } (1, 2) \text{ and } (-1, 2).}
+\]
+
+\textbf{(c) Sketch.}
+
+\begin{center}
+  \input{../figures/17-1-ex26}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+For \(\vb{F} = \ang{x, y}\) and \(C: x^2 + y^2 = 4\), find the points where \(\vb{F}\) is (a) tangent, (b) normal to \(C\); (c) sketch.
+\end{exercise}
+\begin{solution}
+\textbf{Normal vector.} \(G(x, y) = x^2 + y^2\), \(C\) is \(G = 4\), and \(\nabla G = \ang{2x, 2y}\). On \(C\), \((x, y) \ne (0, 0)\), so \(\nabla G \ne \vb{0}\) and \(\vb{F} = \ang{x, y} \ne \vb{0}\).
+
+\textbf{(a) Tangent.}
+
+\[
+\vb{F} \cdot \nabla G = x(2x) + y(2y) = 2(x^2 + y^2) = 2 \cdot 4 = 8 \ne 0 \quad \text{on } C .
+\]
+
+\[
+\boxed{\text{(a) } \vb{F} \text{ is tangent to } C \text{ at no point.}}
+\]
+
+\textbf{(b) Normal.}
+
+\[
+f\,G_y - g\,G_x = x(2y) - y(2x) = 0 \quad \text{for every } (x, y) .
+\]
+
+Indeed \(\nabla G = 2\vb{F}\). So \(\vb{F}\) is normal at every point of \(C\) (it points outward along the radius).
+
+\[
+\boxed{\text{(b) } \vb{F} \text{ is normal to } C \text{ at every point of } C.}
+\]
+
+\textbf{(c) Sketch.}
+
+\begin{center}
+  \input{../figures/17-1-ex27}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+For \(\vb{F} = \ang{y, -x}\) and \(C: x^2 + y^2 = 1\), find the points where \(\vb{F}\) is (a) tangent, (b) normal to \(C\); (c) sketch.
+\end{exercise}
+\begin{solution}
+\textbf{Normal vector.} \(G = x^2 + y^2\), \(C\) is \(G = 1\), \(\nabla G = \ang{2x, 2y} \ne \vb{0}\) on \(C\). Also \(\norm{\vb{F}} = \sqrt{y^2 + x^2} = 1 \ne 0\) on \(C\).
+
+\textbf{(a) Tangent.}
+
+\[
+\vb{F} \cdot \nabla G = y(2x) + (-x)(2y) = 2xy - 2xy = 0 \quad \text{for every } (x, y) .
+\]
+
+\[
+\boxed{\text{(a) } \vb{F} \text{ is tangent to } C \text{ at every point of } C.}
+\]
+
+\textbf{(b) Normal.}
+
+\[
+f\,G_y - g\,G_x = y(2y) - (-x)(2x) = 2(x^2 + y^2) = 2 \ne 0 \quad \text{on } C .
+\]
+
+\[
+\boxed{\text{(b) } \vb{F} \text{ is normal to } C \text{ at no point.}}
+\]
+
+\textbf{(c) Sketch.} \(\vb{F}(1, 0) = \ang{0, -1}\) points down, so the arrows go clockwise around the circle.
+
+\begin{center}
+  \input{../figures/17-1-ex28}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+For \(\vb{F} = \ang{x, y}\) and \(C: x = 1\), find the points where \(\vb{F}\) is (a) tangent, (b) normal to \(C\); (c) sketch.
+\end{exercise}
+\begin{solution}
+\textbf{Normal vector.} \(G(x, y) = x\), \(C\) is \(G = 1\) (the vertical line through \((1, 0)\)). \(\nabla G = \ang{1, 0} \ne \vb{0}\). On \(C\), \(\vb{F} = \ang{1, y} \ne \vb{0}\).
+
+\textbf{(a) Tangent.}
+
+\[
+\vb{F} \cdot \nabla G = x \cdot 1 + y \cdot 0 = x = 1 \ne 0 \quad \text{on } C .
+\]
+
+(The \(x\)-component of \(\vb{F}\) is 1 on the line, so the arrow is never vertical.)
+
+\[
+\boxed{\text{(a) } \vb{F} \text{ is tangent to } C \text{ at no point.}}
+\]
+
+\textbf{(b) Normal.}
+
+\[
+f\,G_y - g\,G_x = x \cdot 0 - y \cdot 1 = -y = 0 \quad\Longrightarrow\quad y = 0 .
+\]
+
+Point \((1, 0)\), where \(\vb{F} = \ang{1, 0}\) is horizontal, perpendicular to the vertical line.
+
+\[
+\boxed{\text{(b) } \vb{F} \text{ is normal to } C \text{ only at } (1, 0).}
+\]
+
+\textbf{(c) Sketch.}
+
+\begin{center}
+  \input{../figures/17-1-ex29}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+For \(\vb{F} = \ang{y, x}\) and \(C: x^2 + y^2 = 1\), find the points where \(\vb{F}\) is (a) tangent, (b) normal to \(C\); (c) sketch.
+\end{exercise}
+\begin{solution}
+\textbf{Normal vector.} \(G = x^2 + y^2\), \(\nabla G = \ang{2x, 2y} \ne \vb{0}\) on \(C\). Also \(\norm{\vb{F}} = \sqrt{y^2 + x^2} = 1\) on \(C\), so \(\vb{F} \ne \vb{0}\) there.
+
+\textbf{(a) Tangent.}
+
+\[
+\vb{F} \cdot \nabla G = y(2x) + x(2y) = 4xy = 0 \quad\Longrightarrow\quad x = 0 \ \text{ or } \ y = 0 .
+\]
+
+On the unit circle: \(x = 0\) gives \(y = \pm 1\); \(y = 0\) gives \(x = \pm 1\). Check at \((1, 0)\): \(\vb{F} = \ang{0, 1}\), vertical, and the circle has a vertical tangent there.
+
+\[
+\boxed{\text{(a) Tangent at } (1, 0),\ (0, 1),\ (-1, 0),\ (0, -1).}
+\]
+
+\textbf{(b) Normal.}
+
+\[
+f\,G_y - g\,G_x = y(2y) - x(2x) = 2(y^2 - x^2) = 0 \quad\Longrightarrow\quad y = x \ \text{ or } \ y = -x .
+\]
+
+With \(x^2 + y^2 = 1\): \(2x^2 = 1\), \(x = \pm\frac{1}{\sqrt2}\). This gives four points. Check at \(\left(\frac{1}{\sqrt2}, -\frac{1}{\sqrt2}\right)\): \(\vb{F} = \ang{-\frac{1}{\sqrt2}, \frac{1}{\sqrt2}}\), which is \(-1\) times the position vector, so it points along the radius (inward).
+
+\[
+\boxed{\text{(b) Normal at } \left(\pm\tfrac{1}{\sqrt2}, \pm\tfrac{1}{\sqrt2}\right) \text{ (all four sign choices).}}
+\]
+
+At the two points on \(y = x\) the field points outward; at the two on \(y = -x\) it points inward.
+
+\textbf{(c) Sketch.}
+
+\begin{center}
+  \input{../figures/17-1-ex30}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 31--34}
+Many answers are possible. Each solution explains the geometric requirement, gives one field that meets it, and checks the requirement with a dot product or a length.
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Find a field \(\vb{F}\) in \(\R^2\) that is everywhere normal to the line \(y = x\).
+\end{exercise}
+\begin{solution}
+\textbf{Requirement.} The line \(y = x\) has direction vector \(\ang{1, 1}\). A vector is normal to the line when it is perpendicular to \(\ang{1, 1}\).
+
+\textbf{Choice.} Take the constant field \(\vb{F} = \ang{1, -1}\).
+
+\textbf{Check.} \(\ang{1, -1} \cdot \ang{1, 1} = 1 - 1 = 0\) and \(\vb{F} \ne \vb{0}\). Any field \(\vb{F} = c(x, y)\,\ang{1, -1}\) with \(c(x, y) \ne 0\) also works.
+
+\begin{center}
+  \input{../figures/17-1-ex31}
+\end{center}
+
+\[
+\boxed{\vb{F} = \ang{1, -1}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Find a field \(\vb{F}\) in \(\R^2\) that is everywhere normal to the line \(x = 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Requirement.} The line \(x = 2\) is vertical, with direction \(\ang{0, 1}\); a normal vector must be horizontal.
+
+\textbf{Choice.} \(\vb{F} = \ang{1, 0}\).
+
+\textbf{Check.} \(\ang{1, 0} \cdot \ang{0, 1} = 0\) and \(\vb{F} \ne \vb{0}\). Any \(\ang{c(x, y), 0}\) with \(c \ne 0\) also works.
+
+\begin{center}
+  \input{../figures/17-1-ex32}
+\end{center}
+
+\[
+\boxed{\vb{F} = \ang{1, 0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Find a field \(\vb{F}\) in \(\R^2\) that, at every point except \((0, 0)\), has length 1 and points away from the origin along radial lines.
+\end{exercise}
+\begin{solution}
+\textbf{Requirement.} Pointing away from the origin along a radial line means a positive multiple of \(\vb{r} = \ang{x, y}\). Length 1 means dividing by the length \(\sqrt{x^2 + y^2}\).
+
+\textbf{Choice.}
+
+\[
+\vb{F} = \frac{\ang{x, y}}{\sqrt{x^2 + y^2}}, \qquad (x, y) \ne (0, 0) .
+\]
+
+\textbf{Check.} The multiplier \(\dfrac{1}{\sqrt{x^2 + y^2}}\) is positive, so \(\vb{F}\) points away from the origin, and \(\norm{\vb{F}} = \dfrac{\sqrt{x^2 + y^2}}{\sqrt{x^2 + y^2}} = 1\).
+
+\begin{center}
+  \input{../figures/17-1-ex33}
+\end{center}
+
+\[
+\boxed{\vb{F} = \frac{\ang{x, y}}{\sqrt{x^2 + y^2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Find a field \(\vb{F}\) in \(\R^2\) whose flow is counterclockwise around the origin and whose length increases with distance from the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Requirement.} Flow around the origin means each arrow is tangent to the circle through the point, so \(\vb{F} \cdot \ang{x, y} = 0\). Counterclockwise means, for example, that at \((1, 0)\) the arrow points up.
+
+\textbf{Choice.} \(\vb{F} = \ang{-y, x}\).
+
+\textbf{Check.}
+
+\begin{itemize}
+\item Tangent to circles: \(\ang{-y, x} \cdot \ang{x, y} = -xy + xy = 0\).
+\item Counterclockwise: \(\vb{F}(1, 0) = \ang{0, 1}\) (up on the right), \(\vb{F}(0, 1) = \ang{-1, 0}\) (left at the top).
+\item Length: \(\norm{\vb{F}} = \sqrt{y^2 + x^2} = r\), which increases with the distance \(r\) from the origin.
+\end{itemize}
+
+\begin{center}
+  \input{../figures/17-1-ex34}
+\end{center}
+
+\[
+\boxed{\vb{F} = \ang{-y, x}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 35--42}
+The gradient field is \(\vb{F} = \nabla\varphi = \ang{\varphi_x, \varphi_y}\) (or \(\ang{\varphi_x, \varphi_y, \varphi_z}\)). Each partial derivative is computed separately, naming the rule used and the variables held constant. The answer is stated on the set where \(\varphi\) is differentiable.
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Find the gradient field of \(\varphi(x, y) = x^2 y - y^2 x\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} \(\varphi\) is a polynomial, so it is differentiable on all of \(\R^2\).
+
+\textbf{\(\varphi_x\)} (hold \(y\) constant; Power Rule):
+
+\[
+\varphi_x = \frac{\partial}{\partial x}\left(x^2 y\right) - \frac{\partial}{\partial x}\left(y^2 x\right) = 2x\,y - y^2 .
+\]
+
+\textbf{\(\varphi_y\)} (hold \(x\) constant):
+
+\[
+\varphi_y = \frac{\partial}{\partial y}\left(x^2 y\right) - \frac{\partial}{\partial y}\left(y^2 x\right) = x^2 - 2y\,x .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{2xy - y^2,\ x^2 - 2xy}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Find the gradient field of \(\varphi(x, y) = \sqrt{xy}\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(\sqrt{xy}\) is defined for \(xy \ge 0\). The square root \(\sqrt{u}\) has derivative \(\dfrac{1}{2\sqrt u}\) only for \(u > 0\), so we work on the open set \(xy > 0\) (first and third quadrants, axes excluded).
+
+\textbf{\(\varphi_x\)} (hold \(y\) constant; Chain Rule with \(u = xy\), \(u_x = y\)):
+
+\[
+\varphi_x = \frac{1}{2\sqrt{xy}} \cdot \frac{\partial}{\partial x}(xy) = \frac{y}{2\sqrt{xy}} .
+\]
+
+\textbf{\(\varphi_y\)} (hold \(x\) constant; \(u_y = x\)):
+
+\[
+\varphi_y = \frac{1}{2\sqrt{xy}} \cdot x = \frac{x}{2\sqrt{xy}} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \frac{1}{2\sqrt{xy}}\ang{y, x}, \qquad xy > 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Find the gradient field of \(\varphi(x, y) = \dfrac{x}{y}\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(y \ne 0\); there \(\varphi\) is a quotient of polynomials with nonzero denominator, so it is differentiable.
+
+\textbf{\(\varphi_x\)} (hold \(y\) constant): \(\varphi = \dfrac1y \cdot x\), so
+
+\[
+\varphi_x = \frac{1}{y} .
+\]
+
+\textbf{\(\varphi_y\)} (hold \(x\) constant): \(\varphi = x\,y^{-1}\), Power Rule:
+
+\[
+\varphi_y = x \cdot (-1)\,y^{-2} = -\frac{x}{y^2} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{\frac1y,\ -\frac{x}{y^2}}, \qquad y \ne 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Find the gradient field of \(\varphi(x, y) = \tan^{-1}(x/y)\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(y \ne 0\). There \(u = x/y\) is differentiable and \(\tan^{-1}\) is differentiable everywhere, with \(\dfrac{d}{du}\tan^{-1}u = \dfrac{1}{1 + u^2}\).
+
+\textbf{A simplification used twice.}
+
+\[
+\frac{1}{1 + (x/y)^2} = \frac{1}{\frac{y^2 + x^2}{y^2}} = \frac{y^2}{x^2 + y^2} .
+\]
+
+\textbf{\(\varphi_x\)} (Chain Rule, \(u_x = \frac1y\)):
+
+\[
+\varphi_x = \frac{y^2}{x^2 + y^2} \cdot \frac{1}{y} = \frac{y}{x^2 + y^2} .
+\]
+
+\textbf{\(\varphi_y\)} (Chain Rule, \(u_y = -\frac{x}{y^2}\)):
+
+\[
+\varphi_y = \frac{y^2}{x^2 + y^2} \cdot \left(-\frac{x}{y^2}\right) = -\frac{x}{x^2 + y^2} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \frac{\ang{y, -x}}{x^2 + y^2}, \qquad y \ne 0}
+\]
+
+Remark: this is a clockwise rotation field whose length \(\dfrac{1}{\sqrt{x^2 + y^2}}\) decreases with distance from the origin.
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Find the gradient field of \(\varphi(x, y, z) = \dfrac{x^2 + y^2 + z^2}{2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Polynomial, differentiable on \(\R^3\).
+
+\textbf{Partial derivatives} (each time the other two variables are constants):
+
+\[
+\varphi_x = \frac{2x}{2} = x, \qquad \varphi_y = \frac{2y}{2} = y, \qquad \varphi_z = \frac{2z}{2} = z .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{x, y, z}}
+\]
+
+This is the radial field \(\vb{r}\) pointing away from the origin.
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Find the gradient field of \(\varphi(x, y, z) = \ln(1 + x^2 + y^2 + z^2)\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(1 + x^2 + y^2 + z^2 \ge 1 > 0\), so \(\varphi\) is differentiable on all of \(\R^3\).
+
+\textbf{\(\varphi_x\)} (Chain Rule with \(u = 1 + x^2 + y^2 + z^2\), \(\frac{d}{du}\ln u = \frac1u\), \(u_x = 2x\)):
+
+\[
+\varphi_x = \frac{1}{1 + x^2 + y^2 + z^2} \cdot 2x = \frac{2x}{1 + x^2 + y^2 + z^2} .
+\]
+
+\textbf{\(\varphi_y\) and \(\varphi_z\)} in the same way, with \(u_y = 2y\) and \(u_z = 2z\):
+
+\[
+\varphi_y = \frac{2y}{1 + x^2 + y^2 + z^2}, \qquad \varphi_z = \frac{2z}{1 + x^2 + y^2 + z^2} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \frac{2\ang{x, y, z}}{1 + x^2 + y^2 + z^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Find the gradient field of \(\varphi(x, y, z) = (x^2 + y^2 + z^2)^{-1/2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Domain.} \(x^2 + y^2 + z^2 > 0\), that is, every point except the origin. There \(\varphi\) is differentiable.
+
+\textbf{\(\varphi_x\)} (Chain Rule with \(u = x^2 + y^2 + z^2\), \(\frac{d}{du}u^{-1/2} = -\frac12 u^{-3/2}\), \(u_x = 2x\)):
+
+\[
+\varphi_x = -\frac12\left(x^2 + y^2 + z^2\right)^{-3/2} \cdot 2x = -\frac{x}{\left(x^2 + y^2 + z^2\right)^{3/2}} .
+\]
+
+\textbf{\(\varphi_y\) and \(\varphi_z\)} in the same way:
+
+\[
+\varphi_y = -\frac{y}{\left(x^2 + y^2 + z^2\right)^{3/2}}, \qquad \varphi_z = -\frac{z}{\left(x^2 + y^2 + z^2\right)^{3/2}} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = -\frac{\ang{x, y, z}}{\left(x^2 + y^2 + z^2\right)^{3/2}}, \qquad (x, y, z) \ne (0, 0, 0)}
+\]
+
+This is \(-\vb{r}/\norm{\vb{r}}^3\): it points toward the origin with length \(1/\norm{\vb{r}}^2\) (an inverse square field).
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Find the gradient field of \(\varphi(x, y, z) = e^{-z}\sin(x + y)\).
+\end{exercise}
+\begin{solution}
+\textbf{Differentiability.} Products and compositions of \(e^u\), \(\sin u\) and polynomials are differentiable on all of \(\R^3\).
+
+\textbf{\(\varphi_x\)} (\(e^{-z}\) is a constant; Chain Rule, \(\frac{\partial}{\partial x}(x + y) = 1\)):
+
+\[
+\varphi_x = e^{-z}\cos(x + y) \cdot 1 = e^{-z}\cos(x + y) .
+\]
+
+\textbf{\(\varphi_y\)} (same, \(\frac{\partial}{\partial y}(x + y) = 1\)):
+
+\[
+\varphi_y = e^{-z}\cos(x + y) .
+\]
+
+\textbf{\(\varphi_z\)} (\(\sin(x + y)\) is a constant; \(\frac{d}{dz}e^{-z} = -e^{-z}\)):
+
+\[
+\varphi_z = -e^{-z}\sin(x + y) .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{e^{-z}\cos(x + y),\ e^{-z}\cos(x + y),\ -e^{-z}\sin(x + y)}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 43--46}
+\textbf{Points on the curve} checks that \(\varphi = 0\) at each of \(A\), \(B\), \(C\), \(D\). \textbf{(a)} computes \(\nabla\varphi\). \textbf{(b)} substitutes the four points. \textbf{(c)} is the figure: the level curve \(\varphi = 0\) red, the vectors \(\nabla\varphi\) blue at the four points. By the theorem ``Gradient fields are orthogonal to level curves'', each vector should cross the curve at a right angle; each solution checks this with a tangent vector of the curve.
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+For \(\varphi(x, y) = y - 2x\) and the points \(A(-1, -2)\), \(B(0, 0)\), \(C(1, 2)\), \(D(2, 4)\) on \(\varphi = 0\): (a) find \(\nabla\varphi\); (b) evaluate it at \(A\), \(B\), \(C\), \(D\); (c) plot.
+\end{exercise}
+\begin{solution}
+\textbf{Points on the curve.} \(\varphi = 0\) is the line \(y = 2x\). \(A\): \(-2 - 2(-1) = 0\). \(B\): \(0 - 0 = 0\). \(C\): \(2 - 2 = 0\). \(D\): \(4 - 4 = 0\). All four lie on it.
+
+\textbf{(a)} \(\varphi_x = -2\), \(\varphi_y = 1\).
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{-2, 1}}
+\]
+
+\textbf{(b)} The field is constant:
+
+\[
+\boxed{\vb{F}(A) = \vb{F}(B) = \vb{F}(C) = \vb{F}(D) = \ang{-2, 1}}
+\]
+
+\textbf{Orthogonality check.} The line \(y = 2x\) has direction \(\ang{1, 2}\), and \(\ang{-2, 1} \cdot \ang{1, 2} = -2 + 2 = 0\).
+
+\textbf{(c) Plot.}
+
+\begin{center}
+  \input{../figures/17-1-ex43}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+For \(\varphi(x, y) = \frac12 x^2 - y\) and \(A(-2, 2)\), \(B(-1, \frac12)\), \(C(1, \frac12)\), \(D(2, 2)\) on \(\varphi = 0\): (a) find \(\nabla\varphi\); (b) evaluate it at the points; (c) plot.
+\end{exercise}
+\begin{solution}
+\textbf{Points on the curve.} \(\varphi = 0\) is the parabola \(y = \frac12 x^2\). \(A\): \(\frac12 \cdot 4 - 2 = 0\). \(B\): \(\frac12 \cdot 1 - \frac12 = 0\). \(C\): \(\frac12 - \frac12 = 0\). \(D\): \(2 - 2 = 0\).
+
+\textbf{(a)} \(\varphi_x = \frac12 \cdot 2x = x\) (hold \(y\) constant), \(\varphi_y = -1\) (hold \(x\) constant).
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{x, -1}}
+\]
+
+\textbf{(b)} Substitute the \(x\)-coordinates:
+
+\[
+\boxed{\vb{F}(A) = \ang{-2, -1}, \quad \vb{F}(B) = \ang{-1, -1}, \quad \vb{F}(C) = \ang{1, -1}, \quad \vb{F}(D) = \ang{2, -1}}
+\]
+
+\textbf{Orthogonality check.} The parabola \(y = \frac12 x^2\) has slope \(y' = x\), so tangent vector \(\ang{1, x}\). Then \(\ang{x, -1} \cdot \ang{1, x} = x - x = 0\) at every point; for example at \(D\): \(\ang{2, -1} \cdot \ang{1, 2} = 0\).
+
+\textbf{(c) Plot.} The vectors point down and away from the axis of the parabola, toward the outside (below the curve).
+
+\begin{center}
+  \input{../figures/17-1-ex44}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+For \(\varphi(x, y) = -y + \sin x\) and \(A(\frac{\pi}{2}, 1)\), \(B(\pi, 0)\), \(C(\frac{3\pi}{2}, -1)\), \(D(2\pi, 0)\) on \(\varphi = 0\): (a) find \(\nabla\varphi\); (b) evaluate it at the points; (c) plot.
+\end{exercise}
+\begin{solution}
+\textbf{Points on the curve.} \(\varphi = 0\) is the curve \(y = \sin x\). \(\sin\frac{\pi}{2} = 1\), \(\sin\pi = 0\), \(\sin\frac{3\pi}{2} = -1\), \(\sin 2\pi = 0\), so all four points lie on it.
+
+\textbf{(a)} \(\varphi_x = \cos x\) (hold \(y\) constant), \(\varphi_y = -1\).
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{\cos x, -1}}
+\]
+
+\textbf{(b)} Using \(\cos\frac{\pi}{2} = 0\), \(\cos\pi = -1\), \(\cos\frac{3\pi}{2} = 0\), \(\cos 2\pi = 1\):
+
+\[
+\boxed{\vb{F}(A) = \ang{0, -1}, \quad \vb{F}(B) = \ang{-1, -1}, \quad \vb{F}(C) = \ang{0, -1}, \quad \vb{F}(D) = \ang{1, -1}}
+\]
+
+\textbf{Orthogonality check.} The curve has slope \(\cos x\), tangent vector \(\ang{1, \cos x}\), and \(\ang{\cos x, -1} \cdot \ang{1, \cos x} = \cos x - \cos x = 0\). At the top \(A\) and bottom \(C\) the tangent is horizontal and \(\vb{F}\) is vertical.
+
+\textbf{(c) Plot.}
+
+\begin{center}
+  \input{../figures/17-1-ex45}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+For \(\varphi(x, y) = \dfrac{32 - x^4 - y^4}{32}\) and \(A(2, 2)\), \(B(-2, 2)\), \(C(-2, -2)\), \(D(2, -2)\) on \(\varphi = 0\): (a) find \(\nabla\varphi\); (b) evaluate it at the points; (c) plot.
+\end{exercise}
+\begin{solution}
+\textbf{Points on the curve.} \(\varphi = 0\) means \(x^4 + y^4 = 32\). At each point \(x^4 = y^4 = 16\), and \(16 + 16 = 32\). The curve is a rounded square crossing the axes at \(\pm 32^{1/4} \approx \pm 2.38\).
+
+\textbf{(a)} \(\varphi = 1 - \frac{x^4}{32} - \frac{y^4}{32}\), so
+
+\[
+\varphi_x = -\frac{4x^3}{32} = -\frac{x^3}{8}, \qquad \varphi_y = -\frac{y^3}{8} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{-\frac{x^3}{8},\ -\frac{y^3}{8}}}
+\]
+
+\textbf{(b)} With \((\pm 2)^3 = \pm 8\):
+
+\[
+\boxed{\vb{F}(A) = \ang{-1, -1}, \quad \vb{F}(B) = \ang{1, -1}, \quad \vb{F}(C) = \ang{1, 1}, \quad \vb{F}(D) = \ang{-1, 1}}
+\]
+
+All four point toward the origin, where \(\varphi\) is largest (\(\varphi(0, 0) = 1\)).
+
+\textbf{Orthogonality check.} Implicit differentiation of \(x^4 + y^4 = 32\): \(4x^3 + 4y^3 y' = 0\), so a tangent vector is \(\ang{y^3, -x^3}\). At \(A\): \(\ang{8, -8}\), and \(\ang{-1, -1} \cdot \ang{8, -8} = -8 + 8 = 0\). In general \(\ang{-\frac{x^3}{8}, -\frac{y^3}{8}} \cdot \ang{y^3, -x^3} = \frac{-x^3y^3 + x^3y^3}{8} = 0\).
+
+\textbf{(c) Plot.}
+
+\begin{center}
+  \input{../figures/17-1-ex46}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Find \(\nabla\varphi\) for \(\varphi(x, y) = x^2 + y^2\) on \(x^2 + y^2 \le 16\), and sketch a few level curves of \(\varphi\) and a few vectors of \(\vb{F}\).
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} \(\varphi_x = 2x\), \(\varphi_y = 2y\).
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{2x, 2y}}
+\]
+
+\textbf{Level curves.} \(\varphi = c\) means \(x^2 + y^2 = c\): for \(0 < c \le 16\) a circle of radius \(\sqrt{c}\) centered at the origin (\(c = 0\) is the single point \((0, 0)\)). We draw \(c = 4, 9, 16\) (radii 2, 3, 4).
+
+\textbf{Vectors.} \(\vb{F} = 2\ang{x, y}\) points directly away from the origin, with length \(2\sqrt{x^2 + y^2}\): 4 on the circle of radius 2, 6 on radius 3, 8 on radius 4. Each arrow is along a radius, so it crosses the circles at right angles, as the theorem predicts.
+
+\begin{center}
+  \input{../figures/17-1-ex47}
+\end{center}
+
+\[
+\boxed{\text{Level curves: circles centered at } (0,0)\text{; } \vb{F} \text{ points outward along radii with length } 2r.}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Find \(\nabla\varphi\) for \(\varphi(x, y) = x + y\) on \(\norm{x} \le 2\), \(\norm{y} \le 2\), and sketch a few level curves and vectors.
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} \(\varphi_x = 1\), \(\varphi_y = 1\).
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \ang{1, 1}}
+\]
+
+\textbf{Level curves.} \(x + y = c\) are lines of slope \(-1\); on the square, \(c\) ranges from \(-4\) (corner \((-2, -2)\)) to \(4\) (corner \((2, 2)\)). We draw \(c = -2, -1, 0, 1, 2\).
+
+\textbf{Vectors.} Every vector is \(\ang{1, 1}\), length \(\sqrt2\), pointing up and to the right. Check orthogonality: a level line has direction \(\ang{1, -1}\), and \(\ang{1, 1} \cdot \ang{1, -1} = 0\).
+
+\begin{center}
+  \input{../figures/17-1-ex48}
+\end{center}
+
+\[
+\boxed{\text{Level curves: lines } x + y = c\text{; } \vb{F} = \ang{1,1} \text{ everywhere, perpendicular to them.}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 49--52}
+\textbf{(a)} computes \(\vb{F} = \nabla\varphi\). \textbf{(b)} finds the equipotential curve through \((1, 1)\), a tangent vector \(\vb{T}\) to it at \((1, 1)\), and checks \(\vb{F}(1, 1) \cdot \vb{T} = 0\). \textbf{(c)} does the same at a general point \((x, y)\). \textbf{(d)} finds flow curves of \(\vb{F}\) from \(y' = \dfrac{g}{f}\) (box ``Flow curves''), solves this differential equation, and draws two of them. Because the arrows of \(\vb{F}\) are perpendicular to the equipotential curves and flow curves follow the arrows, the flow curves cross the equipotential curves at right angles. In the figures (my own drawings of the same functions) the equipotential curves are red, the flow curves green, and \(\vb{F}(1, 1)\) is a blue arrow.
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+For \(\varphi(x, y) = 2x + 3y\): (a) find \(\vb{F} = \nabla\varphi\); (b) show \(\vb{F}\) is orthogonal to the equipotential curve at \((1, 1)\); (c) show it at every point; (d) sketch two flow curves.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(\varphi_x = 2\), \(\varphi_y = 3\).
+
+\[
+\boxed{\vb{F} = \ang{2, 3}}
+\]
+
+\textbf{(b)} The equipotential curve through \((1, 1)\) is \(2x + 3y = \varphi(1, 1) = 5\), the line \(y = \frac{5 - 2x}{3}\), with slope \(-\frac23\). A tangent vector is \(\vb{T} = \ang{3, -2}\) (run 3, rise \(-2\)). Then
+
+\[
+\vb{F}(1, 1) \cdot \vb{T} = \ang{2, 3} \cdot \ang{3, -2} = 6 - 6 = 0 .
+\]
+
+\[
+\boxed{\vb{F}(1, 1) = \ang{2, 3} \perp \ang{3, -2}\text{, the direction of } 2x + 3y = 5}
+\]
+
+\textbf{(c)} Every equipotential curve \(2x + 3y = c\) is a line with slope \(-\frac23\), tangent vector \(\ang{3, -2}\), and \(\vb{F} = \ang{2, 3}\) at every point. The dot product is \(6 - 6 = 0\) everywhere, so \(\vb{F}\) is orthogonal to the equipotential curve through every point.
+
+\textbf{(d)} Flow curves satisfy
+
+\[
+y' = \frac{g}{f} = \frac{3}{2} \quad\Longrightarrow\quad y = \frac32 x + b .
+\]
+
+They are parallel lines of slope \(\frac32\), perpendicular to the equipotential lines (\(\frac32 \cdot \left(-\frac23\right) = -1\)). Two of them: \(y = \frac32 x\) (through the origin) and \(y = \frac32 x - \frac12\) (through \((1, 1)\)).
+
+\begin{center}
+  \input{../figures/17-1-ex49}
+\end{center}
+
+\[
+\boxed{\text{Flow curves: } y = \tfrac32 x + b\text{, for example } y = \tfrac32 x \text{ and } y = \tfrac32 x - \tfrac12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+For \(\varphi(x, y) = x + y^2\): (a) find \(\vb{F} = \nabla\varphi\); (b) show \(\vb{F}\) is orthogonal to the equipotential curve at \((1, 1)\); (c) show it at every point; (d) sketch two flow curves.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(\varphi_x = 1\), \(\varphi_y = 2y\).
+
+\[
+\boxed{\vb{F} = \ang{1, 2y}}
+\]
+
+\textbf{(b)} The equipotential curve through \((1, 1)\) is \(x + y^2 = 2\), that is \(x = 2 - y^2\), a parabola opening to the left. Parameterize it by \(y\): \(\vb{r}(y) = \ang{2 - y^2, y}\), so a tangent vector is \(\vb{r}'(y) = \ang{-2y, 1}\); at \(y = 1\), \(\vb{T} = \ang{-2, 1}\). Also \(\vb{F}(1, 1) = \ang{1, 2}\). Then
+
+\[
+\vb{F}(1, 1) \cdot \vb{T} = 1(-2) + 2(1) = 0 .
+\]
+
+\[
+\boxed{\vb{F}(1, 1) = \ang{1, 2} \perp \ang{-2, 1}}
+\]
+
+\textbf{(c)} The equipotential curve through any point \((x, y)\) is \(x = c - y^2\) with \(c = \varphi(x, y)\). As in (b), a tangent vector at that point is \(\ang{-2y, 1}\), which is never \(\vb{0}\). Then
+
+\[
+\vb{F} \cdot \ang{-2y, 1} = 1(-2y) + 2y(1) = 0 \quad \text{at every point.}
+\]
+
+\textbf{(d)} Flow curves: \(f = 1 \ne 0\) everywhere, so
+
+\[
+y' = \frac{2y}{1} = 2y .
+\]
+
+If \(y \ne 0\), separate the variables:
+
+\[
+\frac{dy}{y} = 2 \dd x \quad\Longrightarrow\quad \ln\norm{y} = 2x + C \quad\Longrightarrow\quad \norm{y} = e^{C}e^{2x} \quad\Longrightarrow\quad y = A\,e^{2x}, \ A = \pm e^C \ne 0 .
+\]
+
+The line \(y = 0\) also satisfies \(y' = 2y\) (both sides 0), which is the case \(A = 0\). So the flow curves are \(y = A e^{2x}\). Through \((1, 1)\): \(1 = A e^2\), \(A = e^{-2}\), giving \(y = e^{2(x - 1)}\). Its mirror image \(y = -e^{2(x - 1)}\) is a second one.
+
+\begin{center}
+  \input{../figures/17-1-ex50}
+\end{center}
+
+\[
+\boxed{\text{Flow curves: } y = A e^{2x}\text{, for example } y = e^{2(x - 1)} \text{ and } y = -e^{2(x - 1)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+For \(\varphi(x, y) = e^{x - y}\): (a) find \(\vb{F} = \nabla\varphi\); (b) show \(\vb{F}\) is orthogonal to the equipotential curve at \((1, 1)\); (c) show it at every point; (d) sketch two flow curves.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Chain Rule with \(u = x - y\): \(\varphi_x = e^{x - y} \cdot 1\), \(\varphi_y = e^{x - y} \cdot (-1)\).
+
+\[
+\boxed{\vb{F} = \ang{e^{x - y},\ -e^{x - y}} = e^{x - y}\ang{1, -1}}
+\]
+
+\textbf{(b)} \(\varphi(1, 1) = e^0 = 1\), so the equipotential curve through \((1, 1)\) is \(e^{x - y} = 1\), that is \(x - y = 0\), the line \(y = x\), with tangent vector \(\vb{T} = \ang{1, 1}\). \(\vb{F}(1, 1) = \ang{1, -1}\), and
+
+\[
+\vb{F}(1, 1) \cdot \vb{T} = 1 - 1 = 0 .
+\]
+
+\[
+\boxed{\vb{F}(1, 1) = \ang{1, -1} \perp \ang{1, 1}}
+\]
+
+\textbf{(c)} For \(c > 0\), \(e^{x - y} = c\) is equivalent (take \(\ln\)) to \(x - y = \ln c\), the line \(y = x - \ln c\), with tangent vector \(\ang{1, 1}\). At every point
+
+\[
+\vb{F} \cdot \ang{1, 1} = e^{x - y}(1 - 1) = 0 .
+\]
+
+\textbf{(d)} \(y' = \dfrac{-e^{x - y}}{e^{x - y}} = -1\), so \(y = -x + b\): lines of slope \(-1\), perpendicular to the equipotential lines. Two of them: \(y = -x + 2\) (through \((1, 1)\)) and \(y = -x\).
+
+\begin{center}
+  \input{../figures/17-1-ex51}
+\end{center}
+
+\[
+\boxed{\text{Flow curves: } y = -x + b\text{, for example } y = -x + 2 \text{ and } y = -x}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+For \(\varphi(x, y) = x^2 + 2y^2\): (a) find \(\vb{F} = \nabla\varphi\); (b) show \(\vb{F}\) is orthogonal to the equipotential curve at \((1, 1)\); (c) show it at every point; (d) sketch two flow curves.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(\varphi_x = 2x\), \(\varphi_y = 4y\).
+
+\[
+\boxed{\vb{F} = \ang{2x, 4y}}
+\]
+
+\textbf{(b)} \(\varphi(1, 1) = 3\), so the equipotential curve is the ellipse \(x^2 + 2y^2 = 3\). Implicit differentiation with respect to \(x\):
+
+\[
+2x + 4y\,y' = 0 \quad\Longrightarrow\quad y' = -\frac{x}{2y} \quad (y \ne 0) .
+\]
+
+A tangent vector is \(\ang{2y, -x}\) (run \(2y\), rise \(-x\)); at \((1, 1)\), \(\vb{T} = \ang{2, -1}\). \(\vb{F}(1, 1) = \ang{2, 4}\) and
+
+\[
+\vb{F}(1, 1) \cdot \vb{T} = 4 - 4 = 0 .
+\]
+
+\[
+\boxed{\vb{F}(1, 1) = \ang{2, 4} \perp \ang{2, -1}}
+\]
+
+\textbf{(c)} At any point \((x, y) \ne (0, 0)\), the vector \(\ang{2y, -x}\) is nonzero and tangent to the ellipse through the point (it also works where \(y = 0\): there it is \(\ang{0, -x}\), vertical, matching the vertical tangent at the ends of the ellipse). Then
+
+\[
+\vb{F} \cdot \ang{2y, -x} = 2x(2y) + 4y(-x) = 4xy - 4xy = 0 .
+\]
+
+At the origin the ``curve'' \(\varphi = 0\) is a single point and \(\vb{F}(0, 0) = \vb{0}\), so there is nothing to check there.
+
+\textbf{(d)} Where \(x \ne 0\):
+
+\[
+y' = \frac{4y}{2x} = \frac{2y}{x} .
+\]
+
+Separate the variables (for \(y \ne 0\)):
+
+\[
+\frac{dy}{y} = \frac{2 \dd x}{x} \quad\Longrightarrow\quad \ln\norm{y} = 2\ln\norm{x} + C = \ln\left(x^2\right) + C \quad\Longrightarrow\quad y = A x^2, \ A \ne 0 .
+\]
+
+\(y = 0\) also works (\(A = 0\)), and on the \(y\)-axis (\(x = 0\)) \(\vb{F} = \ang{0, 4y}\) is vertical, so the \(y\)-axis is a flow curve too. Two flow curves: \(y = x^2\) (through \((1, 1)\)) and \(y = -x^2\). Check at \((1, 1)\): the parabola has slope 2 and the ellipse has slope \(-\frac12\); \(2 \cdot \left(-\frac12\right) = -1\), perpendicular.
+
+\begin{center}
+  \input{../figures/17-1-ex52}
+\end{center}
+
+\[
+\boxed{\text{Flow curves: } y = A x^2 \text{ (and the } y\text{-axis), for example } y = x^2 \text{ and } y = -x^2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+True or false (explain or give a counterexample): (a) \(\vb{F} = \ang{3x^2, 1}\) is a gradient field for both \(\varphi_1 = x^3 + y\) and \(\varphi_2 = y + x^3 + 100\). (b) \(\vb{F} = \dfrac{\ang{y, x}}{\sqrt{x^2 + y^2}}\) is constant in direction and magnitude on the unit circle. (c) \(\vb{F} = \dfrac{\ang{y, x}}{\sqrt{x^2 + y^2}}\) is neither a radial field nor a rotation field.
+\end{exercise}
+\begin{solution}
+\textbf{(a) True.} Compute both gradients:
+
+\[
+\nabla\varphi_1 = \ang{3x^2, 1}, \qquad \nabla\varphi_2 = \ang{3x^2, 1} .
+\]
+
+Both equal \(\vb{F}\). The two potentials differ by the constant 100, and a constant has zero gradient.
+
+\textbf{(b) False.} On the unit circle \(\sqrt{x^2 + y^2} = 1\), so \(\vb{F} = \ang{y, x}\) and \(\norm{\vb{F}} = \sqrt{y^2 + x^2} = 1\): the magnitude is constant. But the direction changes: \(\vb{F}(1, 0) = \ang{0, 1}\) (up) while \(\vb{F}(0, 1) = \ang{1, 0}\) (right). Constant magnitude, not constant direction.
+
+\textbf{(c) True.} Radial means parallel to \(\ang{x, y}\) at every point; by the parallel test that needs \(y \cdot y - x \cdot x = 0\). At \((1, 0)\) this is \(0 - 1 \ne 0\): \(\vb{F}(1, 0) = \ang{0, 1}\) is not along \(\ang{1, 0}\). So \(\vb{F}\) is not radial. A rotation field needs \(\vb{F} \cdot \ang{x, y} = 0\) everywhere, but
+
+\[
+\vb{F} \cdot \ang{x, y} = \frac{yx + xy}{\sqrt{x^2 + y^2}} = \frac{2xy}{\sqrt{x^2 + y^2}},
+\]
+
+which at \((1, 1)\) equals \(\frac{2}{\sqrt2} = \sqrt2 \ne 0\). So \(\vb{F}\) is not a rotation field either.
+
+\[
+\boxed{\text{(a) True} \quad \text{(b) False} \quad \text{(c) True}}
+\]
+\end{solution}
+
+\subsection*{Setup for Exercises 54--56}
+These fields come from physics, which uses the sign convention \(\vb{E} = -\nabla V\) (and \(\vb{F} = -\nabla U\)). Throughout, \(r = \sqrt{x^2 + y^2}\) (in 56, \(r = \sqrt{x^2 + y^2 + z^2}\)) and the domain excludes the origin. ``Radial component'' means the scalar component along the outward unit vector \(\vb{r}/r\), that is, \(\vb{E} \cdot \dfrac{\vb{r}}{r}\). A field \(c(x, y)\,\vb{r}\) with \(c > 0\) points outward from the origin.
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+The potential of a point charge at the origin is \(V(x, y) = \dfrac{k}{\sqrt{x^2 + y^2}}\), \(k > 0\). (a) Find the components of \(\vb{E} = -\nabla V\). (b) Show \(\vb{E}\) points radially outward with radial component \(E_r = \dfrac{k}{r^2}\). (c) Show \(\vb{E}\) is orthogonal to the equipotential curves.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Write \(V = k\left(x^2 + y^2\right)^{-1/2}\). Chain Rule (hold \(y\) constant, \(\frac{\partial}{\partial x}(x^2 + y^2) = 2x\)):
+
+\[
+V_x = k\left(-\frac12\right)\left(x^2 + y^2\right)^{-3/2}(2x) = -\frac{kx}{\left(x^2 + y^2\right)^{3/2}}, \qquad V_y = -\frac{ky}{\left(x^2 + y^2\right)^{3/2}} .
+\]
+
+So \(\vb{E} = -\nabla V = \ang{-V_x, -V_y}\):
+
+\[
+\boxed{E_x = \frac{kx}{\left(x^2 + y^2\right)^{3/2}}, \qquad E_y = \frac{ky}{\left(x^2 + y^2\right)^{3/2}}}
+\]
+
+\textbf{(b) Direction.} \(\vb{E} = \dfrac{k}{r^3}\,\ang{x, y}\) with \(\dfrac{k}{r^3} > 0\), a positive multiple of the position vector, so it points radially outward.
+
+\textbf{Radial component.}
+
+\[
+E_r = \vb{E} \cdot \frac{\ang{x, y}}{r} = \frac{k}{r^3} \cdot \frac{x^2 + y^2}{r} = \frac{k}{r^3} \cdot \frac{r^2}{r} = \frac{k}{r^2} .
+\]
+
+Since \(\vb{E}\) is along \(\vb{r}\), this is also its length.
+
+\[
+\boxed{E_r = \frac{k}{r^2}}
+\]
+
+\textbf{(c)} Equipotential curves: \(V = c\) with \(c > 0\) means \(\sqrt{x^2 + y^2} = \frac{k}{c}\), a circle centered at the origin. A tangent vector of such a circle at \((x, y)\) is \(\ang{-y, x}\) (it is perpendicular to the radius). Then
+
+\[
+\vb{E} \cdot \ang{-y, x} = \frac{k}{r^3}\left(-xy + yx\right) = 0 .
+\]
+
+So \(\vb{E}\) is orthogonal to the equipotential curve at every point of the domain.
+
+\begin{center}
+  \input{../figures/17-1-ex54}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+The potential of an infinite line of charge along the \(z\)-axis is \(V(x, y) = c\ln\left(\dfrac{r_0}{\sqrt{x^2 + y^2}}\right)\), \(c > 0\). (a) Find the components of \(\vb{E} = -\nabla V\). (b) Show \(\vb{E}\) points outward with \(\norm{\vb{E}} = \dfrac{c}{r}\). (c) Show \(\vb{E}\) is orthogonal to the equipotential curves.
+\end{exercise}
+\begin{solution}
+\textbf{Rewrite.} Using \(\ln\frac{a}{b} = \ln a - \ln b\) and \(\ln\sqrt{u} = \frac12\ln u\):
+
+\[
+V = c\ln r_0 - \frac{c}{2}\ln\left(x^2 + y^2\right) .
+\]
+
+\textbf{(a)} \(c\ln r_0\) is a constant. Chain Rule:
+
+\[
+V_x = -\frac{c}{2} \cdot \frac{2x}{x^2 + y^2} = -\frac{cx}{x^2 + y^2}, \qquad V_y = -\frac{cy}{x^2 + y^2} .
+\]
+
+\[
+\boxed{E_x = \frac{cx}{x^2 + y^2}, \qquad E_y = \frac{cy}{x^2 + y^2}}
+\]
+
+\textbf{(b)} \(\vb{E} = \dfrac{c}{r^2}\ang{x, y}\) with \(\dfrac{c}{r^2} > 0\), so it points outward from the origin (away from the line of charge). Its length:
+
+\[
+\norm{\vb{E}} = \frac{c}{r^2}\sqrt{x^2 + y^2} = \frac{c}{r^2} \cdot r = \frac{c}{r} .
+\]
+
+\[
+\boxed{\norm{\vb{E}} = \frac{c}{r}}
+\]
+
+\textbf{(c)} \(V\) is constant exactly when \(r\) is constant (because \(\ln\) is one-to-one), so the equipotential curves are circles centered at the origin, with tangent vectors \(\ang{-y, x}\). Then
+
+\[
+\vb{E} \cdot \ang{-y, x} = \frac{c}{r^2}\left(-xy + yx\right) = 0 .
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+The gravitational potential is \(U(r) = \dfrac{GMm}{r}\) with \(r = \sqrt{x^2 + y^2 + z^2}\). (a) Find the components of \(\vb{F} = -\nabla U\). (b) Show \(\vb{F}\) points radially outward from \(M\) with radial component \(\dfrac{GMm}{r^2}\). (c) Show \(\vb{F}\) is orthogonal to the equipotential surfaces.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \(U = GMm\left(x^2 + y^2 + z^2\right)^{-1/2}\). As in Exercise 41,
+
+\[
+U_x = -\frac{GMm\,x}{r^3}, \qquad U_y = -\frac{GMm\,y}{r^3}, \qquad U_z = -\frac{GMm\,z}{r^3} .
+\]
+
+\[
+\boxed{\vb{F} = -\nabla U = \frac{GMm}{r^3}\ang{x, y, z} = \ang{\frac{GMm\,x}{r^3},\ \frac{GMm\,y}{r^3},\ \frac{GMm\,z}{r^3}}}
+\]
+
+\textbf{(b)} \(G, M, m > 0\), so \(\dfrac{GMm}{r^3} > 0\) and \(\vb{F}\) is a positive multiple of the position vector \(\ang{x, y, z}\) (measured from \(M\) at the origin): it points radially outward. Radial component:
+
+\[
+\vb{F} \cdot \frac{\ang{x, y, z}}{r} = \frac{GMm}{r^3} \cdot \frac{x^2 + y^2 + z^2}{r} = \frac{GMm}{r^3} \cdot \frac{r^2}{r} = \frac{GMm}{r^2} .
+\]
+
+\[
+\boxed{F(r) = \frac{GMm}{r^2}}
+\]
+
+\textbf{(c)} The equipotential surfaces \(U = c > 0\) are the spheres \(r = \frac{GMm}{c}\), that is, \(x^2 + y^2 + z^2 = a^2\). By the theorem on level surfaces, the normal of this sphere at \((x, y, z)\) is \(\nabla\left(x^2 + y^2 + z^2\right) = \ang{2x, 2y, 2z}\), and every tangent vector \(\vb{T}\) of the sphere satisfies \(\ang{x, y, z} \cdot \vb{T} = 0\). Since \(\vb{F}\) is a multiple of \(\ang{x, y, z}\), also \(\vb{F} \cdot \vb{T} = 0\): \(\vb{F}\) is orthogonal to the equipotential surfaces.
+
+\textbf{Remark on the sign.} Gravity attracts, so the physical force on \(m\) points toward \(M\). That happens with the usual potential \(U = -\dfrac{GMm}{r}\). With the potential given in the exercise, \(-\nabla U\) points away from \(M\), which is what part (b) asks us to show. The computation above follows the exercise as stated.
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+For \(\vb{F}(x, y) = \ang{f(x, y), g(x, y)}\) on \(\R^2\), explain why the flow curves satisfy \(y' = \dfrac{g(x, y)}{f(x, y)}\) and are everywhere tangent to the field.
+\end{exercise}
+\begin{solution}
+\textbf{What a flow curve is.} A flow curve is the path of a particle carried by the field: a curve \(\vb{r}(t) = \ang{x(t), y(t)}\) whose velocity at each moment equals the field at the particle's position,
+
+\[
+\vb{r}'(t) = \vb{F}\bigl(x(t), y(t)\bigr), \qquad \text{that is} \qquad \frac{dx}{dt} = f(x, y), \quad \frac{dy}{dt} = g(x, y) .
+\]
+
+\textbf{Tangent to the field.} The velocity \(\vb{r}'(t)\) is a tangent vector of the curve. It equals \(\vb{F}\), so at every point of the curve the field vector is tangent to the curve.
+
+\textbf{The equation \(y' = g/f\).} Near a point where \(f \ne 0\), \(\dfrac{dx}{dt} = f \ne 0\), so \(x\) is strictly increasing or decreasing in \(t\) and the curve can be written as a graph \(y = y(x)\). By the Chain Rule, \(\dfrac{dy}{dt} = \dfrac{dy}{dx} \cdot \dfrac{dx}{dt}\), so
+
+\[
+y'(x) = \frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{g(x, y)}{f(x, y)} .
+\]
+
+\textbf{Conversely.} If \(y = y(x)\) solves \(y' = \dfrac{g}{f}\), its tangent vector \(\ang{1, y'} = \ang{1, \frac{g}{f}} = \dfrac{1}{f}\ang{f, g}\) is a multiple of \(\vb{F}\), so the graph is tangent to the field at every point: it is a flow curve (traced in the direction of \(\vb{F}\)).
+
+\[
+\boxed{\text{Slope of the curve} = \frac{dy/dt}{dx/dt} = \frac{g}{f} = \text{slope of the arrow } \vb{F}\text{, so the curve follows the arrows.}}
+\]
+
+Where \(f = 0\) but \(g \ne 0\) the arrow is vertical; there the flow curve has a vertical tangent and one uses \(\dfrac{dx}{dy} = \dfrac{f}{g}\) instead.
+\end{solution}
+
+\subsection*{Method for Exercises 58--61}
+Each solution writes the flow equation \(y' = \dfrac{g}{f}\), solves it (by direct integration or separation of variables), states the direction of motion from the sign of \(f\) (or of \(g\)), and lists the points where \(\vb{F} = \vb{0}\) (a particle placed there does not move). Figures: the field in light blue (scaled by 0.22), the flow curves green.
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Find and graph the flow curves of \(\vb{F} = \ang{1, x}\).
+\end{exercise}
+\begin{solution}
+\textbf{Equation.} \(f = 1 \ne 0\) everywhere, so
+
+\[
+y' = \frac{x}{1} = x .
+\]
+
+\textbf{Solve.} Integrate both sides with respect to \(x\):
+
+\[
+y = \int x \dd x = \frac{x^2}{2} + C .
+\]
+
+\textbf{Direction.} \(f = 1 > 0\), so particles move to the right along each parabola: down on the left half, up on the right half. \(\vb{F}\) is never \(\vb{0}\).
+
+\textbf{Check.} \(\frac{d}{dx}\left(\frac{x^2}{2} + C\right) = x = \frac{g}{f}\).
+
+\begin{center}
+  \input{../figures/17-1-ex58}
+\end{center}
+
+\[
+\boxed{y = \frac{x^2}{2} + C \text{ (upward parabolas, traced left to right)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+Find and graph the flow curves of \(\vb{F} = \ang{x, x}\).
+\end{exercise}
+\begin{solution}
+\textbf{Zeros.} \(\vb{F}(0, y) = \ang{0, 0}\): every point of the \(y\)-axis is a stationary point.
+
+\textbf{Equation.} For \(x \ne 0\):
+
+\[
+y' = \frac{x}{x} = 1 .
+\]
+
+\textbf{Solve.} \(y = x + C\), lines of slope 1. Because the \(y\)-axis consists of stationary points, a particle never crosses it, so each line splits into two flow curves: the part with \(x > 0\) and the part with \(x < 0\).
+
+\textbf{Direction.} For \(x > 0\), \(f = x > 0\): particles move up and to the right, away from the \(y\)-axis. For \(x < 0\), \(f < 0\): they move down and to the left, again away from the \(y\)-axis. The speed \(\norm{\vb{F}} = \sqrt2\,\norm{x}\) grows with distance from the \(y\)-axis.
+
+\begin{center}
+  \input{../figures/17-1-ex59}
+\end{center}
+
+\[
+\boxed{y = x + C \text{ with } x > 0 \text{ or } x < 0\text{, moving away from the } y\text{-axis; points of the } y\text{-axis do not move}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Find and graph the flow curves of \(\vb{F} = \ang{y, x}\), using \(\frac{d}{dx}(y^2) = 2y\,y'\).
+\end{exercise}
+\begin{solution}
+\textbf{Equation.} Where \(y \ne 0\):
+
+\[
+y' = \frac{x}{y} \quad\Longrightarrow\quad y\,y' = x .
+\]
+
+\textbf{Solve.} By the hint, \(y\,y' = \frac12\,\frac{d}{dx}\left(y^2\right)\). So
+
+\[
+\frac{d}{dx}\left(\frac{y^2}{2}\right) = x \quad\Longrightarrow\quad \frac{y^2}{2} = \frac{x^2}{2} + C_1 \quad\Longrightarrow\quad y^2 - x^2 = C, \quad C = 2C_1 .
+\]
+
+\textbf{Shape.} For \(C > 0\): hyperbolas opening up and down. For \(C < 0\): hyperbolas opening left and right. For \(C = 0\): the lines \(y = x\) and \(y = -x\). On the \(x\)-axis (\(y = 0\), \(x \ne 0\)) \(\vb{F} = \ang{0, x}\) is vertical, matching the vertical tangents of the left--right hyperbolas there.
+
+\textbf{Direction.} \(\vb{F}(0, 1) = \ang{1, 0}\): on the upper branches particles move to the right. On the line \(y = x\), \(\vb{F} = \ang{x, x}\) points away from the origin; on \(y = -x\), \(\vb{F} = \ang{-x, x}\) points toward the origin. Particles come in along \(y = -x\) and leave along \(y = x\). The origin is the only stationary point.
+
+\textbf{Check.} Differentiate \(y^2 - x^2 = C\): \(2y\,y' - 2x = 0\), so \(y' = \frac{x}{y} = \frac{g}{f}\).
+
+\begin{center}
+  \input{../figures/17-1-ex60}
+\end{center}
+
+\[
+\boxed{y^2 - x^2 = C \text{ (hyperbolas, and the lines } y = \pm x \text{ when } C = 0\text{)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+Find and graph the flow curves of \(\vb{F} = \ang{-y, x}\).
+\end{exercise}
+\begin{solution}
+\textbf{Equation.} Where \(y \ne 0\):
+
+\[
+y' = \frac{x}{-y} \quad\Longrightarrow\quad y\,y' = -x .
+\]
+
+\textbf{Solve.} As in Exercise 60, \(y\,y' = \frac{d}{dx}\left(\frac{y^2}{2}\right)\):
+
+\[
+\frac{y^2}{2} = -\frac{x^2}{2} + C_1 \quad\Longrightarrow\quad x^2 + y^2 = C, \quad C = 2C_1 .
+\]
+
+Since \(x^2 + y^2 \ge 0\), we need \(C \ge 0\); for \(C = a^2 > 0\) these are circles of radius \(a\) centered at the origin. On the \(x\)-axis \(\vb{F} = \ang{0, x}\) is vertical, matching the vertical tangents of the circles there.
+
+\textbf{Direction.} \(\vb{F}(1, 0) = \ang{0, 1}\) points up on the right side, so particles go counterclockwise. The origin is the only stationary point.
+
+\textbf{Check.} Differentiate \(x^2 + y^2 = C\): \(2x + 2y\,y' = 0\), \(y' = -\frac{x}{y} = \frac{g}{f}\).
+
+\begin{center}
+  \input{../figures/17-1-ex61}
+\end{center}
+
+\[
+\boxed{x^2 + y^2 = a^2 \text{ (circles centered at the origin, traced counterclockwise)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+With the polar unit vectors \(\vb{u}_r\) and \(\vb{u}_\theta\) (pointing in the directions of increasing \(r\) and increasing \(\theta\)), show that for \(r > 0\): \(\vb{u}_r = \cos\theta\,\vb{i} + \sin\theta\,\vb{j}\), \(\vb{u}_\theta = -\sin\theta\,\vb{i} + \cos\theta\,\vb{j}\), \(\vb{i} = \vb{u}_r\cos\theta - \vb{u}_\theta\sin\theta\), \(\vb{j} = \vb{u}_r\sin\theta + \vb{u}_\theta\cos\theta\).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} At the point \(P\) with polar coordinates \((r, \theta)\), \(r > 0\), \(\vb{u}_r\) is the unit vector pointing away from the origin along the ray through \(P\), and \(\vb{u}_\theta\) is the unit vector perpendicular to it, turned \(90^\circ\) counterclockwise (the direction in which \(P\) moves when \(\theta\) increases and \(r\) is fixed).
+
+\begin{center}
+  \input{../figures/17-1-ex62}
+\end{center}
+
+\textbf{\(\vb{u}_r\).} The ray through \(P\) makes the angle \(\theta\) with the positive \(x\)-axis, and \(\vb{u}_r\) is parallel to that ray with length 1. A unit vector at angle \(\theta\) has components \(\ang{\cos\theta, \sin\theta}\) (Section 13.1). So
+
+\[
+\vb{u}_r = \cos\theta\,\vb{i} + \sin\theta\,\vb{j} .
+\]
+
+\textbf{\(\vb{u}_\theta\).} Turning \(\vb{u}_r\) by \(90^\circ\) counterclockwise gives the unit vector at angle \(\theta + \frac{\pi}{2}\):
+
+\[
+\vb{u}_\theta = \cos\left(\theta + \frac{\pi}{2}\right)\vb{i} + \sin\left(\theta + \frac{\pi}{2}\right)\vb{j} = -\sin\theta\,\vb{i} + \cos\theta\,\vb{j},
+\]
+
+using \(\cos(\theta + \frac{\pi}{2}) = -\sin\theta\) and \(\sin(\theta + \frac{\pi}{2}) = \cos\theta\). Second way: the position \(\ang{r\cos\theta, r\sin\theta}\) changes with \(\theta\) at the rate \(\ang{-r\sin\theta, r\cos\theta} = r\ang{-\sin\theta, \cos\theta}\), whose direction is \(\ang{-\sin\theta, \cos\theta}\).
+
+\textbf{Check of the pair.} \(\norm{\vb{u}_r}^2 = \cos^2\theta + \sin^2\theta = 1\), \(\norm{\vb{u}_\theta}^2 = \sin^2\theta + \cos^2\theta = 1\), and \(\vb{u}_r \cdot \vb{u}_\theta = -\cos\theta\sin\theta + \sin\theta\cos\theta = 0\).
+
+\textbf{\(\vb{i}\).} Substitute the two formulas:
+
+\[
+\begin{aligned}
+\vb{u}_r\cos\theta - \vb{u}_\theta\sin\theta &= \left(\cos^2\theta\,\vb{i} + \sin\theta\cos\theta\,\vb{j}\right) - \left(-\sin^2\theta\,\vb{i} + \cos\theta\sin\theta\,\vb{j}\right) \\
+&= \left(\cos^2\theta + \sin^2\theta\right)\vb{i} + \left(\sin\theta\cos\theta - \cos\theta\sin\theta\right)\vb{j} = \vb{i} .
+\end{aligned}
+\]
+
+\textbf{\(\vb{j}\).}
+
+\[
+\begin{aligned}
+\vb{u}_r\sin\theta + \vb{u}_\theta\cos\theta &= \left(\sin\theta\cos\theta\,\vb{i} + \sin^2\theta\,\vb{j}\right) + \left(-\sin\theta\cos\theta\,\vb{i} + \cos^2\theta\,\vb{j}\right) \\
+&= 0\,\vb{i} + \left(\sin^2\theta + \cos^2\theta\right)\vb{j} = \vb{j} .
+\end{aligned}
+\]
+
+\[
+\boxed{\begin{gathered} \vb{u}_r = \cos\theta\,\vb{i} + \sin\theta\,\vb{j}, \qquad \vb{u}_\theta = -\sin\theta\,\vb{i} + \cos\theta\,\vb{j} \\ \vb{i} = \vb{u}_r\cos\theta - \vb{u}_\theta\sin\theta, \qquad \vb{j} = \vb{u}_r\sin\theta + \vb{u}_\theta\cos\theta \end{gathered}}
+\]
+
+Note: \(r > 0\) is needed because at the origin there is no ray, so \(\theta\) and the directions \(\vb{u}_r\), \(\vb{u}_\theta\) are not defined.
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Verify that the relations of Exercise 62 are consistent when \(\theta = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\).
+\end{exercise}
+\begin{solution}
+For each angle we compute \(\vb{u}_r\) and \(\vb{u}_\theta\) from the first two formulas, check they point the right way at the corresponding point of the unit circle, and then substitute into the formulas for \(\vb{i}\) and \(\vb{j}\).
+
+\textbf{\(\theta = 0\)} (point \((1, 0)\)): \(\cos 0 = 1\), \(\sin 0 = 0\), so \(\vb{u}_r = \vb{i}\) (outward, to the right) and \(\vb{u}_\theta = \vb{j}\) (counterclockwise, up). Then
+
+\[
+\vb{u}_r \cdot 1 - \vb{u}_\theta \cdot 0 = \vb{i}, \qquad \vb{u}_r \cdot 0 + \vb{u}_\theta \cdot 1 = \vb{j} .
+\]
+
+\textbf{\(\theta = \frac{\pi}{2}\)} (point \((0, 1)\)): \(\cos = 0\), \(\sin = 1\), so \(\vb{u}_r = \vb{j}\) (up, outward) and \(\vb{u}_\theta = -\vb{i}\) (left, counterclockwise at the top). Then
+
+\[
+\vb{u}_r \cdot 0 - \vb{u}_\theta \cdot 1 = -(-\vb{i}) = \vb{i}, \qquad \vb{u}_r \cdot 1 + \vb{u}_\theta \cdot 0 = \vb{j} .
+\]
+
+\textbf{\(\theta = \pi\)} (point \((-1, 0)\)): \(\cos = -1\), \(\sin = 0\), so \(\vb{u}_r = -\vb{i}\) (left, outward) and \(\vb{u}_\theta = -\vb{j}\) (down, counterclockwise on the left). Then
+
+\[
+\vb{u}_r(-1) - \vb{u}_\theta \cdot 0 = -(-\vb{i}) = \vb{i}, \qquad \vb{u}_r \cdot 0 + \vb{u}_\theta(-1) = -(-\vb{j}) = \vb{j} .
+\]
+
+\textbf{\(\theta = \frac{3\pi}{2}\)} (point \((0, -1)\)): \(\cos = 0\), \(\sin = -1\), so \(\vb{u}_r = -\vb{j}\) (down, outward) and \(\vb{u}_\theta = \vb{i}\) (right, counterclockwise at the bottom). Then
+
+\[
+\vb{u}_r \cdot 0 - \vb{u}_\theta(-1) = \vb{i}, \qquad \vb{u}_r(-1) + \vb{u}_\theta \cdot 0 = -(-\vb{j}) = \vb{j} .
+\]
+
+\[
+\boxed{\begin{gathered}\text{In all four cases the formulas return } \vb{i} \text{ and } \vb{j}\text{,} \\ \text{and } \vb{u}_r, \vb{u}_\theta \text{ point outward and counterclockwise as they should.}\end{gathered}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 64--67}
+A field \(\vb{F} = f(r, \theta)\,\vb{u}_r + g(r, \theta)\,\vb{u}_\theta\) is converted by substituting \(\vb{u}_r = \cos\theta\,\vb{i} + \sin\theta\,\vb{j}\), \(\vb{u}_\theta = -\sin\theta\,\vb{i} + \cos\theta\,\vb{j}\) and then \(\cos\theta = \dfrac{x}{r}\), \(\sin\theta = \dfrac{y}{r}\), \(r = \sqrt{x^2 + y^2}\) (valid for \(r > 0\)). Exercise 67 goes the other way with the formulas for \(\vb{i}\) and \(\vb{j}\).
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Sketch \(\vb{F} = \vb{u}_r\) and express it in Cartesian coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Convert.}
+
+\[
+\vb{F} = \vb{u}_r = \cos\theta\,\vb{i} + \sin\theta\,\vb{j} = \frac{x}{r}\,\vb{i} + \frac{y}{r}\,\vb{j} = \frac{\ang{x, y}}{\sqrt{x^2 + y^2}}, \qquad (x, y) \ne (0, 0) .
+\]
+
+\textbf{Sketch.} At each point the arrow has length 1 and points directly away from the origin (the unit radial field of Exercise 18).
+
+\begin{center}
+  \input{../figures/17-1-ex64}
+\end{center}
+
+\[
+\boxed{\vb{u}_r = \frac{\ang{x, y}}{\sqrt{x^2 + y^2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Sketch \(\vb{F} = \vb{u}_\theta\) and express it in Cartesian coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Convert.}
+
+\[
+\vb{F} = \vb{u}_\theta = -\sin\theta\,\vb{i} + \cos\theta\,\vb{j} = -\frac{y}{r}\,\vb{i} + \frac{x}{r}\,\vb{j} = \frac{\ang{-y, x}}{\sqrt{x^2 + y^2}}, \qquad (x, y) \ne (0, 0) .
+\]
+
+\textbf{Sketch.} \(\ang{-y, x} \cdot \ang{x, y} = 0\), so the arrows are tangent to circles centered at the origin; \(\vb{F}(1, 0) = \ang{0, 1}\) shows they go counterclockwise; all have length \(\frac{r}{r} = 1\).
+
+\begin{center}
+  \input{../figures/17-1-ex65}
+\end{center}
+
+\[
+\boxed{\vb{u}_\theta = \frac{\ang{-y, x}}{\sqrt{x^2 + y^2}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+Sketch \(\vb{F} = r\,\vb{u}_\theta\) and express it in Cartesian coordinates.
+\end{exercise}
+\begin{solution}
+\textbf{Convert.} Multiply the result of Exercise 65 by \(r = \sqrt{x^2 + y^2}\):
+
+\[
+\vb{F} = r\left(-\sin\theta\,\vb{i} + \cos\theta\,\vb{j}\right) = -r\sin\theta\,\vb{i} + r\cos\theta\,\vb{j} = -y\,\vb{i} + x\,\vb{j} .
+\]
+
+The formula \(\ang{-y, x}\) also makes sense at the origin, where it gives \(\vb{0}\), so the field extends to all of \(\R^2\).
+
+\textbf{Sketch.} Counterclockwise rotation, tangent to circles, with length \(\norm{\vb{F}} = r\), growing with distance from the origin (the field of Exercise 34).
+
+\begin{center}
+  \input{../figures/17-1-ex66}
+\end{center}
+
+\[
+\boxed{r\,\vb{u}_\theta = \ang{-y, x}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+Write \(\vb{F} = \ang{-y, x}\) in polar coordinates and sketch it.
+\end{exercise}
+\begin{solution}
+\textbf{Substitute.} \(\vb{F} = -y\,\vb{i} + x\,\vb{j}\) with \(x = r\cos\theta\), \(y = r\sin\theta\), and \(\vb{i}\), \(\vb{j}\) from Exercise 62:
+
+\[
+\vb{F} = -r\sin\theta\left(\cos\theta\,\vb{u}_r - \sin\theta\,\vb{u}_\theta\right) + r\cos\theta\left(\sin\theta\,\vb{u}_r + \cos\theta\,\vb{u}_\theta\right) .
+\]
+
+\textbf{Collect the \(\vb{u}_r\) terms:}
+
+\[
+\left(-r\sin\theta\cos\theta + r\cos\theta\sin\theta\right)\vb{u}_r = 0\,\vb{u}_r .
+\]
+
+\textbf{Collect the \(\vb{u}_\theta\) terms:}
+
+\[
+\left(r\sin^2\theta + r\cos^2\theta\right)\vb{u}_\theta = r\,\vb{u}_\theta .
+\]
+
+So \(\vb{F} = r\,\vb{u}_\theta\), in agreement with Exercise 66.
+
+\textbf{Sketch.} The same picture as in Exercise 66: arrows tangent to circles, counterclockwise, length \(r\).
+
+\begin{center}
+  \input{../figures/17-1-ex66}
+\end{center}
+
+\[
+\boxed{\vb{F} = r\,\vb{u}_\theta}
+\]
+\end{solution}
+
+\end{document}
