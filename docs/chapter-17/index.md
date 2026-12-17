@@ -4,3 +4,5 @@ Worked solutions, one page per section.
 
 - [17.1 Vector Fields](17-1.md)
 - [17.2 Line Integrals](17-2.md)
+- [17.3 Conservative Vector Fields](17-3.md)
+- [17.4 Green's Theorem](17-4.md)
