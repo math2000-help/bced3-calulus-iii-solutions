@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x={(-0.42cm,-0.36cm)}, y={(0.8cm,0cm)}, z={(0cm,0.8cm)}]
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, black!70] (0,0,0) -- (4.2,0,0) node[below left] {$x$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, black!70] (0,0,0) -- (0,4.2,0) node[right] {$y$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, black!70] (0,0,0) -- (0,0,4.2) node[above] {$z$};
+  \draw[red!80!black, line width=1pt] (0,0,0) -- (0.105,0.07,0.21) -- (0.21,0.14,0.42) -- (0.315,0.21,0.63) -- (0.42,0.28,0.84) -- (0.525,0.35,1.05) -- (0.63,0.42,1.26) -- (0.735,0.49,1.47) -- (0.84,0.56,1.68) -- (0.945,0.63,1.89) -- (1.05,0.7,2.1) -- (1.19,0.945,2.24) -- (1.33,1.19,2.38) -- (1.47,1.435,2.52) -- (1.61,1.68,2.66) -- (1.75,1.925,2.8) -- (1.89,2.17,2.94) -- (2.03,2.415,3.08) -- (2.17,2.66,3.22) -- (2.31,2.905,3.36) -- (2.45,3.15,3.5);
+  \draw[-{Stealth[length=5pt,width=4pt]}, red!80!black, line width=1pt] (0.525,0.35,1.05) -- (0.63,0.42,1.26);
+  \draw[-{Stealth[length=5pt,width=4pt]}, red!80!black, line width=1pt] (1.75,1.925,2.8) -- (1.89,2.17,2.94);
+  \fill (0,0,0) circle (1.5pt) node[below right, font=\scriptsize] {$(0,0,0)$};
+  \fill (1.05,0.7,2.1) circle (1.5pt) node[left, font=\scriptsize] {$(3,2,6)$};
+  \fill (2.45,3.15,3.5) circle (1.5pt) node[right, font=\scriptsize] {$(7,9,10)$};
+  \draw[black!35, dashed] (2.45,3.15,3.5) -- (2.45,3.15,0) -- (0,0,0);
+\end{tikzpicture}
