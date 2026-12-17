@@ -6,3 +6,4 @@ Worked solutions, one page per section.
 - [17.2 Line Integrals](17-2.md)
 - [17.3 Conservative Vector Fields](17-3.md)
 - [17.4 Green's Theorem](17-4.md)
+- [17.5 Divergence and Curl](17-5.md)
