@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1.0cm, y=1.0cm]
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, black!70] (-0.5,0) -- (4.2,0) node[right] {$x$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, black!70] (0,-0.5) -- (0,3.4) node[above] {$y$};
+  \draw[red!80!black, line width=1.1pt] (0,0) -- (3,0);
+  \draw[-{Stealth[length=5pt,width=4pt]}, red!80!black, line width=1.1pt] (1.62,0) -- (1.74,0);
+  \draw[red!80!black, line width=1.1pt] (3,0) -- (3,2.2);
+  \draw[-{Stealth[length=5pt,width=4pt]}, red!80!black, line width=1.1pt] (3,1.188) -- (3,1.276);
+  \draw[blue!75!black, line width=1.1pt] (0,0) -- (0,2.2);
+  \draw[-{Stealth[length=5pt,width=4pt]}, blue!75!black, line width=1.1pt] (0,1.188) -- (0,1.276);
+  \draw[blue!75!black, line width=1.1pt] (0,2.2) -- (3,2.2);
+  \draw[-{Stealth[length=5pt,width=4pt]}, blue!75!black, line width=1.1pt] (1.62,2.2) -- (1.74,2.2);
+  \fill[black] (0,0) circle (1.5pt) node[below left, font=\scriptsize, fill=white, inner sep=1pt] {$A(0,0)$};
+  \fill[black] (3,2.2) circle (1.5pt) node[above right, font=\scriptsize, fill=white, inner sep=1pt] {$B(x,y)$};
+  \fill[black] (3,0) circle (1.5pt) node[below, font=\scriptsize, fill=white, inner sep=1pt] {$(x,0)$};
+  \fill[black] (0,2.2) circle (1.5pt) node[left, font=\scriptsize, fill=white, inner sep=1pt] {$(0,y)$};
+  \node[anchor=south, font=\scriptsize, text=red!80!black, fill=white, inner sep=1pt] at (1.5,0.05) {$C_1$};
+  \node[anchor=west, font=\scriptsize, text=red!80!black, fill=white, inner sep=1pt] at (3.05,1.1) {$C_1$};
+  \node[anchor=east, font=\scriptsize, text=blue!75!black, fill=white, inner sep=1pt] at (-0.05,1.1) {$C_2$};
+  \node[anchor=south, font=\scriptsize, text=blue!75!black, fill=white, inner sep=1pt] at (1.5,2.25) {$C_2$};
+\end{tikzpicture}
