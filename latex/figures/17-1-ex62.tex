@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1.0cm, y=1.0cm]
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, black!70] (-0.4,0) -- (4.6,0) node[right] {$x$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, black!70] (0,-0.4) -- (0,3.6) node[above] {$y$};
+  \draw[black!60] (0,0) -- (2.13,1.491);
+  \draw[black!60] (0.8,0) arc (0:35:0.8) node[midway, right, font=\scriptsize] {$\theta$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, blue!75!black, line width=1pt] (2.13,1.491) -- (3.33,1.491);
+  \node[right, font=\scriptsize, text=blue!75!black, fill=white, inner sep=1pt] at (3.63,1.491) {$\mathbf{i}$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, blue!75!black, line width=1pt] (2.13,1.491) -- (2.13,2.691);
+  \node[above, font=\scriptsize, text=blue!75!black, fill=white, inner sep=1pt] at (2.13,2.841) {$\mathbf{j}$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, red!80!black, line width=1pt] (2.13,1.491) -- (3.113,2.18);
+  \node[above right, font=\scriptsize, text=red!80!black, fill=white, inner sep=1pt] at (3.195,2.237) {$\mathbf{u}_r$};
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, green!50!black, line width=1pt] (2.13,1.491) -- (1.442,2.474);
+  \node[above left, font=\scriptsize, text=green!50!black, fill=white, inner sep=1pt] at (1.384,2.556) {$\mathbf{u}_\theta$};
+  \draw[black!60] (2.68,1.491) arc (0:35:0.55) node[midway, right, font=\scriptsize] {$\theta$};
+  \fill[black] (2.13,1.491) circle (1.5pt);
+  \node[left, font=\scriptsize, text=black, fill=white, inner sep=1pt] at (2.28,1.241) {$(r,\theta)$};
+\end{tikzpicture}
