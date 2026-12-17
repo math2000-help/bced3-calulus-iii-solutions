@@ -1,3 +1,5 @@
-# Chapter 17: Vector Calculus
+# Chapter 17 Vector Calculus
 
-Sections appear in the menu as you add them.
+Worked solutions, one page per section.
+
+- [17.1 Vector Fields](17-1.md)
