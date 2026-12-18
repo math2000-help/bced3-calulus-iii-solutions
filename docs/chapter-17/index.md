@@ -9,3 +9,4 @@ Worked solutions, one page per section.
 - [17.5 Divergence and Curl](17-5.md)
 - [17.6 Surface Integrals](17-6.md)
 - [17.7 Stokes' Theorem](17-7.md)
+- [17.8 Divergence Theorem](17-8.md)
