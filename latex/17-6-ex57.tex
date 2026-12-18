@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.825cm,-0.675cm)}, y={(1.5cm,0cm)}, z={(0cm,1.5cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-1.4, xmax=1.4, ymin=-1.4, ymax=1.4, zmin=0, zmax=1.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:1.4,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,1.4,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,1.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.6, draw=black!25, line width=0.1pt, samples=36, samples y=6, domain=0:6.2832, y domain=0:1] ({y*cos(x)}, {y*sin(x)}, {y});
+  \draw[green!50!black, thick, -{Stealth[length=4pt]}] (axis cs:0.5732,0.1773,0.6) -- (axis cs:0.8025,0.2482,0.84);
+  \draw[green!50!black, thick, -{Stealth[length=4pt]}] (axis cs:0.0424,0.5985,0.6) -- (axis cs:0.0594,0.8379,0.84);
+  \draw[green!50!black, thick, -{Stealth[length=4pt]}] (axis cs:-0.5424,0.2564,0.6) -- (axis cs:-0.7594,0.359,0.84);
+  \draw[green!50!black, thick, -{Stealth[length=4pt]}] (axis cs:-0.3922,-0.4541,0.6) -- (axis cs:-0.5491,-0.6357,0.84);
+  \draw[green!50!black, thick, -{Stealth[length=4pt]}] (axis cs:0.2811,-0.5301,0.6) -- (axis cs:0.3936,-0.7421,0.84);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, axis equal image, width=5.5cm, xmin=-2.8, xmax=2.8, ymin=-2.6, ymax=2.9, xtick=\empty, ytick=\empty, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$z$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black, thick, variable=\t, domain=0:6.2832, samples=160, smooth] ({2*cos(\t)}, {2*sin(\t)});
+  \addplot[red!80!black, ultra thick, variable=\t, domain=0.6435:2.4981, samples=60, smooth] ({2*cos(\t)}, {2*sin(\t)});
+  \addplot[black!55, thick, dashed] coordinates {(-2.6,1.2) (2.6,1.2)};
+  \addplot[magenta!80!black, thick] coordinates {(0,0) (1.6,1.2)};
+  \addplot[black!55, thin] coordinates {(0,0) (0,2)};
+  \node[font=\scriptsize, text=black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1,0.5) {$a$};
+  \node[font=\scriptsize, text=black, anchor=west, inner sep=1pt] at (axis cs:0.22,0.75) {$u_0$};
+  \draw[thick, <->] (axis cs:2.45,1.2) -- (axis cs:2.45,2);
+  \draw[thin, black!50] (axis cs:0.1,2) -- (axis cs:2.55,2);
+  \node[font=\scriptsize, text=black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2.5,1.6) {$h$};
+  \node[font=\scriptsize, text=black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-2.4,1.2) {$z=a-h$};
+  \addplot[only marks, mark=*, mark size=1.4pt] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}

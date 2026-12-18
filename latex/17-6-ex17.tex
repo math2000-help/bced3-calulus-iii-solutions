@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.4297cm,-0.3516cm)}, y={(0.625cm,0cm)}, z={(0cm,0.3462cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-3.6, xmax=3.6, ymin=-3.6, ymax=3.6, zmin=0, zmax=13, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:3.6,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,3.6,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,13)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=18, samples y=8, domain=0:3.1416, y domain=0:3] ({y*cos(x)}, {y*sin(x)}, {4*y});
+  \addplot3[red!80!black, thick, variable=\t, domain=0:3.1416, samples=120, samples y=0, smooth] ({3*cos(\t)}, {3*sin(\t)}, {12});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(3,0,12)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:3,0,12) {$(3,0,12)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(-3,0,12)};
+  \node[font=\scriptsize, anchor=south east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:-3,0,12) {$(-3,0,12)$};
+\end{axis}
+\end{tikzpicture}
