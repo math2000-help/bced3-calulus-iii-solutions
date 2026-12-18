@@ -1,7 +1,0 @@
-\begin{tikzpicture}
-\begin{axis}[x={(-0.3474cm,-0.2842cm)}, y={(0.6316cm,0cm)}, z={(0cm,0.6316cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-3.8, xmax=3.8, ymin=-3.8, ymax=3.8, zmin=-1.6, zmax=1.8, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:3.8,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,3.8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,1.8)}, anchor=south}]
-  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.75, draw=black!25, line width=0.1pt, samples=24, samples y=48, domain=0:6.2832, y domain=0:6.2832] ({(2.5+cos(x))*cos(y)}, {(2.5+cos(x))*sin(y)}, {sin(x)});
-  \addplot3[red!80!black, very thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({2.5+cos(\t)}, {0}, {sin(\t)});
-  \addplot3[green!50!black, very thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({2.5*cos(\t)}, {2.5*sin(\t)}, {1});
-\end{axis}
-\end{tikzpicture}
