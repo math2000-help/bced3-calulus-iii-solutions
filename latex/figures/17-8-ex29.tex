@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.462cm,-0.378cm)}, y={(0.84cm,0cm)}, z={(0cm,0.84cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=5, ymin=0, ymax=5, zmin=0, zmax=5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:5,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!12) color=(red!50)}, point meta=z, opacity=0.7, draw=black!25, line width=0.1pt, samples=12, samples y=12, domain=0:1, y domain=0:1] ({(1-x)*(2)+x*((1-y)*(0)+y*(0))}, {(1-x)*(0)+x*((1-y)*(2)+y*(0))}, {(1-x)*(0)+x*((1-y)*(0)+y*(2))});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.45, draw=black!25, line width=0.1pt, samples=12, samples y=12, domain=0:1, y domain=0:1] ({(1-x)*(4)+x*((1-y)*(0)+y*(0))}, {(1-x)*(0)+x*((1-y)*(4)+y*(0))}, {(1-x)*(0)+x*((1-y)*(0)+y*(4))});
+  \draw[blue!80!black, thick] (axis cs:4,0,0) -- (axis cs:0,4,0);
+  \draw[blue!80!black, thick] (axis cs:0,4,0) -- (axis cs:0,0,4);
+  \draw[blue!80!black, thick] (axis cs:0,0,4) -- (axis cs:4,0,0);
+  \draw[red!80!black, thick] (axis cs:2,0,0) -- (axis cs:0,2,0);
+  \draw[red!80!black, thick] (axis cs:0,2,0) -- (axis cs:0,0,2);
+  \draw[red!80!black, thick] (axis cs:0,0,2) -- (axis cs:2,0,0);
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(4,0,0)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:4,0,0) {$(4,0,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,4,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,4,0) {$(0,4,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,4)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,4) {$(0,0,4)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(2,0,0)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:2,0,0) {$(2,0,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,2,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,2,0) {$(0,2,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,2)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,2) {$(0,0,2)$};
+\end{axis}
+\end{tikzpicture}

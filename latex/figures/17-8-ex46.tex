@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-1.2435cm,-1.0174cm)}, y={(2.2609cm,0cm)}, z={(0cm,2.2609cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=2.3, ymin=0, ymax=2.3, zmin=0, zmax=2.3, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.3,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.3,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.3)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!12) color=(red!50)}, point meta=z, opacity=0.8, draw=black!25, line width=0.1pt, samples=8, samples y=8, domain=0.5:1.2, y domain=0.3:1.2] ({1*sin(x)*cos(y)}, {1*sin(x)*sin(y)}, {1*cos(x)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.5, draw=black!25, line width=0.1pt, samples=8, samples y=3, domain=0.3:1.2, y domain=1:2] ({y*0.932*cos(x)}, {y*0.932*sin(x)}, {y*0.3624});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.5, draw=black!25, line width=0.1pt, samples=8, samples y=3, domain=0.5:1.2, y domain=1:2] ({y*sin(x)*0.9553}, {y*sin(x)*0.2955}, {y*cos(x)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.5, draw=black!25, line width=0.1pt, samples=8, samples y=3, domain=0.5:1.2, y domain=1:2] ({y*sin(x)*0.3624}, {y*sin(x)*0.932}, {y*cos(x)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.5, draw=black!25, line width=0.1pt, samples=8, samples y=3, domain=0.3:1.2, y domain=1:2] ({y*0.4794*cos(x)}, {y*0.4794*sin(x)}, {y*0.8776});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.35, draw=black!25, line width=0.1pt, samples=8, samples y=8, domain=0.5:1.2, y domain=0.3:1.2] ({2*sin(x)*cos(y)}, {2*sin(x)*sin(y)}, {2*cos(x)});
+  \draw[green!50!black, very thick, -{Stealth[length=4pt]}] (axis cs:1.0973,0.9243,1.3934) -- (axis cs:1.3717,1.1553,1.7418);
+  \draw[green!50!black, very thick, -{Stealth[length=4pt]}] (axis cs:1.0169,0.4912,1.6507) -- (axis cs:1.2711,0.614,2.0633);
+  \draw[green!50!black, very thick, -{Stealth[length=4pt]}] (axis cs:1.0229,0.953,0.5435) -- (axis cs:1.2616,1.1753,0.6704);
+  \draw[green!50!black, very thick, -{Stealth[length=4pt]}] (axis cs:0.4083,1.0503,0.99) -- (axis cs:0.5036,1.2954,1.221);
+  \node[font=\scriptsize, text=red!80!black, anchor=north east, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:0.4987,0.4646,0.7317) {$\rho=a$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:1.1054,1.3929,1.02) {$\rho=b$};
+\end{axis}
+\end{tikzpicture}

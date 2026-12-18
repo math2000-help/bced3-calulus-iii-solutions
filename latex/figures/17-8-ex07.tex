@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, axis equal image, width=6.5cm, xmin=-2.7, xmax=2.7, ymin=-2.7, ymax=2.7, xtick=\empty, ytick=\empty, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$z$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \fill[blue!15, even odd rule] (axis cs:0,0) circle[radius=1] (axis cs:0,0) circle[radius=2];
+  \draw[blue!80!black, very thick] (axis cs:0,0) circle[radius=2];
+  \draw[red!80!black, very thick] (axis cs:0,0) circle[radius=1];
+  \draw[red!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:1.4142,1.4142) -- (axis cs:1.9092,1.9092);
+  \node[font=\scriptsize, text=black, anchor=center, inner sep=1pt] at (axis cs:1.5743,2.006) {$\vb{n}_2$};
+  \draw[black, very thick, -{Stealth[length=5pt]}] (axis cs:0.7071,0.7071) -- (axis cs:1.1314,1.1314);
+  \node[font=\scriptsize, text=black, anchor=center, inner sep=1pt] at (axis cs:1.2958,0.6507) {$\vb{n}_1$};
+  \draw[red!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:-0.7071,-0.7071) -- (axis cs:-0.2828,-0.2828);
+  \node[font=\scriptsize, text=black, anchor=center, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:-0.6196,-0.0219) {$-\vb{n}_1$};
+  \node[font=\scriptsize, text=black, anchor=center, inner sep=1pt] at (axis cs:-0.8828,1.2127) {$D$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1pt] at (axis cs:0.9324,-1.175) {$S_2$};
+  \node[font=\scriptsize, text=red!80!black, anchor=center, inner sep=1pt] at (axis cs:0,0.5) {$S_1$};
+\end{axis}
+\end{tikzpicture}

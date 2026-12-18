@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.2817cm,-0.2305cm)}, y={(0.5122cm,0cm)}, z={(0cm,0.5122cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-3.6, xmax=4.6, ymin=-3.6, ymax=4.6, zmin=-3.6, zmax=4.6, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:4.6,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,4.6,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,4.6)}, anchor=south}]
+  \draw[blue!80!black, very thick] (axis cs:-3,-3,-3) -- (axis cs:-3,-3,3);
+  \draw[blue!80!black, very thick] (axis cs:-3,-3,-3) -- (axis cs:-3,3,-3);
+  \draw[blue!80!black, very thick] (axis cs:-3,-3,-3) -- (axis cs:3,-3,-3);
+  \draw[blue!80!black, very thick] (axis cs:-3,-3,3) -- (axis cs:-3,3,3);
+  \draw[blue!80!black, very thick] (axis cs:-3,-3,3) -- (axis cs:3,-3,3);
+  \draw[blue!80!black, very thick] (axis cs:-3,3,-3) -- (axis cs:-3,3,3);
+  \draw[blue!80!black, very thick] (axis cs:-3,3,-3) -- (axis cs:3,3,-3);
+  \draw[blue!80!black, very thick] (axis cs:-3,3,3) -- (axis cs:3,3,3);
+  \draw[blue!80!black, very thick] (axis cs:3,-3,-3) -- (axis cs:3,-3,3);
+  \draw[blue!80!black, very thick] (axis cs:3,-3,-3) -- (axis cs:3,3,-3);
+  \draw[blue!80!black, very thick] (axis cs:3,-3,3) -- (axis cs:3,3,3);
+  \draw[blue!80!black, very thick] (axis cs:3,3,-3) -- (axis cs:3,3,3);
+  \draw[red!80!black, very thick] (axis cs:-1,-1,-1) -- (axis cs:-1,-1,1);
+  \draw[red!80!black, very thick] (axis cs:-1,-1,-1) -- (axis cs:-1,1,-1);
+  \draw[red!80!black, very thick] (axis cs:-1,-1,-1) -- (axis cs:1,-1,-1);
+  \draw[red!80!black, very thick] (axis cs:-1,-1,1) -- (axis cs:-1,1,1);
+  \draw[red!80!black, very thick] (axis cs:-1,-1,1) -- (axis cs:1,-1,1);
+  \draw[red!80!black, very thick] (axis cs:-1,1,-1) -- (axis cs:-1,1,1);
+  \draw[red!80!black, very thick] (axis cs:-1,1,-1) -- (axis cs:1,1,-1);
+  \draw[red!80!black, very thick] (axis cs:-1,1,1) -- (axis cs:1,1,1);
+  \draw[red!80!black, very thick] (axis cs:1,-1,-1) -- (axis cs:1,-1,1);
+  \draw[red!80!black, very thick] (axis cs:1,-1,-1) -- (axis cs:1,1,-1);
+  \draw[red!80!black, very thick] (axis cs:1,-1,1) -- (axis cs:1,1,1);
+  \draw[red!80!black, very thick] (axis cs:1,1,-1) -- (axis cs:1,1,1);
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(3,3,3)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:3,3,3) {$(3,3,3)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(1,1,1)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:1,1,1) {$(1,1,1)$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.2663cm,-0.2179cm)}, y={(0.4842cm,0cm)}, z={(0cm,0.4842cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.6, xmax=2.6, ymin=-2.6, ymax=3, zmin=0, zmax=9.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.6,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,3,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,9.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!12) color=(red!50)}, point meta=z, opacity=0.6, draw=black!25, line width=0.1pt, samples=36, samples y=4, domain=0:6.2832, y domain=0:8] ({cos(x)}, {sin(x)}, {y});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.45, draw=black!25, line width=0.1pt, samples=36, samples y=4, domain=0:6.2832, y domain=0:8] ({2*cos(x)}, {2*sin(x)}, {y});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.6, draw=black!25, line width=0.1pt, samples=36, samples y=2, domain=0:6.2832, y domain=1:2] ({y*cos(x)}, {y*sin(x)}, {8});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(2,0,0)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:2,0,0) {$(2,0,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,1,8)};
+  \node[font=\scriptsize, anchor=south, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,1,8) {$(0,1,8)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,2,8)};
+  \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,2,8) {$(0,2,8)$};
+\end{axis}
+\end{tikzpicture}
