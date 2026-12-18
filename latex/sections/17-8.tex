@@ -1,0 +1,1962 @@
+% Compile from inside latex/sections:  pdflatex 17-8.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{17.8 Divergence Theorem}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Outward flux across a closed surface}
+Let \(S\) be a closed surface (it encloses a solid region \(D\)) and let \(\vb{n}\) be the \textbf{outward} unit normal on \(S\). The \textbf{net outward flux} of \(\vb{F}\) across \(S\) is
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S .
+\]
+
+It measures how much of the ``substance'' described by \(\vb{F}\) leaves \(D\) per unit time minus how much enters. Positive: net flow out. Negative: net flow in.
+
+Forms of \(\vb{n} \dd S\) used in this section (from Section 17.6):
+
+\begin{itemize}
+\item \textbf{Sphere} of radius \(a\) centered at the origin: \(\vb{n} = \dfrac{\vb{r}}{a} = \dfrac{\ang{x, y, z}}{a}\). With \(\vb{r}(u, v) = \ang{a\sin u\cos v, a\sin u\sin v, a\cos u}\), \(0 \le u \le \pi\), \(0 \le v \le 2\pi\) (\(u = \varphi\), \(v = \theta\)), \(dS = a^2 \sin u \dd u \dd v\).
+\item \textbf{Graph} \(z = s(x, y)\) over a region \(R\): upward \(\vb{n} \dd S = \ang{-s_x, -s_y, 1} \dd A\); downward is the negative.
+\item \textbf{Flat face} with constant unit normal: on the faces of a box the outward normals are \(\pm\vb{i}\), \(\pm\vb{j}\), \(\pm\vb{k}\); then \(\vb{F} \cdot \vb{n}\) is just \(\pm\) one component of \(\vb{F}\).
+\end{itemize}
+
+\emph{When to use:} the surface side of Exercises 9--12, 17--24 (checks), 32, 36--40, 46, 47.
+\end{formula}
+
+\begin{formula}{Divergence in components}
+For \(\vb{F} = \ang{f, g, h}\) with first partial derivatives,
+
+\[
+\nabla \cdot \vb{F} = \operatorname{div} \vb{F} = f_x + g_y + h_z .
+\]
+
+It measures the rate at which the field ``spreads out'' (expands) at a point: positive at a source, negative at a sink, zero where the flow neither expands nor compresses.
+
+\emph{When to use:} every exercise that uses the Divergence Theorem.
+\end{formula}
+
+\begin{theorem}{Divergence Theorem (Theorem 17.17)}
+\emph{Hypotheses.}
+
+\begin{itemize}
+\item \(D\) is a solid region in \(\R^3\) that is connected and simply connected, enclosed by a closed, piecewise smooth, oriented surface \(S\);
+\item \(\vb{n}\) is the \textbf{outward} unit normal on \(S\);
+\item the components of \(\vb{F}\) have continuous first partial derivatives on an open region containing \(D\) (so also on \(S\)).
+\end{itemize}
+
+\emph{Conclusion.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \vb{F} \dd V .
+\]
+
+\emph{In words:} the net flow of \(\vb{F}\) out through the boundary equals the total expansion (sources minus sinks) of \(\vb{F}\) inside the region.
+
+\emph{How to use it:} when the surface is made of several pieces (a box, a solid with a lid) or \(\nabla \cdot \vb{F}\) is simple (a constant, or zero), compute the triple integral instead of the flux integral. When the triple integral is hard but the surface is simple, go the other way.
+
+\emph{When to use:} Exercises 9--30, 33--35, 41--45, 48, 50--55.
+\end{theorem}
+
+\begin{theorem}{Divergence Theorem for hollow regions (Theorem 17.18)}
+\emph{Hypotheses.} \(\vb{F}\) satisfies the conditions of the Divergence Theorem on a region \(D\) that lies between two closed surfaces \(S_1\) (inner) and \(S_2\) (outer). Let \(\vb{n}_1\) and \(\vb{n}_2\) be the outward unit normals of \(S_1\) and \(S_2\) as separate surfaces (each points away from its own inside).
+
+\emph{Conclusion.}
+
+\[
+\iiint_D \nabla \cdot \vb{F} \dd V = \iint_{S_2} \vb{F} \cdot \vb{n}_2 \dd S - \iint_{S_1} \vb{F} \cdot \vb{n}_1 \dd S .
+\]
+
+The whole boundary of \(D\) is \(S_1\) together with \(S_2\). On \(S_1\) the normal pointing \textbf{out of} \(D\) is \(-\vb{n}_1\) (toward the hole); that is where the minus sign comes from.
+
+\emph{When to use:} regions between two spheres or two cubes (Exercises 7, 25--28, 37, 38, 39(b), 40(b), 46), and fields that are not defined at the origin.
+\end{theorem}
+
+\begin{formula}{Divergence of radial fields}
+For \(\vb{r} = \ang{x, y, z}\), \(\norm{\vb{r}} = \rho = \sqrt{x^2 + y^2 + z^2}\) and a real number \(p\), at every point \(\vb{r} \neq \vb{0}\) (Theorem 17.10):
+
+\[
+\nabla \cdot \frac{\vb{r}}{\norm{\vb{r}}^p} = \frac{3 - p}{\norm{\vb{r}}^p} .
+\]
+
+Special cases: \(p = 0\) (\(\vb{F} = \vb{r}\)): divergence 3. \(p = 3\) (inverse square field): divergence 0 away from the origin. \(p = -1\) (\(\vb{F} = \vb{r}\norm{\vb{r}}\)): divergence \(4\norm{\vb{r}}\).
+
+On the sphere of radius \(a\) centered at the origin, \(\vb{F} \cdot \vb{n} = \dfrac{\vb{r}}{a^p} \cdot \dfrac{\vb{r}}{a} = a^{1 - p}\) is constant, so the outward flux is \(a^{1 - p} \cdot 4\pi a^2 = 4\pi a^{3 - p}\).
+
+\emph{When to use:} Exercises 5, 6, 26, 27, 36--40, 46, 52.
+\end{formula}
+
+\begin{formula}{Fields with zero divergence}
+If \(\nabla \cdot \vb{F} = 0\) on a region \(D\) where the Divergence Theorem applies, then the net outward flux across the boundary of \(D\) is \(0\): whatever flows in also flows out.
+
+Two families that always have zero divergence:
+
+\begin{itemize}
+\item \textbf{Rotation fields} \(\vb{a} \times \vb{r} = \ang{a_2 z - a_3 y,\ a_3 x - a_1 z,\ a_1 y - a_2 x}\) for a constant vector \(\vb{a} = \ang{a_1, a_2, a_3}\): each component does not contain the variable it is differentiated by.
+\item \textbf{Curl fields} \(\nabla \times \vb{G}\) (Section 17.5: \(\nabla \cdot (\nabla \times \vb{G}) = 0\)).
+\end{itemize}
+
+Zero net flux does \textbf{not} mean \(\vb{F} \cdot \vb{n} = 0\) at every point of the surface (Exercise 31).
+
+\emph{When to use:} Exercises 4, 7, 13--16, 22, 28, 31, 33, 34, 41.
+\end{formula}
+
+\begin{formula}{Integrals used again and again}
+\emph{Spherical coordinates:} \(dV = \rho^2 \sin\varphi \dd\rho \dd\varphi \dd\theta\). Over the full sphere of directions,
+
+\[
+\int_0^{2\pi}\!\!\int_0^{\pi} \sin\varphi \dd\varphi \dd\theta = 2\pi \cdot \bigl[-\cos\varphi\bigr]_0^{\pi} = 2\pi \cdot 2 = 4\pi .
+\]
+
+So for a function of \(\rho\) alone, \(\iiint_D k(\rho) \dd V = 4\pi \int k(\rho)\, \rho^2 \dd\rho\) over a ball or a shell.
+
+\emph{Volumes:} ball of radius \(a\): \(\tfrac43 \pi a^3\); shell between radii \(a < b\): \(\tfrac43 \pi (b^3 - a^3)\); cylinder of radius \(a\) and height \(h\): \(\pi a^2 h\); cone of base radius \(a\) and height \(h\): \(\tfrac13 \pi a^2 h\).
+
+\emph{Trigonometric integrals:} \(\int_0^{2\pi} \cos v \dd v = \int_0^{2\pi} \sin v \dd v = \int_0^{2\pi} \sin v \cos v \dd v = 0\), \(\int_0^{2\pi} \cos^2 v \dd v = \int_0^{2\pi} \sin^2 v \dd v = \pi\), \(\int_0^{\pi} \sin^3 u \dd u = \tfrac43\), \(\int_0^{\pi} \cos^2 u \sin u \dd u = \tfrac23\), \(\int_0^{\pi} \cos u \sin u \dd u = 0\). (The last three come from \(w = \cos u\), \(dw = -\sin u \dd u\): for example \(\int_0^{\pi} \sin^3 u \dd u = \int_0^\pi (1 - \cos^2 u)\sin u \dd u = \int_{-1}^{1} (1 - w^2) \dd w = 2 - \tfrac23 = \tfrac43\).)
+
+\emph{Odd functions:} if a region is symmetric under \(x \to -x\) (for example a ball or a box centered at the origin), the integral of \(x\), \(x^3\), \(xy^2\), ... over it is \(0\). The same holds for \(y\) and \(z\).
+
+\emph{When to use:} Exercises 9--12, 17, 20, 21, 25--27, 36--40, 44--47.
+\end{formula}
+
+\begin{formula}{Product Rule, Gauss' Formula and Green's identities}
+For a scalar function \(u\) and a vector field \(\vb{F}\) (Theorem 17.13): \(\nabla \cdot (u\vb{F}) = \nabla u \cdot \vb{F} + u\,(\nabla \cdot \vb{F})\). Combined with the Divergence Theorem this gives:
+
+\begin{itemize}
+\item \textbf{Gauss' Formula} (integration by parts in three variables): \(\displaystyle \iiint_D u\,(\nabla \cdot \vb{F}) \dd V = \iint_S u\,\vb{F} \cdot \vb{n} \dd S - \iiint_D \nabla u \cdot \vb{F} \dd V\).
+\item \textbf{Green's First Identity:} \(\displaystyle \iiint_D (u \nabla^2 v + \nabla u \cdot \nabla v) \dd V = \iint_S u \nabla v \cdot \vb{n} \dd S\).
+\item \textbf{Green's Second Identity:} \(\displaystyle \iiint_D (u \nabla^2 v - v \nabla^2 u) \dd V = \iint_S (u \nabla v - v \nabla u) \cdot \vb{n} \dd S\).
+\end{itemize}
+
+Here \(\nabla^2 v = \nabla \cdot \nabla v = v_{xx} + v_{yy} + v_{zz}\) (the Laplacian). A function \(\varphi\) with \(\nabla^2 \varphi = 0\) on \(D\) is called \textbf{harmonic}.
+
+\emph{When to use:} Exercises 47--55.
+\end{formula}
+
+\section*{Solutions}
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Explain the meaning of the surface integral in the Divergence Theorem.
+\end{exercise}
+\begin{solution}
+The surface integral is \(\iint_S \vb{F} \cdot \vb{n} \dd S\), where \(S\) is the closed boundary of the solid \(D\) and \(\vb{n}\) is the outward unit normal.
+
+At each point of \(S\), the number \(\vb{F} \cdot \vb{n}\) is the component of \(\vb{F}\) that points straight out of \(D\): positive where the field crosses \(S\) going out, negative where it crosses going in, zero where it runs along the surface. Multiplying by the area element \(dS\) and adding over the whole surface gives the total flow across \(S\), outflow counted positive and inflow negative.
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \text{net outward flux of } \vb{F} \text{ across the boundary of } D}
+\]
+
+If \(\vb{F}\) is the velocity field of a fluid, this is the volume of fluid that leaves \(D\) per unit time minus the volume that enters.
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Interpret the volume integral in the Divergence Theorem.
+\end{exercise}
+\begin{solution}
+The volume integral is \(\iiint_D \nabla \cdot \vb{F} \dd V\). At each point, \(\nabla \cdot \vb{F}\) measures how fast the field spreads out there: it is the outward flux per unit volume of a tiny box (or ball) around the point. A point with \(\nabla \cdot \vb{F} > 0\) acts as a source, a point with \(\nabla \cdot \vb{F} < 0\) as a sink.
+
+Adding \(\nabla \cdot \vb{F}\) times the volume element over the whole solid gives the total amount produced by all the sources minus the amount absorbed by all the sinks inside \(D\):
+
+\[
+\boxed{\iiint_D \nabla \cdot \vb{F} \dd V = \text{total expansion (sources minus sinks) of } \vb{F} \text{ inside } D}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Explain the meaning of the Divergence Theorem.
+\end{exercise}
+\begin{solution}
+The theorem says that the quantities of Exercises 1 and 2 are equal:
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \vb{F} \dd V .
+\]
+
+In words: the net amount of the substance flowing \textbf{out through the boundary} of a region equals the total amount \textbf{created inside} the region by sources minus the amount removed by sinks. Nothing is lost along the way: whatever is produced inside must cross the surface.
+
+\[
+\boxed{\text{net outward flux across } S = \text{total divergence inside } D}
+\]
+
+It is the three-dimensional version of the flux form of Green's Theorem, and it lets us replace a flux integral by a triple integral (or the other way around), whichever is easier.
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Find the net outward flux of the rotation field \(\vb{F} = \ang{2z + y, -x, -2x}\) across the surface of any region.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The components are polynomials, so they have continuous first partial derivatives everywhere. For any region \(D\) to which the Divergence Theorem applies, the flux across its boundary equals \(\iiint_D \nabla \cdot \vb{F} \dd V\).
+
+\textbf{Divergence.} \(f = 2z + y\), \(g = -x\), \(h = -2x\):
+
+\[
+f_x = 0, \qquad g_y = 0, \qquad h_z = 0, \qquad \nabla \cdot \vb{F} = 0 + 0 + 0 = 0 .
+\]
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\[
+\boxed{\text{net outward flux} = 0 \text{ for every such region}}
+\]
+
+(The field is a rotation field \(\vb{a} \times \vb{r}\) with \(\vb{a} = \ang{0, 2, -1}\): \(\ang{0, 2, -1} \times \ang{x, y, z} = \ang{2z + y,\ -x,\ -2x}\). Rotation fields have zero divergence; see the box ``Fields with zero divergence''.)
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Find the net outward flux of the radial field \(\vb{F} = \ang{x, y, z}\) across the sphere of radius 2 centered at the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The components \(x\), \(y\), \(z\) have continuous partial derivatives everywhere; the ball \(D\) of radius 2 is connected and simply connected, and its boundary is the sphere.
+
+\textbf{Divergence.} \(\nabla \cdot \vb{F} = \pd{x}{x} + \pd{y}{y} + \pd{z}{z} = 1 + 1 + 1 = 3\).
+
+\textbf{Triple integral.} The divergence is constant, so the integral is 3 times the volume of the ball:
+
+\[
+\iiint_D 3 \dd V = 3 \cdot \frac43 \pi (2)^3 = 3 \cdot \frac{32\pi}{3} = 32\pi .
+\]
+
+\textbf{Check with the surface integral.} On the sphere \(\vb{n} = \vb{r}/2\), so \(\vb{F} \cdot \vb{n} = \dfrac{x^2 + y^2 + z^2}{2} = \dfrac{4}{2} = 2\); the flux is \(2 \times (\text{area } 4\pi \cdot 2^2) = 2 \cdot 16\pi = 32\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 32\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+What is the divergence of an inverse square vector field?
+\end{exercise}
+\begin{solution}
+An inverse square field has the form \(\vb{F} = \dfrac{k\,\vb{r}}{\norm{\vb{r}}^3}\) with a constant \(k\) (its length is \(k/\norm{\vb{r}}^2\)). By the radial-field formula with \(p = 3\), for \(\vb{r} \ne \vb{0}\):
+
+\[
+\nabla \cdot \frac{\vb{r}}{\norm{\vb{r}}^3} = \frac{3 - 3}{\norm{\vb{r}}^3} = 0, \qquad \text{so} \qquad \nabla \cdot \vb{F} = k \cdot 0 = 0 .
+\]
+
+\emph{Direct check of one term.} With \(\rho^2 = x^2 + y^2 + z^2\) and \(\pd{\rho}{x} = \dfrac{x}{\rho}\):
+
+\[
+\pd{}{x}\Bigl(\frac{x}{\rho^3}\Bigr) = \frac{1}{\rho^3} - \frac{3x}{\rho^4} \cdot \frac{x}{\rho} = \frac{1}{\rho^3} - \frac{3x^2}{\rho^5} .
+\]
+
+The \(y\)- and \(z\)-terms are the same with \(x^2\) replaced by \(y^2\) and \(z^2\). Adding the three:
+
+\[
+\frac{3}{\rho^3} - \frac{3(x^2 + y^2 + z^2)}{\rho^5} = \frac{3}{\rho^3} - \frac{3\rho^2}{\rho^5} = 0 .
+\]
+
+\[
+\boxed{\nabla \cdot \vb{F} = 0 \text{ at every point except the origin (where } \vb{F} \text{ is not defined)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Suppose \(\nabla \cdot \vb{F} = 0\) in a region enclosed by two concentric spheres. How are the outward fluxes across the two spheres related?
+\end{exercise}
+\begin{solution}
+\textbf{Setting.} Let \(D\) be the region between the inner sphere \(S_1\) and the outer sphere \(S_2\), and let \(\vb{n}_1\), \(\vb{n}_2\) be their outward normals (pointing away from the common center). Assume \(\vb{F}\) has continuous first partial derivatives on \(D\), so the Divergence Theorem for hollow regions applies.
+
+\textbf{Theorem 17.18.}
+
+\[
+\iint_{S_2} \vb{F} \cdot \vb{n}_2 \dd S - \iint_{S_1} \vb{F} \cdot \vb{n}_1 \dd S = \iiint_D \nabla \cdot \vb{F} \dd V = \iiint_D 0 \dd V = 0 .
+\]
+
+\[
+\boxed{\iint_{S_1} \vb{F} \cdot \vb{n}_1 \dd S = \iint_{S_2} \vb{F} \cdot \vb{n}_2 \dd S \quad \text{(the two outward fluxes are equal)}}
+\]
+
+\emph{Meaning:} there are no sources or sinks between the spheres, so everything that leaves through the inner sphere must leave through the outer sphere as well. (The field may have sources inside the inner sphere; this does not change the conclusion.)
+\begin{center}
+  \input{../figures/17-8-ex07}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+If \(\nabla \cdot \vb{F} > 0\) in a region enclosed by a small cube, is the net flux of the field into or out of the cube?
+\end{exercise}
+\begin{solution}
+Let \(D\) be the solid cube and \(S\) its surface with outward normal; assume \(\vb{F}\) has continuous first partial derivatives on \(D\). By the Divergence Theorem,
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \vb{F} \dd V .
+\]
+
+The integrand on the right is positive at every point of \(D\), and \(D\) has positive volume, so the triple integral is positive. A positive outward flux means more of the field leaves the cube than enters it.
+
+\[
+\boxed{\text{The net flux is out of the cube.}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 9--12}
+Each exercise computes both sides of the Divergence Theorem separately:
+
+\begin{itemize}
+\item \textbf{Volume side:} \(\nabla \cdot \vb{F} = f_x + g_y + h_z\), then the triple integral over \(D\).
+\item \textbf{Surface side:} the outward flux \(\iint_S \vb{F} \cdot \vb{n} \dd S\), face by face for a box, with the sphere or ellipsoid parameterization for a curved surface.
+\end{itemize}
+
+The integrals listed in the box ``Integrals used again and again'' are used without being derived again.
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Evaluate both integrals of the Divergence Theorem for \(\vb{F} = \ang{2x, 3y, 4z}\) on the ball \(D = \{(x, y, z) : x^2 + y^2 + z^2 \le 4\}\), and check that they agree.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} \(\vb{F}\) has polynomial components (continuous partial derivatives everywhere). \(D\) is the ball of radius 2, connected and simply connected; its boundary \(S\) is the sphere of radius 2, with outward normal.
+
+\textbf{Volume integral.} \(f = 2x\), \(g = 3y\), \(h = 4z\): \(f_x = 2\), \(g_y = 3\), \(h_z = 4\), so \(\nabla \cdot \vb{F} = 9\). Then
+
+\[
+\iiint_D 9 \dd V = 9 \cdot \frac43 \pi (2)^3 = 9 \cdot \frac{32\pi}{3} = 96\pi .
+\]
+
+\textbf{Surface integral.} Parameterize the sphere by \(\vb{r}(u, v) = \ang{2\sin u\cos v, 2\sin u\sin v, 2\cos u}\), \(0 \le u \le \pi\), \(0 \le v \le 2\pi\). Then \(\vb{n} = \dfrac{\ang{x, y, z}}{2}\) and \(dS = 4\sin u \dd u \dd v\).
+
+\[
+\vb{F} \cdot \vb{n} = \frac{2x \cdot x + 3y \cdot y + 4z \cdot z}{2} = \frac{2x^2 + 3y^2 + 4z^2}{2} .
+\]
+
+On the sphere \(x^2 = 4\sin^2 u\cos^2 v\), \(y^2 = 4\sin^2 u\sin^2 v\), \(z^2 = 4\cos^2 u\), so
+
+\[
+\vb{F} \cdot \vb{n} = \frac{8\sin^2 u\cos^2 v + 12\sin^2 u\sin^2 v + 16\cos^2 u}{2} = 4\sin^2 u\cos^2 v + 6\sin^2 u\sin^2 v + 8\cos^2 u .
+\]
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \int_0^{\pi}\!\!\int_0^{2\pi} \bigl(4\sin^2 u\cos^2 v + 6\sin^2 u\sin^2 v + 8\cos^2 u\bigr)\, 4\sin u \dd v \dd u .
+\]
+
+Inner integral (\(u\) fixed), using \(\int_0^{2\pi}\cos^2 v \dd v = \int_0^{2\pi}\sin^2 v \dd v = \pi\) and \(\int_0^{2\pi} 1 \dd v = 2\pi\):
+
+\[
+\begin{aligned}
+\int_0^{2\pi} \bigl(4\sin^2 u\cos^2 v + 6\sin^2 u\sin^2 v + 8\cos^2 u\bigr) \dd v &= 4\pi\sin^2 u + 6\pi\sin^2 u + 16\pi\cos^2 u \\
+&= 10\pi\sin^2 u + 16\pi\cos^2 u .
+\end{aligned}
+\]
+
+Outer integral, using \(\int_0^{\pi}\sin^3 u \dd u = \tfrac43\) and \(\int_0^{\pi}\cos^2 u\sin u \dd u = \tfrac23\):
+
+\[
+\int_0^{\pi} 4\sin u\,\bigl(10\pi\sin^2 u + 16\pi\cos^2 u\bigr) \dd u = 40\pi \cdot \frac43 + 64\pi \cdot \frac23 = \frac{160\pi}{3} + \frac{128\pi}{3} = \frac{288\pi}{3} = 96\pi .
+\]
+
+\textbf{Agreement.} Both integrals equal \(96\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \vb{F} \dd V = 96\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Evaluate both integrals of the Divergence Theorem for \(\vb{F} = \ang{-x, -y, -z}\) on the cube \(D = \{(x, y, z) : \norm{x} \le 1, \norm{y} \le 1, \norm{z} \le 1\}\), and check that they agree.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is a solid cube (connected, simply connected) whose boundary \(S\) is made of six flat squares, each of side 2 and area 4.
+
+\textbf{Volume integral.} \(f_x = -1\), \(g_y = -1\), \(h_z = -1\), so \(\nabla \cdot \vb{F} = -3\). The cube has volume \(2^3 = 8\):
+
+\[
+\iiint_D (-3) \dd V = -3 \cdot 8 = -24 .
+\]
+
+\textbf{Surface integral, face by face.} On each face the outward normal is constant, so \(\vb{F} \cdot \vb{n}\) is one component of \(\vb{F}\) (with a sign):
+
+\begin{itemize}
+\item \(x = 1\), \(\vb{n} = \vb{i}\): \(\vb{F} \cdot \vb{n} = -x = -1\); flux \(= -1 \cdot 4 = -4\).
+\item \(x = -1\), \(\vb{n} = -\vb{i}\): \(\vb{F} \cdot \vb{n} = -(-x) = x = -1\); flux \(= -4\).
+\item \(y = 1\), \(\vb{n} = \vb{j}\): \(\vb{F} \cdot \vb{n} = -y = -1\); flux \(= -4\).
+\item \(y = -1\), \(\vb{n} = -\vb{j}\): \(\vb{F} \cdot \vb{n} = y = -1\); flux \(= -4\).
+\item \(z = 1\), \(\vb{n} = \vb{k}\): \(\vb{F} \cdot \vb{n} = -z = -1\); flux \(= -4\).
+\item \(z = -1\), \(\vb{n} = -\vb{k}\): \(\vb{F} \cdot \vb{n} = z = -1\); flux \(= -4\).
+\end{itemize}
+
+Total: \(6 \cdot (-4) = -24\).
+
+\textbf{Agreement.} Both integrals equal \(-24\). \(\checkmark\) (The field points toward the origin everywhere, so it flows \textbf{into} the cube through every face.)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \vb{F} \dd V = -24}
+\]
+\begin{center}
+  \input{../figures/17-8-ex10}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Evaluate both integrals of the Divergence Theorem for \(\vb{F} = \ang{z - y, x, -x}\) on the solid ellipsoid \(D = \{(x, y, z) : x^2/4 + y^2/8 + z^2/12 \le 1\}\), and check that they agree.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is a solid ellipsoid (connected, simply connected) with semi-axes \(a = 2\), \(b = \sqrt8 = 2\sqrt2\), \(c = \sqrt{12} = 2\sqrt3\).
+
+\textbf{Volume integral.} \(f = z - y\), \(g = x\), \(h = -x\): \(f_x = 0\), \(g_y = 0\), \(h_z = 0\), so \(\nabla \cdot \vb{F} = 0\) and
+
+\[
+\iiint_D \nabla \cdot \vb{F} \dd V = 0 .
+\]
+
+\textbf{Parameterization of the ellipsoid.}
+
+\[
+\vb{r}(u, v) = \ang{2\sin u\cos v,\ 2\sqrt2\sin u\sin v,\ 2\sqrt3\cos u}, \qquad 0 \le u \le \pi,\ 0 \le v \le 2\pi .
+\]
+
+Check: \(\dfrac{x^2}{4} + \dfrac{y^2}{8} + \dfrac{z^2}{12} = \sin^2 u\cos^2 v + \sin^2 u\sin^2 v + \cos^2 u = \sin^2 u + \cos^2 u = 1\). \(\checkmark\)
+
+\textbf{Normal vector.}
+
+\[
+\vb{t}_u = \ang{2\cos u\cos v,\ 2\sqrt2\cos u\sin v,\ -2\sqrt3\sin u}, \qquad \vb{t}_v = \ang{-2\sin u\sin v,\ 2\sqrt2\sin u\cos v,\ 0} .
+\]
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \bigl\langle (2\sqrt2\cos u\sin v)(0) - (-2\sqrt3\sin u)(2\sqrt2\sin u\cos v), \\
+&\qquad\quad (-2\sqrt3\sin u)(-2\sin u\sin v) - (2\cos u\cos v)(0), \\
+&\qquad\quad (2\cos u\cos v)(2\sqrt2\sin u\cos v) - (2\sqrt2\cos u\sin v)(-2\sin u\sin v) \bigr\rangle \\
+&= \ang{4\sqrt6\sin^2 u\cos v,\ 4\sqrt3\sin^2 u\sin v,\ 4\sqrt2\sin u\cos u} .
+\end{aligned}
+\]
+
+\emph{Direction:} \(\vb{r} \cdot (\vb{t}_u \times \vb{t}_v) = 8\sqrt6\sin^3 u\cos^2 v + 8\sqrt6\sin^3 u\sin^2 v + 8\sqrt6\sin u\cos^2 u = 8\sqrt6\sin u \ge 0\), so the normal points away from the center: outward. \(\checkmark\)
+
+\textbf{Field on S.} \(z - y = 2\sqrt3\cos u - 2\sqrt2\sin u\sin v\), \(x = 2\sin u\cos v\), \(-x = -2\sin u\cos v\).
+
+\textbf{Dot product.}
+
+\[
+\begin{aligned}
+\vb{F} \cdot (\vb{t}_u \times \vb{t}_v) &= (2\sqrt3\cos u - 2\sqrt2\sin u\sin v)(4\sqrt6\sin^2 u\cos v) + (2\sin u\cos v)(4\sqrt3\sin^2 u\sin v) \\
+&\qquad - (2\sin u\cos v)(4\sqrt2\sin u\cos u) \\
+&= 24\sqrt2\sin^2 u\cos u\cos v - 16\sqrt3\sin^3 u\sin v\cos v \\
+&\qquad + 8\sqrt3\sin^3 u\sin v\cos v - 8\sqrt2\sin^2 u\cos u\cos v \\
+&= 16\sqrt2\sin^2 u\cos u\cos v - 8\sqrt3\sin^3 u\sin v\cos v .
+\end{aligned}
+\]
+
+(Here \(\sqrt3 \cdot \sqrt6 = 3\sqrt2\) and \(\sqrt2 \cdot \sqrt6 = 2\sqrt3\).)
+
+\textbf{Integral.} Integrate first in \(v\) over \([0, 2\pi]\): \(\int_0^{2\pi}\cos v \dd v = 0\) and \(\int_0^{2\pi}\sin v\cos v \dd v = 0\), so the inner integral is \(0\) for every \(u\), and
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \int_0^{\pi} 0 \dd u = 0 .
+\]
+
+\textbf{Agreement.} Both integrals are \(0\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \vb{F} \dd V = 0}
+\]
+\begin{center}
+  \input{../figures/17-8-ex11}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Evaluate both integrals of the Divergence Theorem for \(\vb{F} = \ang{x^2, y^2, z^2}\) on the box \(D = \{(x, y, z) : \norm{x} \le 1, \norm{y} \le 2, \norm{z} \le 3\}\), and check that they agree.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is the box \(-1 \le x \le 1\), \(-2 \le y \le 2\), \(-3 \le z \le 3\).
+
+\textbf{Volume integral.} \(f_x = 2x\), \(g_y = 2y\), \(h_z = 2z\), so \(\nabla \cdot \vb{F} = 2x + 2y + 2z\). On a box the triple integral of a product splits into one-variable integrals:
+
+\[
+\iiint_D 2x \dd V = \int_{-1}^{1} 2x \dd x \cdot \int_{-2}^{2} \dd y \cdot \int_{-3}^{3} \dd z = \bigl[x^2\bigr]_{-1}^{1} \cdot 4 \cdot 6 = (1 - 1) \cdot 24 = 0 .
+\]
+
+\[
+\iiint_D 2y \dd V = \int_{-1}^{1} \dd x \cdot \bigl[y^2\bigr]_{-2}^{2} \cdot \int_{-3}^{3} \dd z = 2 \cdot (4 - 4) \cdot 6 = 0 ,
+\]
+
+\[
+\iiint_D 2z \dd V = \int_{-1}^{1} \dd x \cdot \int_{-2}^{2} \dd y \cdot \bigl[z^2\bigr]_{-3}^{3} = 2 \cdot 4 \cdot (9 - 9) = 0 .
+\]
+
+So \(\iiint_D \nabla \cdot \vb{F} \dd V = 0\).
+
+\textbf{Surface integral, face by face.} The faces \(x = \pm1\) are rectangles \(4 \times 6\) (area 24), the faces \(y = \pm2\) are \(2 \times 6\) (area 12), the faces \(z = \pm3\) are \(2 \times 4\) (area 8).
+
+\begin{itemize}
+\item \(x = 1\), \(\vb{n} = \vb{i}\): \(\vb{F} \cdot \vb{n} = x^2 = 1\); flux \(1 \cdot 24 = 24\).
+\item \(x = -1\), \(\vb{n} = -\vb{i}\): \(\vb{F} \cdot \vb{n} = -x^2 = -1\); flux \(-24\).
+\item \(y = 2\), \(\vb{n} = \vb{j}\): \(\vb{F} \cdot \vb{n} = y^2 = 4\); flux \(4 \cdot 12 = 48\).
+\item \(y = -2\), \(\vb{n} = -\vb{j}\): \(\vb{F} \cdot \vb{n} = -y^2 = -4\); flux \(-48\).
+\item \(z = 3\), \(\vb{n} = \vb{k}\): \(\vb{F} \cdot \vb{n} = z^2 = 9\); flux \(9 \cdot 8 = 72\).
+\item \(z = -3\), \(\vb{n} = -\vb{k}\): \(\vb{F} \cdot \vb{n} = -z^2 = -9\); flux \(-72\).
+\end{itemize}
+
+Total: \(24 - 24 + 48 - 48 + 72 - 72 = 0\).
+
+\textbf{Agreement.} Both integrals are \(0\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \vb{F} \dd V = 0}
+\]
+\end{solution}
+
+\subsection*{Rotation fields (Exercises 13--16)}
+A field with zero divergence has zero net outward flux across the boundary of every region to which the Divergence Theorem applies (box ``Fields with zero divergence''). In Exercises 13--16 the work is to compute the divergence and check the hypotheses.
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Find the net outward flux of \(\vb{F} = \ang{2z - y, x, -2x}\) across the sphere of radius 1 centered at the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The components are polynomials. The unit ball \(D\) is connected and simply connected; its boundary is the unit sphere \(S\) with outward normal.
+
+\textbf{Divergence.} \(f = 2z - y\), \(g = x\), \(h = -2x\):
+
+\[
+f_x = 0, \qquad g_y = 0, \qquad h_z = 0, \qquad \nabla \cdot \vb{F} = 0 .
+\]
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\textbf{Check with the surface.} On the unit sphere \(\vb{n} = \ang{x, y, z}\) and
+
+\[
+\vb{F} \cdot \vb{n} = (2z - y)x + x \cdot y + (-2x)z = 2xz - xy + xy - 2xz = 0 ,
+\]
+
+so the field is tangent to the sphere at every point and the flux is \(0\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Find the net outward flux of \(\vb{F} = \ang{z - y, x - z, y - x}\) across the boundary of the cube \(\{(x, y, z) : \norm{x} \le 1, \norm{y} \le 1, \norm{z} \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; the solid cube is connected and simply connected.
+
+\textbf{Divergence.} \(f = z - y\), \(g = x - z\), \(h = y - x\):
+
+\[
+f_x = 0, \qquad g_y = 0, \qquad h_z = 0, \qquad \nabla \cdot \vb{F} = 0 .
+\]
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\textbf{Check with one pair of faces.} On \(x = 1\) (\(\vb{n} = \vb{i}\)): \(\vb{F} \cdot \vb{n} = z - y\), and \(\int_{-1}^{1}\!\int_{-1}^{1} (z - y) \dd y \dd z = \int_{-1}^{1} \bigl[zy - \tfrac{y^2}{2}\bigr]_{-1}^{1} \dd z = \int_{-1}^{1} 2z \dd z = 0\). On \(x = -1\) (\(\vb{n} = -\vb{i}\)): \(\vb{F} \cdot \vb{n} = -(z - y)\), which also integrates to \(0\). The other faces work the same way (\(x - z\) on \(y = \pm1\) and \(y - x\) on \(z = \pm1\) also integrate to \(0\)). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find the net outward flux of \(\vb{F} = \ang{bz - cy, cx - az, ay - bx}\) across any smooth closed surface in \(\R^3\), where \(a\), \(b\), \(c\) are constants.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} The components are polynomials in \(x\), \(y\), \(z\) (the constants \(a\), \(b\), \(c\) do not depend on the variables), so they have continuous partial derivatives everywhere. Let \(S\) be a smooth closed surface enclosing a region \(D\) to which the Divergence Theorem applies.
+
+\textbf{Divergence.} \(f = bz - cy\) contains no \(x\), \(g = cx - az\) contains no \(y\), \(h = ay - bx\) contains no \(z\):
+
+\[
+f_x = 0, \qquad g_y = 0, \qquad h_z = 0, \qquad \nabla \cdot \vb{F} = 0 .
+\]
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0 \text{ for every such surface}}
+\]
+
+(This field is the rotation field \(\ang{a, b, c} \times \ang{x, y, z}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find the net outward flux of \(\vb{F} = \vb{a} \times \vb{r}\) across any smooth closed surface in \(\R^3\), where \(\vb{a}\) is a constant nonzero vector and \(\vb{r} = \ang{x, y, z}\).
+\end{exercise}
+\begin{solution}
+\textbf{The field in components.} With \(\vb{a} = \ang{a_1, a_2, a_3}\):
+
+\[
+\vb{a} \times \vb{r} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ a_1 & a_2 & a_3 \\ x & y & z \end{vmatrix} = \ang{a_2 z - a_3 y,\ a_3 x - a_1 z,\ a_1 y - a_2 x} .
+\]
+
+\textbf{Hypotheses.} Polynomial components; let \(S\) enclose a region \(D\) to which the Divergence Theorem applies.
+
+\textbf{Divergence.} \(f = a_2 z - a_3 y\) (no \(x\)), \(g = a_3 x - a_1 z\) (no \(y\)), \(h = a_1 y - a_2 x\) (no \(z\)):
+
+\[
+\nabla \cdot \vb{F} = 0 + 0 + 0 = 0 .
+\]
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\[
+\boxed{\iint_S (\vb{a} \times \vb{r}) \cdot \vb{n} \dd S = 0}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 17--24}
+For each exercise: check the hypotheses, compute \(\nabla \cdot \vb{F}\), set up the triple integral over the solid \(D\) enclosed by \(S\), and evaluate it. A short \textbf{Check} computes the flux directly on the surface where that is quick.
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{x, -2y, 3z}\) across the sphere \(\{(x, y, z) : x^2 + y^2 + z^2 = 6\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(S\) is the sphere of radius \(\sqrt6\), the boundary of the ball \(D\) of radius \(\sqrt6\).
+
+\textbf{Divergence.} \(f_x = 1\), \(g_y = -2\), \(h_z = 3\), so \(\nabla \cdot \vb{F} = 1 - 2 + 3 = 2\).
+
+\textbf{Triple integral.}
+
+\[
+\iiint_D 2 \dd V = 2 \cdot \frac43 \pi (\sqrt6)^3 = 2 \cdot \frac43 \pi \cdot 6\sqrt6 = 2 \cdot 8\sqrt6\,\pi = 16\sqrt6\,\pi .
+\]
+
+\textbf{Check.} With \(a = \sqrt6\), \(\vb{n} = \vb{r}/a\) and \(\vb{F} \cdot \vb{n} = (x^2 - 2y^2 + 3z^2)/a\). On a sphere of radius \(a\), \(\iint_S x^2 \dd S = \iint_S y^2 \dd S = \iint_S z^2 \dd S = \tfrac13 \iint_S a^2 \dd S = \tfrac{4\pi a^4}{3}\) (the three are equal because the sphere looks the same in all three directions, and they add up to \(a^2 \cdot 4\pi a^2\)). So the flux is \(\dfrac{(1 - 2 + 3)}{a} \cdot \dfrac{4\pi a^4}{3} = \dfrac{8\pi a^3}{3} = \dfrac{8\pi \cdot 6\sqrt6}{3} = 16\sqrt6\,\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 16\sqrt6\,\pi \approx 123.1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{x^2, 2xz, y^2}\) across the surface of the cube cut from the first octant by the planes \(x = 1\), \(y = 1\), \(z = 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is the unit cube \(0 \le x \le 1\), \(0 \le y \le 1\), \(0 \le z \le 1\).
+
+\textbf{Divergence.} \(f = x^2\), \(g = 2xz\), \(h = y^2\): \(f_x = 2x\), \(g_y = 0\) (\(2xz\) contains no \(y\)), \(h_z = 0\) (\(y^2\) contains no \(z\)). So \(\nabla \cdot \vb{F} = 2x\).
+
+\textbf{Triple integral.}
+
+\[
+\iiint_D 2x \dd V = \int_0^1\!\!\int_0^1\!\!\int_0^1 2x \dd x \dd y \dd z = \bigl[x^2\bigr]_0^1 \cdot 1 \cdot 1 = 1 .
+\]
+
+\textbf{Check, face by face} (each face has area 1):
+
+\begin{itemize}
+\item \(x = 1\), \(\vb{n} = \vb{i}\): \(x^2 = 1\), flux \(1\). \(x = 0\), \(\vb{n} = -\vb{i}\): \(-x^2 = 0\), flux \(0\).
+\item \(y = 1\), \(\vb{n} = \vb{j}\): \(2xz\), flux \(\int_0^1\!\int_0^1 2xz \dd x \dd z = 2 \cdot \tfrac12 \cdot \tfrac12 = \tfrac12\). \(y = 0\), \(\vb{n} = -\vb{j}\): \(-2xz\), flux \(-\tfrac12\).
+\item \(z = 1\), \(\vb{n} = \vb{k}\): \(y^2\), flux \(\int_0^1\!\int_0^1 y^2 \dd x \dd y = \tfrac13\). \(z = 0\), \(\vb{n} = -\vb{k}\): \(-y^2\), flux \(-\tfrac13\).
+\end{itemize}
+
+Total \(1 + 0 + \tfrac12 - \tfrac12 + \tfrac13 - \tfrac13 = 1\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 1}
+\]
+\begin{center}
+  \input{../figures/17-8-ex18}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{x, 2y, z}\) across the boundary of the tetrahedron in the first octant formed by the plane \(x + y + z = 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is the solid tetrahedron \(x \ge 0\), \(y \ge 0\), \(z \ge 0\), \(x + y + z \le 1\), with vertices \((0, 0, 0)\), \((1, 0, 0)\), \((0, 1, 0)\), \((0, 0, 1)\).
+
+\textbf{Divergence.} \(f_x = 1\), \(g_y = 2\), \(h_z = 1\), so \(\nabla \cdot \vb{F} = 4\).
+
+\textbf{Volume of D.} For fixed \((x, y)\) in the triangle \(x \ge 0\), \(y \ge 0\), \(x + y \le 1\), \(z\) runs from \(0\) to \(1 - x - y\):
+
+\[
+\begin{aligned}
+\iiint_D 1 \dd V &= \int_0^1\!\!\int_0^{1 - x} (1 - x - y) \dd y \dd x = \int_0^1 \Bigl[(1 - x)y - \frac{y^2}{2}\Bigr]_0^{1 - x} \dd x \\
+&= \int_0^1 \frac{(1 - x)^2}{2} \dd x = \Bigl[-\frac{(1 - x)^3}{6}\Bigr]_0^1 = \frac16 .
+\end{aligned}
+\]
+
+\textbf{Triple integral.} \(\iiint_D 4 \dd V = 4 \cdot \tfrac16 = \tfrac23\).
+
+\textbf{Check.} On the faces in the coordinate planes, \(\vb{F} \cdot \vb{n}\) is \(-x = 0\) on \(x = 0\), \(-2y = 0\) on \(y = 0\), \(-z = 0\) on \(z = 0\). On the slanted face \(z = 1 - x - y\) (upward is outward): \(\vb{n} \dd S = \ang{1, 1, 1} \dd A\) and \(\vb{F} \cdot \ang{1, 1, 1} = x + 2y + (1 - x - y) = 1 + y\). Over the triangle: \(\iint (1 + y) \dd A = \tfrac12 + \int_0^1\!\int_0^{1 - x} y \dd y \dd x = \tfrac12 + \int_0^1 \tfrac{(1 - x)^2}{2} \dd x = \tfrac12 + \tfrac16 = \tfrac23\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \frac23}
+\]
+\begin{center}
+  \input{../figures/17-8-ex19}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{x^2, y^2, z^2}\) across the sphere \(\{(x, y, z) : x^2 + y^2 + z^2 = 25\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is the ball of radius 5.
+
+\textbf{Divergence.} \(f_x = 2x\), \(g_y = 2y\), \(h_z = 2z\), so \(\nabla \cdot \vb{F} = 2x + 2y + 2z\).
+
+\textbf{Triple integral in spherical coordinates.} \(x = \rho\sin\varphi\cos\theta\), \(y = \rho\sin\varphi\sin\theta\), \(z = \rho\cos\varphi\), \(dV = \rho^2\sin\varphi \dd\rho \dd\varphi \dd\theta\), with \(0 \le \rho \le 5\), \(0 \le \varphi \le \pi\), \(0 \le \theta \le 2\pi\). Each term is a product of one-variable integrals:
+
+\[
+\iiint_D 2x \dd V = 2\int_0^5 \rho^3 \dd\rho \int_0^{\pi} \sin^2\varphi \dd\varphi \int_0^{2\pi} \cos\theta \dd\theta = 2 \cdot \frac{625}{4} \cdot \frac{\pi}{2} \cdot 0 = 0 ,
+\]
+
+\[
+\iiint_D 2y \dd V = 2\int_0^5 \rho^3 \dd\rho \int_0^{\pi} \sin^2\varphi \dd\varphi \int_0^{2\pi} \sin\theta \dd\theta = 0 ,
+\]
+
+\[
+\iiint_D 2z \dd V = 2\int_0^5 \rho^3 \dd\rho \int_0^{\pi} \cos\varphi\sin\varphi \dd\varphi \int_0^{2\pi} \dd\theta = 2 \cdot \frac{625}{4} \cdot 0 \cdot 2\pi = 0 .
+\]
+
+(\(\int_0^{\pi}\cos\varphi\sin\varphi \dd\varphi = \bigl[\tfrac12\sin^2\varphi\bigr]_0^{\pi} = 0\).) So the flux is \(0\).
+
+\textbf{Check.} On the sphere \(\vb{F} \cdot \vb{n} = (x^3 + y^3 + z^3)/5\); the sphere is symmetric under \(x \to -x\), which changes the sign of \(x^3\), so \(\iint_S x^3 \dd S = 0\), and the same for \(y^3\), \(z^3\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{y - 2x, x^3 - y, y^2 - z}\) across the sphere \(\{(x, y, z) : x^2 + y^2 + z^2 = 4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is the ball of radius 2.
+
+\textbf{Divergence.} \(f = y - 2x\), \(g = x^3 - y\), \(h = y^2 - z\): \(f_x = -2\), \(g_y = -1\), \(h_z = -1\), so \(\nabla \cdot \vb{F} = -4\).
+
+\textbf{Triple integral.}
+
+\[
+\iiint_D (-4) \dd V = -4 \cdot \frac43 \pi (2)^3 = -4 \cdot \frac{32\pi}{3} = -\frac{128\pi}{3} .
+\]
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = -\frac{128\pi}{3} \approx -134.0}
+\]
+
+The flux is negative: overall the field flows into the ball.
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{y + z, x + z, x + y}\) across the faces of the cube \(\{(x, y, z) : \norm{x} \le 1, \norm{y} \le 1, \norm{z} \le 1\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D\) is the solid cube.
+
+\textbf{Divergence.} \(f = y + z\) (no \(x\)), \(g = x + z\) (no \(y\)), \(h = x + y\) (no \(z\)): \(\nabla \cdot \vb{F} = 0 + 0 + 0 = 0\).
+
+\textbf{Triple integral.} \(\iiint_D 0 \dd V = 0\).
+
+\textbf{Check.} On \(x = 1\): \(\vb{F} \cdot \vb{i} = y + z\), and \(\int_{-1}^{1}\!\int_{-1}^{1} (y + z) \dd y \dd z = 0 + 0 = 0\) (each of \(y\) and \(z\) is odd on \([-1, 1]\)). The same happens on every face. \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{x, y, z}\) across the surface \(S\) made of the paraboloid \(z = 4 - x^2 - y^2\), \(z \ge 0\), together with its base in the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components. \(S\) is closed and piecewise smooth (the paraboloid cap and the disk \(x^2 + y^2 \le 4\), \(z = 0\)); it encloses \(D = \{0 \le z \le 4 - x^2 - y^2\}\), which lies over the disk of radius 2 (where \(4 - x^2 - y^2 = 0\) gives \(x^2 + y^2 = 4\)).
+
+\textbf{Divergence.} \(\nabla \cdot \vb{F} = 1 + 1 + 1 = 3\).
+
+\textbf{Triple integral in cylindrical coordinates.} \(0 \le r \le 2\), \(0 \le \theta \le 2\pi\), \(0 \le z \le 4 - r^2\), \(dV = r \dd z \dd r \dd\theta\):
+
+\[
+\iiint_D 3 \dd V = 3\int_0^{2\pi}\!\!\int_0^2 (4 - r^2)\, r \dd r \dd\theta = 3 \cdot 2\pi \cdot \Bigl[2r^2 - \frac{r^4}{4}\Bigr]_0^2 = 6\pi\,(8 - 4) = 24\pi .
+\]
+
+\textbf{Check.} Paraboloid (outward = upward): \(\vb{n} \dd S = \ang{2x, 2y, 1} \dd A\), \(\vb{F} \cdot \ang{2x, 2y, 1} = 2x^2 + 2y^2 + z = 2r^2 + 4 - r^2 = 4 + r^2\); flux \(\int_0^{2\pi}\!\int_0^2 (4 + r^2) r \dd r \dd\theta = 2\pi\bigl[2r^2 + \tfrac{r^4}{4}\bigr]_0^2 = 2\pi(8 + 4) = 24\pi\). Base (\(\vb{n} = -\vb{k}\)): \(\vb{F} \cdot \vb{n} = -z = 0\), flux \(0\). Total \(24\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 24\pi}
+\]
+\begin{center}
+  \input{../figures/17-8-ex23}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Use the Divergence Theorem to find the net outward flux of \(\vb{F} = \ang{x, y, z}\) across the surface \(S\) made of the cone \(z^2 = x^2 + y^2\), \(0 \le z \le 4\), together with its top in the plane \(z = 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components. \(S\) (cone side plus the top disk of radius 4) is closed and piecewise smooth; it encloses the solid cone \(D = \{\sqrt{x^2 + y^2} \le z \le 4\}\). The cone has a sharp tip at the origin, but it is a single point and does not affect the integrals.
+
+\textbf{Divergence.} \(\nabla \cdot \vb{F} = 3\).
+
+\textbf{Triple integral.} \(D\) is a cone with base radius 4 and height 4, volume \(\tfrac13\pi \cdot 4^2 \cdot 4 = \tfrac{64\pi}{3}\):
+
+\[
+\iiint_D 3 \dd V = 3 \cdot \frac{64\pi}{3} = 64\pi .
+\]
+
+(In cylindrical coordinates: \(3\int_0^{2\pi}\!\int_0^4 (4 - r)\, r \dd r \dd\theta = 6\pi\bigl[2r^2 - \tfrac{r^3}{3}\bigr]_0^4 = 6\pi\bigl(32 - \tfrac{64}{3}\bigr) = 6\pi \cdot \tfrac{32}{3} = 64\pi\).)
+
+\textbf{Check.} On the cone side, the position vector \(\vb{r}\) points along the surface (each line from the tip lies in the cone), so \(\vb{F} \cdot \vb{n} = \vb{r} \cdot \vb{n} = 0\). On the top, \(\vb{n} = \vb{k}\) and \(\vb{F} \cdot \vb{k} = z = 4\); the flux is \(4 \times (\text{area } 16\pi) = 64\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 64\pi}
+\]
+\begin{center}
+  \input{../figures/17-8-ex24}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 25--30}
+The regions here are hollow (between two spheres, two cubes, two cylinders) or bounded by several planes. For a hollow region the boundary has an inner and an outer piece; Theorem 17.18 says the net outward flux (outward from \(D\) on both pieces) still equals \(\iiint_D \nabla \cdot \vb{F} \dd V\), provided \(\vb{F}\) has continuous first partial derivatives on \(D\). The field may fail to be defined inside the hole (at the origin in Exercises 26 and 27); that is allowed, because the hole is not part of \(D\).
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Use the Divergence Theorem to compute the net outward flux of \(\vb{F} = \ang{z - x, x - y, 2y - z}\) across the boundary of the region \(D\) between the spheres of radius 2 and 4 centered at the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; \(D = \{2 \le \rho \le 4\}\) is a hollow region (Theorem 17.18).
+
+\textbf{Divergence.} \(f = z - x\), \(g = x - y\), \(h = 2y - z\): \(f_x = -1\), \(g_y = -1\), \(h_z = -1\), so \(\nabla \cdot \vb{F} = -3\).
+
+\textbf{Triple integral.} The volume of the shell is \(\tfrac43\pi(4^3 - 2^3) = \tfrac43\pi \cdot 56 = \tfrac{224\pi}{3}\):
+
+\[
+\iiint_D (-3) \dd V = -3 \cdot \frac{224\pi}{3} = -224\pi .
+\]
+
+\textbf{Check.} On a sphere of radius \(a\) with \(\vb{n} = \vb{r}/a\):
+
+\[
+\vb{F} \cdot \vb{r} = x(z - x) + y(x - y) + z(2y - z) = xz + xy + 2yz - (x^2 + y^2 + z^2) .
+\]
+
+The mixed terms \(xz\), \(xy\), \(yz\) integrate to \(0\) over a sphere centered at the origin (each is odd in one variable), and \(x^2 + y^2 + z^2 = a^2\). So the flux across the sphere with the normal pointing away from the origin is \(\tfrac{-a^2}{a} \cdot 4\pi a^2 = -4\pi a^3\). Outer sphere: \(-4\pi \cdot 64 = -256\pi\). Inner sphere, normal pointing out of \(D\) (toward the origin): \(-(-4\pi \cdot 8) = 32\pi\). Total \(-256\pi + 32\pi = -224\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = -224\pi}
+\]
+\begin{center}
+  \input{../figures/17-8-ex25}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Use the Divergence Theorem to compute the net outward flux of \(\vb{F} = \vb{r}\norm{\vb{r}}\), that is, \(\vb{F} = \ang{x, y, z}\sqrt{x^2 + y^2 + z^2}\), across the boundary of the region \(D\) between the spheres of radius 1 and 2 centered at the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Write \(\rho = \sqrt{x^2 + y^2 + z^2}\). On \(D = \{1 \le \rho \le 2\}\) we have \(\rho \ge 1 > 0\), so the components \(x\rho\), \(y\rho\), \(z\rho\) have continuous partial derivatives on (a neighborhood of) \(D\). Theorem 17.18 applies.
+
+\textbf{Divergence.} \(\vb{F} = \vb{r}/\norm{\vb{r}}^p\) with \(p = -1\), so by the radial-field formula \(\nabla \cdot \vb{F} = \dfrac{3 - (-1)}{\rho^{-1}} = 4\rho\).
+
+\emph{Direct computation of one term:} \(\pd{}{x}(x\rho) = \rho + x \cdot \dfrac{x}{\rho} = \rho + \dfrac{x^2}{\rho}\). Adding the three terms: \(3\rho + \dfrac{x^2 + y^2 + z^2}{\rho} = 3\rho + \rho = 4\rho\). \(\checkmark\)
+
+\textbf{Triple integral in spherical coordinates.}
+
+\[
+\iiint_D 4\rho \dd V = \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_1^2 4\rho \cdot \rho^2 \sin\varphi \dd\rho \dd\varphi \dd\theta = 4\pi \int_1^2 4\rho^3 \dd\rho = 4\pi \bigl[\rho^4\bigr]_1^2 = 4\pi(16 - 1) = 60\pi .
+\]
+
+\textbf{Check.} On the sphere of radius \(a\), \(\vb{F} \cdot \vb{n} = (a\,\vb{r}) \cdot \dfrac{\vb{r}}{a} = a^2\), so the flux away from the origin is \(a^2 \cdot 4\pi a^2 = 4\pi a^4\). Outer minus inner: \(4\pi(16 - 1) = 60\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 60\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Use the Divergence Theorem to compute the net outward flux of \(\vb{F} = \dfrac{\vb{r}}{\norm{\vb{r}}} = \dfrac{\ang{x, y, z}}{\sqrt{x^2 + y^2 + z^2}}\) across the boundary of the region \(D\) between the spheres of radius 1 and 2 centered at the origin.
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} \(\vb{F}\) is undefined only at the origin, which is not in \(D = \{1 \le \rho \le 2\}\); on \(D\) its components have continuous partial derivatives. Theorem 17.18 applies.
+
+\textbf{Divergence.} Radial field with \(p = 1\): \(\nabla \cdot \vb{F} = \dfrac{3 - 1}{\rho} = \dfrac{2}{\rho}\).
+
+\emph{Direct computation of one term:} \(\pd{}{x}\Bigl(\dfrac{x}{\rho}\Bigr) = \dfrac{1}{\rho} - \dfrac{x}{\rho^2} \cdot \dfrac{x}{\rho} = \dfrac{1}{\rho} - \dfrac{x^2}{\rho^3}\). Adding: \(\dfrac{3}{\rho} - \dfrac{\rho^2}{\rho^3} = \dfrac{2}{\rho}\). \(\checkmark\)
+
+\textbf{Triple integral.}
+
+\[
+\iiint_D \frac{2}{\rho} \dd V = 4\pi \int_1^2 \frac{2}{\rho} \rho^2 \dd\rho = 4\pi \int_1^2 2\rho \dd\rho = 4\pi \bigl[\rho^2\bigr]_1^2 = 4\pi(4 - 1) = 12\pi .
+\]
+
+\textbf{Check.} On the sphere of radius \(a\), \(\vb{F} \cdot \vb{n} = \dfrac{\vb{r}}{a} \cdot \dfrac{\vb{r}}{a} = 1\), so the flux away from the origin is the area \(4\pi a^2\). Outer minus inner: \(4\pi(4 - 1) = 12\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 12\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Use the Divergence Theorem to compute the net outward flux of \(\vb{F} = \ang{z - y, x - z, 2y - x}\) across the boundary of the region between two cubes, \(D = \{(x, y, z) : 1 \le \norm{x} \le 3,\ 1 \le \norm{y} \le 3,\ 1 \le \norm{z} \le 3\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Reading the region.} The exercise calls \(D\) the region between two cubes: the solid cube \(\norm{x}, \norm{y}, \norm{z} \le 3\) with the smaller solid cube \(\norm{x}, \norm{y}, \norm{z} < 1\) removed. Its boundary is the outer cube surface together with the inner cube surface.
+
+\textbf{Hypotheses.} Polynomial components; Theorem 17.18 applies to the hollow region.
+
+\textbf{Divergence.} \(f = z - y\) (no \(x\)), \(g = x - z\) (no \(y\)), \(h = 2y - x\) (no \(z\)): \(\nabla \cdot \vb{F} = 0 + 0 + 0 = 0\).
+
+\textbf{Triple integral.} \(\iiint_D 0 \dd V = 0\).
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+
+(By the same computation the flux across the outer cube alone and across the inner cube alone are each \(0\), since each is the boundary of a solid cube on which \(\nabla \cdot \vb{F} = 0\).)
+\begin{center}
+  \input{../figures/17-8-ex28}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Use the Divergence Theorem to compute the net outward flux of \(\vb{F} = \ang{x^2, -y^2, z^2}\) across the boundary of the region \(D\) in the first octant between the planes \(z = 4 - x - y\) and \(z = 2 - x - y\).
+\end{exercise}
+\begin{solution}
+\textbf{The region.} In the first octant (\(x, y, z \ge 0\)), the points between the two planes satisfy \(2 - x - y \le z \le 4 - x - y\), that is, \(2 \le x + y + z \le 4\). For \(a > 0\) let \(T_a\) be the solid tetrahedron \(x, y, z \ge 0\), \(x + y + z \le a\). Then \(D\) is \(T_4\) with the smaller tetrahedron \(T_2\) removed (both share the corner at the origin and the three coordinate planes).
+
+\textbf{Hypotheses.} Polynomial components; \(D\) is bounded by the two slanted planes and the three coordinate planes, a closed piecewise smooth surface.
+
+\textbf{Divergence.} \(f = x^2\), \(g = -y^2\), \(h = z^2\): \(\nabla \cdot \vb{F} = 2x - 2y + 2z\).
+
+\textbf{Integrals over a tetrahedron.} The slice of \(T_a\) at height \(z\) (\(0 \le z \le a\)) is the right triangle \(x, y \ge 0\), \(x + y \le a - z\), of area \(\tfrac12 (a - z)^2\). So
+
+\[
+\iiint_{T_a} z \dd V = \int_0^a z \cdot \frac{(a - z)^2}{2} \dd z = \frac12 \int_0^a (a^2 z - 2az^2 + z^3) \dd z = \frac12\Bigl(\frac{a^4}{2} - \frac{2a^4}{3} + \frac{a^4}{4}\Bigr) = \frac12 \cdot \frac{a^4}{12} = \frac{a^4}{24} .
+\]
+
+Slicing at a fixed \(x\) instead gives the same triangle shape (\(y, z \ge 0\), \(y + z \le a - x\)), so \(\iiint_{T_a} x \dd V = \int_0^a x \cdot \frac{(a - x)^2}{2} \dd x = \frac{a^4}{24}\), and in the same way \(\iiint_{T_a} y \dd V = \frac{a^4}{24}\).
+
+\textbf{Triple integral over D.} Using the integral over \(T_4\) minus the integral over \(T_2\):
+
+\[
+\iiint_{T_a} (2x - 2y + 2z) \dd V = 2 \cdot \frac{a^4}{24} - 2 \cdot \frac{a^4}{24} + 2 \cdot \frac{a^4}{24} = \frac{a^4}{12} ,
+\]
+
+\[
+\iiint_D \nabla \cdot \vb{F} \dd V = \frac{4^4}{12} - \frac{2^4}{12} = \frac{256 - 16}{12} = \frac{240}{12} = 20 .
+\]
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 20}
+\]
+\begin{center}
+  \input{../figures/17-8-ex29}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Use the Divergence Theorem to compute the net outward flux of \(\vb{F} = \ang{x, 2y, 3z}\) across the boundary of the region \(D\) between the cylinders \(x^2 + y^2 = 1\) and \(x^2 + y^2 = 4\), for \(0 \le z \le 8\).
+\end{exercise}
+\begin{solution}
+\textbf{The region.} \(D = \{1 \le r \le 2,\ 0 \le \theta \le 2\pi,\ 0 \le z \le 8\}\) in cylindrical coordinates: a thick tube. Its boundary is the outer cylinder, the inner cylinder, and the two flat rings at \(z = 0\) and \(z = 8\).
+
+\textbf{Hypotheses.} Polynomial components. \(D\) is not simply connected (it has a hole along the \(z\)-axis), but cutting it by the plane \(y = 0\) gives two halves that are simply connected; the Divergence Theorem holds on each half, and the fluxes across the two cut faces cancel (the normals are opposite). So the theorem holds on \(D\).
+
+\textbf{Divergence.} \(f_x = 1\), \(g_y = 2\), \(h_z = 3\): \(\nabla \cdot \vb{F} = 6\).
+
+\textbf{Triple integral.} The volume of \(D\) is (area of the ring) \(\times\) (height) \(= \pi(2^2 - 1^2) \cdot 8 = 24\pi\):
+
+\[
+\iiint_D 6 \dd V = 6 \cdot 24\pi = 144\pi .
+\]
+
+(In cylindrical coordinates: \(\int_0^8\!\int_0^{2\pi}\!\int_1^2 6 r \dd r \dd\theta \dd z = 6 \cdot \bigl[\tfrac{r^2}{2}\bigr]_1^2 \cdot 2\pi \cdot 8 = 6 \cdot \tfrac32 \cdot 16\pi = 144\pi\).)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 144\pi}
+\]
+\begin{center}
+  \input{../figures/17-8-ex30}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Determine whether each statement is true and give an explanation or counterexample. (a) If \(\nabla \cdot \vb{F} = 0\) at all points of a region \(D\), then \(\vb{F} \cdot \vb{n} = 0\) at all points of the boundary of \(D\). (b) If \(\iint_S \vb{F} \cdot \vb{n} \dd S = 0\) on all closed surfaces in \(\R^3\), then \(\vb{F}\) is constant. (c) If \(\norm{\vb{F}} < 1\), then \(\bigl|\iiint_D \nabla \cdot \vb{F} \dd V\bigr|\) is less than the area of the surface of \(D\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} Zero divergence makes the \textbf{total} outward flux zero, not the flux at each point. Counterexample: the constant field \(\vb{F} = \ang{1, 0, 0}\) has \(\nabla \cdot \vb{F} = 0\) everywhere. On the unit cube \([0, 1]^3\), the face \(x = 1\) has \(\vb{n} = \vb{i}\) and \(\vb{F} \cdot \vb{n} = 1 \ne 0\). (The face \(x = 0\) has \(\vb{F} \cdot \vb{n} = -1\); the two cancel, as the Divergence Theorem requires.)
+
+\[
+\boxed{\text{(a) False}}
+\]
+
+\textbf{(b) False.} Counterexample: \(\vb{F} = \ang{-y, x, 0}\) is not constant, but \(\nabla \cdot \vb{F} = \pd{(-y)}{x} + \pd{x}{y} + \pd{0}{z} = 0\). For every closed surface \(S\) enclosing a region \(D\) to which the Divergence Theorem applies, \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\[
+\boxed{\text{(b) False}}
+\]
+
+\textbf{(c) True} (assuming \(\vb{F}\) satisfies the conditions of the Divergence Theorem on \(D\), and the surface \(S\) of \(D\) is closed and bounded). By the Divergence Theorem,
+
+\[
+\Bigl|\iiint_D \nabla \cdot \vb{F} \dd V\Bigr| = \Bigl|\iint_S \vb{F} \cdot \vb{n} \dd S\Bigr| \le \iint_S \norm{\vb{F} \cdot \vb{n}} \dd S \le \iint_S \norm{\vb{F}} \dd S ,
+\]
+
+because \(\norm{\vb{F} \cdot \vb{n}} \le \norm{\vb{F}}\,\norm{\vb{n}} = \norm{\vb{F}}\). The function \(\norm{\vb{F}}\) is continuous on the closed and bounded surface \(S\), so it has a largest value \(m\) there, and \(m < 1\) because \(\norm{\vb{F}} < 1\) at every point. Hence
+
+\[
+\Bigl|\iiint_D \nabla \cdot \vb{F} \dd V\Bigr| \le \iint_S m \dd S = m \cdot (\text{area of } S) < \text{area of } S .
+\]
+
+\[
+\boxed{\text{(c) True}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+For the radial field \(\vb{F} = \ang{x, y, z}\) and the sphere \(S\) of radius \(a\) centered at the origin, compute the outward flux of \(\vb{F}\) across \(S\) using the description \(z = \pm\sqrt{a^2 - x^2 - y^2}\) of the sphere (two surfaces, or symmetry).
+\end{exercise}
+\begin{solution}
+\textbf{Upper hemisphere.} \(z = s(x, y) = \sqrt{a^2 - x^2 - y^2}\) over the disk \(R: x^2 + y^2 \le a^2\). Outward on the upper hemisphere means upward, so \(\vb{n} \dd S = \ang{-s_x, -s_y, 1} \dd A\). Partial derivatives:
+
+\[
+s_x = \frac{-2x}{2\sqrt{a^2 - x^2 - y^2}} = -\frac{x}{z}, \qquad s_y = -\frac{y}{z}, \qquad \vb{n} \dd S = \Bigl\langle \frac{x}{z},\ \frac{y}{z},\ 1 \Bigr\rangle \dd A .
+\]
+
+\textbf{Dot product.}
+
+\[
+\vb{F} \cdot \Bigl\langle \frac{x}{z}, \frac{y}{z}, 1 \Bigr\rangle = \frac{x^2}{z} + \frac{y^2}{z} + z = \frac{x^2 + y^2 + z^2}{z} = \frac{a^2}{\sqrt{a^2 - x^2 - y^2}} .
+\]
+
+\textbf{Integral in polar coordinates.} With \(x^2 + y^2 = r^2\):
+
+\[
+\iint_{\text{upper}} \vb{F} \cdot \vb{n} \dd S = \int_0^{2\pi}\!\!\int_0^a \frac{a^2}{\sqrt{a^2 - r^2}}\, r \dd r \dd\theta .
+\]
+
+Inner integral, with \(w = a^2 - r^2\), \(dw = -2r \dd r\) (\(r = 0 \to w = a^2\), \(r = a \to w = 0\)):
+
+\[
+\int_0^a \frac{r}{\sqrt{a^2 - r^2}} \dd r = \int_{a^2}^{0} \frac{1}{\sqrt w} \Bigl(-\frac{dw}{2}\Bigr) = \frac12 \int_0^{a^2} w^{-1/2} \dd w = \bigl[\sqrt w\bigr]_0^{a^2} = a .
+\]
+
+(The integrand is unbounded at \(r = a\), but \(\int_0^{a^2} w^{-1/2} \dd w\) converges, so the improper integral equals \(a\).) Hence the flux across the upper hemisphere is \(a^2 \cdot a \cdot 2\pi = 2\pi a^3\).
+
+\textbf{Lower hemisphere.} \(z = -\sqrt{a^2 - x^2 - y^2}\); outward means downward, so \(\vb{n} \dd S\) is the negative of the upward vector: \(\vb{n} \dd S = \ang{s_x, s_y, -1} \dd A\). The partial derivatives are again \(s_x = -x/z\), \(s_y = -y/z\) (now with \(z < 0\)). Then
+
+\[
+\vb{F} \cdot \Bigl(-\Bigl\langle \frac{x}{z}, \frac{y}{z}, 1 \Bigr\rangle\Bigr) = -\frac{a^2}{z} = \frac{a^2}{\sqrt{a^2 - x^2 - y^2}} ,
+\]
+
+the same integrand as above, so the flux across the lower hemisphere is also \(2\pi a^3\).
+
+\textbf{Total.} \(2\pi a^3 + 2\pi a^3 = 4\pi a^3\). This agrees with the Divergence Theorem: \(\iiint 3 \dd V = 3 \cdot \tfrac43\pi a^3 = 4\pi a^3\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi a^3}
+\]
+\begin{center}
+  \input{../figures/17-8-ex32}
+\end{center}
+\end{solution}
+
+\subsection*{Flux integrals (Exercises 33--35)}
+In each exercise first compute \(\nabla \cdot \vb{F}\): when it is simple (here zero or a function of one variable) the triple integral is much easier than the flux integral over the boundary.
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Compute the outward flux of \(\vb{F} = \ang{x^2 e^y \cos z,\ -4xe^y \cos z,\ 2xe^y \sin z}\) across the boundary of the ellipsoid \(x^2/4 + y^2 + z^2 = 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Choice.} The flux integral over the ellipsoid would be very messy; the divergence is simple, so use the triple integral.
+
+\textbf{Hypotheses.} The components are products of polynomials, exponentials and sines/cosines, so they have continuous partial derivatives everywhere. The solid ellipsoid \(D\) is connected and simply connected.
+
+\textbf{Divergence.}
+
+\[
+\begin{gathered}
+f_x = \pd{}{x}(x^2 e^y \cos z) = 2xe^y \cos z, \qquad g_y = \pd{}{y}(-4xe^y \cos z) = -4xe^y \cos z, \\
+h_z = \pd{}{z}(2xe^y \sin z) = 2xe^y \cos z .
+\end{gathered}
+\]
+
+\[
+\nabla \cdot \vb{F} = (2 - 4 + 2)\,xe^y \cos z = 0 .
+\]
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Compute the outward flux of \(\vb{F} = \ang{-yz, xz, 1}\) across the boundary of the ellipsoid \(x^2/4 + y^2/4 + z^2 = 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypotheses.} Polynomial components; the solid ellipsoid \(D\) is connected and simply connected.
+
+\textbf{Divergence.} \(f = -yz\) (no \(x\)), \(g = xz\) (no \(y\)), \(h = 1\) (constant): \(\nabla \cdot \vb{F} = 0 + 0 + 0 = 0\).
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Compute the outward flux of \(\vb{F} = \ang{x\sin y, -\cos y, z\sin y}\) across the boundary of the region bounded by the planes \(x = 1\), \(y = 0\), \(y = \pi/2\), \(z = 0\) and \(z = x\).
+\end{exercise}
+\begin{solution}
+\textbf{The region.} The planes \(z = 0\) and \(z = x\) meet along the line \(x = z = 0\); between them (with \(x \le 1\)) we have \(0 \le z \le x \le 1\). The planes \(y = 0\) and \(y = \pi/2\) cut off the \(y\)-range. So
+
+\[
+D = \{(x, y, z) : 0 \le x \le 1,\ 0 \le y \le \pi/2,\ 0 \le z \le x\},
+\]
+
+a wedge (a triangular prism lying along the \(y\)-axis).
+
+\textbf{Hypotheses.} The components are products of polynomials and sines/cosines; \(D\) is connected and simply connected with a piecewise smooth boundary (five flat faces).
+
+\textbf{Divergence.}
+
+\[
+f_x = \pd{}{x}(x\sin y) = \sin y, \qquad g_y = \pd{}{y}(-\cos y) = \sin y, \qquad h_z = \pd{}{z}(z\sin y) = \sin y ,
+\]
+
+Adding the three:
+
+\[
+\nabla \cdot \vb{F} = \sin y + \sin y + \sin y = 3\sin y .
+\]
+
+\textbf{Triple integral.}
+
+\[
+\iiint_D 3\sin y \dd V = \int_0^{\pi/2}\!\!\int_0^1\!\!\int_0^x 3\sin y \dd z \dd x \dd y .
+\]
+
+Innermost: \(\int_0^x 3\sin y \dd z = 3x\sin y\). Middle: \(\int_0^1 3x\sin y \dd x = \tfrac32 \sin y\). Outer:
+
+\[
+\int_0^{\pi/2} \frac32 \sin y \dd y = \frac32\bigl[-\cos y\bigr]_0^{\pi/2} = \frac32(0 + 1) = \frac32 .
+\]
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \frac32}
+\]
+\begin{center}
+  \input{../figures/17-8-ex35}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+For the radial field \(\vb{F} = \dfrac{\vb{r}}{\norm{\vb{r}}^p} = \dfrac{\ang{x, y, z}}{(x^2 + y^2 + z^2)^{p/2}}\) and the sphere \(S\) of radius \(a\) centered at the origin: (a) use a surface integral to show that the outward flux is \(4\pi a^{3 - p}\) (the unit normal is \(\vb{r}/\norm{\vb{r}}\)); (b) for which \(p\) does \(\vb{F}\) satisfy the conditions of the Divergence Theorem? For those \(p\), use \(\nabla \cdot \vb{F} = \dfrac{3 - p}{\norm{\vb{r}}^p}\) to compute the flux with the Divergence Theorem.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Surface integral.} On \(S\), \(\norm{\vb{r}} = a\) and \(\vb{n} = \vb{r}/a\). So
+
+\[
+\vb{F} \cdot \vb{n} = \frac{\vb{r}}{a^p} \cdot \frac{\vb{r}}{a} = \frac{\norm{\vb{r}}^2}{a^{p + 1}} = \frac{a^2}{a^{p + 1}} = a^{1 - p} ,
+\]
+
+a constant on \(S\). The flux is this constant times the area \(4\pi a^2\):
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = a^{1 - p} \cdot 4\pi a^2 = 4\pi a^{3 - p}}
+\]
+
+\textbf{(b) When do the conditions hold?} The ball \(D\) contains the origin, so the components \(x\rho^{-p}\), \(y\rho^{-p}\), \(z\rho^{-p}\) (with \(\rho = \norm{\vb{r}}\)) must have continuous first partial derivatives at the origin too. Away from the origin,
+
+\[
+\pd{}{x}\bigl(x\rho^{-p}\bigr) = \rho^{-p} + x \cdot (-p)\rho^{-p - 1} \cdot \frac{x}{\rho} = \rho^{-p} - p\,x^2\rho^{-p - 2} .
+\]
+
+\begin{itemize}
+\item If \(p = 0\): \(\vb{F} = \vb{r}\), with constant partial derivatives. The conditions hold.
+\item If \(p < 0\): write \(q = -p > 0\). Then \(\rho^{-p} = \rho^q \to 0\) and \(\norm{p\,x^2\rho^{-p - 2}} \le \norm{p}\,\rho^2 \rho^{q - 2} = \norm{p}\,\rho^q \to 0\) as \(\rho \to 0\) (because \(x^2 \le \rho^2\)). The other partial derivatives behave the same way, and at the origin itself \(\vb{F}(\vb{0}) = \vb{0}\) with partial derivatives \(0\) (for example \(\lim_{h \to 0} \frac{h\norm{h}^{q}}{h} = 0\)). So the partial derivatives are continuous. The conditions hold.
+\item If \(p > 0\): \(\vb{F}\) is undefined at the origin (division by \(0\)); even for \(0 < p < 1\), where \(\vb{F} \to \vb{0}\), the term \(\rho^{-p}\) in \(\pd{}{x}(x\rho^{-p})\) along the \(y\)-axis (\(x = 0\)) is \(\rho^{-p} \to \infty\). The conditions fail.
+\end{itemize}
+
+\[
+\boxed{\text{The conditions of the Divergence Theorem hold exactly for } p \le 0 .}
+\]
+
+\textbf{Flux by the Divergence Theorem (\(p \le 0\)).} In spherical coordinates, \(\nabla \cdot \vb{F} = (3 - p)\rho^{-p}\) and \(3 - p > 0\):
+
+\[
+\iiint_D \frac{3 - p}{\rho^p} \dd V = 4\pi \int_0^a (3 - p)\rho^{-p}\rho^2 \dd\rho = 4\pi (3 - p) \Bigl[\frac{\rho^{3 - p}}{3 - p}\Bigr]_0^a = 4\pi a^{3 - p} ,
+\]
+
+the same as in (a). \(\checkmark\)
+
+\[
+\boxed{\iiint_D \nabla \cdot \vb{F} \dd V = 4\pi a^{3 - p} \quad (p \le 0)}
+\]
+
+\emph{Remark.} For \(0 < p < 3\) the triple integral is improper but still converges to \(4\pi a^{3 - p}\) (Exercise 37 does this for \(p = 1\)); for \(p \ge 3\) it diverges, although the flux in (a) is finite.
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+For the radial field \(\vb{F} = \dfrac{\vb{r}}{\norm{\vb{r}}} = \dfrac{\ang{x, y, z}}{(x^2 + y^2 + z^2)^{1/2}}\): (a) evaluate a surface integral to show that \(\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi a^2\) for the sphere \(S\) of radius \(a\) centered at the origin; (b) the first partial derivatives of \(\vb{F}\) are undefined at the origin, so the theorem does not apply directly; integrate \(\nabla \cdot \vb{F}\) over the region between spheres of radius \(\varepsilon\) and \(a\) (\(0 < \varepsilon < a\)) and let \(\varepsilon \to 0^+\) to obtain the flux of part (a).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Surface integral.} On \(S\), \(\vb{n} = \vb{r}/a\) and \(\vb{F} = \vb{r}/a\), so \(\vb{F} \cdot \vb{n} = \dfrac{\norm{\vb{r}}^2}{a^2} = 1\). The flux is the area of the sphere:
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_S 1 \dd S = 4\pi a^2}
+\]
+
+\textbf{(b) Divergence.} Radial field with \(p = 1\): \(\nabla \cdot \vb{F} = \dfrac{2}{\rho}\) for \(\rho > 0\) (computed directly in Exercise 27).
+
+\textbf{Shell integral.} On \(D_\varepsilon = \{\varepsilon \le \rho \le a\}\) the field is smooth, so Theorem 17.18 applies there:
+
+\[
+\iiint_{D_\varepsilon} \frac{2}{\rho} \dd V = \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_\varepsilon^a \frac{2}{\rho}\,\rho^2\sin\varphi \dd\rho \dd\varphi \dd\theta = 4\pi \int_\varepsilon^a 2\rho \dd\rho = 4\pi(a^2 - \varepsilon^2) .
+\]
+
+\textbf{Limit.}
+
+\[
+\lim_{\varepsilon \to 0^+} 4\pi(a^2 - \varepsilon^2) = 4\pi a^2 .
+\]
+
+\[
+\boxed{\iiint_D \nabla \cdot \vb{F} \dd V = \lim_{\varepsilon \to 0^+} 4\pi(a^2 - \varepsilon^2) = 4\pi a^2}
+\]
+
+This equals the flux of part (a). (Also, the flux across the small sphere of radius \(\varepsilon\) is \(4\pi\varepsilon^2 \to 0\), so in the limit nothing is lost at the origin.)
+\begin{center}
+  \input{../figures/17-8-ex37}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+For the potential \(\varphi(x, y, z) = \tfrac12 \ln(x^2 + y^2 + z^2) = \ln\norm{\vb{r}}\): (a) show that the gradient field is \(\vb{F} = \dfrac{\vb{r}}{\norm{\vb{r}}^2} = \dfrac{\ang{x, y, z}}{x^2 + y^2 + z^2}\); (b) show that \(\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi a\) for the sphere \(S\) of radius \(a\) centered at the origin; (c) compute \(\nabla \cdot \vb{F}\); (d) \(\vb{F}\) is undefined at the origin; evaluate the volume integral as in Exercise 37.
+\end{exercise}
+\begin{solution}
+\textbf{(a) Gradient.} By the Chain Rule,
+
+\[
+\varphi_x = \frac12 \cdot \frac{2x}{x^2 + y^2 + z^2} = \frac{x}{x^2 + y^2 + z^2}, \qquad \varphi_y = \frac{y}{x^2 + y^2 + z^2}, \qquad \varphi_z = \frac{z}{x^2 + y^2 + z^2} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = \frac{\ang{x, y, z}}{x^2 + y^2 + z^2} = \frac{\vb{r}}{\norm{\vb{r}}^2}}
+\]
+
+\textbf{(b) Flux across the sphere.} On \(S\), \(\vb{F} = \vb{r}/a^2\) and \(\vb{n} = \vb{r}/a\), so \(\vb{F} \cdot \vb{n} = \dfrac{\norm{\vb{r}}^2}{a^3} = \dfrac{a^2}{a^3} = \dfrac1a\), a constant. Hence
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \frac1a \cdot 4\pi a^2 = 4\pi a}
+\]
+
+\textbf{(c) Divergence.} Radial field with \(p = 2\): \(\nabla \cdot \vb{F} = \dfrac{3 - 2}{\norm{\vb{r}}^2} = \dfrac{1}{\norm{\vb{r}}^2}\).
+
+\emph{Direct computation:} \(\pd{}{x}\Bigl(\dfrac{x}{\rho^2}\Bigr) = \dfrac{1}{\rho^2} - \dfrac{x \cdot 2x}{\rho^4} = \dfrac{1}{\rho^2} - \dfrac{2x^2}{\rho^4}\) (using \(\pd{}{x}\rho^2 = 2x\)). Adding the three terms: \(\dfrac{3}{\rho^2} - \dfrac{2\rho^2}{\rho^4} = \dfrac{1}{\rho^2}\). \(\checkmark\)
+
+\[
+\boxed{\nabla \cdot \vb{F} = \frac{1}{x^2 + y^2 + z^2} \quad (\vb{r} \ne \vb{0})}
+\]
+
+\textbf{(d) Improper volume integral.} On the shell \(D_\varepsilon = \{\varepsilon \le \rho \le a\}\):
+
+\[
+\iiint_{D_\varepsilon} \frac{1}{\rho^2} \dd V = 4\pi \int_\varepsilon^a \frac{1}{\rho^2}\,\rho^2 \dd\rho = 4\pi \int_\varepsilon^a 1 \dd\rho = 4\pi(a - \varepsilon) .
+\]
+
+Letting \(\varepsilon \to 0^+\):
+
+\[
+\boxed{\iiint_D \nabla \cdot \vb{F} \dd V = \lim_{\varepsilon \to 0^+} 4\pi(a - \varepsilon) = 4\pi a}
+\]
+
+which equals the flux in (b).
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+The electric field of a point charge \(Q\) at the origin is \(\vb{E} = \dfrac{Q}{4\pi\varepsilon_0} \dfrac{\vb{r}}{\norm{\vb{r}}^3}\), with \(\vb{r} = \ang{x, y, z}\) and a constant \(\varepsilon_0\). (a) Show that the flux across a sphere of radius \(a\) centered at the origin is \(Q/\varepsilon_0\). (b) Let \(S\) be the boundary of the region between spheres of radius \(a < b\) centered at the origin; use the Divergence Theorem to show that the net outward flux across \(S\) is zero. (c) For a charge distribution with density \(q(x, y, z)\) in a region \(D\), interpret \(\iint_S \vb{E} \cdot \vb{n} \dd S = \dfrac{1}{\varepsilon_0}\iiint_D q \dd V\). (d) Assuming \(\vb{E}\) satisfies the conditions of the Divergence Theorem on \(D\), conclude that \(\nabla \cdot \vb{E} = q/\varepsilon_0\). (e) The electric force is conservative with a potential \(\varphi\); conclude that \(\nabla^2\varphi = \nabla \cdot \nabla\varphi = q/\varepsilon_0\).
+\end{exercise}
+\begin{solution}
+Write \(k = \dfrac{Q}{4\pi\varepsilon_0}\), so \(\vb{E} = k\,\dfrac{\vb{r}}{\norm{\vb{r}}^3}\).
+
+\textbf{(a)} On the sphere of radius \(a\), \(\vb{n} = \vb{r}/a\) and \(\norm{\vb{r}} = a\):
+
+\[
+\vb{E} \cdot \vb{n} = k\,\frac{\vb{r}}{a^3} \cdot \frac{\vb{r}}{a} = k\,\frac{a^2}{a^4} = \frac{k}{a^2}, \qquad \iint_S \vb{E} \cdot \vb{n} \dd S = \frac{k}{a^2} \cdot 4\pi a^2 = 4\pi k = 4\pi \cdot \frac{Q}{4\pi\varepsilon_0} .
+\]
+
+\[
+\boxed{\iint_S \vb{E} \cdot \vb{n} \dd S = \frac{Q}{\varepsilon_0} \quad \text{(for every radius } a\text{)}}
+\]
+
+\textbf{(b)} On \(D = \{a \le \rho \le b\}\) the field is smooth (the origin is not in \(D\)), so Theorem 17.18 applies. By the radial-field formula with \(p = 3\), \(\nabla \cdot \vb{E} = k \cdot \dfrac{3 - 3}{\rho^3} = 0\) on \(D\). Hence
+
+\[
+\iint_S \vb{E} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0 .
+\]
+
+\[
+\boxed{\text{net outward flux across } S = 0}
+\]
+
+(This agrees with (a): \(\tfrac{Q}{\varepsilon_0}\) out through the outer sphere minus \(\tfrac{Q}{\varepsilon_0}\) out through the inner sphere.)
+
+\textbf{(c) Interpretation.} \(\iiint_D q \dd V\) is the total charge inside \(D\). The statement (Gauss' Law) says: the flux of the electric field out through any closed surface equals the total charge enclosed by the surface divided by \(\varepsilon_0\). Charges outside the surface contribute nothing to the net flux, as in (b).
+
+\[
+\boxed{\text{outward flux of } \vb{E} \text{ across } S = \frac{\text{charge enclosed by } S}{\varepsilon_0}}
+\]
+
+\textbf{(d)} For a region \(D\) on which the Divergence Theorem applies,
+
+\[
+\iiint_D \nabla \cdot \vb{E} \dd V = \iint_S \vb{E} \cdot \vb{n} \dd S = \frac{1}{\varepsilon_0}\iiint_D q \dd V, \qquad \text{so} \qquad \iiint_D \Bigl(\nabla \cdot \vb{E} - \frac{q}{\varepsilon_0}\Bigr) \dd V = 0 .
+\]
+
+This holds for every such region, in particular for every small ball. Assume \(\nabla \cdot \vb{E}\) and \(q\) are continuous. If \(g = \nabla \cdot \vb{E} - q/\varepsilon_0\) were not \(0\) at some point \(P\), say \(g(P) > 0\), then by continuity \(g > 0\) on a small ball around \(P\), and the integral of \(g\) over that ball would be positive, a contradiction (the same with \(g(P) < 0\)). Hence \(g = 0\) everywhere:
+
+\[
+\boxed{\nabla \cdot \vb{E} = \frac{q}{\varepsilon_0}}
+\]
+
+\textbf{(e)} With the potential function of Section 17.3, \(\vb{E} = \nabla\varphi\). Substituting into (d):
+
+\[
+\boxed{\nabla^2\varphi = \nabla \cdot \nabla\varphi = \nabla \cdot \vb{E} = \frac{q}{\varepsilon_0}}
+\]
+
+\emph{Note on signs:} this uses the convention \(\vb{E} = \nabla\varphi\) of Section 17.3. Physics books usually write \(\vb{E} = -\nabla\varphi\), and then the same argument gives \(\nabla^2\varphi = -q/\varepsilon_0\) (Poisson's equation).
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+The gravitational force of a point mass \(M\) at the origin is proportional to \(\vb{F} = GM\vb{r}/\norm{\vb{r}}^3\), with \(\vb{r} = \ang{x, y, z}\) and gravitational constant \(G\). (a) Show that the flux across a sphere of radius \(a\) centered at the origin is \(4\pi GM\). (b) Let \(S\) be the boundary of the region between spheres of radius \(a < b\) centered at the origin; use the Divergence Theorem to show that the net outward flux is zero. (c) For a mass distribution with density \(\rho(x, y, z)\) in \(D\), interpret \(\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi G\iiint_D \rho \dd V\). (d) Assuming \(\vb{F}\) satisfies the conditions of the Divergence Theorem on \(D\), conclude that \(\nabla \cdot \vb{F} = 4\pi G\rho\). (e) The force is conservative with a potential \(\varphi\); conclude that \(\nabla^2\varphi = 4\pi G\rho\).
+\end{exercise}
+\begin{solution}
+In this exercise \(\rho\) is the mass density, so the distance from the origin is written \(\norm{\vb{r}}\).
+
+\textbf{(a)} On the sphere of radius \(a\), \(\vb{n} = \vb{r}/a\):
+
+\[
+\vb{F} \cdot \vb{n} = GM\,\frac{\vb{r}}{a^3} \cdot \frac{\vb{r}}{a} = \frac{GM a^2}{a^4} = \frac{GM}{a^2}, \qquad \iint_S \vb{F} \cdot \vb{n} \dd S = \frac{GM}{a^2} \cdot 4\pi a^2 .
+\]
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi GM}
+\]
+
+\textbf{(b)} On the shell \(D = \{a \le \norm{\vb{r}} \le b\}\) the field is smooth and, by the radial-field formula with \(p = 3\), \(\nabla \cdot \vb{F} = GM \cdot \dfrac{3 - 3}{\norm{\vb{r}}^3} = 0\). By Theorem 17.18,
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0}
+\]
+
+(Equivalently: \(4\pi GM\) out through the outer sphere minus \(4\pi GM\) out through the inner sphere.)
+
+\textbf{(c) Interpretation.} \(\iiint_D \rho \dd V\) is the total mass inside \(D\). The statement (Gauss' Law for gravitation) says that the flux of the gravitational field across a closed surface is \(4\pi G\) times the mass enclosed, whatever the shape of the surface and however the mass is arranged inside; mass outside the surface does not contribute.
+
+\[
+\boxed{\text{outward flux of } \vb{F} \text{ across } S = 4\pi G \times (\text{mass enclosed by } S)}
+\]
+
+\textbf{(d)} By the Divergence Theorem, for every region \(D\) where it applies, \(\iiint_D (\nabla \cdot \vb{F} - 4\pi G\rho) \dd V = \iint_S \vb{F} \cdot \vb{n} \dd S - 4\pi G\iiint_D \rho \dd V = 0\). Exactly as in Exercise 39(d), a continuous function whose integral over every small ball is zero must be zero everywhere:
+
+\[
+\boxed{\nabla \cdot \vb{F} = 4\pi G\rho}
+\]
+
+\textbf{(e)} With \(\vb{F} = \nabla\varphi\) (the convention of Section 17.3):
+
+\[
+\boxed{\nabla^2\varphi = \nabla \cdot \nabla\varphi = \nabla \cdot \vb{F} = 4\pi G\rho}
+\]
+
+\emph{Note on signs:} with \(\vb{F} = +GM\vb{r}/\norm{\vb{r}}^3\) as printed, the field points \textbf{away} from the mass (as in 17.1, Exercise 56). The attracting field is \(-GM\vb{r}/\norm{\vb{r}}^3\); for it every sign above changes: the flux is \(-4\pi GM\) and \(\nabla \cdot \vb{F} = -4\pi G\rho\). Physics books write the force as \(-\nabla\varphi\) and get \(\nabla^2\varphi = 4\pi G\rho\) that way.
+\end{solution}
+
+\subsection*{Setting for Exercises 41--45 (heat transfer)}
+Fourier's Law: the heat flow vector is \(\vb{F} = -k\nabla T\), where \(T\) is the temperature and \(k > 0\) the conductivity; here \(k = 1\), so \(\vb{F} = -\nabla T\). The net outward heat flux across the boundary \(S\) of \(D\) is
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = -\iint_S \nabla T \cdot \vb{n} \dd S = \iiint_D \nabla \cdot (-\nabla T) \dd V = -\iiint_D \nabla^2 T \dd V ,
+\]
+
+where \(\nabla^2 T = T_{xx} + T_{yy} + T_{zz}\). In each exercise \(T\) is smooth (all its partial derivatives are continuous), and \(D\) is a cube or a ball, so the Divergence Theorem applies.
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Find the net outward heat flux for \(T(x, y, z) = 100 + x + 2y + z\) on the cube \(D = \{0 \le x \le 1, 0 \le y \le 1, 0 \le z \le 1\}\) (with \(k = 1\)).
+\end{exercise}
+\begin{solution}
+\textbf{Heat flow.} \(\nabla T = \ang{1, 2, 1}\), so \(\vb{F} = -\nabla T = \ang{-1, -2, -1}\), a constant field.
+
+\textbf{Divergence.} All partial derivatives of a constant field are \(0\): \(\nabla \cdot \vb{F} = 0\).
+
+\textbf{Flux.} \(\iint_S \vb{F} \cdot \vb{n} \dd S = \iiint_D 0 \dd V = 0\).
+
+\textbf{Check, face by face} (area 1 each): \(x = 1\): \(-1\); \(x = 0\): \(+1\); \(y = 1\): \(-2\); \(y = 0\): \(+2\); \(z = 1\): \(-1\); \(z = 0\): \(+1\). Sum \(0\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 0}
+\]
+
+Heat flows in through the faces \(x = 0\), \(y = 0\), \(z = 0\) and out through the opposite faces at the same rate.
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Find the net outward heat flux for \(T(x, y, z) = 100 + x^2 + y^2 + z^2\) on the cube \(D = \{0 \le x \le 1, 0 \le y \le 1, 0 \le z \le 1\}\) (with \(k = 1\)).
+\end{exercise}
+\begin{solution}
+\textbf{Heat flow.} \(\nabla T = \ang{2x, 2y, 2z}\), so \(\vb{F} = \ang{-2x, -2y, -2z}\).
+
+\textbf{Divergence.} \(\nabla \cdot \vb{F} = -2 - 2 - 2 = -6\).
+
+\textbf{Triple integral.} The cube has volume 1:
+
+\[
+\iiint_D (-6) \dd V = -6 .
+\]
+
+\textbf{Check, face by face} (area 1 each): on \(x = 1\), \(\vb{F} \cdot \vb{i} = -2x = -2\), flux \(-2\); on \(x = 0\), \(\vb{F} \cdot (-\vb{i}) = 2x = 0\), flux \(0\); the same for \(y\) and \(z\). Total \(3 \cdot (-2) = -6\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = -6}
+\]
+
+The temperature is lowest at the corner at the origin; the net heat flow is into the cube.
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Find the net outward heat flux for \(T(x, y, z) = 100 + e^{-z}\) on the cube \(D = \{0 \le x \le 1, 0 \le y \le 1, 0 \le z \le 1\}\) (with \(k = 1\)).
+\end{exercise}
+\begin{solution}
+\textbf{Heat flow.} \(\nabla T = \ang{0, 0, -e^{-z}}\), so \(\vb{F} = \ang{0, 0, e^{-z}}\).
+
+\textbf{Divergence.} \(\nabla \cdot \vb{F} = \pd{}{z}e^{-z} = -e^{-z}\).
+
+\textbf{Triple integral.}
+
+\[
+\iiint_D (-e^{-z}) \dd V = \int_0^1\!\!\int_0^1\!\!\int_0^1 (-e^{-z}) \dd z \dd y \dd x = 1 \cdot 1 \cdot \bigl[e^{-z}\bigr]_0^1 = e^{-1} - 1 .
+\]
+
+\textbf{Check, face by face.} \(\vb{F}\) has only a \(z\)-component, so only the top and bottom faces contribute: top \(z = 1\), \(\vb{F} \cdot \vb{k} = e^{-1}\), flux \(e^{-1}\); bottom \(z = 0\), \(\vb{F} \cdot (-\vb{k}) = -e^{0} = -1\), flux \(-1\). Total \(e^{-1} - 1\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = \frac1e - 1 \approx -0.632}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Find the net outward heat flux for \(T(x, y, z) = 100 + x^2 + y^2 + z^2\) on the unit ball \(D\) centered at the origin (with \(k = 1\)).
+\end{exercise}
+\begin{solution}
+\textbf{Heat flow.} As in Exercise 42, \(\vb{F} = -\nabla T = \ang{-2x, -2y, -2z}\) and \(\nabla \cdot \vb{F} = -6\).
+
+\textbf{Triple integral.} The unit ball has volume \(\tfrac43\pi\):
+
+\[
+\iiint_D (-6) \dd V = -6 \cdot \frac43\pi = -8\pi .
+\]
+
+\textbf{Check.} On the unit sphere \(\vb{n} = \vb{r}\) and \(\vb{F} \cdot \vb{n} = -2(x^2 + y^2 + z^2) = -2\); flux \(-2 \cdot 4\pi = -8\pi\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = -8\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Find the net outward heat flux for \(T(x, y, z) = 100e^{-x^2 - y^2 - z^2}\) on the ball \(D\) of radius \(a\) centered at the origin (with \(k = 1\)).
+\end{exercise}
+\begin{solution}
+Write \(\rho^2 = x^2 + y^2 + z^2\), so \(T = 100e^{-\rho^2}\).
+
+\textbf{Heat flow.} \(T_x = 100e^{-\rho^2} \cdot (-2x) = -200x e^{-\rho^2}\), and the same with \(y\) and \(z\). So
+
+\[
+\vb{F} = -\nabla T = 200e^{-\rho^2}\ang{x, y, z} = 200e^{-\rho^2}\,\vb{r} .
+\]
+
+\textbf{Surface integral (the easier side).} On the sphere of radius \(a\), \(\vb{n} = \vb{r}/a\) and \(e^{-\rho^2} = e^{-a^2}\):
+
+\[
+\vb{F} \cdot \vb{n} = 200e^{-a^2}\,\frac{\vb{r} \cdot \vb{r}}{a} = 200e^{-a^2}\,\frac{a^2}{a} = 200a\,e^{-a^2} ,
+\]
+
+a constant on \(S\). The flux is this constant times the area \(4\pi a^2\):
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = 200a\,e^{-a^2} \cdot 4\pi a^2 = 800\pi a^3 e^{-a^2} .
+\]
+
+\textbf{Check with the Divergence Theorem.} By the Product Rule (\(\nabla \cdot (u\vb{r}) = \nabla u \cdot \vb{r} + 3u\) with \(u = 200e^{-\rho^2}\), \(\nabla u = -400e^{-\rho^2}\vb{r}\)):
+
+\[
+\nabla \cdot \vb{F} = -400e^{-\rho^2}\rho^2 + 600e^{-\rho^2} = 200e^{-\rho^2}(3 - 2\rho^2) .
+\]
+
+In spherical coordinates:
+
+\[
+\iiint_D \nabla \cdot \vb{F} \dd V = 4\pi \int_0^a 200e^{-\rho^2}(3 - 2\rho^2)\rho^2 \dd\rho = 800\pi \int_0^a (3\rho^2 - 2\rho^4)e^{-\rho^2} \dd\rho .
+\]
+
+The integrand is a derivative: \(\dfrac{d}{d\rho}\bigl(\rho^3 e^{-\rho^2}\bigr) = 3\rho^2 e^{-\rho^2} + \rho^3 \cdot (-2\rho)e^{-\rho^2} = (3\rho^2 - 2\rho^4)e^{-\rho^2}\). So the integral is \(800\pi\bigl[\rho^3 e^{-\rho^2}\bigr]_0^a = 800\pi a^3 e^{-a^2}\). \(\checkmark\)
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 800\pi a^3 e^{-a^2}}
+\]
+
+For example, \(a = 1\) gives \(800\pi/e \approx 924.6\). The flux is positive: heat flows out of the warm center. As a function of \(a\) it is largest when \(\tfrac{d}{da}(a^3 e^{-a^2}) = (3a^2 - 2a^4)e^{-a^2} = 0\), that is, at \(a = \sqrt{3/2} \approx 1.22\).
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Let \(\vb{F} = \vb{r}/\norm{\vb{r}}^p\), where \(p\) is a real number and \(\vb{r} = \ang{x, y, z}\); for \(p = 3\) it is an inverse square field. (a) Show that the net flux across a sphere centered at the origin does not depend on the radius only for \(p = 3\). (b) Explain (a) by finding the flux of \(\vb{F}\) across the boundary of a spherical box \(\{(\rho, \varphi, \theta) : a \le \rho \le b,\ \varphi_1 \le \varphi \le \varphi_2,\ \theta_1 \le \theta \le \theta_2\}\) for various \(p\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} By Exercise 36(a), the outward flux across the sphere of radius \(a\) is \(4\pi a^{3 - p}\). As a function of \(a > 0\):
+
+\begin{itemize}
+\item if \(p = 3\), it is \(4\pi a^0 = 4\pi\) for every \(a\);
+\item if \(p \ne 3\), the exponent \(3 - p\) is not zero, so \(a^{3 - p}\) takes different values for different \(a\) (for example \(a = 1\) gives \(4\pi\) and \(a = 2\) gives \(4\pi \cdot 2^{3 - p} \ne 4\pi\)).
+\end{itemize}
+
+\[
+\boxed{\text{The flux } 4\pi a^{3 - p} \text{ is independent of } a \text{ exactly when } p = 3 .}
+\]
+
+\textbf{(b) The box and its six faces.} Take \(0 < a < b\), \(0 \le \varphi_1 < \varphi_2 \le \pi\), \(\theta_1 < \theta_2\) (with \(\theta_2 - \theta_1 \le 2\pi\)). The box does not contain the origin, so \(\vb{F}\) is smooth on it. Its boundary has six pieces:
+
+\begin{itemize}
+\item the outer piece of the sphere \(\rho = b\), outward normal \(\vb{r}/b\);
+\item the inner piece of the sphere \(\rho = a\), outward normal (out of the box) \(-\vb{r}/a\);
+\item two pieces of cones \(\varphi = \varphi_1\), \(\varphi = \varphi_2\) and two pieces of half-planes \(\theta = \theta_1\), \(\theta = \theta_2\).
+\end{itemize}
+
+\textbf{Cones and half-planes.} Each of these four surfaces is made of rays from the origin, so at each of their points the vector \(\vb{r}\) lies \textbf{in} the surface, and \(\vb{F} = \vb{r}/\norm{\vb{r}}^p\) is tangent to it. Hence \(\vb{F} \cdot \vb{n} = 0\) there, and these faces contribute nothing.
+
+\textbf{Spherical pieces.} On \(\rho = b\): \(\vb{F} \cdot \vb{n} = \dfrac{\vb{r}}{b^p} \cdot \dfrac{\vb{r}}{b} = b^{1 - p}\), and the area of the piece is
+
+\[
+\int_{\theta_1}^{\theta_2}\!\!\int_{\varphi_1}^{\varphi_2} b^2\sin\varphi \dd\varphi \dd\theta = b^2 (\theta_2 - \theta_1)(\cos\varphi_1 - \cos\varphi_2) = b^2\,\Omega, \qquad \Omega = (\theta_2 - \theta_1)(\cos\varphi_1 - \cos\varphi_2) > 0 .
+\]
+
+So its flux is \(b^{1 - p} \cdot b^2\Omega = \Omega\,b^{3 - p}\). On \(\rho = a\) the normal points toward the origin: \(\vb{F} \cdot \vb{n} = -a^{1 - p}\), flux \(-\Omega\,a^{3 - p}\).
+
+\textbf{Total.}
+
+\[
+\boxed{\iint_{\text{box}} \vb{F} \cdot \vb{n} \dd S = \Omega\,\bigl(b^{3 - p} - a^{3 - p}\bigr)}
+\]
+
+\emph{Check with the Divergence Theorem:} \(\iiint (3 - p)\rho^{-p} \dd V = (3 - p)\,\Omega \int_a^b \rho^{2 - p} \dd\rho = \Omega\bigl(b^{3 - p} - a^{3 - p}\bigr)\) for \(p \ne 3\), and \(0\) for \(p = 3\). \(\checkmark\)
+
+\textbf{Various values of p.}
+
+\begin{itemize}
+\item \(p < 3\): \(b^{3 - p} > a^{3 - p}\), so more flows out through the outer face than in through the inner face: the field has positive divergence \((3 - p)/\rho^p\) in the box (it spreads out faster than the area grows).
+\item \(p = 3\): the flux is \(\Omega(1 - 1) = 0\) for every box: what enters through the inner face leaves through the outer face. The divergence is \(0\).
+\item \(p > 3\): \(b^{3 - p} < a^{3 - p}\); the net flux is negative (the field weakens faster than the area grows).
+\end{itemize}
+
+\textbf{Explanation of (a).} The shell between two spheres centered at the origin is made of such boxes (\(\varphi\) from \(0\) to \(\pi\), \(\theta\) from \(0\) to \(2\pi\), \(\Omega = 4\pi\)). For \(p = 3\) the net flux out of the shell is \(0\), so the flux in through the inner sphere equals the flux out through the outer sphere: the flux is the same for every radius. Only \(p = 3\) has zero divergence away from the origin, so only the inverse square field has this property.
+\begin{center}
+  \input{../figures/17-8-ex46}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Let \(\varphi(x, y, z) = G(\rho)\), where \(G\) is a twice differentiable function and \(\rho = \sqrt{x^2 + y^2 + z^2}\). (a) Show that \(\vb{F} = \nabla\varphi = G'(\rho)\,\dfrac{\vb{r}}{\rho}\), with \(\vb{r} = \ang{x, y, z}\), \(\rho = \norm{\vb{r}}\). (b) For the sphere \(S\) of radius \(a\) centered at the origin, enclosing \(D\), show that \(\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi a^2 G'(a)\). (c) Show that \(\nabla \cdot \vb{F} = \nabla \cdot \nabla\varphi = \dfrac{2G'(\rho)}{\rho} + G''(\rho)\). (d) Use (c) to show that \(\iiint_D \nabla \cdot \vb{F} \dd V\) gives the same flux. (Hint: spherical coordinates and integration by parts.)
+\end{exercise}
+\begin{solution}
+\textbf{(a) Gradient.} By the Chain Rule, with \(\pd{\rho}{x} = \dfrac{2x}{2\sqrt{x^2 + y^2 + z^2}} = \dfrac{x}{\rho}\) (for \(\rho > 0\)):
+
+\[
+\varphi_x = G'(\rho)\,\frac{x}{\rho}, \qquad \varphi_y = G'(\rho)\,\frac{y}{\rho}, \qquad \varphi_z = G'(\rho)\,\frac{z}{\rho} .
+\]
+
+\[
+\boxed{\vb{F} = \nabla\varphi = G'(\rho)\,\frac{\ang{x, y, z}}{\rho} = G'(\rho)\,\frac{\vb{r}}{\rho}}
+\]
+
+\textbf{(b) Flux.} On \(S\), \(\rho = a\) and \(\vb{n} = \vb{r}/a\):
+
+\[
+\vb{F} \cdot \vb{n} = G'(a)\,\frac{\vb{r}}{a} \cdot \frac{\vb{r}}{a} = G'(a)\,\frac{a^2}{a^2} = G'(a) ,
+\]
+
+a constant on \(S\). Times the area \(4\pi a^2\):
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi a^2 G'(a)}
+\]
+
+\textbf{(c) Divergence.} Write \(\vb{F} = h(\rho)\,\vb{r}\) with \(h(\rho) = \dfrac{G'(\rho)}{\rho}\). By the Product Rule, \(\nabla \cdot (h\vb{r}) = \nabla h \cdot \vb{r} + h\,\nabla \cdot \vb{r}\). Here \(\nabla \cdot \vb{r} = 3\), and by the Chain Rule \(\nabla h = h'(\rho)\,\dfrac{\vb{r}}{\rho}\), so \(\nabla h \cdot \vb{r} = h'(\rho)\,\dfrac{\rho^2}{\rho} = \rho\,h'(\rho)\). With the Quotient Rule,
+
+\[
+h'(\rho) = \frac{G''(\rho)\,\rho - G'(\rho)}{\rho^2} = \frac{G''(\rho)}{\rho} - \frac{G'(\rho)}{\rho^2} .
+\]
+
+\[
+\nabla \cdot \vb{F} = \rho\Bigl(\frac{G''(\rho)}{\rho} - \frac{G'(\rho)}{\rho^2}\Bigr) + \frac{3G'(\rho)}{\rho} = G''(\rho) - \frac{G'(\rho)}{\rho} + \frac{3G'(\rho)}{\rho} .
+\]
+
+\[
+\boxed{\nabla \cdot \vb{F} = \nabla \cdot \nabla\varphi = \frac{2G'(\rho)}{\rho} + G''(\rho) \quad (\rho > 0)}
+\]
+
+\textbf{(d) Volume integral.} Assume \(G''\) is continuous on \([0, a]\) (this makes the integral below an ordinary one). In spherical coordinates,
+
+\[
+\iiint_D \nabla \cdot \vb{F} \dd V = 4\pi \int_0^a \Bigl(\frac{2G'(\rho)}{\rho} + G''(\rho)\Bigr)\rho^2 \dd\rho = 4\pi \int_0^a \bigl(2\rho\,G'(\rho) + \rho^2 G''(\rho)\bigr) \dd\rho .
+\]
+
+Integration by parts on the second term, with \(U = \rho^2\), \(dV = G''(\rho) \dd\rho\), \(dU = 2\rho \dd\rho\), \(V = G'(\rho)\):
+
+\[
+\int_0^a \rho^2 G''(\rho) \dd\rho = \bigl[\rho^2 G'(\rho)\bigr]_0^a - \int_0^a 2\rho\,G'(\rho) \dd\rho = a^2 G'(a) - 0 - \int_0^a 2\rho\,G'(\rho) \dd\rho .
+\]
+
+Substituting, the two integrals of \(2\rho\,G'(\rho)\) cancel:
+
+\[
+\boxed{\iiint_D \nabla \cdot \vb{F} \dd V = 4\pi\Bigl(\int_0^a 2\rho\,G' \dd\rho + a^2 G'(a) - \int_0^a 2\rho\,G' \dd\rho\Bigr) = 4\pi a^2 G'(a)}
+\]
+
+the same as (b). (Without integration by parts: \(2\rho\,G' + \rho^2 G'' = \dfrac{d}{d\rho}\bigl(\rho^2 G'(\rho)\bigr)\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Start from the Product Rule \(\nabla \cdot (u\vb{F}) = \nabla u \cdot \vb{F} + u(\nabla \cdot \vb{F})\) (Theorem 17.13). (a) Integrate both sides over a solid region \(D\) with closed boundary \(S\) and use the Divergence Theorem to prove \(\iiint_D u(\nabla \cdot \vb{F}) \dd V = \iint_S u\vb{F} \cdot \vb{n} \dd S - \iiint_D \nabla u \cdot \vb{F} \dd V\). (b) Explain how this matches integration by parts for functions of one variable. (c) Use it to evaluate \(\iiint_D (x^2 y + y^2 z + z^2 x) \dd V\), where \(D\) is the cube in the first octant cut off by the planes \(x = 1\), \(y = 1\), \(z = 1\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Proof.} Assume \(u\) and the components of \(\vb{F}\) have continuous first partial derivatives on \(D\) and that the Divergence Theorem applies to \(D\). Then \(u\vb{F}\) also has continuous first partial derivatives (products of such functions). Integrate the Product Rule over \(D\):
+
+\[
+\iiint_D \nabla \cdot (u\vb{F}) \dd V = \iiint_D \nabla u \cdot \vb{F} \dd V + \iiint_D u(\nabla \cdot \vb{F}) \dd V .
+\]
+
+Apply the Divergence Theorem to the field \(u\vb{F}\) on the left:
+
+\[
+\iint_S u\vb{F} \cdot \vb{n} \dd S = \iiint_D \nabla u \cdot \vb{F} \dd V + \iiint_D u(\nabla \cdot \vb{F}) \dd V .
+\]
+
+Subtract \(\iiint_D \nabla u \cdot \vb{F} \dd V\) from both sides:
+
+\[
+\boxed{\iiint_D u(\nabla \cdot \vb{F}) \dd V = \iint_S u\vb{F} \cdot \vb{n} \dd S - \iiint_D \nabla u \cdot \vb{F} \dd V}
+\]
+
+\textbf{(b) Correspondence.} In one variable, \(\int_a^b u\,f' \dd x = \bigl[u f\bigr]_a^b - \int_a^b u' f \dd x\). Term by term:
+
+\begin{itemize}
+\item the derivative \(f'\) of the factor that is ``integrated'' corresponds to \(\nabla \cdot \vb{F}\);
+\item the derivative \(u'\) of the other factor corresponds to \(\nabla u\), and the product \(u'f\) to the dot product \(\nabla u \cdot \vb{F}\);
+\item the boundary term \(\bigl[uf\bigr]_a^b = u(b)f(b) - u(a)f(a)\) corresponds to \(\iint_S u\vb{F} \cdot \vb{n} \dd S\): the boundary of \([a, b]\) is the two points \(a\), \(b\), with ``outward normals'' \(-1\) at \(a\) and \(+1\) at \(b\).
+\end{itemize}
+
+\[
+\boxed{\text{Gauss' Formula is integration by parts with the interval replaced by } D \text{ and the endpoints by } S .}
+\]
+
+\textbf{(c) The integral.} Split the integrand into three terms and treat each one with a convenient choice of \(u\) and \(\vb{F}\).
+
+*Term \(x^2 y\):* take \(u = y\) and \(\vb{F} = \ang{\tfrac{x^3}{3}, 0, 0}\). Then \(\nabla \cdot \vb{F} = x^2\), so \(u(\nabla \cdot \vb{F}) = x^2 y\), and \(\nabla u = \ang{0, 1, 0}\), so \(\nabla u \cdot \vb{F} = 0\). Gauss' Formula gives
+
+\[
+\iiint_D x^2 y \dd V = \iint_S y\,\vb{F} \cdot \vb{n} \dd S - 0 .
+\]
+
+On the cube, \(\vb{F} \cdot \vb{n} = \tfrac{x^3}{3}\,(\vb{i} \cdot \vb{n})\) is nonzero only on the faces \(x = 0\) (where \(x^3 = 0\)) and \(x = 1\) (where \(\vb{n} = \vb{i}\) and \(\vb{F} \cdot \vb{n} = \tfrac13\)). So
+
+\[
+\iiint_D x^2 y \dd V = \int_0^1\!\!\int_0^1 \frac{y}{3} \dd y \dd z = \frac13 \cdot \frac12 = \frac16 .
+\]
+
+*Term \(y^2 z\):* \(u = z\), \(\vb{F} = \ang{0, \tfrac{y^3}{3}, 0}\); only the face \(y = 1\) contributes: \(\int_0^1\!\int_0^1 \tfrac{z}{3} \dd x \dd z = \tfrac16\).
+
+*Term \(z^2 x\):* \(u = x\), \(\vb{F} = \ang{0, 0, \tfrac{z^3}{3}}\); only the face \(z = 1\) contributes: \(\int_0^1\!\int_0^1 \tfrac{x}{3} \dd x \dd y = \tfrac16\).
+
+\textbf{Total.}
+
+\[
+\boxed{\iiint_D (x^2 y + y^2 z + z^2 x) \dd V = \frac16 + \frac16 + \frac16 = \frac12}
+\]
+
+\emph{Check by direct integration:} \(\iiint_D x^2 y \dd V = \int_0^1 x^2 \dd x \int_0^1 y \dd y \int_0^1 \dd z = \tfrac13 \cdot \tfrac12 \cdot 1 = \tfrac16\), and the same for the other two terms. \(\checkmark\)
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+Write Gauss' Formula of Exercise 48 in two dimensions (\(\vb{F} = \ang{f, g}\), \(D\) a plane region \(R\) with boundary \(C\)) and show that it is Green's Formula \(\iint_R u(f_x + g_y) \dd A = \oint_C u(\vb{F} \cdot \vb{n}) \dd s - \iint_R (f u_x + g u_y) \dd A\). Show that with \(u = 1\) one form of Green's Theorem appears. Which form is it?
+\end{exercise}
+\begin{solution}
+\textbf{Two-dimensional version.} In the plane the roles are:
+
+\begin{itemize}
+\item \(\nabla \cdot \vb{F} = f_x + g_y\) (two terms instead of three);
+\item \(\nabla u = \ang{u_x, u_y}\), so \(\nabla u \cdot \vb{F} = f u_x + g u_y\);
+\item the solid \(D\) becomes the plane region \(R\) and \(dV\) becomes \(dA\);
+\item the closed surface \(S\) becomes the closed boundary curve \(C\), traversed counterclockwise; \(\vb{n}\) is the outward unit normal to \(C\) and \(dS\) becomes arc length \(ds\).
+\end{itemize}
+
+\textbf{Derivation.} The Product Rule in the plane is \((uf)_x + (ug)_y = (u_x f + u f_x) + (u_y g + u g_y)\), that is, \(\nabla \cdot (u\vb{F}) = \nabla u \cdot \vb{F} + u(\nabla \cdot \vb{F})\). Integrate over \(R\) and apply the flux form of Green's Theorem, \(\iint_R \nabla \cdot \vb{G} \dd A = \oint_C \vb{G} \cdot \vb{n} \dd s\), to \(\vb{G} = u\vb{F}\):
+
+\[
+\oint_C u(\vb{F} \cdot \vb{n}) \dd s = \iint_R (f u_x + g u_y) \dd A + \iint_R u(f_x + g_y) \dd A .
+\]
+
+Rearranged:
+
+\[
+\boxed{\iint_R u(f_x + g_y) \dd A = \oint_C u(\vb{F} \cdot \vb{n}) \dd s - \iint_R (f u_x + g u_y) \dd A}
+\]
+
+\textbf{The case u = 1.} Then \(u_x = u_y = 0\) and the last integral vanishes:
+
+\[
+\iint_R (f_x + g_y) \dd A = \oint_C \vb{F} \cdot \vb{n} \dd s .
+\]
+
+\[
+\boxed{\text{This is the flux (normal, divergence) form of Green's Theorem.}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Prove Green's First Identity \(\iiint_D (u\nabla^2 v + \nabla u \cdot \nabla v) \dd V = \iint_S u\nabla v \cdot \vb{n} \dd S\) for twice differentiable scalar functions \(u\) and \(v\) on a region \(D\), where \(\nabla^2 v = \nabla \cdot \nabla v\).
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(u\) has continuous first partial derivatives and \(v\) has continuous second partial derivatives on \(D\), and the Divergence Theorem applies to \(D\) with boundary \(S\). Then the field \(u\nabla v = \ang{u v_x, u v_y, u v_z}\) has continuous first partial derivatives.
+
+\textbf{Step 1: divergence of \(u\nabla v\).} By the Product Rule with \(\vb{F} = \nabla v\):
+
+\[
+\nabla \cdot (u\nabla v) = \nabla u \cdot \nabla v + u\,(\nabla \cdot \nabla v) = \nabla u \cdot \nabla v + u\nabla^2 v .
+\]
+
+(Component check: \((u v_x)_x + (u v_y)_y + (u v_z)_z = u_x v_x + u v_{xx} + u_y v_y + u v_{yy} + u_z v_z + u v_{zz}\), which is \(\nabla u \cdot \nabla v + u(v_{xx} + v_{yy} + v_{zz})\).)
+
+\textbf{Step 2: Divergence Theorem for \(u\nabla v\).}
+
+\[
+\iiint_D \nabla \cdot (u\nabla v) \dd V = \iint_S u\nabla v \cdot \vb{n} \dd S .
+\]
+
+\textbf{Step 3: substitute Step 1 into the left side.}
+
+\[
+\boxed{\iiint_D (u\nabla^2 v + \nabla u \cdot \nabla v) \dd V = \iint_S u\nabla v \cdot \vb{n} \dd S}
+\]
+
+(Equivalently, Gauss' Formula of Exercise 48 with \(\vb{F} = \nabla v\) gives \(\iiint_D u\nabla^2 v \dd V = \iint_S u\nabla v \cdot \vb{n} \dd S - \iiint_D \nabla u \cdot \nabla v \dd V\), the same identity.)
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Prove Green's Second Identity \(\iiint_D (u\nabla^2 v - v\nabla^2 u) \dd V = \iint_S (u\nabla v - v\nabla u) \cdot \vb{n} \dd S\) for scalar functions \(u\) and \(v\) on a region \(D\). (Hint: reverse the roles of \(u\) and \(v\) in Green's First Identity.)
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(u\) and \(v\) both have continuous second partial derivatives on \(D\), and the Divergence Theorem applies to \(D\) (so Green's First Identity holds for both orders).
+
+\textbf{First Identity as stated (Exercise 50):}
+
+\[
+\iiint_D (u\nabla^2 v + \nabla u \cdot \nabla v) \dd V = \iint_S u\nabla v \cdot \vb{n} \dd S . \tag{1}
+\]
+
+\textbf{First Identity with u and v exchanged:}
+
+\[
+\iiint_D (v\nabla^2 u + \nabla v \cdot \nabla u) \dd V = \iint_S v\nabla u \cdot \vb{n} \dd S . \tag{2}
+\]
+
+\textbf{Subtract (2) from (1).} Since \(\nabla u \cdot \nabla v = \nabla v \cdot \nabla u\), these terms cancel:
+
+\[
+\iiint_D (u\nabla^2 v - v\nabla^2 u) \dd V = \iint_S u\nabla v \cdot \vb{n} \dd S - \iint_S v\nabla u \cdot \vb{n} \dd S .
+\]
+
+\[
+\boxed{\iiint_D (u\nabla^2 v - v\nabla^2 u) \dd V = \iint_S (u\nabla v - v\nabla u) \cdot \vb{n} \dd S}
+\]
+\end{solution}
+
+\subsection*{Harmonic functions (Exercises 52--54)}
+A scalar function \(\varphi\) is \textbf{harmonic} on \(D\) if \(\nabla^2\varphi = \nabla \cdot \nabla\varphi = \varphi_{xx} + \varphi_{yy} + \varphi_{zz} = 0\) at every point of \(D\).
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Show that \(\varphi(x, y, z) = \norm{\vb{r}}^{-p}\), with \(\vb{r} = \ang{x, y, z}\), is harmonic provided \(p = 0\) or \(p = 1\). To what vector fields do these potentials correspond?
+\end{exercise}
+\begin{solution}
+Write \(\rho = \norm{\vb{r}}\); we work at points \(\vb{r} \ne \vb{0}\) (for \(p = 1\) the function is not defined at the origin).
+
+\textbf{Gradient.} \(\varphi = \rho^{-p}\) and \(\pd{\rho}{x} = \dfrac{x}{\rho}\), so \(\varphi_x = -p\rho^{-p - 1} \cdot \dfrac{x}{\rho} = -p\,x\,\rho^{-p - 2}\), and the same with \(y\), \(z\):
+
+\[
+\nabla\varphi = -p\,\frac{\vb{r}}{\rho^{p + 2}} .
+\]
+
+\textbf{Laplacian.} This is \(-p\) times the radial field \(\vb{r}/\rho^{q}\) with \(q = p + 2\), whose divergence is \((3 - q)/\rho^q\):
+
+\[
+\nabla^2\varphi = \nabla \cdot \nabla\varphi = -p \cdot \frac{3 - (p + 2)}{\rho^{p + 2}} = \frac{-p(1 - p)}{\rho^{p + 2}} = \frac{p(p - 1)}{\rho^{p + 2}} .
+\]
+
+This is \(0\) at every point exactly when \(p(p - 1) = 0\), that is, \(p = 0\) or \(p = 1\).
+
+\[
+\boxed{\nabla^2\bigl(\norm{\vb{r}}^{-p}\bigr) = \frac{p(p - 1)}{\norm{\vb{r}}^{p + 2}} = 0 \iff p = 0 \text{ or } p = 1}
+\]
+
+\textbf{Corresponding fields} \(\vb{F} = \nabla\varphi\):
+
+\begin{itemize}
+\item \(p = 0\): \(\varphi = 1\) (constant), \(\vb{F} = \vb{0}\), the zero field.
+\item \(p = 1\): \(\varphi = \dfrac{1}{\norm{\vb{r}}}\), \(\vb{F} = -\dfrac{\vb{r}}{\norm{\vb{r}}^3}\), an inverse square field (pointing toward the origin), like the attracting gravitational field of Exercise 40.
+\end{itemize}
+
+\[
+\boxed{p = 0: \ \vb{F} = \vb{0}; \qquad p = 1: \ \vb{F} = -\frac{\vb{r}}{\norm{\vb{r}}^3} \text{ (inverse square field)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Show that if \(\varphi\) is harmonic on a region \(D\) enclosed by a surface \(S\), then \(\iint_S \nabla\varphi \cdot \vb{n} \dd S = 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(\varphi\) has continuous second partial derivatives on \(D\) (needed for \(\nabla^2\varphi\) to make sense and for \(\nabla\varphi\) to have continuous first partial derivatives), and the Divergence Theorem applies to \(D\).
+
+\textbf{Divergence Theorem with \(\vb{F} = \nabla\varphi\).}
+
+\[
+\iint_S \nabla\varphi \cdot \vb{n} \dd S = \iiint_D \nabla \cdot \nabla\varphi \dd V = \iiint_D \nabla^2\varphi \dd V = \iiint_D 0 \dd V = 0 .
+\]
+
+\[
+\boxed{\iint_S \nabla\varphi \cdot \vb{n} \dd S = 0}
+\]
+
+(Also Green's First Identity with \(u = 1\), \(v = \varphi\) gives the same result, since then \(\nabla u = \vb{0}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+Show that if \(u\) is harmonic on a region \(D\) enclosed by a surface \(S\), then \(\iint_S u\nabla u \cdot \vb{n} \dd S = \iiint_D \norm{\nabla u}^2 \dd V\).
+\end{exercise}
+\begin{solution}
+\textbf{Assumptions.} \(u\) has continuous second partial derivatives on \(D\), \(\nabla^2 u = 0\) on \(D\), and the Divergence Theorem applies to \(D\).
+
+\textbf{Green's First Identity with \(v = u\)} (Exercise 50):
+
+\[
+\iiint_D (u\nabla^2 u + \nabla u \cdot \nabla u) \dd V = \iint_S u\nabla u \cdot \vb{n} \dd S .
+\]
+
+\textbf{Use harmonic.} \(\nabla^2 u = 0\), so the first term is \(0\); and \(\nabla u \cdot \nabla u = \norm{\nabla u}^2\). Hence
+
+\[
+\boxed{\iint_S u\nabla u \cdot \vb{n} \dd S = \iiint_D \norm{\nabla u}^2 \dd V}
+\]
+
+(A consequence: if \(u = 0\) on \(S\), the left side is \(0\), so \(\nabla u = \vb{0}\) everywhere in \(D\) and \(u\) is constant, hence \(u = 0\) in \(D\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Prove the identities (a) \(\iiint_D \nabla \times \vb{F} \dd V = \iint_S (\vb{n} \times \vb{F}) \dd S\) (Hint: apply the Divergence Theorem to each component) and (b) \(\iint_S (\vb{n} \times \nabla\varphi) \dd S = \oint_C \varphi \dd\vb{r}\) (Hint: apply Stokes' Theorem to each component).
+\end{exercise}
+\begin{solution}
+Both sides of each identity are \textbf{vectors}: the integral of a vector function is taken component by component. Write \(\vb{F} = \ang{F_1, F_2, F_3}\) and \(\vb{n} = \ang{n_1, n_2, n_3}\).
+
+\textbf{(a) Assumptions.} \(\vb{F}\) has continuous first partial derivatives on \(D\), and the Divergence Theorem applies to \(D\) with boundary \(S\) and outward normal \(\vb{n}\).
+
+\emph{First component.} The \(x\)-component of \(\nabla \times \vb{F}\) is \(\pd{F_3}{y} - \pd{F_2}{z}\). It is the divergence of the field \(\vb{G} = \ang{0, F_3, -F_2}\):
+
+\[
+\nabla \cdot \vb{G} = \pd{0}{x} + \pd{F_3}{y} + \pd{(-F_2)}{z} = \pd{F_3}{y} - \pd{F_2}{z} .
+\]
+
+Apply the Divergence Theorem to \(\vb{G}\):
+
+\[
+\iiint_D \Bigl(\pd{F_3}{y} - \pd{F_2}{z}\Bigr) \dd V = \iint_S \vb{G} \cdot \vb{n} \dd S = \iint_S (n_2 F_3 - n_3 F_2) \dd S .
+\]
+
+The \(x\)-component of \(\vb{n} \times \vb{F}\) is exactly \(n_2 F_3 - n_3 F_2\), so the \(x\)-components of the two sides agree.
+
+\emph{Second component.} \((\nabla \times \vb{F})_y = \pd{F_1}{z} - \pd{F_3}{x} = \nabla \cdot \ang{-F_3, 0, F_1}\), and \(\ang{-F_3, 0, F_1} \cdot \vb{n} = n_3 F_1 - n_1 F_3 = (\vb{n} \times \vb{F})_y\).
+
+\emph{Third component.} \((\nabla \times \vb{F})_z = \pd{F_2}{x} - \pd{F_1}{y} = \nabla \cdot \ang{F_2, -F_1, 0}\), and \(\ang{F_2, -F_1, 0} \cdot \vb{n} = n_1 F_2 - n_2 F_1 = (\vb{n} \times \vb{F})_z\).
+
+In each case the Divergence Theorem turns the component of the left side into the same component of the right side, so
+
+\[
+\boxed{\iiint_D \nabla \times \vb{F} \dd V = \iint_S (\vb{n} \times \vb{F}) \dd S}
+\]
+
+\textbf{(b) Assumptions.} \(S\) is an oriented surface with boundary \(C\) oriented to match (right-hand rule), and \(\varphi\) has continuous second partial derivatives on a region containing \(S\), so Stokes' Theorem applies to the fields below. Here \(\oint_C \varphi \dd\vb{r} = \bigl\langle \oint_C \varphi \dd x,\ \oint_C \varphi \dd y,\ \oint_C \varphi \dd z \bigr\rangle\).
+
+\emph{First component.} Take \(\vb{G} = \ang{\varphi, 0, 0}\). Then \(\oint_C \vb{G} \cdot d\vb{r} = \oint_C \varphi \dd x\), and
+
+\[
+\nabla \times \vb{G} = \ang{\pd{0}{y} - \pd{0}{z},\ \pd{\varphi}{z} - \pd{0}{x},\ \pd{0}{x} - \pd{\varphi}{y}} = \ang{0, \varphi_z, -\varphi_y} ,
+\]
+
+\[
+(\nabla \times \vb{G}) \cdot \vb{n} = n_2\varphi_z - n_3\varphi_y = (\vb{n} \times \nabla\varphi)_x .
+\]
+
+Stokes' Theorem gives \(\oint_C \varphi \dd x = \iint_S (\nabla \times \vb{G}) \cdot \vb{n} \dd S = \iint_S (\vb{n} \times \nabla\varphi)_x \dd S\).
+
+\emph{Second component.} \(\vb{G} = \ang{0, \varphi, 0}\): \(\nabla \times \vb{G} = \ang{-\varphi_z, 0, \varphi_x}\), and \((\nabla \times \vb{G}) \cdot \vb{n} = n_3\varphi_x - n_1\varphi_z = (\vb{n} \times \nabla\varphi)_y\); Stokes' Theorem gives \(\oint_C \varphi \dd y = \iint_S (\vb{n} \times \nabla\varphi)_y \dd S\).
+
+\emph{Third component.} \(\vb{G} = \ang{0, 0, \varphi}\): \(\nabla \times \vb{G} = \ang{\varphi_y, -\varphi_x, 0}\), and \((\nabla \times \vb{G}) \cdot \vb{n} = n_1\varphi_y - n_2\varphi_x = (\vb{n} \times \nabla\varphi)_z\); Stokes' Theorem gives \(\oint_C \varphi \dd z = \iint_S (\vb{n} \times \nabla\varphi)_z \dd S\).
+
+Putting the three components together:
+
+\[
+\boxed{\iint_S (\vb{n} \times \nabla\varphi) \dd S = \oint_C \varphi \dd\vb{r}}
+\]
+\end{solution}
+
+\end{document}
