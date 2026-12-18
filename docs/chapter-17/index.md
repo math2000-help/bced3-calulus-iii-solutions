@@ -8,3 +8,4 @@ Worked solutions, one page per section.
 - [17.4 Green's Theorem](17-4.md)
 - [17.5 Divergence and Curl](17-5.md)
 - [17.6 Surface Integrals](17-6.md)
+- [17.7 Stokes' Theorem](17-7.md)
