@@ -1,0 +1,2461 @@
+% Compile from inside latex/sections:  pdflatex 17-6.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{17.6 Surface Integrals}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{Parameterized surfaces}
+A curve needs one parameter; a surface needs two. A \textbf{parametric description} of a surface \(S\) in \(\R^3\) is
+
+\[
+\vb{r}(u, v) = \ang{x(u, v),\ y(u, v),\ z(u, v)}, \qquad (u, v) \text{ in a region } R \text{ of the } uv\text{-plane},
+\]
+
+and \(S\) is the set of all points \(\vb{r}(u, v)\). Usually \(R\) is a rectangle \(a \le u \le b\), \(c \le v \le d\). A surface has many different parametric descriptions.
+
+\emph{How to check a description:} substitute \(x(u, v)\), \(y(u, v)\), \(z(u, v)\) into the equation of the surface and confirm it holds for all \((u, v)\); then confirm that the limits on \(u\) and \(v\) give exactly the required piece.
+
+\emph{When to use:} Exercises 1--3, 9--18, and every exercise that uses a parametric description.
+\end{formula}
+
+\begin{formula}{Four standard parametric descriptions}
+In each line \(u\) is the angle around the \(z\)-axis (or the polar angle \(\varphi\) for the sphere), and the normal vector \(\vb{t}_u \times \vb{t}_v\) (defined in the next box) is computed in Exercises 1--3, 23 and 70.
+
+\begin{itemize}
+\item \textbf{Cylinder} \(x^2 + y^2 = a^2\), \(0 \le z \le h\): \(\vb{r} = \ang{a\cos u, a\sin u, v}\), \(0 \le u \le 2\pi\), \(0 \le v \le h\); \(\vb{t}_u \times \vb{t}_v = \ang{a\cos u, a\sin u, 0}\), length \(a\) (points away from the \(z\)-axis).
+\item \textbf{Cone} \(z = \sqrt{x^2 + y^2}\), \(0 \le z \le h\): \(\vb{r} = \ang{v\cos u, v\sin u, v}\), \(0 \le u \le 2\pi\), \(0 \le v \le h\); \(\vb{t}_u \times \vb{t}_v = \ang{v\cos u, v\sin u, -v}\), length \(\sqrt2\, v\) (points away from the \(z\)-axis and down).
+\item \textbf{Sphere} \(x^2 + y^2 + z^2 = a^2\): \(\vb{r} = \ang{a\sin u\cos v, a\sin u\sin v, a\cos u}\), \(0 \le u \le \pi\), \(0 \le v \le 2\pi\); \(\vb{t}_u \times \vb{t}_v = a\sin u\, \vb{r}\), length \(a^2 \sin u\) (points outward).
+\item \textbf{Paraboloid} \(z = x^2 + y^2\), \(0 \le z \le h\): \(\vb{r} = \ang{v\cos u, v\sin u, v^2}\), \(0 \le u \le 2\pi\), \(0 \le v \le \sqrt h\); \(\vb{t}_u \times \vb{t}_v = \ang{2v^2\cos u, 2v^2\sin u, -v}\), length \(v\sqrt{1 + 4v^2}\).
+\end{itemize}
+
+Here \(u\) and \(v\) play the roles of the cylindrical angle \(\theta\) and the radius (or height); on the sphere \(u = \varphi\) and \(v = \theta\) of spherical coordinates.
+
+\emph{When to use:} Exercises 1--3, 10--14, 19, 22--28, 45, 47, 51, 53--55, 57, 59, 60, 62--70.
+\end{formula}
+
+\begin{formula}{Tangent vectors and the normal vector}
+For \(\vb{r}(u, v) = \ang{x, y, z}\) the two \textbf{tangent vectors} are the partial derivatives
+
+\[
+\vb{t}_u = \pd{\vb{r}}{u} = \ang{\pd{x}{u}, \pd{y}{u}, \pd{z}{u}}, \qquad \vb{t}_v = \pd{\vb{r}}{v} = \ang{\pd{x}{v}, \pd{y}{v}, \pd{z}{v}} .
+\]
+
+Holding \(v\) fixed and moving \(u\) traces a curve on \(S\) with velocity \(\vb{t}_u\); likewise for \(\vb{t}_v\). Their cross product
+
+\[
+\vb{t}_u \times \vb{t}_v = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ x_u & y_u & z_u \\ x_v & y_v & z_v \end{vmatrix}
+\]
+
+is \textbf{normal} (perpendicular) to the surface. The surface is \textbf{smooth} when \(\vb{t}_u\) and \(\vb{t}_v\) are continuous and \(\vb{t}_u \times \vb{t}_v \ne \vb{0}\) on \(R\) (the two tangent vectors are nonzero and not parallel).
+
+\emph{Meaning of the length:} a small rectangle of sides \(\Delta u\), \(\Delta v\) in \(R\) is carried to a small piece of \(S\) that is almost a parallelogram with sides \(\vb{t}_u \Delta u\) and \(\vb{t}_v \Delta v\), so its area is about \(\norm{\vb{t}_u \times \vb{t}_v}\, \Delta u\, \Delta v\). Thus \(\norm{\vb{t}_u \times \vb{t}_v}\) is the area-stretching factor of the parameterization.
+
+\emph{Remark:} at a few isolated points or along an edge (the vertex of a cone, the poles of a sphere where \(\sin u = 0\)) the normal can be \(\vb{0}\). A set of zero area does not change the value of a surface integral, so these points are allowed.
+
+\emph{When to use:} every exercise that uses a parametric description.
+\end{formula}
+
+\begin{formula}{Surface integral of a scalar function (parametric surface)}
+Let \(f\) be continuous on a smooth surface \(S\) given by \(\vb{r}(u, v)\), \((u, v)\) in \(R\). Then
+
+\[
+\iint_S f(x, y, z) \dd S = \iint_R f\bigl(x(u, v), y(u, v), z(u, v)\bigr)\, \norm{\vb{t}_u \times \vb{t}_v} \dd A .
+\]
+
+The symbol \(dS = \norm{\vb{t}_u \times \vb{t}_v}\, dA\) is the \textbf{element of surface area}. With \(f = 1\) the integral is the \textbf{surface area} of \(S\). The value does not depend on which parameterization of \(S\) is used.
+
+\emph{Procedure:} (1) parameterize \(S\) and find \(R\); (2) compute \(\vb{t}_u\), \(\vb{t}_v\), \(\vb{t}_u \times \vb{t}_v\) and its length; (3) write \(f\) in terms of \(u\), \(v\); (4) evaluate the double integral as an iterated integral.
+
+\emph{When to use:} Exercises 5, 19--28, 41, 51, 54, 55, 59, 62--70, 72, 74.
+\end{formula}
+
+\begin{theorem}{Surface integrals on explicitly defined surfaces (Theorem 17.14)}
+Let \(f\) be continuous on a smooth surface \(S\) given by \(z = g(x, y)\) for \((x, y)\) in a region \(R\) of the \(xy\)-plane. Then
+
+\[
+\iint_S f(x, y, z) \dd S = \iint_R f\bigl(x, y, g(x, y)\bigr) \sqrt{z_x^2 + z_y^2 + 1} \dd A .
+\]
+
+With \(f = 1\) this is the area of \(S\).
+
+\emph{Why:} use \(x\) and \(y\) as the parameters, \(\vb{r}(x, y) = \ang{x, y, g(x, y)}\). Then \(\vb{t}_x \times \vb{t}_y = \ang{-z_x, -z_y, 1}\) (computed in Exercise 71), whose length is \(\sqrt{z_x^2 + z_y^2 + 1}\).
+
+\emph{Hypotheses to check:} \(z_x\), \(z_y\) continuous on \(R\) (except possibly at isolated points or on the edge of \(R\), where the integral may be improper); \(R\) is the shadow of \(S\) in the \(xy\)-plane, and each point of \(R\) lies under exactly one point of \(S\).
+
+\emph{Notes:}
+
+\begin{itemize}
+\item For a plane \(z = c + px + qy\) the factor \(\sqrt{p^2 + q^2 + 1}\) is constant, so the area of \(S\) is that constant times the area of \(R\).
+\item A surface that is not the graph of a function of \(x\) and \(y\) (a vertical cylinder \(x^2 + y^2 = a^2\), a whole sphere) cannot be done this way in one piece; use a parametric description, or solve for \(x\) or \(y\) instead of \(z\).
+\end{itemize}
+
+\emph{When to use:} Exercises 4, 20, 21, 29--40, 42--44, 46, 52, 54, 56, 58, 60, 73, 75.
+\end{theorem}
+
+\begin{formula}{Average value on a surface}
+The average value of a continuous function \(f\) over a surface \(S\) of area \(A(S)\) is
+
+\[
+\bar f = \frac{1}{A(S)} \iint_S f \dd S, \qquad A(S) = \iint_S 1 \dd S .
+\]
+
+\emph{When to use:} Exercises 39--42.
+\end{formula}
+
+\begin{formula}{Orientation}
+A surface is \textbf{orientable} (two-sided) if a unit normal vector \(\vb{n}\) can be chosen at every point so that \(\vb{n}\) changes continuously over the whole surface. A Möbius strip is the standard example of a surface that is not orientable: a normal carried once around the strip comes back pointing the other way. Choosing one of the two continuous unit normals \textbf{orients} the surface.
+
+\begin{itemize}
+\item A closed surface that encloses a region (sphere, cube, closed cylinder) is oriented by the \textbf{outward} normal unless stated otherwise.
+\item ``Upward'' means the normal has a positive \(\vb{k}\) component; for a graph \(z = g(x, y)\) the vector \(\ang{-z_x, -z_y, 1}\) points upward.
+\item If \(\vb{t}_u \times \vb{t}_v\) points the wrong way, use \(-(\vb{t}_u \times \vb{t}_v) = \vb{t}_v \times \vb{t}_u\) instead. A quick test: compute it at one convenient point and look at the sign of the component that matters.
+\end{itemize}
+
+\emph{When to use:} Exercises 6, 7, 43--50, 53, 56, 57, 60--65, 73.
+\end{formula}
+
+\begin{formula}{Flux integral (surface integral of a vector field)}
+Let \(\vb{F} = \ang{f, g, h}\) be continuous on a region containing a smooth oriented surface \(S\) with unit normal \(\vb{n}\). The \textbf{flux} of \(\vb{F}\) across \(S\) is \(\iint_S \vb{F} \cdot \vb{n} \dd S\): it adds up the normal component of \(\vb{F}\) over \(S\).
+
+\emph{Parametric surface} (with \(\vb{t}_u \times \vb{t}_v\) pointing in the chosen direction):
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R \vb{F}\bigl(\vb{r}(u, v)\bigr) \cdot (\vb{t}_u \times \vb{t}_v) \dd A .
+\]
+
+The length \(\norm{\vb{t}_u \times \vb{t}_v}\) cancels, because \(\vb{n} = (\vb{t}_u \times \vb{t}_v)/\norm{\vb{t}_u \times \vb{t}_v}\) and \(dS = \norm{\vb{t}_u \times \vb{t}_v}\, dA\).
+
+\emph{Explicit surface} \(z = s(x, y)\), \textbf{upward} orientation (use the negative for downward):
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R \bigl(-f z_x - g z_y + h\bigr) \dd A .
+\]
+
+*Shortcut when \(\vb{n}\) is known:* on a sphere of radius \(a\) centered at the origin the outward unit normal is \(\vb{n} = \vb{r}/a\); on the cylinder \(x^2 + y^2 = a^2\) it is \(\ang{x, y, 0}/a\). If \(\vb{F} \cdot \vb{n}\) is constant on \(S\), the flux is that constant times the area of \(S\).
+
+\emph{Sign:} positive flux means more flow in the direction of \(\vb{n}\) than against it. Reversing the orientation changes the sign of the flux.
+
+\emph{When to use:} Exercises 8, 43--50, 53, 56, 57, 60--65, 73.
+\end{formula}
+
+\begin{formula}{Mass and center of mass of a thin shell}
+If a thin shell \(S\) has density \(\rho(x, y, z)\) (mass per unit area), then
+
+\[
+m = \iint_S \rho \dd S, \qquad M_{yz} = \iint_S x\rho \dd S, \quad M_{xz} = \iint_S y\rho \dd S, \quad M_{xy} = \iint_S z\rho \dd S,
+\]
+
+and the center of mass is \(\bigl(\bar x, \bar y, \bar z\bigr) = \bigl(M_{yz}/m,\ M_{xz}/m,\ M_{xy}/m\bigr)\). If the shell and its density are unchanged by \(x \to -x\), then \(M_{yz} = 0\) and \(\bar x = 0\) (the same for \(y\) and \(z\)). A constant density cancels in every coordinate of the center of mass; it is called \(\delta\) below.
+
+\emph{When to use:} Exercises 66--69.
+\end{formula}
+
+\begin{formula}{Integrals used in this section}
+\begin{itemize}
+\item \(\int_0^{\pi/2} \sin u \dd u = 1\), \(\int_0^{\pi} \sin u \dd u = 2\), \(\int_0^{\pi/2} \sin u\cos u \dd u = \tfrac12\).
+\item \(\int_0^{\pi/2} \sin^3 u \dd u = \tfrac23\): write \(\sin^3 u = (1 - \cos^2 u)\sin u\) and substitute \(w = \cos u\).
+\item \(\int_0^{2\pi} \cos u \dd u = \int_0^{2\pi} \sin u \dd u = 0\) (a full period).
+\item \(\int r\sqrt{c + kr^2} \dd r\): substitute \(w = c + kr^2\), \(dw = 2kr \dd r\), giving \(\tfrac{1}{3k}(c + kr^2)^{3/2}\).
+\item \(\int \sqrt{b^2 + t^2} \dd t\): substitute \(t = b\sinh s\), \(dt = b\cosh s \dd s\), \(\sqrt{b^2 + t^2} = b\cosh s\); then \(\int b^2 \cosh^2 s \dd s = \tfrac{b^2}{2}(s + \sinh s \cosh s)\), with \(s = \ln\bigl(t/b + \sqrt{1 + t^2/b^2}\bigr)\).
+\end{itemize}
+
+\emph{When to use:} Exercises 22, 24--28, 32--34, 36, 40, 41, 51, 54, 66, 72.
+\end{formula}
+
+\section*{Solutions}
+
+\subsection*{Method for Exercises 1--3 and 9--14}
+Each answer gives \(\vb{r}(u, v)\) and the rectangle for \((u, v)\). It is then checked in two ways: substituting the components into the equation of the surface, and seeing that the limits give exactly the required piece. For curved surfaces the normal vector \(\vb{t}_u \times \vb{t}_v\) is also computed, because it is needed every time the description is used in an integral.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Give a parametric description, with the intervals for the parameters, of a cylinder with radius \(a\) and height \(h\).
+\end{exercise}
+\begin{solution}
+\textbf{Choice.} Put the axis on the \(z\)-axis and the bottom in the \(xy\)-plane: the surface is \(x^2 + y^2 = a^2\), \(0 \le z \le h\). Use the angle around the axis, \(u\), and the height, \(v\), as parameters (cylindrical coordinates with \(r = a\) fixed):
+
+\[
+\boxed{\vb{r}(u, v) = \ang{a\cos u,\ a\sin u,\ v}, \qquad 0 \le u \le 2\pi, \quad 0 \le v \le h}
+\]
+
+\textbf{Check.} \(x^2 + y^2 = a^2\cos^2 u + a^2 \sin^2 u = a^2(\cos^2 u + \sin^2 u) = a^2\) \(\checkmark\). As \(u\) runs over \([0, 2\pi]\) the point goes once around the circle of radius \(a\), and \(z = v\) runs from \(0\) to \(h\) \(\checkmark\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-a\sin u, a\cos u, 0}\), \(\vb{t}_v = \ang{0, 0, 1}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ -a\sin u & a\cos u & 0 \\ 0 & 0 & 1 \end{vmatrix} \\
+&= \vb{i}(a\cos u \cdot 1 - 0 \cdot 0) - \vb{j}(-a\sin u \cdot 1 - 0 \cdot 0) + \vb{k}(-a\sin u \cdot 0 - a\cos u \cdot 0) \\
+&= \ang{a\cos u, a\sin u, 0},
+\end{aligned}
+\]
+
+with length \(\sqrt{a^2\cos^2 u + a^2\sin^2 u} = a\). It is never zero, so the description is smooth, and it points away from the \(z\)-axis.
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Give a parametric description, with the intervals for the parameters, of a cone with radius \(a\) and height \(h\).
+\end{exercise}
+\begin{solution}
+\textbf{Choice.} Put the vertex at the origin and the axis on the positive \(z\)-axis, with the rim (radius \(a\)) at height \(h\). The radius grows in proportion to the height, so at distance \(v\) from the axis the height is \(z = \frac{h}{a}v\); the surface is \(z = \frac{h}{a}\sqrt{x^2 + y^2}\), \(0 \le z \le h\). Use the angle \(u\) and the distance \(v\) from the axis as parameters:
+
+\[
+\boxed{\vb{r}(u, v) = \ang{v\cos u,\ v\sin u,\ \tfrac{h}{a}v}, \qquad 0 \le u \le 2\pi, \quad 0 \le v \le a}
+\]
+
+\textbf{Check.} \(\sqrt{x^2 + y^2} = \sqrt{v^2\cos^2 u + v^2\sin^2 u} = v\) (since \(v \ge 0\)), so \(\frac{h}{a}\sqrt{x^2 + y^2} = \frac{h}{a}v = z\) \(\checkmark\). At \(v = 0\) the point is the vertex \((0, 0, 0)\); at \(v = a\) it is on the circle of radius \(a\) at height \(h\) \(\checkmark\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-v\sin u, v\cos u, 0}\), \(\vb{t}_v = \ang{\cos u, \sin u, \tfrac{h}{a}}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ -v\sin u & v\cos u & 0 \\ \cos u & \sin u & \tfrac{h}{a} \end{vmatrix} \\
+&= \ang{v\cos u \cdot \tfrac{h}{a} - 0 \cdot \sin u,\ \ 0 \cdot \cos u - (-v\sin u)\tfrac{h}{a},\ \ -v\sin^2 u - v\cos^2 u} \\
+&= \ang{\tfrac{h}{a}v\cos u,\ \tfrac{h}{a}v\sin u,\ -v},
+\end{aligned}
+\]
+
+with length \(v\sqrt{h^2/a^2 + 1} = \frac{v}{a}\sqrt{a^2 + h^2}\). It is zero only at the vertex \(v = 0\) (a single point). (For the cone \(z^2 = x^2 + y^2\) of the table, \(h = a\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+Give a parametric description, with the intervals for the parameters, of a sphere with radius \(a\).
+\end{exercise}
+\begin{solution}
+\textbf{Choice.} Center the sphere at the origin and use the spherical angles: \(u = \varphi\) (angle down from the positive \(z\)-axis) and \(v = \theta\) (angle around the \(z\)-axis), with \(\rho = a\) fixed:
+
+\[
+\boxed{\vb{r}(u, v) = \ang{a\sin u\cos v,\ a\sin u\sin v,\ a\cos u}, \qquad 0 \le u \le \pi, \quad 0 \le v \le 2\pi}
+\]
+
+\textbf{Check.}
+
+\[
+x^2 + y^2 + z^2 = a^2\sin^2 u\,(\cos^2 v + \sin^2 v) + a^2\cos^2 u = a^2(\sin^2 u + \cos^2 u) = a^2 \ \checkmark
+\]
+
+\(u = 0\) is the north pole, \(u = \pi\) the south pole, and each value of \(u\) in between gives a full horizontal circle as \(v\) runs over \([0, 2\pi]\) \(\checkmark\).
+
+\textbf{Normal vector.} Computed in full in Exercise 70:
+
+\[
+\vb{t}_u \times \vb{t}_v = \ang{a^2\sin^2 u\cos v,\ a^2\sin^2 u\sin v,\ a^2\sin u\cos u} = a\sin u\, \vb{r}(u, v),
+\]
+
+with length \(a^2\sin u\); it points outward and is zero only at the two poles.
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Explain how to compute the surface integral of a scalar function \(f\) over a cone using an explicit description of the cone.
+\end{exercise}
+\begin{solution}
+\textbf{Explicit description.} Take the cone \(z = \sqrt{x^2 + y^2}\), \(0 \le z \le h\) (vertex at the origin, opening upward). Its shadow in the \(xy\)-plane is found by putting \(z = h\): \(\sqrt{x^2 + y^2} \le h\), the disk \(R = \{(x, y) : x^2 + y^2 \le h^2\}\).
+
+\textbf{Partial derivatives.} Differentiate \(z = (x^2 + y^2)^{1/2}\) with the Chain Rule:
+
+\[
+z_x = \tfrac12 (x^2 + y^2)^{-1/2} \cdot 2x = \frac{x}{\sqrt{x^2 + y^2}} = \frac{x}{z}, \qquad z_y = \frac{y}{z} .
+\]
+
+\textbf{Area factor.}
+
+\[
+\sqrt{z_x^2 + z_y^2 + 1} = \sqrt{\frac{x^2 + y^2}{z^2} + 1} = \sqrt{\frac{z^2}{z^2} + 1} = \sqrt2 .
+\]
+
+\textbf{Theorem 17.14.}
+
+\[
+\boxed{\iint_S f \dd S = \sqrt2 \iint_R f\bigl(x, y, \sqrt{x^2 + y^2}\bigr) \dd A}
+\]
+
+Because \(R\) is a disk, the double integral is usually done in polar coordinates, \(x = r\cos\theta\), \(y = r\sin\theta\), \(z = r\), \(dA = r \dd r \dd\theta\), \(0 \le r \le h\), \(0 \le \theta \le 2\pi\).
+
+\textbf{Remarks.} \(z_x\) and \(z_y\) do not exist at the vertex \((0, 0)\), but that is one point, and the area factor \(\sqrt2\) is constant, so nothing goes wrong. For a cone \(z = c\sqrt{x^2 + y^2}\) the same steps give the factor \(\sqrt{c^2 + 1}\).
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Explain how to compute the surface integral of a scalar function \(f\) over a sphere using a parametric description of the sphere.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} For the sphere of radius \(a\) centered at the origin (Exercise 3):
+
+\[
+\vb{r}(u, v) = \ang{a\sin u\cos v,\ a\sin u\sin v,\ a\cos u}, \qquad 0 \le u \le \pi, \ 0 \le v \le 2\pi .
+\]
+
+\textbf{Area element.} \(\norm{\vb{t}_u \times \vb{t}_v} = a^2\sin u\) (Exercise 70), so \(dS = a^2\sin u \dd u \dd v\).
+
+\textbf{Formula.} Substitute the components into \(f\) and integrate over the rectangle:
+
+\[
+\boxed{\iint_S f \dd S = \int_0^{2\pi}\!\!\int_0^{\pi} f(a\sin u\cos v,\ a\sin u\sin v,\ a\cos u)\, a^2 \sin u \dd u \dd v}
+\]
+
+For part of a sphere, shrink the rectangle: for example a cap \(z \ge c\) has \(a\cos u \ge c\), so \(0 \le u \le \arccos(c/a)\). With \(f = 1\) the whole sphere gives \(a^2 \cdot 2\pi \cdot \int_0^{\pi}\sin u \dd u = a^2 \cdot 2\pi \cdot 2 = 4\pi a^2\), the familiar area.
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+Explain what it means for a surface to be orientable.
+\end{exercise}
+\begin{solution}
+A surface is \textbf{orientable} (two-sided) if you can choose, at every point, one of the two unit normal vectors so that the choice varies \textbf{continuously} over the whole surface. Equivalently, if you walk along any closed path on the surface with your head in the direction of the chosen normal, your head points the same way when you return to the start.
+
+Such a surface has two sides, and choosing one continuous normal (for example ``outward'' or ``upward'') \textbf{orients} it. Spheres, planes, cylinders, cones and graphs \(z = g(x, y)\) are orientable. The Möbius strip is not: carrying a normal once around the strip brings it back pointing the opposite way, so no continuous choice exists. Flux integrals are defined only for oriented surfaces, because the sign of \(\vb{F} \cdot \vb{n}\) depends on which normal is chosen.
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+Describe the usual orientation of a closed surface such as a sphere.
+\end{exercise}
+\begin{solution}
+A closed surface that encloses a region of space (a sphere, a cube, a closed cylinder) is oriented by the \textbf{outward} unit normal: at each point \(\vb{n}\) points away from the enclosed region. On the sphere \(x^2 + y^2 + z^2 = a^2\) this is \(\vb{n} = \ang{x, y, z}/a\). With this orientation a positive flux means a net flow \textbf{out} of the region.
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+Explain why the upward flux of the vertical field \(\vb{F} = \ang{0, 0, 1}\) across a surface equals the area of the projection of the surface in the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Setting.} Let \(S\) be the graph \(z = s(x, y)\) over a region \(R\) of the \(xy\)-plane (so \(R\) is the projection of \(S\), and every point of \(R\) lies under exactly one point of \(S\)).
+
+\textbf{Flux formula for an upward-oriented graph.} With \(\vb{F} = \ang{f, g, h} = \ang{0, 0, 1}\):
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R \bigl(-f z_x - g z_y + h\bigr) \dd A = \iint_R \bigl(-0 \cdot z_x - 0 \cdot z_y + 1\bigr) \dd A = \iint_R 1 \dd A = \text{area of } R .
+\]
+
+\textbf{Why it works geometrically.} The upward normal \(\ang{-z_x, -z_y, 1}\) has length \(\sqrt{z_x^2 + z_y^2 + 1}\), which is exactly the factor by which a small piece of \(S\) is larger than its shadow. The vertical field only ``sees'' the vertical part of the normal, \(\vb{F} \cdot \vb{n} = 1/\sqrt{z_x^2 + z_y^2 + 1}\), which is the reciprocal of that factor. The two cancel, leaving the area of the shadow. In words: the amount of a vertical flow that passes through a tilted piece of surface is the amount that would pass through its shadow.
+
+\[
+\boxed{\text{flux} = \iint_R 1 \dd A = \text{area of the projection } R}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Give a parametric description, with the parameter region, of the plane \(2x - 4y + 3z = 16\).
+\end{exercise}
+\begin{solution}
+\textbf{Solve for one variable.} \(3z = 16 - 2x + 4y\), so \(z = \frac{16 - 2x + 4y}{3}\). Use \(x = u\) and \(y = v\) as the parameters:
+
+\[
+\boxed{\vb{r}(u, v) = \ang{u,\ v,\ \tfrac13(16 - 2u + 4v)}, \qquad -\infty < u < \infty, \quad -\infty < v < \infty}
+\]
+
+\textbf{Check.} \(2u - 4v + 3 \cdot \tfrac13(16 - 2u + 4v) = 2u - 4v + 16 - 2u + 4v = 16\) \(\checkmark\). Every point \((x, y)\) of the \(xy\)-plane gives exactly one point of the plane, so the parameters range over the whole \(uv\)-plane (the ``rectangle'' is unbounded because the plane is).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{1, 0, -\tfrac23}\), \(\vb{t}_v = \ang{0, 1, \tfrac43}\), and
+
+\[
+\vb{t}_u \times \vb{t}_v = \ang{0 \cdot \tfrac43 - (-\tfrac23)(1),\ (-\tfrac23)(0) - 1 \cdot \tfrac43,\ 1 \cdot 1 - 0 \cdot 0} = \ang{\tfrac23, -\tfrac43, 1} = \tfrac13 \ang{2, -4, 3},
+\]
+
+a multiple of the plane's normal \(\ang{2, -4, 3}\) \(\checkmark\).
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Give a parametric description, with the rectangle in the \(uv\)-plane, of the cap of the sphere \(x^2 + y^2 + z^2 = 16\) for \(2\sqrt2 \le z \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Sphere of radius 4.} Use the standard description with \(a = 4\):
+
+\[
+\vb{r} = \ang{4\sin u\cos v,\ 4\sin u\sin v,\ 4\cos u} .
+\]
+
+\textbf{Limits for \(u\).} On the sphere \(z = 4\cos u\). The condition \(2\sqrt2 \le 4\cos u \le 4\) means \(\frac{\sqrt2}{2} \le \cos u \le 1\). On \([0, \pi]\) the cosine decreases, and \(\cos u = \frac{\sqrt2}{2}\) at \(u = \frac{\pi}{4}\), so \(0 \le u \le \frac{\pi}{4}\). All angles \(v\) around the \(z\)-axis are included.
+
+\[
+\boxed{\vb{r}(u, v) = \ang{4\sin u\cos v,\ 4\sin u\sin v,\ 4\cos u}, \qquad 0 \le u \le \tfrac{\pi}{4}, \quad 0 \le v \le 2\pi}
+\]
+
+\textbf{Check.} \(x^2 + y^2 + z^2 = 16\) as in Exercise 3. At \(u = 0\): \((0, 0, 4)\), the top. At \(u = \pi/4\): \(z = 4 \cdot \frac{\sqrt2}{2} = 2\sqrt2\), the bottom edge, a circle of radius \(4\sin\frac{\pi}{4} = 2\sqrt2\) \(\checkmark\).
+
+\begin{center}
+  \input{../figures/17-6-ex10}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Give a parametric description, with the rectangle in the \(uv\)-plane, of the frustum of the cone \(z^2 = x^2 + y^2\) for \(2 \le z \le 8\).
+\end{exercise}
+\begin{solution}
+\textbf{Which half.} Since \(2 \le z \le 8\), \(z > 0\), so the surface is part of the upper cone \(z = \sqrt{x^2 + y^2}\).
+
+\textbf{Parameters.} Use the angle \(u\) around the \(z\)-axis and the distance \(v\) from the axis. On this cone the height equals the distance from the axis, \(z = v\), so \(2 \le z \le 8\) becomes \(2 \le v \le 8\):
+
+\[
+\boxed{\vb{r}(u, v) = \ang{v\cos u,\ v\sin u,\ v}, \qquad 0 \le u \le 2\pi, \quad 2 \le v \le 8}
+\]
+
+\textbf{Check.} \(x^2 + y^2 = v^2(\cos^2 u + \sin^2 u) = v^2 = z^2\) \(\checkmark\), and \(z = v\) runs from 2 to 8 \(\checkmark\). The normal vector is \(\vb{t}_u \times \vb{t}_v = \ang{v\cos u, v\sin u, -v}\) (table above), never zero for \(v \ge 2\).
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Give a parametric description, with the rectangle in the \(uv\)-plane, of the cone \(z^2 = 4(x^2 + y^2)\) for \(0 \le z \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Which half.} \(z \ge 0\), so \(z = 2\sqrt{x^2 + y^2}\): the height is twice the distance from the axis.
+
+\textbf{Parameters.} Angle \(u\), distance \(v\) from the axis, \(z = 2v\). The condition \(0 \le z \le 4\) becomes \(0 \le 2v \le 4\), so \(0 \le v \le 2\):
+
+\[
+\boxed{\vb{r}(u, v) = \ang{v\cos u,\ v\sin u,\ 2v}, \qquad 0 \le u \le 2\pi, \quad 0 \le v \le 2}
+\]
+
+\textbf{Check.} \(4(x^2 + y^2) = 4v^2 = (2v)^2 = z^2\) \(\checkmark\). The rim is at \(v = 2\): radius 2, height 4.
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-v\sin u, v\cos u, 0}\), \(\vb{t}_v = \ang{\cos u, \sin u, 2}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \ang{v\cos u \cdot 2 - 0 \cdot \sin u,\ \ 0 \cdot \cos u - (-v\sin u)(2),\ \ -v\sin^2 u - v\cos^2 u} \\
+&= \ang{2v\cos u,\ 2v\sin u,\ -v},
+\end{aligned}
+\]
+
+length \(\sqrt{4v^2 + v^2} = \sqrt5\, v\) (used again in Exercise 31).
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Give a parametric description, with the rectangle in the \(uv\)-plane, of the part of the cylinder \(x^2 + y^2 = 9\) in the first octant, for \(0 \le z \le 3\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameters.} Radius 3: \(x = 3\cos u\), \(y = 3\sin u\), \(z = v\). The first octant needs \(x \ge 0\) and \(y \ge 0\), that is \(\cos u \ge 0\) and \(\sin u \ge 0\), which on \([0, 2\pi]\) means \(0 \le u \le \frac{\pi}{2}\).
+
+\[
+\boxed{\vb{r}(u, v) = \ang{3\cos u,\ 3\sin u,\ v}, \qquad 0 \le u \le \tfrac{\pi}{2}, \quad 0 \le v \le 3}
+\]
+
+\textbf{Check.} \(x^2 + y^2 = 9\cos^2 u + 9\sin^2 u = 9\) \(\checkmark\); \(z = v \ge 0\), so the piece is in the first octant \(\checkmark\).
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Give a parametric description, with the rectangle in the \(uv\)-plane, of the cylinder \(y^2 + z^2 = 36\) for \(0 \le x \le 9\).
+\end{exercise}
+\begin{solution}
+\textbf{Axis.} The variable missing from the equation is \(x\), so the axis is the \(x\)-axis and each slice \(x = \text{const}\) is the circle \(y^2 + z^2 = 36\) of radius 6. Put the angle \(u\) in the \(yz\)-plane and use \(v = x\):
+
+\[
+\boxed{\vb{r}(u, v) = \ang{v,\ 6\cos u,\ 6\sin u}, \qquad 0 \le u \le 2\pi, \quad 0 \le v \le 9}
+\]
+
+\textbf{Check.} \(y^2 + z^2 = 36\cos^2 u + 36\sin^2 u = 36\) \(\checkmark\); \(x = v\) runs from 0 to 9 \(\checkmark\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{0, -6\sin u, 6\cos u}\), \(\vb{t}_v = \ang{1, 0, 0}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \ang{(-6\sin u)(0) - (6\cos u)(0),\ \ (6\cos u)(1) - 0 \cdot 0,\ \ 0 \cdot 0 - (-6\sin u)(1)} \\
+&= \ang{0,\ 6\cos u,\ 6\sin u},
+\end{aligned}
+\]
+
+length 6, pointing away from the \(x\)-axis.
+\end{solution}
+
+\subsection*{Method for Exercises 15--18}
+Write \(x\), \(y\), \(z\) from the components, then eliminate \(u\) and \(v\) to get an equation for the surface. The limits on \(u\) and \(v\) then say which piece of that surface is meant. Corner points are found by putting the corner values of \((u, v)\) into \(\vb{r}\).
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Describe the surface \(\vb{r}(u, v) = \ang{u, v, 2u + 3v - 1}\), \(1 \le u \le 3\), \(2 \le v \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate the parameters.} \(x = u\), \(y = v\), so \(z = 2u + 3v - 1 = 2x + 3y - 1\). This is a \textbf{plane}.
+
+\textbf{Which piece.} \(1 \le x \le 3\) and \(2 \le y \le 4\): the part of the plane above (and below) the rectangle \([1, 3] \times [2, 4]\) of the \(xy\)-plane. The corners are
+
+\[
+\vb{r}(1, 2) = (1, 2, 7), \quad \vb{r}(3, 2) = (3, 2, 11), \quad \vb{r}(3, 4) = (3, 4, 17), \quad \vb{r}(1, 4) = (1, 4, 13),
+\]
+
+for example \(z = 2 \cdot 3 + 3 \cdot 4 - 1 = 17\). Opposite sides are parallel (for example \((3,2,11) - (1,2,7) = \ang{2, 0, 4} = (3,4,17) - (1,4,13)\)), so the piece is a parallelogram.
+
+\[
+\boxed{\text{The parallelogram in the plane } z = 2x + 3y - 1 \text{ lying over the rectangle } 1 \le x \le 3,\ 2 \le y \le 4}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex15}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Describe the surface \(\vb{r}(u, v) = \ang{u, u + v, 2 - u - v}\), \(0 \le u \le 2\), \(0 \le v \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate the parameters.} \(x = u\), \(y = u + v\), \(z = 2 - u - v = 2 - y\). So every point satisfies \(y + z = 2\): a \textbf{plane} parallel to the \(x\)-axis.
+
+\textbf{Which piece.} \(u = x\) gives \(0 \le x \le 2\); \(v = y - x\) gives \(0 \le y - x \le 2\), that is \(x \le y \le x + 2\). The corners are
+
+\[
+\vb{r}(0, 0) = (0, 0, 2), \quad \vb{r}(2, 0) = (2, 2, 0), \quad \vb{r}(2, 2) = (2, 4, -2), \quad \vb{r}(0, 2) = (0, 2, 0) .
+\]
+
+Each side is a straight segment (one parameter is fixed and the components are linear in the other), and \(\vb{r}\) is linear, so the piece is a parallelogram.
+
+\[
+\boxed{\text{The parallelogram in the plane } y + z = 2 \text{ with vertices } (0,0,2),\ (2,2,0),\ (2,4,-2),\ (0,2,0)}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex16}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Describe the surface \(\vb{r}(u, v) = \ang{v\cos u, v\sin u, 4v}\), \(0 \le u \le \pi\), \(0 \le v \le 3\).
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate the parameters.} \(x^2 + y^2 = v^2(\cos^2 u + \sin^2 u) = v^2\), and \(v \ge 0\), so \(v = \sqrt{x^2 + y^2}\). Then \(z = 4v = 4\sqrt{x^2 + y^2}\): a \textbf{cone} with vertex at the origin, opening upward, whose height is 4 times the distance from the \(z\)-axis.
+
+\textbf{Which piece.} \(0 \le v \le 3\): distance from the axis up to 3, so \(0 \le z \le 12\). \(0 \le u \le \pi\): \(y = v\sin u \ge 0\), only the half with \(y \ge 0\).
+
+\[
+\boxed{\text{Half of the cone } z = 4\sqrt{x^2 + y^2}\ (y \ge 0), \text{ radius } 3, \text{ height } 12}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex17}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Describe the surface \(\vb{r}(u, v) = \ang{v, 6\cos u, 6\sin u}\), \(0 \le u \le 2\pi\), \(0 \le v \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Eliminate the parameters.} \(y^2 + z^2 = 36\cos^2 u + 36\sin^2 u = 36\), and \(x = v\) is free of \(u\). So the surface lies on the \textbf{cylinder} \(y^2 + z^2 = 36\), radius 6, whose axis is the \(x\)-axis.
+
+\textbf{Which piece.} \(0 \le u \le 2\pi\) goes all the way around; \(0 \le v \le 2\) means \(0 \le x \le 2\).
+
+\[
+\boxed{\text{The cylinder } y^2 + z^2 = 36 \text{ (radius 6, axis the } x\text{-axis) for } 0 \le x \le 2}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex18}
+\end{center}
+\end{solution}
+
+\subsection*{Method for Exercises 19--28}
+Each solution follows the parametric procedure: \textbf{Parameterization} (with a check that it describes the surface and the limits), \textbf{Normal vector} (\(\vb{t}_u\), \(\vb{t}_v\), the cross product and its length), then \textbf{Integral} with every step of the iterated integral. A surface area is the surface integral of \(f = 1\).
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Use a parametric description to find the area of the half-cylinder \(\{(r, \theta, z) : r = 4,\ 0 \le \theta \le \pi,\ 0 \le z \le 7\}\) (cylindrical coordinates).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r}(u, v) = \ang{4\cos u, 4\sin u, v}\), \(0 \le u \le \pi\), \(0 \le v \le 7\) (here \(u = \theta\) and \(v = z\)). Check: \(x^2 + y^2 = 16\), so \(r = 4\) \(\checkmark\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-4\sin u, 4\cos u, 0}\), \(\vb{t}_v = \ang{0, 0, 1}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \ang{4\cos u \cdot 1 - 0 \cdot 0,\ \ 0 \cdot 0 - (-4\sin u)(1),\ \ (-4\sin u)(0) - (4\cos u)(0)} \\
+&= \ang{4\cos u, 4\sin u, 0}, \qquad \norm{\vb{t}_u \times \vb{t}_v} = 4 .
+\end{aligned}
+\]
+
+\textbf{Integral.}
+
+\[
+A = \iint_S 1 \dd S = \int_0^{\pi}\!\!\int_0^7 4 \dd v \dd u = \int_0^{\pi} 4 \cdot 7 \dd u = 28\pi .
+\]
+
+\textbf{Check.} Half of the lateral area \(2\pi \cdot 4 \cdot 7 = 56\pi\) of the full cylinder is \(28\pi\) \(\checkmark\).
+
+\[
+\boxed{A = 28\pi \approx 87.96}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Use a parametric description to find the area of the part of the plane \(z = 3 - x - 3y\) in the first octant.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r}(u, v) = \ang{u, v, 3 - u - 3v}\). The first octant needs \(x = u \ge 0\), \(y = v \ge 0\) and \(z = 3 - u - 3v \ge 0\), that is \(u + 3v \le 3\). So \((u, v)\) runs over the triangle \(R\) with vertices \((0, 0)\), \((3, 0)\), \((0, 1)\). (The region is a triangle instead of a rectangle; the surface-integral formula works on any region where the double integral is defined.)
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{1, 0, -1}\), \(\vb{t}_v = \ang{0, 1, -3}\):
+
+\[
+\vb{t}_u \times \vb{t}_v = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & 0 & -1 \\ 0 & 1 & -3 \end{vmatrix} = \ang{0 \cdot (-3) - (-1)(1),\ (-1)(0) - (1)(-3),\ 1 \cdot 1 - 0 \cdot 0} = \ang{1, 3, 1},
+\]
+
+\[
+\norm{\vb{t}_u \times \vb{t}_v} = \sqrt{1 + 9 + 1} = \sqrt{11} .
+\]
+
+\textbf{Integral.} The length is constant, so
+
+\[
+A = \iint_R \sqrt{11} \dd A = \sqrt{11} \cdot (\text{area of } R) = \sqrt{11} \cdot \tfrac12 \cdot 3 \cdot 1 = \frac{3\sqrt{11}}{2} .
+\]
+
+\textbf{Check with the vertices.} The surface is the triangle with vertices \((3, 0, 0)\), \((0, 1, 0)\), \((0, 0, 3)\). Its area is \(\frac12 \norm{\ang{-3, 1, 0} \times \ang{-3, 0, 3}} = \frac12 \norm{\ang{3, 9, 3}} = \frac12 \cdot 3\sqrt{11}\) \(\checkmark\).
+
+\[
+\boxed{A = \frac{3\sqrt{11}}{2} \approx 4.97}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex20}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+Use a parametric description to find the area of the part of the plane \(z = 10 - x - y\) above the square \(\norm{x} \le 2\), \(\norm{y} \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r}(u, v) = \ang{u, v, 10 - u - v}\), \(-2 \le u \le 2\), \(-2 \le v \le 2\). (Above the square \(z = 10 - u - v \ge 6 > 0\).)
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{1, 0, -1}\), \(\vb{t}_v = \ang{0, 1, -1}\):
+
+\[
+\vb{t}_u \times \vb{t}_v = \ang{0 \cdot (-1) - (-1)(1),\ (-1)(0) - 1 \cdot (-1),\ 1 \cdot 1 - 0 \cdot 0} = \ang{1, 1, 1}, \qquad \norm{\vb{t}_u \times \vb{t}_v} = \sqrt3 .
+\]
+
+\textbf{Integral.}
+
+\[
+A = \int_{-2}^{2}\!\int_{-2}^{2} \sqrt3 \dd u \dd v = \sqrt3 \cdot 4 \cdot 4 = 16\sqrt3 .
+\]
+
+\[
+\boxed{A = 16\sqrt3 \approx 27.71}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+Use a parametric description to find the area of the hemisphere \(x^2 + y^2 + z^2 = 100\), \(z \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} Radius 10: \(\vb{r}(u, v) = \ang{10\sin u\cos v, 10\sin u\sin v, 10\cos u}\). \(z = 10\cos u \ge 0\) means \(0 \le u \le \frac{\pi}{2}\); \(0 \le v \le 2\pi\).
+
+\textbf{Normal vector.} By Exercise 70 with \(a = 10\), \(\norm{\vb{t}_u \times \vb{t}_v} = 100\sin u\).
+
+\textbf{Integral.}
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^{\pi/2} 100\sin u \dd u \dd v = \int_0^{2\pi} 100\bigl[-\cos u\bigr]_0^{\pi/2} \dd v = \int_0^{2\pi} 100\,(0 + 1) \dd v = 200\pi .
+\]
+
+\textbf{Check.} Half of \(4\pi \cdot 10^2 = 400\pi\) \(\checkmark\).
+
+\[
+\boxed{A = 200\pi \approx 628.3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+Use a parametric description to find the area of a cone with base radius \(r\) and height \(h\) (\(r, h > 0\)), without the base.
+\end{exercise}
+\begin{solution}
+\textbf{Notation.} In this exercise \(r\) is the given radius; the position vector is the bold \(\vb{r}(u, v)\).
+
+\textbf{Parameterization.} As in Exercise 2 (with \(a = r\)): vertex at the origin, rim of radius \(r\) at height \(h\),
+
+\[
+\vb{r}(u, v) = \ang{v\cos u,\ v\sin u,\ \tfrac{h}{r}v}, \qquad 0 \le u \le 2\pi, \quad 0 \le v \le r .
+\]
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-v\sin u, v\cos u, 0}\), \(\vb{t}_v = \ang{\cos u, \sin u, \tfrac{h}{r}}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \ang{v\cos u \cdot \tfrac{h}{r} - 0 \cdot \sin u,\ \ 0 \cdot \cos u - (-v\sin u)\tfrac{h}{r},\ \ (-v\sin u)\sin u - (v\cos u)\cos u} \\
+&= \ang{\tfrac{h}{r}v\cos u,\ \tfrac{h}{r}v\sin u,\ -v},
+\end{aligned}
+\]
+
+\[
+\norm{\vb{t}_u \times \vb{t}_v} = \sqrt{\tfrac{h^2}{r^2}v^2(\cos^2 u + \sin^2 u) + v^2} = v\sqrt{\tfrac{h^2}{r^2} + 1} = \frac{v}{r}\sqrt{r^2 + h^2} .
+\]
+
+\textbf{Integral.}
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^{r} \frac{\sqrt{r^2 + h^2}}{r}\, v \dd v \dd u = \int_0^{2\pi} \frac{\sqrt{r^2 + h^2}}{r} \cdot \frac{r^2}{2} \dd u = 2\pi \cdot \frac{r\sqrt{r^2 + h^2}}{2} = \pi r\sqrt{r^2 + h^2} .
+\]
+
+\[
+\boxed{A = \pi r\sqrt{r^2 + h^2}}
+\]
+
+(\(\sqrt{r^2 + h^2}\) is the slant height, so this is the familiar \(\pi \cdot \text{radius} \cdot \text{slant height}\).)
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+Use a parametric description to find the area of the cap of the sphere \(x^2 + y^2 + z^2 = 4\) for \(1 \le z \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} Radius 2: \(\vb{r}(u, v) = \ang{2\sin u\cos v, 2\sin u\sin v, 2\cos u}\). The condition \(1 \le 2\cos u \le 2\) is \(\frac12 \le \cos u \le 1\), that is \(0 \le u \le \frac{\pi}{3}\); and \(0 \le v \le 2\pi\).
+
+\textbf{Normal vector.} Exercise 70 with \(a = 2\): \(\norm{\vb{t}_u \times \vb{t}_v} = 4\sin u\).
+
+\textbf{Integral.}
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^{\pi/3} 4\sin u \dd u \dd v = \int_0^{2\pi} 4\bigl[-\cos u\bigr]_0^{\pi/3} \dd v = \int_0^{2\pi} 4\bigl(-\tfrac12 + 1\bigr) \dd v = 2 \cdot 2\pi = 4\pi .
+\]
+
+\textbf{Check.} The cap formula \(2\pi a h\) of Exercise 59, with \(a = 2\) and thickness \(h = 2 - 1 = 1\), gives \(4\pi\) \(\checkmark\).
+
+\[
+\boxed{A = 4\pi \approx 12.57}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex24}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+Use a parametric description to evaluate \(\iint_S (x^2 + y^2) \dd S\), where \(S\) is the hemisphere \(x^2 + y^2 + z^2 = 36\), \(z \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} Radius 6: \(\vb{r} = \ang{6\sin u\cos v, 6\sin u\sin v, 6\cos u}\), \(0 \le u \le \frac{\pi}{2}\) (for \(z \ge 0\)), \(0 \le v \le 2\pi\).
+
+\textbf{Normal vector.} \(\norm{\vb{t}_u \times \vb{t}_v} = 36\sin u\) (Exercise 70 with \(a = 6\)).
+
+\textbf{Integrand.} \(x^2 + y^2 = 36\sin^2 u\,(\cos^2 v + \sin^2 v) = 36\sin^2 u\).
+
+\textbf{Integral.}
+
+\[
+\iint_S (x^2 + y^2) \dd S = \int_0^{2\pi}\!\!\int_0^{\pi/2} 36\sin^2 u \cdot 36\sin u \dd u \dd v = 1296 \cdot 2\pi \int_0^{\pi/2} \sin^3 u \dd u .
+\]
+
+For the last integral write \(\sin^3 u = (1 - \cos^2 u)\sin u\) and substitute \(w = \cos u\), \(dw = -\sin u \dd u\); \(u = 0 \to w = 1\), \(u = \frac{\pi}{2} \to w = 0\):
+
+\[
+\int_0^{\pi/2} \sin^3 u \dd u = \int_1^0 (1 - w^2)(-dw) = \int_0^1 (1 - w^2) \dd w = 1 - \tfrac13 = \tfrac23 .
+\]
+
+So the integral is \(1296 \cdot 2\pi \cdot \frac23 = 1728\pi\).
+
+\[
+\boxed{\iint_S (x^2 + y^2) \dd S = 1728\pi \approx 5428.7}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+Use a parametric description to evaluate \(\iint_S y \dd S\), where \(S\) is the cylinder \(x^2 + y^2 = 9\), \(0 \le z \le 3\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r} = \ang{3\cos u, 3\sin u, v}\), \(0 \le u \le 2\pi\), \(0 \le v \le 3\).
+
+\textbf{Normal vector.} As in Exercise 1 with \(a = 3\): \(\vb{t}_u \times \vb{t}_v = \ang{3\cos u, 3\sin u, 0}\), length 3.
+
+\textbf{Integrand.} \(f = y = 3\sin u\).
+
+\textbf{Integral.}
+
+\[
+\iint_S y \dd S = \int_0^{3}\!\!\int_0^{2\pi} 3\sin u \cdot 3 \dd u \dd v = \int_0^3 9\bigl[-\cos u\bigr]_0^{2\pi} \dd v = \int_0^3 9(-1 + 1) \dd v = 0 .
+\]
+
+\textbf{Why 0.} The cylinder is symmetric under \(y \to -y\) and \(f = y\) changes sign, so the positive values on the half \(y > 0\) cancel the negative values on the half \(y < 0\).
+
+\[
+\boxed{\iint_S y \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Use a parametric description to evaluate \(\iint_S x \dd S\), where \(S\) is the cylinder \(x^2 + z^2 = 1\), \(0 \le y \le 3\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} The axis is the \(y\)-axis (the missing variable), so put the angle in the \(xz\)-plane:
+
+\[
+\vb{r}(u, v) = \ang{\cos u, v, \sin u}, \qquad 0 \le u \le 2\pi, \quad 0 \le v \le 3 .
+\]
+
+Check: \(x^2 + z^2 = \cos^2 u + \sin^2 u = 1\) \(\checkmark\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-\sin u, 0, \cos u}\), \(\vb{t}_v = \ang{0, 1, 0}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \ang{0 \cdot 0 - \cos u \cdot 1,\ \ \cos u \cdot 0 - (-\sin u)(0),\ \ (-\sin u)(1) - 0 \cdot 0} \\
+&= \ang{-\cos u, 0, -\sin u}, \qquad \norm{\vb{t}_u \times \vb{t}_v} = 1 .
+\end{aligned}
+\]
+
+\textbf{Integral.} \(f = x = \cos u\):
+
+\[
+\iint_S x \dd S = \int_0^3\!\!\int_0^{2\pi} \cos u \cdot 1 \dd u \dd v = \int_0^3 \bigl[\sin u\bigr]_0^{2\pi} \dd v = \int_0^3 0 \dd v = 0 .
+\]
+
+(As in Exercise 26, \(f = x\) is odd under \(x \to -x\), which maps the cylinder to itself.)
+
+\[
+\boxed{\iint_S x \dd S = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Use a parametric description to evaluate \(\iint_S \cos\varphi \dd S\) (spherical coordinates \((\rho, \varphi, \theta)\)), where \(S\) is the part of the unit sphere in the first octant.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} Unit sphere: \(\vb{r} = \ang{\sin u\cos v, \sin u\sin v, \cos u}\) with \(u = \varphi\), \(v = \theta\). First octant: \(z = \cos u \ge 0\) gives \(0 \le u \le \frac{\pi}{2}\); \(x \ge 0\) and \(y \ge 0\) give \(0 \le v \le \frac{\pi}{2}\).
+
+\textbf{Normal vector.} Exercise 70 with \(a = 1\): \(\norm{\vb{t}_u \times \vb{t}_v} = \sin u\).
+
+\textbf{Integrand.} \(f = \cos\varphi = \cos u\) (on the unit sphere this is just \(z\)).
+
+\textbf{Integral.}
+
+\[
+\iint_S \cos\varphi \dd S = \int_0^{\pi/2}\!\!\int_0^{\pi/2} \cos u\,\sin u \dd u \dd v = \int_0^{\pi/2} \Bigl[\tfrac12\sin^2 u\Bigr]_0^{\pi/2} \dd v = \int_0^{\pi/2} \tfrac12 \dd v = \frac{\pi}{4} .
+\]
+
+\[
+\boxed{\iint_S \cos\varphi \dd S = \frac{\pi}{4} \approx 0.785}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 29--38}
+Each solution uses Theorem 17.14: \textbf{Surface} (written as \(z = g(x, y)\), and its shadow \(R\) in the \(xy\)-plane), \textbf{Partial derivatives}, \textbf{Area factor} \(\sqrt{z_x^2 + z_y^2 + 1}\), then \textbf{Integral} over \(R\), in polar coordinates when \(R\) is a disk, annulus or sector.
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Use an explicit description to find the area of the part of the plane \(z = 2x + 2y + 4\) over the triangle \(R\) with vertices \((0, 0)\), \((2, 0)\), \((2, 4)\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives.} \(z_x = 2\), \(z_y = 2\).
+
+\textbf{Area factor.} \(\sqrt{2^2 + 2^2 + 1} = \sqrt9 = 3\).
+
+\textbf{Integral.} The factor is constant, so the area is \(3 \times (\text{area of } R)\). The triangle has a horizontal side of length 2 (from \((0,0)\) to \((2,0)\)) and a vertical side of length 4 (from \((2,0)\) to \((2,4)\)), meeting at a right angle, so its area is \(\frac12 \cdot 2 \cdot 4 = 4\).
+
+\[
+A = \iint_R 3 \dd A = 3 \cdot 4 = 12 .
+\]
+
+\[
+\boxed{A = 12}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Use an explicit description to find the area of the part of the plane \(z = x + 3y + 5\) over the region \(R = \{(x, y) : 1 \le x^2 + y^2 \le 4\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives.} \(z_x = 1\), \(z_y = 3\).
+
+\textbf{Area factor.} \(\sqrt{1 + 9 + 1} = \sqrt{11}\).
+
+\textbf{Region.} \(R\) is the annulus between the circles of radius 1 and 2; its area is \(\pi \cdot 2^2 - \pi \cdot 1^2 = 3\pi\).
+
+\textbf{Integral.}
+
+\[
+A = \iint_R \sqrt{11} \dd A = \sqrt{11} \cdot 3\pi = 3\sqrt{11}\,\pi .
+\]
+
+\[
+\boxed{A = 3\sqrt{11}\,\pi \approx 31.26}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Use an explicit description to find the area of the cone \(z^2 = 4(x^2 + y^2)\), \(0 \le z \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Surface.} \(z \ge 0\), so \(z = 2\sqrt{x^2 + y^2}\). At the rim \(z = 4\), so \(\sqrt{x^2 + y^2} = 2\): the shadow is the disk \(R\) of radius 2.
+
+\textbf{Partial derivatives.} By the Chain Rule, for \((x, y) \ne (0, 0)\):
+
+\[
+z_x = 2 \cdot \tfrac12(x^2 + y^2)^{-1/2} \cdot 2x = \frac{2x}{\sqrt{x^2 + y^2}}, \qquad z_y = \frac{2y}{\sqrt{x^2 + y^2}} .
+\]
+
+\textbf{Area factor.}
+
+\[
+\sqrt{z_x^2 + z_y^2 + 1} = \sqrt{\frac{4x^2 + 4y^2}{x^2 + y^2} + 1} = \sqrt{4 + 1} = \sqrt5 .
+\]
+
+(The partial derivatives fail to exist only at the vertex, a single point; the factor is the constant \(\sqrt5\) everywhere else.)
+
+\textbf{Integral.}
+
+\[
+A = \iint_R \sqrt5 \dd A = \sqrt5 \cdot \pi \cdot 2^2 = 4\sqrt5\,\pi .
+\]
+
+\textbf{Check with Exercise 23.} Radius 2, height 4: \(\pi \cdot 2 \cdot \sqrt{4 + 16} = 2\pi\sqrt{20} = 4\sqrt5\,\pi\) \(\checkmark\).
+
+\[
+\boxed{A = 4\sqrt5\,\pi \approx 28.10}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Use an explicit description to find the area of the trough \(z = \frac12 x^2\), \(-1 \le x \le 1\), \(0 \le y \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives.} \(z_x = x\), \(z_y = 0\).
+
+\textbf{Area factor.} \(\sqrt{x^2 + 0 + 1} = \sqrt{1 + x^2}\).
+
+\textbf{Integral.} \(R\) is the rectangle \([-1, 1] \times [0, 4]\):
+
+\[
+A = \int_0^4\!\!\int_{-1}^{1} \sqrt{1 + x^2} \dd x \dd y = 4\int_{-1}^{1} \sqrt{1 + x^2} \dd x = 8\int_0^{1} \sqrt{1 + x^2} \dd x ,
+\]
+
+using that \(\sqrt{1 + x^2}\) is even.
+
+\textbf{The \(x\)-integral.} Substitute \(x = \sinh s\), \(dx = \cosh s \dd s\), \(\sqrt{1 + \sinh^2 s} = \cosh s\). Limits: \(x = 0 \to s = 0\); \(x = 1 \to s = \sinh^{-1} 1 = \ln(1 + \sqrt2)\), where \(\sinh s = 1\) and \(\cosh s = \sqrt{1 + 1} = \sqrt2\).
+
+\[
+\begin{aligned}
+\int_0^1 \sqrt{1 + x^2} \dd x &= \int_0^{\ln(1 + \sqrt2)} \cosh^2 s \dd s = \int_0^{\ln(1 + \sqrt2)} \frac{1 + \cosh 2s}{2} \dd s \\
+&= \Bigl[\frac{s}{2} + \frac{\sinh s\cosh s}{2}\Bigr]_0^{\ln(1 + \sqrt2)} = \frac{\ln(1 + \sqrt2) + \sqrt2}{2} .
+\end{aligned}
+\]
+
+(Here \(\sinh 2s = 2\sinh s\cosh s\).)
+
+\textbf{Area.}
+
+\[
+A = 8 \cdot \frac{\sqrt2 + \ln(1 + \sqrt2)}{2} = 4\sqrt2 + 4\ln(1 + \sqrt2) .
+\]
+
+\[
+\boxed{A = 4\sqrt2 + 4\ln(1 + \sqrt2) \approx 9.182}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex32}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Use an explicit description to find the area of the paraboloid \(z = 2(x^2 + y^2)\), \(0 \le z \le 8\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} At the top \(z = 8\): \(2(x^2 + y^2) = 8\), so \(x^2 + y^2 = 4\). The shadow is the disk \(R\) of radius 2.
+
+\textbf{Partial derivatives.} \(z_x = 4x\), \(z_y = 4y\).
+
+\textbf{Area factor.} \(\sqrt{16x^2 + 16y^2 + 1} = \sqrt{1 + 16r^2}\) in polar coordinates.
+
+\textbf{Integral in polar coordinates} (\(dA = r \dd r \dd\theta\)):
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^{2} \sqrt{1 + 16r^2}\; r \dd r \dd\theta .
+\]
+
+Substitute \(w = 1 + 16r^2\), \(dw = 32r \dd r\); \(r = 0 \to w = 1\), \(r = 2 \to w = 65\):
+
+\[
+\int_0^2 \sqrt{1 + 16r^2}\, r \dd r = \frac{1}{32}\int_1^{65} w^{1/2} \dd w = \frac{1}{32} \cdot \frac23\bigl[w^{3/2}\bigr]_1^{65} = \frac{65\sqrt{65} - 1}{48} .
+\]
+
+The \(\theta\)-integral multiplies by \(2\pi\):
+
+\[
+A = 2\pi \cdot \frac{65\sqrt{65} - 1}{48} = \frac{\pi}{24}\bigl(65\sqrt{65} - 1\bigr) .
+\]
+
+\[
+\boxed{A = \frac{\pi}{24}\bigl(65\sqrt{65} - 1\bigr) \approx 68.47}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Use an explicit description to find the area of the part of the hyperbolic paraboloid \(z = 3 + x^2 - y^2\) above the sector \(R = \{(r, \theta) : 0 \le r \le \sqrt2,\ 0 \le \theta \le \pi/2\}\).
+\end{exercise}
+\begin{solution}
+\textbf{Partial derivatives.} \(z_x = 2x\), \(z_y = -2y\).
+
+\textbf{Area factor.} \(\sqrt{4x^2 + 4y^2 + 1} = \sqrt{1 + 4r^2}\).
+
+\textbf{Integral in polar coordinates.}
+
+\[
+A = \int_0^{\pi/2}\!\!\int_0^{\sqrt2} \sqrt{1 + 4r^2}\; r \dd r \dd\theta .
+\]
+
+Substitute \(w = 1 + 4r^2\), \(dw = 8r \dd r\); \(r = 0 \to w = 1\), \(r = \sqrt2 \to w = 9\):
+
+\[
+\int_0^{\sqrt2} \sqrt{1 + 4r^2}\, r \dd r = \frac18 \int_1^9 w^{1/2} \dd w = \frac18 \cdot \frac23\bigl[w^{3/2}\bigr]_1^9 = \frac{1}{12}(27 - 1) = \frac{13}{6} .
+\]
+
+Then \(A = \frac{\pi}{2} \cdot \frac{13}{6} = \frac{13\pi}{12}\).
+
+\[
+\boxed{A = \frac{13\pi}{12} \approx 3.403}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex34}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Use an explicit description to evaluate \(\iint_S xy \dd S\), where \(S\) is the plane \(z = 2 - x - y\) in the first octant.
+\end{exercise}
+\begin{solution}
+\textbf{Surface and region.} \(z \ge 0\) means \(x + y \le 2\), so \(R\) is the triangle \(x \ge 0\), \(y \ge 0\), \(x + y \le 2\).
+
+\textbf{Area factor.} \(z_x = -1\), \(z_y = -1\), \(\sqrt{1 + 1 + 1} = \sqrt3\).
+
+\textbf{Integral.}
+
+\[
+\iint_S xy \dd S = \sqrt3 \int_0^2\!\!\int_0^{2 - x} xy \dd y \dd x .
+\]
+
+Inner integral (\(x\) constant): \(\int_0^{2 - x} xy \dd y = x\Bigl[\frac{y^2}{2}\Bigr]_0^{2 - x} = \frac{x(2 - x)^2}{2} = \frac{4x - 4x^2 + x^3}{2}\).
+
+Outer integral:
+
+\[
+\int_0^2 \frac{4x - 4x^2 + x^3}{2} \dd x = \frac12\Bigl[2x^2 - \frac43 x^3 + \frac{x^4}{4}\Bigr]_0^2 = \frac12\Bigl(8 - \frac{32}{3} + 4\Bigr) = \frac12 \cdot \frac43 = \frac23 .
+\]
+
+So \(\iint_S xy \dd S = \sqrt3 \cdot \frac23\).
+
+\[
+\boxed{\iint_S xy \dd S = \frac{2\sqrt3}{3} \approx 1.155}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Use an explicit description to evaluate \(\iint_S (x^2 + y^2) \dd S\), where \(S\) is the paraboloid \(z = x^2 + y^2\), \(0 \le z \le 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(z \le 1\) means \(x^2 + y^2 \le 1\): the unit disk.
+
+\textbf{Area factor.} \(z_x = 2x\), \(z_y = 2y\), \(\sqrt{4x^2 + 4y^2 + 1} = \sqrt{1 + 4r^2}\).
+
+\textbf{Integral in polar coordinates.} \(x^2 + y^2 = r^2\):
+
+\[
+\iint_S (x^2 + y^2) \dd S = \int_0^{2\pi}\!\!\int_0^1 r^2 \sqrt{1 + 4r^2}\; r \dd r \dd\theta .
+\]
+
+Substitute \(w = 1 + 4r^2\): \(r^2 = \frac{w - 1}{4}\), \(r \dd r = \frac{dw}{8}\); \(r = 0 \to w = 1\), \(r = 1 \to w = 5\).
+
+\[
+\int_0^1 r^2\sqrt{1 + 4r^2}\, r \dd r = \int_1^5 \frac{w - 1}{4}\, w^{1/2}\, \frac{dw}{8} = \frac{1}{32}\int_1^5 \bigl(w^{3/2} - w^{1/2}\bigr) \dd w = \frac{1}{32}\Bigl[\frac25 w^{5/2} - \frac23 w^{3/2}\Bigr]_1^5 .
+\]
+
+At \(w = 5\): \(\frac25 \cdot 25\sqrt5 - \frac23 \cdot 5\sqrt5 = 10\sqrt5 - \frac{10}{3}\sqrt5 = \frac{20}{3}\sqrt5\). At \(w = 1\): \(\frac25 - \frac23 = -\frac{4}{15}\). So the bracket is \(\frac{20\sqrt5}{3} + \frac{4}{15} = \frac{100\sqrt5 + 4}{15}\), and the \(r\)-integral is \(\frac{100\sqrt5 + 4}{480} = \frac{25\sqrt5 + 1}{120}\).
+
+The \(\theta\)-integral multiplies by \(2\pi\):
+
+\[
+\iint_S (x^2 + y^2) \dd S = 2\pi \cdot \frac{25\sqrt5 + 1}{120} = \frac{\pi\,(25\sqrt5 + 1)}{60} .
+\]
+
+\[
+\boxed{\iint_S (x^2 + y^2) \dd S = \frac{\pi(25\sqrt5 + 1)}{60} \approx 2.979}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Use an explicit description to evaluate \(\iint_S (25 - x^2 - y^2) \dd S\), where \(S\) is the hemisphere of radius 5 centered at the origin, \(z \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Surface.} \(z = \sqrt{25 - x^2 - y^2}\) over the disk \(R\): \(x^2 + y^2 \le 25\).
+
+\textbf{Partial derivatives.} \(z_x = \frac{-2x}{2\sqrt{25 - x^2 - y^2}} = -\frac{x}{z}\), \(z_y = -\frac{y}{z}\) (for \(z > 0\)).
+
+\textbf{Area factor.}
+
+\[
+\sqrt{\frac{x^2}{z^2} + \frac{y^2}{z^2} + 1} = \sqrt{\frac{x^2 + y^2 + z^2}{z^2}} = \frac{5}{z} .
+\]
+
+\textbf{Integrand.} On \(S\), \(25 - x^2 - y^2 = z^2\). So \(f \cdot (\text{area factor}) = z^2 \cdot \frac{5}{z} = 5z = 5\sqrt{25 - r^2}\).
+
+(The area factor \(5/z\) is unbounded at the rim \(z = 0\), but the product \(5z\) is continuous on the closed disk, so the integral is an ordinary one.)
+
+\textbf{Integral in polar coordinates.}
+
+\[
+\iint_S (25 - x^2 - y^2) \dd S = \int_0^{2\pi}\!\!\int_0^5 5\sqrt{25 - r^2}\; r \dd r \dd\theta .
+\]
+
+Substitute \(w = 25 - r^2\), \(dw = -2r \dd r\); \(r = 0 \to w = 25\), \(r = 5 \to w = 0\):
+
+\[
+\int_0^5 \sqrt{25 - r^2}\, r \dd r = \frac12\int_0^{25} w^{1/2} \dd w = \frac12 \cdot \frac23 \cdot 25^{3/2} = \frac{125}{3} .
+\]
+
+So the integral is \(2\pi \cdot 5 \cdot \frac{125}{3} = \frac{1250\pi}{3}\).
+
+\textbf{Check with a parametric description.} \(25 - x^2 - y^2 = 25\cos^2 u\), \(dS = 25\sin u \dd u \dd v\): \(\int_0^{2\pi}\int_0^{\pi/2} 625\cos^2 u\sin u \dd u \dd v = 625 \cdot 2\pi \cdot \frac13 = \frac{1250\pi}{3}\) \(\checkmark\).
+
+\[
+\boxed{\iint_S (25 - x^2 - y^2) \dd S = \frac{1250\pi}{3} \approx 1309.0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Use an explicit description to evaluate \(\iint_S e^z \dd S\), where \(S\) is the plane \(z = 8 - x - 2y\) in the first octant.
+\end{exercise}
+\begin{solution}
+\textbf{Region.} \(z \ge 0\) means \(x + 2y \le 8\). With \(x, y \ge 0\), \(R\) is the triangle with vertices \((0, 0)\), \((8, 0)\), \((0, 4)\): \(0 \le y \le 4\), \(0 \le x \le 8 - 2y\).
+
+\textbf{Area factor.} \(z_x = -1\), \(z_y = -2\), \(\sqrt{1 + 4 + 1} = \sqrt6\).
+
+\textbf{Integral.}
+
+\[
+\iint_S e^z \dd S = \sqrt6 \int_0^4\!\!\int_0^{8 - 2y} e^{8 - x - 2y} \dd x \dd y .
+\]
+
+Inner integral (\(y\) constant):
+
+\[
+\int_0^{8 - 2y} e^{8 - x - 2y} \dd x = \Bigl[-e^{8 - x - 2y}\Bigr]_{x = 0}^{x = 8 - 2y} = -e^{0} + e^{8 - 2y} = e^{8 - 2y} - 1 .
+\]
+
+Outer integral:
+
+\[
+\int_0^4 \bigl(e^{8 - 2y} - 1\bigr) \dd y = \Bigl[-\tfrac12 e^{8 - 2y} - y\Bigr]_0^4 = \Bigl(-\tfrac12 - 4\Bigr) - \Bigl(-\tfrac12 e^{8}\Bigr) = \frac{e^8 - 9}{2} .
+\]
+
+So the integral is \(\frac{\sqrt6}{2}\bigl(e^8 - 9\bigr)\).
+
+\[
+\boxed{\iint_S e^z \dd S = \frac{\sqrt6\,(e^8 - 9)}{2} \approx 3639.8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+Find the average of \(T(x, y, z) = e^{2x + y + z - 3}\) on the part of the plane \(2x + 2y + z = 4\) over the square \(0 \le x \le 1\), \(0 \le y \le 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Surface.} \(z = 4 - 2x - 2y\) over the unit square \(R\).
+
+\textbf{Area factor.} \(z_x = -2\), \(z_y = -2\), \(\sqrt{4 + 4 + 1} = 3\). So the area of \(S\) is \(3 \cdot 1 = 3\).
+
+\textbf{Temperature on the surface.} Substitute \(z\): \(2x + y + z - 3 = 2x + y + 4 - 2x - 2y - 3 = 1 - y\), so \(T = e^{1 - y}\).
+
+\textbf{Integral of \(T\).}
+
+\[
+\iint_S T \dd S = \int_0^1\!\!\int_0^1 e^{1 - y} \cdot 3 \dd x \dd y = 3\int_0^1 e^{1 - y} \dd y = 3\Bigl[-e^{1 - y}\Bigr]_0^1 = 3(-1 + e) = 3(e - 1) .
+\]
+
+\textbf{Average.}
+
+\[
+\bar T = \frac{3(e - 1)}{3} = e - 1 .
+\]
+
+\[
+\boxed{\bar T = e - 1 \approx 1.718}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+Find the average squared distance between the origin and the points of the paraboloid \(z = 4 - x^2 - y^2\), \(z \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Function and region.} The squared distance is \(f = x^2 + y^2 + z^2\). \(z \ge 0\) means \(x^2 + y^2 \le 4\): \(R\) is the disk of radius 2. In polar coordinates, on \(S\), \(f = r^2 + (4 - r^2)^2\).
+
+\textbf{Area factor.} \(z_x = -2x\), \(z_y = -2y\), \(\sqrt{1 + 4r^2}\).
+
+\textbf{Substitution used in both integrals.} \(w = 1 + 4r^2\), so \(r^2 = \frac{w - 1}{4}\), \(r \dd r = \frac{dw}{8}\), and \(r = 0 \to w = 1\), \(r = 2 \to w = 17\).
+
+\textbf{Area.}
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^2 \sqrt{1 + 4r^2}\, r \dd r \dd\theta = 2\pi \cdot \frac18 \int_1^{17} w^{1/2} \dd w = \frac{\pi}{4} \cdot \frac23\bigl(17\sqrt{17} - 1\bigr) = \frac{\pi}{6}\bigl(17\sqrt{17} - 1\bigr) .
+\]
+
+\textbf{The function in terms of \(w\).} \(4 - r^2 = 4 - \frac{w - 1}{4} = \frac{17 - w}{4}\), so
+
+\[
+f = \frac{w - 1}{4} + \frac{(17 - w)^2}{16} = \frac{4w - 4 + 289 - 34w + w^2}{16} = \frac{w^2 - 30w + 285}{16} .
+\]
+
+\textbf{Integral of \(f\).}
+
+\[
+\begin{aligned}
+\iint_S f \dd S &= 2\pi\int_1^{17} \frac{w^2 - 30w + 285}{16}\, w^{1/2}\, \frac{dw}{8} = \frac{\pi}{64}\int_1^{17} \bigl(w^{5/2} - 30w^{3/2} + 285w^{1/2}\bigr) \dd w \\
+&= \frac{\pi}{64}\Bigl[\frac27 w^{7/2} - 12w^{5/2} + 190w^{3/2}\Bigr]_1^{17} .
+\end{aligned}
+\]
+
+At \(w = 17\) (with \(17^{7/2} = 4913\sqrt{17}\), \(17^{5/2} = 289\sqrt{17}\), \(17^{3/2} = 17\sqrt{17}\)):
+
+\[
+\Bigl(\frac{9826}{7} - 3468 + 3230\Bigr)\sqrt{17} = \Bigl(\frac{9826}{7} - 238\Bigr)\sqrt{17} = \frac{8160}{7}\sqrt{17} .
+\]
+
+At \(w = 1\): \(\frac27 - 12 + 190 = \frac{1248}{7}\). So
+
+\[
+\iint_S f \dd S = \frac{\pi}{64} \cdot \frac{8160\sqrt{17} - 1248}{7} = \frac{\pi\,(255\sqrt{17} - 39)}{14} \approx 227.18 .
+\]
+
+\textbf{Average.}
+
+\[
+\bar f = \frac{\pi(255\sqrt{17} - 39)/14}{\pi(17\sqrt{17} - 1)/6} = \frac{3\,(255\sqrt{17} - 39)}{7\,(17\sqrt{17} - 1)} .
+\]
+
+\textbf{Reasonableness.} On \(S\) the squared distance runs from \(4\) (at the rim, \(r = 2\), \(z = 0\)) to \(16\) (at the top), but its smallest value on \(S\) is \(\frac{15}{4}\) (at \(r^2 = \frac72\)). Most of the area is near the rim, where \(f\) is near 4, so an average near 6.3 is reasonable.
+
+\[
+\boxed{\bar f = \frac{3(255\sqrt{17} - 39)}{7(17\sqrt{17} - 1)} \approx 6.280}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Find the average value of \(f(x, y, z) = xyz\) on the part of the unit sphere in the first octant.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r} = \ang{\sin u\cos v, \sin u\sin v, \cos u}\), \(0 \le u \le \frac{\pi}{2}\), \(0 \le v \le \frac{\pi}{2}\) (as in Exercise 28); \(dS = \sin u \dd u \dd v\).
+
+\textbf{Area.} One eighth of the sphere: \(\frac{4\pi}{8} = \frac{\pi}{2}\). (Directly: \(\int_0^{\pi/2}\int_0^{\pi/2}\sin u \dd u \dd v = \frac{\pi}{2} \cdot 1\).)
+
+\textbf{Integrand.} \(xyz = \sin u\cos v \cdot \sin u\sin v \cdot \cos u = \sin^2 u\cos u \cdot \sin v\cos v\).
+
+\textbf{Integral.} The integrand times \(\sin u\) is a product of a function of \(u\) and a function of \(v\), so the double integral splits:
+
+\[
+\iint_S xyz \dd S = \int_0^{\pi/2} \sin^3 u\cos u \dd u \cdot \int_0^{\pi/2} \sin v\cos v \dd v = \Bigl[\frac{\sin^4 u}{4}\Bigr]_0^{\pi/2} \cdot \Bigl[\frac{\sin^2 v}{2}\Bigr]_0^{\pi/2} = \frac14 \cdot \frac12 = \frac18 .
+\]
+
+\textbf{Average.}
+
+\[
+\bar f = \frac{1/8}{\pi/2} = \frac{1}{4\pi} .
+\]
+
+\[
+\boxed{\bar f = \frac{1}{4\pi} \approx 0.0796}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Find the average value of \(T(x, y, z) = 100 - 25z\) on the cone \(z^2 = x^2 + y^2\), \(0 \le z \le 2\).
+\end{exercise}
+\begin{solution}
+\textbf{Surface.} \(z = \sqrt{x^2 + y^2} = r\) over the disk \(R\) of radius 2.
+
+\textbf{Area factor.} \(\sqrt2\) (Exercise 4).
+
+\textbf{Area.} \(A = \sqrt2 \cdot \pi \cdot 2^2 = 4\sqrt2\,\pi\).
+
+\textbf{Integral of \(T\).} On \(S\), \(T = 100 - 25r\):
+
+\[
+\iint_S T \dd S = \sqrt2\int_0^{2\pi}\!\!\int_0^2 (100 - 25r)\, r \dd r \dd\theta = \sqrt2 \cdot 2\pi\Bigl[50r^2 - \frac{25r^3}{3}\Bigr]_0^2 = \sqrt2 \cdot 2\pi\Bigl(200 - \frac{200}{3}\Bigr) = \frac{800\sqrt2\,\pi}{3} .
+\]
+
+\textbf{Average.}
+
+\[
+\bar T = \frac{800\sqrt2\,\pi/3}{4\sqrt2\,\pi} = \frac{200}{3} .
+\]
+
+(It is below the middle value \(T(z = 1) = 75\) because there is more area at the top of the cone, where \(T\) is smaller.)
+
+\[
+\boxed{\bar T = \frac{200}{3} \approx 66.67}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 43--48}
+Each flux solution has \textbf{Orientation} (which normal vector, and a check that it points the required way), \textbf{Field on S} (substitute the surface into \(\vb{F}\)), \textbf{Dot product}, and \textbf{Integral}. For a graph \(z = s(x, y)\) with upward normals the integrand is \(-f z_x - g z_y + h\); for a parametric surface it is \(\vb{F} \cdot (\vb{t}_u \times \vb{t}_v)\), with the sign of the normal reversed when it points the wrong way.
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+Find the flux of \(\vb{F} = \ang{0, 0, -1}\) across the slanted face of the tetrahedron \(z = 4 - x - y\) in the first octant, with normals pointing upward.
+\end{exercise}
+\begin{solution}
+\textbf{Surface and region.} \(z = 4 - x - y \ge 0\) means \(x + y \le 4\); \(R\) is the triangle with vertices \((0, 0)\), \((4, 0)\), \((0, 4)\), of area \(\frac12 \cdot 4 \cdot 4 = 8\).
+
+\textbf{Orientation.} \(z_x = -1\), \(z_y = -1\); the upward normal is \(\ang{-z_x, -z_y, 1} = \ang{1, 1, 1}\) (third component positive \(\checkmark\)).
+
+\textbf{Dot product.} With \(f = 0\), \(g = 0\), \(h = -1\): \(-f z_x - g z_y + h = 0 + 0 - 1 = -1\).
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R (-1) \dd A = -8 .
+\]
+
+The flux is negative because the field points down while the normals point up: 8 units flow downward through the face.
+
+\[
+\boxed{\text{flux} = -8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Find the flux of \(\vb{F} = \ang{x, y, z}\) across the slanted face of the tetrahedron \(z = 10 - 2x - 5y\) in the first octant, with normals pointing upward.
+\end{exercise}
+\begin{solution}
+\textbf{Surface and region.} \(z \ge 0\) means \(2x + 5y \le 10\). With \(x, y \ge 0\), \(R\) is the triangle with vertices \((0, 0)\), \((5, 0)\), \((0, 2)\), of area \(\frac12 \cdot 5 \cdot 2 = 5\).
+
+\textbf{Orientation.} \(z_x = -2\), \(z_y = -5\); upward normal \(\ang{2, 5, 1}\) \(\checkmark\).
+
+\textbf{Dot product.} \(f = x\), \(g = y\), \(h = z = 10 - 2x - 5y\):
+
+\[
+-f z_x - g z_y + h = 2x + 5y + (10 - 2x - 5y) = 10 .
+\]
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R 10 \dd A = 10 \cdot 5 = 50 .
+\]
+
+\[
+\boxed{\text{flux} = 50}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex44}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+Find the flux of \(\vb{F} = \ang{x, y, z}\) across the slanted surface of the cone \(z^2 = x^2 + y^2\), \(0 \le z \le 1\), with normals pointing upward.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r}(u, v) = \ang{v\cos u, v\sin u, v}\), \(0 \le u \le 2\pi\), \(0 \le v \le 1\).
+
+\textbf{Orientation.} \(\vb{t}_u = \ang{-v\sin u, v\cos u, 0}\), \(\vb{t}_v = \ang{\cos u, \sin u, 1}\):
+
+\[
+\begin{aligned}
+\vb{t}_u \times \vb{t}_v &= \ang{v\cos u \cdot 1 - 0 \cdot \sin u,\ \ 0 \cdot \cos u - (-v\sin u)(1),\ \ -v\sin^2 u - v\cos^2 u} \\
+&= \ang{v\cos u,\ v\sin u,\ -v} .
+\end{aligned}
+\]
+
+Its third component \(-v\) is negative, so it points \textbf{down}. The upward normal is
+
+\[
+\vb{N} = -(\vb{t}_u \times \vb{t}_v) = \ang{-v\cos u,\ -v\sin u,\ v} .
+\]
+
+\textbf{Field on S.} \(\vb{F}(\vb{r}(u, v)) = \ang{v\cos u, v\sin u, v}\).
+
+\textbf{Dot product.}
+
+\[
+\vb{F} \cdot \vb{N} = -v^2\cos^2 u - v^2\sin^2 u + v^2 = -v^2 + v^2 = 0 .
+\]
+
+\textbf{Integral.} The integrand is 0 at every point, so the flux is 0.
+
+\textbf{Why.} At a point of the cone, \(\vb{F} = \vb{r}\) points along the straight line from the vertex through that point, and that line lies on the cone. So the field is tangent to the cone everywhere and nothing crosses it (see also Exercise 57).
+
+\[
+\boxed{\text{flux} = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Find the flux of \(\vb{F} = \ang{e^{-y}, 2z, xy}\) across the curved surface \(S = \{(x, y, z) : z = \cos y,\ \norm{y} \le \pi,\ 0 \le x \le 4\}\), with normals pointing upward.
+\end{exercise}
+\begin{solution}
+\textbf{Surface and region.} \(z = s(x, y) = \cos y\) over the rectangle \(R = [0, 4] \times [-\pi, \pi]\).
+
+\textbf{Orientation.} \(z_x = 0\), \(z_y = -\sin y\); upward normal \(\ang{0, \sin y, 1}\) \(\checkmark\).
+
+\textbf{Dot product.} \(f = e^{-y}\), \(g = 2z = 2\cos y\) on \(S\), \(h = xy\):
+
+\[
+-f z_x - g z_y + h = -e^{-y} \cdot 0 - 2\cos y\,(-\sin y) + xy = 2\sin y\cos y + xy .
+\]
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \int_0^4\!\!\int_{-\pi}^{\pi} \bigl(2\sin y\cos y + xy\bigr) \dd y \dd x .
+\]
+
+Inner integral (\(x\) constant):
+
+\[
+\int_{-\pi}^{\pi} \bigl(2\sin y\cos y + xy\bigr) \dd y = \Bigl[\sin^2 y + \frac{xy^2}{2}\Bigr]_{-\pi}^{\pi} = (0 + \tfrac{x\pi^2}{2}) - (0 + \tfrac{x\pi^2}{2}) = 0 .
+\]
+
+So the flux is \(\int_0^4 0 \dd x = 0\). (Both terms of the integrand are odd functions of \(y\) on an interval symmetric about \(y = 0\).)
+
+\[
+\boxed{\text{flux} = 0}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex46}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Find the flux of \(\vb{F} = \vb{r}/\norm{\vb{r}}^3\), \(\vb{r} = \ang{x, y, z}\), across the sphere of radius \(a\) centered at the origin, with normals pointing outward.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization and orientation.} \(\vb{r}(u, v) = \ang{a\sin u\cos v, a\sin u\sin v, a\cos u}\), \(0 \le u \le \pi\), \(0 \le v \le 2\pi\). By Exercise 70, \(\vb{t}_u \times \vb{t}_v = a\sin u\; \vb{r}(u, v)\). Since \(a\sin u \ge 0\), this is a nonnegative multiple of the position vector, so it points \textbf{outward} \(\checkmark\).
+
+\textbf{Field on S.} \(\norm{\vb{r}} = a\) on the sphere, so \(\vb{F} = \vb{r}/a^3\).
+
+\textbf{Dot product.}
+
+\[
+\vb{F} \cdot (\vb{t}_u \times \vb{t}_v) = \frac{\vb{r}}{a^3} \cdot a\sin u\, \vb{r} = \frac{a\sin u}{a^3}\, \norm{\vb{r}}^2 = \frac{a\sin u \cdot a^2}{a^3} = \sin u .
+\]
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \int_0^{2\pi}\!\!\int_0^{\pi} \sin u \dd u \dd v = 2\pi \cdot 2 = 4\pi .
+\]
+
+\textbf{Check with the unit normal.} \(\vb{n} = \vb{r}/a\), so \(\vb{F} \cdot \vb{n} = \frac{\vb{r} \cdot \vb{r}}{a^3 \cdot a} = \frac{1}{a^2}\), a constant; times the area \(4\pi a^2\) gives \(4\pi\) \(\checkmark\). The flux does not depend on the radius (this is the inverse square law; compare Exercises 60 and 65).
+
+\[
+\boxed{\text{flux} = 4\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+Find the flux of \(\vb{F} = \ang{-y, x, 1}\) across the cylinder \(y = x^2\), \(0 \le x \le 1\), \(0 \le z \le 4\), with normals pointing in the general direction of the positive \(y\)-axis.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} The surface is a parabolic cylinder (parallel to the \(z\)-axis). Use \(x = u\) and \(z = v\): \(\vb{r}(u, v) = \ang{u, u^2, v}\), \(0 \le u \le 1\), \(0 \le v \le 4\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{1, 2u, 0}\), \(\vb{t}_v = \ang{0, 0, 1}\):
+
+\[
+\vb{t}_u \times \vb{t}_v = \ang{2u \cdot 1 - 0 \cdot 0,\ 0 \cdot 0 - 1 \cdot 1,\ 1 \cdot 0 - 2u \cdot 0} = \ang{2u, -1, 0} .
+\]
+
+\textbf{Orientation.} Its \(y\)-component is \(-1 < 0\), the wrong direction. Use \(\vb{N} = -(\vb{t}_u \times \vb{t}_v) = \ang{-2u, 1, 0}\), whose \(y\)-component is \(+1\) \(\checkmark\).
+
+\textbf{Field on S.} \(\vb{F} = \ang{-u^2, u, 1}\).
+
+\textbf{Dot product.} \(\vb{F} \cdot \vb{N} = (-u^2)(-2u) + u \cdot 1 + 1 \cdot 0 = 2u^3 + u\).
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \int_0^4\!\!\int_0^1 (2u^3 + u) \dd u \dd v = \int_0^4 \Bigl[\frac{u^4}{2} + \frac{u^2}{2}\Bigr]_0^1 \dd v = \int_0^4 1 \dd v = 4 .
+\]
+
+\[
+\boxed{\text{flux} = 4}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex48}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+True or false? Give a reason or a counterexample. (a) If \(S\) is \(\{0 \le x \le 1,\ 0 \le y \le 1,\ z = 10\}\), then \(\iint_S f \dd S = \int_0^1\int_0^1 f(x, y, 10) \dd x \dd y\). (b) If \(S\) is \(\{0 \le x \le 1,\ 0 \le y \le 1,\ z = x\}\), then \(\iint_S f \dd S = \int_0^1\int_0^1 f(x, y, x) \dd x \dd y\). (c) \(\vb{r} = \ang{v\cos u, v\sin u, v^2}\), \(0 \le u \le \pi\), \(0 \le v \le 2\), and \(\vb{r} = \ang{\sqrt v\cos 2u, \sqrt v\sin 2u, v}\), \(0 \le u \le \pi/2\), \(0 \le v \le 4\), describe the same surface. (d) For the standard parameterization of a sphere, \(\vb{t}_u \times \vb{t}_v\) are outward normal vectors.
+\end{exercise}
+\begin{solution}
+\textbf{(a) True.} \(S\) is the graph of \(z = 10\) over the unit square. Then \(z_x = z_y = 0\) and the area factor is \(\sqrt{0 + 0 + 1} = 1\), so Theorem 17.14 gives exactly \(\int_0^1\int_0^1 f(x, y, 10) \dd x \dd y\). (A horizontal square has the same area as its shadow.)
+
+\textbf{(b) False.} Here \(z = x\), so \(z_x = 1\), \(z_y = 0\), and the area factor is \(\sqrt{1 + 0 + 1} = \sqrt2\). The correct formula is
+
+\[
+\iint_S f \dd S = \sqrt2 \int_0^1\!\!\int_0^1 f(x, y, x) \dd x \dd y .
+\]
+
+Counterexample: \(f = 1\) gives the area of \(S\), which is \(\sqrt2\) (a \(1 \times \sqrt2\) rectangle tilted at \(45^\circ\)), not 1.
+
+\textbf{(c) True.} First surface: \(x^2 + y^2 = v^2 = z\), with \(0 \le v \le 2\) giving \(0 \le z \le 4\), and \(0 \le u \le \pi\) giving \(y = v\sin u \ge 0\). It is the half of the paraboloid \(z = x^2 + y^2\), \(0 \le z \le 4\), with \(y \ge 0\). Second surface: \(x^2 + y^2 = v(\cos^2 2u + \sin^2 2u) = v = z\), with \(0 \le z \le 4\); the angle \(2u\) runs over \([0, \pi]\), so \(y = \sqrt v\sin 2u \ge 0\) and every angle of the upper half-plane is reached. Same equation, same height range, same half, so the same surface. (Only the speeds of the parameterizations differ, which does not matter.)
+
+\textbf{(d) True.} By Exercise 70, \(\vb{t}_u \times \vb{t}_v = a\sin u\; \vb{r}(u, v)\) with \(a\sin u \ge 0\) for \(0 \le u \le \pi\). A positive multiple of the position vector \(\vb{r}\) points away from the center, that is outward (at the poles, \(\sin u = 0\), the vector is \(\vb{0}\), two isolated points).
+
+\[
+\boxed{\text{(a) True} \quad \text{(b) False} \quad \text{(c) True} \quad \text{(d) True}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 50--53}
+For these four the surface is part of a sphere, a cylinder or a plane, and the unit normal or the area factor is simple. Each solution says which description is used and why.
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Evaluate \(\iint_S \nabla \ln\norm{\vb{r}} \cdot \vb{n} \dd S\), where \(S\) is the hemisphere \(x^2 + y^2 + z^2 = a^2\), \(z \ge 0\), \(\vb{r} = \ang{x, y, z}\), with normals pointing outward (upward).
+\end{exercise}
+\begin{solution}
+\textbf{The field.} \(\ln\norm{\vb{r}} = \frac12\ln(x^2 + y^2 + z^2)\). By the Chain Rule
+
+\[
+\pd{}{x}\, \tfrac12\ln(x^2 + y^2 + z^2) = \frac12 \cdot \frac{2x}{x^2 + y^2 + z^2} = \frac{x}{\norm{\vb{r}}^2},
+\]
+
+and in the same way the \(y\) and \(z\) partial derivatives are \(\frac{y}{\norm{\vb{r}}^2}\) and \(\frac{z}{\norm{\vb{r}}^2}\). So \(\vb{F} = \nabla\ln\norm{\vb{r}} = \frac{\vb{r}}{\norm{\vb{r}}^2}\).
+
+\textbf{Normal.} On the sphere of radius \(a\) the outward unit normal is \(\vb{n} = \vb{r}/a\); on the upper hemisphere it points up \(\checkmark\).
+
+\textbf{Dot product.} On \(S\), \(\norm{\vb{r}} = a\):
+
+\[
+\vb{F} \cdot \vb{n} = \frac{\vb{r}}{a^2} \cdot \frac{\vb{r}}{a} = \frac{\norm{\vb{r}}^2}{a^3} = \frac{a^2}{a^3} = \frac1a .
+\]
+
+\textbf{Integral.} A constant times the area of the hemisphere, \(2\pi a^2\):
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \frac1a \cdot 2\pi a^2 = 2\pi a .
+\]
+
+\[
+\boxed{2\pi a}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Evaluate \(\iint_S \norm{\vb{r}} \dd S\), where \(S\) is the cylinder \(x^2 + y^2 = 4\), \(0 \le z \le 8\), and \(\vb{r} = \ang{x, y, z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r}(u, v) = \ang{2\cos u, 2\sin u, v}\), \(0 \le u \le 2\pi\), \(0 \le v \le 8\); \(\norm{\vb{t}_u \times \vb{t}_v} = 2\) (Exercise 1 with \(a = 2\)).
+
+\textbf{Integrand.} \(\norm{\vb{r}} = \sqrt{x^2 + y^2 + z^2} = \sqrt{4 + v^2}\).
+
+\textbf{Integral.}
+
+\[
+\iint_S \norm{\vb{r}} \dd S = \int_0^{2\pi}\!\!\int_0^8 \sqrt{4 + v^2} \cdot 2 \dd v \dd u = 4\pi\int_0^8 \sqrt{4 + v^2} \dd v .
+\]
+
+\textbf{The \(v\)-integral.} Substitute \(v = 2\sinh s\), \(dv = 2\cosh s \dd s\), \(\sqrt{4 + 4\sinh^2 s} = 2\cosh s\). Limits: \(v = 0 \to s = 0\); \(v = 8 \to \sinh s = 4\), \(s = \ln(4 + \sqrt{17})\), where \(\cosh s = \sqrt{1 + 16} = \sqrt{17}\).
+
+\[
+\int_0^8 \sqrt{4 + v^2} \dd v = \int_0^{\ln(4 + \sqrt{17})} 4\cosh^2 s \dd s = 2\bigl[s + \sinh s\cosh s\bigr]_0^{\ln(4 + \sqrt{17})} = 2\ln(4 + \sqrt{17}) + 8\sqrt{17} .
+\]
+
+\textbf{Result.}
+
+\[
+\iint_S \norm{\vb{r}} \dd S = 4\pi\bigl(8\sqrt{17} + 2\ln(4 + \sqrt{17})\bigr) = 32\sqrt{17}\,\pi + 8\pi\ln(4 + \sqrt{17}) .
+\]
+
+\[
+\boxed{\iint_S \norm{\vb{r}} \dd S = 32\sqrt{17}\,\pi + 8\pi\ln\bigl(4 + \sqrt{17}\bigr) \approx 467.1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+Evaluate \(\iint_S xyz \dd S\), where \(S\) is the part of the plane \(z = 6 - y\) that lies inside the cylinder \(x^2 + y^2 = 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Explicit description.} \(z = 6 - y\) over the disk \(R\): \(x^2 + y^2 \le 4\) (inside the cylinder).
+
+\textbf{Area factor.} \(z_x = 0\), \(z_y = -1\), \(\sqrt{0 + 1 + 1} = \sqrt2\).
+
+\textbf{Integral.}
+
+\[
+\iint_S xyz \dd S = \sqrt2 \iint_R xy(6 - y) \dd A = \sqrt2\int_0^{2\pi}\!\!\int_0^2 \bigl(6r^2\cos\theta\sin\theta - r^3\cos\theta\sin^2\theta\bigr)\, r \dd r \dd\theta ,
+\]
+
+using \(x = r\cos\theta\), \(y = r\sin\theta\). Each term is a function of \(r\) times a function of \(\theta\), and the \(\theta\)-integrals are
+
+\[
+\int_0^{2\pi} \cos\theta\sin\theta \dd\theta = \Bigl[\tfrac12\sin^2\theta\Bigr]_0^{2\pi} = 0, \qquad \int_0^{2\pi} \cos\theta\sin^2\theta \dd\theta = \Bigl[\tfrac13\sin^3\theta\Bigr]_0^{2\pi} = 0 .
+\]
+
+So both terms give 0.
+
+\textbf{Why.} The integrand \(xy(6 - y)\) changes sign under \(x \to -x\), and the disk is symmetric about the \(y\)-axis.
+
+\[
+\boxed{\iint_S xyz \dd S = 0}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex52}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+Evaluate \(\iint_S \frac{\ang{x, 0, z}}{\sqrt{x^2 + z^2}} \cdot \vb{n} \dd S\), where \(S\) is the cylinder \(x^2 + z^2 = a^2\), \(\norm{y} \le 2\), with outward normals.
+\end{exercise}
+\begin{solution}
+\textbf{Normal.} The cylinder has axis the \(y\)-axis. The outward unit normal points straight away from the axis: \(\vb{n} = \frac{\ang{x, 0, z}}{a}\). (Its length is \(\frac{\sqrt{x^2 + z^2}}{a} = 1\) \(\checkmark\).)
+
+\textbf{Field on S.} \(\sqrt{x^2 + z^2} = a\), so \(\vb{F} = \frac{\ang{x, 0, z}}{a}\): the field equals the unit normal.
+
+\textbf{Dot product.} \(\vb{F} \cdot \vb{n} = \frac{x^2 + z^2}{a^2} = 1\).
+
+\textbf{Integral.} The flux is the area of \(S\), a cylinder of radius \(a\) and length 4 (from \(y = -2\) to \(y = 2\)):
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_S 1 \dd S = 2\pi a \cdot 4 = 8\pi a .
+\]
+
+\textbf{Check with a parameterization.} \(\vb{r} = \ang{a\cos u, v, a\sin u}\): \(\vb{t}_u \times \vb{t}_v = \ang{-a\cos u, 0, -a\sin u}\) (inward, as in Exercise 27), so the outward normal is \(\ang{a\cos u, 0, a\sin u}\) and \(\vb{F} \cdot \vb{N} = \cos u \cdot a\cos u + \sin u \cdot a\sin u = a\); \(\int_{-2}^{2}\int_0^{2\pi} a \dd u \dd v = 8\pi a\) \(\checkmark\).
+
+\[
+\boxed{8\pi a}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+The cone \(z^2 = x^2 + y^2\), \(z \ge 0\), meets the sphere \(x^2 + y^2 + z^2 = 16\) in a curve \(C\). (a) Find the area of the sphere below \(C\), for \(z \ge 0\). (b) Find the area of the sphere above \(C\). (c) Find the area of the cone below \(C\), for \(z \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{The curve C.} Substitute \(x^2 + y^2 = z^2\) into the sphere: \(2z^2 = 16\), \(z = 2\sqrt2\) (\(z \ge 0\)). So \(C\) is the circle of radius \(2\sqrt2\) at height \(2\sqrt2\). On the sphere of radius 4, \(z = 4\cos u = 2\sqrt2\) gives \(\cos u = \frac{\sqrt2}{2}\), \(u = \frac{\pi}{4}\).
+
+\textbf{Sphere area element.} \(dS = 16\sin u \dd u \dd v\) (Exercise 70, \(a = 4\)).
+
+\textbf{(a)} Below \(C\) with \(z \ge 0\): \(\frac{\pi}{4} \le u \le \frac{\pi}{2}\).
+
+\[
+A = \int_0^{2\pi}\!\!\int_{\pi/4}^{\pi/2} 16\sin u \dd u \dd v = 32\pi\bigl[-\cos u\bigr]_{\pi/4}^{\pi/2} = 32\pi\Bigl(0 + \frac{\sqrt2}{2}\Bigr) = 16\sqrt2\,\pi .
+\]
+
+\textbf{(b)} Above \(C\): \(0 \le u \le \frac{\pi}{4}\).
+
+\[
+A = 32\pi\bigl[-\cos u\bigr]_0^{\pi/4} = 32\pi\Bigl(1 - \frac{\sqrt2}{2}\Bigr) = 16\pi\bigl(2 - \sqrt2\bigr) .
+\]
+
+(Check: (a) + (b) \(= 32\pi\), the area of the upper hemisphere \(2\pi \cdot 16\) \(\checkmark\).)
+
+\textbf{(c)} The cone \(z = \sqrt{x^2 + y^2}\) below \(C\) lies over the disk of radius \(2\sqrt2\); its area factor is \(\sqrt2\) (Exercise 4):
+
+\[
+A = \sqrt2 \cdot \pi\bigl(2\sqrt2\bigr)^2 = 8\sqrt2\,\pi .
+\]
+
+\[
+\boxed{\text{(a) } 16\sqrt2\,\pi \approx 71.09 \quad \text{(b) } 16\pi(2 - \sqrt2) \approx 29.45 \quad \text{(c) } 8\sqrt2\,\pi \approx 35.54}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex54}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+Find the area of the part of the cylinder \((x - 1)^2 + y^2 = 1\), \(z \ge 0\), that lies inside the sphere \(x^2 + y^2 + z^2 = 4\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization of the cylinder.} Radius 1, axis the vertical line through \((1, 0)\): \(\vb{r}(u, v) = \ang{1 + \cos u, \sin u, v}\), \(0 \le u \le 2\pi\), \(v \ge 0\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-\sin u, \cos u, 0}\), \(\vb{t}_v = \ang{0, 0, 1}\), \(\vb{t}_u \times \vb{t}_v = \ang{\cos u, \sin u, 0}\), length 1.
+
+\textbf{Inside the sphere.} On the cylinder
+
+\[
+x^2 + y^2 = (1 + \cos u)^2 + \sin^2 u = 1 + 2\cos u + \cos^2 u + \sin^2 u = 2 + 2\cos u .
+\]
+
+The point is inside the sphere when \(x^2 + y^2 + z^2 \le 4\), that is \(v^2 \le 4 - 2 - 2\cos u = 2(1 - \cos u) = 4\sin^2\frac{u}{2}\). For \(0 \le u \le 2\pi\), \(\sin\frac{u}{2} \ge 0\), so
+
+\[
+0 \le v \le 2\sin\tfrac{u}{2} .
+\]
+
+(The parameter region is not a rectangle: the height of the piece changes with \(u\).)
+
+\textbf{Integral.}
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^{2\sin(u/2)} 1 \dd v \dd u = \int_0^{2\pi} 2\sin\tfrac{u}{2} \dd u = \Bigl[-4\cos\tfrac{u}{2}\Bigr]_0^{2\pi} = -4\cos\pi + 4\cos 0 = 4 + 4 = 8 .
+\]
+
+\[
+\boxed{A = 8}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex55}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+Find the upward flux of \(\vb{F} = \ang{x, y, z}\) across the plane \(\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1\) in the first octant (\(a, b, c > 0\)). Show that it equals \(c\) times the area of the base of the region, and interpret the result.
+\end{exercise}
+\begin{solution}
+\textbf{Explicit description.} Solve for \(z\): \(z = c\Bigl(1 - \frac{x}{a} - \frac{y}{b}\Bigr)\). The base (shadow) \(R\) is the triangle \(x, y \ge 0\), \(\frac{x}{a} + \frac{y}{b} \le 1\), with vertices \((0,0)\), \((a,0)\), \((0,b)\) and area \(\frac{ab}{2}\).
+
+\textbf{Orientation.} \(z_x = -\frac{c}{a}\), \(z_y = -\frac{c}{b}\); the upward normal is \(\ang{\frac{c}{a}, \frac{c}{b}, 1}\) \(\checkmark\).
+
+\textbf{Dot product.} With \(f = x\), \(g = y\), \(h = z\):
+
+\[
+-f z_x - g z_y + h = \frac{c}{a}x + \frac{c}{b}y + c\Bigl(1 - \frac{x}{a} - \frac{y}{b}\Bigr) = \frac{c}{a}x + \frac{c}{b}y + c - \frac{c}{a}x - \frac{c}{b}y = c .
+\]
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R c \dd A = c \cdot \frac{ab}{2} = \frac{abc}{2} .
+\]
+
+So the flux is \(c\) times the area \(\frac{ab}{2}\) of the base, as claimed.
+
+\textbf{Interpretation.} The plane and the coordinate planes bound a tetrahedron of volume \(V = \frac{abc}{6}\), and the flux is \(\frac{abc}{2} = 3V\). The field \(\vb{F} = \vb{r}\) is tangent to each coordinate plane (for example on \(z = 0\) it is \(\ang{x, y, 0}\)), so nothing flows through the three other faces; all the flow produced inside the tetrahedron leaves through the slanted face. The field spreads out at the constant rate \(\nabla \cdot \vb{F} = 3\) per unit volume, so the outflow is \(3V\). (This is a first example of the Divergence Theorem of Section 17.8.) The same flow leaves through the slanted face whichever way it is tilted, as long as the height \(c\) and base area stay the same.
+
+\[
+\boxed{\text{flux} = \frac{abc}{2} = c \cdot \frac{ab}{2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+For \(\vb{F} = \ang{x, y, z}\) and the cone \(z^2 = \frac{x^2 + y^2}{a^2}\), \(0 \le z \le 1\): (a) show that for \(a = 1\) the outward flux across the cone is zero, and interpret; (b) find the outward flux (away from the \(z\)-axis) for any \(a > 0\), and interpret.
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} On the cone \(\sqrt{x^2 + y^2} = az\). Use the angle \(u\) and the height \(v = z\): the distance from the axis is \(av\),
+
+\[
+\vb{r}(u, v) = \ang{av\cos u,\ av\sin u,\ v}, \qquad 0 \le u \le 2\pi, \quad 0 \le v \le 1 .
+\]
+
+Check: \(\frac{x^2 + y^2}{a^2} = \frac{a^2v^2}{a^2} = v^2 = z^2\) \(\checkmark\).
+
+\textbf{Normal vector.} \(\vb{t}_u = \ang{-av\sin u, av\cos u, 0}\), \(\vb{t}_v = \ang{a\cos u, a\sin u, 1}\):
+
+\[
+\begin{aligned}
+\vb{i}\text{: } & av\cos u \cdot 1 - 0 \cdot a\sin u = av\cos u, \\
+\vb{j}\text{: } & 0 \cdot a\cos u - (-av\sin u)(1) = av\sin u, \\
+\vb{k}\text{: } & (-av\sin u)(a\sin u) - (av\cos u)(a\cos u) = -a^2 v(\sin^2 u + \cos^2 u) = -a^2 v,
+\end{aligned}
+\]
+
+so \(\vb{t}_u \times \vb{t}_v = \ang{av\cos u,\ av\sin u,\ -a^2 v}\).
+
+\textbf{Orientation.} The horizontal part \(\ang{av\cos u, av\sin u}\) is a positive multiple of \(\ang{x, y}\), so this normal points \textbf{away from the \(z\)-axis} (outward) \(\checkmark\).
+
+\textbf{Dot product.} \(\vb{F} = \ang{av\cos u, av\sin u, v}\):
+
+\[
+\vb{F} \cdot (\vb{t}_u \times \vb{t}_v) = a^2v^2\cos^2 u + a^2v^2\sin^2 u - a^2v^2 = a^2v^2 - a^2v^2 = 0 .
+\]
+
+\textbf{(a)} With \(a = 1\) the integrand is 0, so the outward flux is \(\int_0^{2\pi}\int_0^1 0 \dd v \dd u = 0\). Interpretation: the cone is made of straight lines through the vertex (the origin), and \(\vb{F} = \vb{r}\) at any point points along the line from the origin through that point. So the field is tangent to the cone; it flows along the surface and never through it (as in Exercise 45).
+
+\textbf{(b)} The computation above holds for every \(a > 0\): the outward flux is 0 for all \(a\). The interpretation is the same: every cone with vertex at the origin, whatever its opening angle, is made of rays from the origin, and the radial field runs along those rays.
+
+\[
+\boxed{\text{(a) } 0 \qquad \text{(b) } 0 \text{ for every } a > 0}
+\]
+
+\begin{center}
+  \input{../figures/17-6-ex57}
+\end{center}
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+Find a formula for the surface area of a cone with height \(h\) and base radius \(a\) (without the base).
+\end{exercise}
+\begin{solution}
+\textbf{Explicit description} (a different method from Exercise 23). Vertex at the origin, rim of radius \(a\) at height \(h\): \(z = \frac{h}{a}\sqrt{x^2 + y^2}\) over the disk \(R\) of radius \(a\).
+
+\textbf{Partial derivatives} (away from the vertex):
+
+\[
+z_x = \frac{h}{a} \cdot \frac{x}{\sqrt{x^2 + y^2}}, \qquad z_y = \frac{h}{a} \cdot \frac{y}{\sqrt{x^2 + y^2}} .
+\]
+
+\textbf{Area factor.}
+
+\[
+\sqrt{z_x^2 + z_y^2 + 1} = \sqrt{\frac{h^2}{a^2} \cdot \frac{x^2 + y^2}{x^2 + y^2} + 1} = \sqrt{\frac{h^2 + a^2}{a^2}} = \frac{\sqrt{a^2 + h^2}}{a} .
+\]
+
+\textbf{Integral.} The factor is constant:
+
+\[
+A = \frac{\sqrt{a^2 + h^2}}{a} \cdot (\text{area of } R) = \frac{\sqrt{a^2 + h^2}}{a} \cdot \pi a^2 = \pi a\sqrt{a^2 + h^2} .
+\]
+
+This agrees with Exercise 23 (where the radius was called \(r\)).
+
+\[
+\boxed{A = \pi a\sqrt{a^2 + h^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+A sphere of radius \(a\) is cut by a plane parallel to the equatorial plane at distance \(a - h\) from it. Find the area of the resulting spherical cap of thickness \(h\) (without the base).
+\end{exercise}
+\begin{solution}
+\textbf{Setup.} Center the sphere at the origin with the cutting plane at \(z = a - h\) (\(0 \le h \le 2a\)); the cap is the part with \(a - h \le z \le a\).
+
+\begin{center}
+  \input{../figures/17-6-ex59}
+\end{center}
+
+\textbf{Parameterization.} \(\vb{r} = \ang{a\sin u\cos v, a\sin u\sin v, a\cos u}\), \(dS = a^2\sin u \dd u \dd v\) (Exercise 70). On the cap \(a\cos u \ge a - h\), that is \(\cos u \ge 1 - \frac{h}{a}\), so \(0 \le u \le u_0\) where \(\cos u_0 = 1 - \frac{h}{a}\).
+
+\textbf{Integral.}
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^{u_0} a^2\sin u \dd u \dd v = 2\pi a^2\bigl[-\cos u\bigr]_0^{u_0} = 2\pi a^2\bigl(1 - \cos u_0\bigr) = 2\pi a^2 \cdot \frac{h}{a} = 2\pi a h .
+\]
+
+\textbf{Checks.} \(h = 2a\) (the whole sphere) gives \(4\pi a^2\) \(\checkmark\); \(h = a\) (a hemisphere) gives \(2\pi a^2\) \(\checkmark\); Exercise 24 (\(a = 2\), \(h = 1\)) gives \(4\pi\) \(\checkmark\).
+
+\[
+\boxed{A = 2\pi a h}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+For \(\vb{F} = \vb{r}/\norm{\vb{r}}^p\), \(\vb{r} = \ang{x, y, z}\), \(p\) real, and \(S\) the sphere of radius \(a\) centered at the origin, show that the outward flux of \(\vb{F}\) across \(S\) is \(4\pi/a^{p - 3}\). Do the calculation with an explicit and with a parametric description.
+\end{exercise}
+\begin{solution}
+On \(S\), \(\norm{\vb{r}} = a\), so \(\vb{F} = \vb{r}/a^p\) there.
+
+\textbf{Parametric description.} \(\vb{r}(u, v) = \ang{a\sin u\cos v, a\sin u\sin v, a\cos u}\), \(\vb{t}_u \times \vb{t}_v = a\sin u\, \vb{r}\), which points outward (Exercise 70).
+
+\[
+\vb{F} \cdot (\vb{t}_u \times \vb{t}_v) = \frac{\vb{r}}{a^p} \cdot a\sin u\, \vb{r} = \frac{a\sin u\, \norm{\vb{r}}^2}{a^p} = a^{3 - p}\sin u ,
+\]
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \int_0^{2\pi}\!\!\int_0^{\pi} a^{3 - p}\sin u \dd u \dd v = a^{3 - p} \cdot 2\pi \cdot 2 = 4\pi a^{3 - p} = \frac{4\pi}{a^{p - 3}} .
+\]
+
+\textbf{Explicit description.} A sphere is not one graph, so split it into the upper and lower hemispheres. Both have the disk \(R\): \(x^2 + y^2 \le a^2\) as shadow; write \(w = \sqrt{a^2 - x^2 - y^2} = \sqrt{a^2 - r^2}\).
+
+\emph{Upper hemisphere} \(z = w\), outward = upward. \(z_x = -\frac{x}{w}\), \(z_y = -\frac{y}{w}\). With \(f = \frac{x}{a^p}\), \(g = \frac{y}{a^p}\), \(h = \frac{z}{a^p} = \frac{w}{a^p}\):
+
+\[
+-f z_x - g z_y + h = \frac{1}{a^p}\Bigl(\frac{x^2}{w} + \frac{y^2}{w} + w\Bigr) = \frac{1}{a^p} \cdot \frac{x^2 + y^2 + w^2}{w} = \frac{a^{2 - p}}{w} .
+\]
+
+\emph{Lower hemisphere} \(z = -w\), outward = downward. Here \(z_x = \frac{x}{w}\), \(z_y = \frac{y}{w}\); the upward normal is \(\ang{-\frac{x}{w}, -\frac{y}{w}, 1}\), so the outward (downward) normal is \(\ang{\frac{x}{w}, \frac{y}{w}, -1}\), and with \(h = \frac{-w}{a^p}\):
+
+\[
+\vb{F} \cdot \ang{\tfrac{x}{w}, \tfrac{y}{w}, -1} = \frac{1}{a^p}\Bigl(\frac{x^2}{w} + \frac{y^2}{w} + w\Bigr) = \frac{a^{2 - p}}{w} .
+\]
+
+\emph{Each hemisphere} (in polar coordinates):
+
+\[
+\iint_R \frac{a^{2 - p}}{\sqrt{a^2 - r^2}} \dd A = a^{2 - p}\int_0^{2\pi}\!\!\int_0^a \frac{r}{\sqrt{a^2 - r^2}} \dd r \dd\theta = a^{2 - p} \cdot 2\pi\Bigl[-\sqrt{a^2 - r^2}\Bigr]_0^a = a^{2 - p} \cdot 2\pi \cdot a = 2\pi a^{3 - p} .
+\]
+
+The \(r\)-integral is improper at \(r = a\) (the integrand is unbounded at the rim, where the sphere is vertical), but it converges: \(\lim_{b \to a^-} \bigl[-\sqrt{a^2 - r^2}\bigr]_0^b = a\).
+
+\emph{Total:} \(2\pi a^{3 - p} + 2\pi a^{3 - p} = 4\pi a^{3 - p}\), the same as before.
+
+\[
+\boxed{\iint_S \vb{F} \cdot \vb{n} \dd S = 4\pi a^{3 - p} = \frac{4\pi}{a^{p - 3}}}
+\]
+
+(For \(p = 3\) the flux is \(4\pi\) for every radius, as in Exercise 47.)
+\end{solution}
+
+\subsection*{Setting for Exercises 61--63}
+The heat flow field is \(\vb{F} = -k\nabla T\) with \(k = 1\), so \(\vb{F} = -\nabla T\): heat flows from hot to cold, in the direction in which \(T\) decreases fastest. Each solution computes \(\nabla T\), then \(\vb{F}\), then the outward flux. A negative outward flux means that, on balance, heat flows \textbf{into} the region.
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+For \(T(x, y, z) = 100e^{-x - y}\), compute the outward flux of \(\vb{F} = -\nabla T\) across the surface \(S\) of the cube \(\norm{x} \le 1\), \(\norm{y} \le 1\), \(\norm{z} \le 1\).
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} \(T_x = 100e^{-x - y} \cdot (-1) = -100e^{-x - y}\), \(T_y = -100e^{-x - y}\), \(T_z = 0\).
+
+\textbf{Field.} \(\vb{F} = -\nabla T = \ang{100e^{-x - y},\ 100e^{-x - y},\ 0}\).
+
+\textbf{The six faces.} Each face is a square of side 2 with a constant outward unit normal; on each face \(\vb{F} \cdot \vb{n}\) is integrated over that square.
+
+*Face \(x = 1\)*, \(\vb{n} = \vb{i}\): \(\vb{F} \cdot \vb{n} = 100e^{-1 - y}\).
+
+\[
+\int_{-1}^{1}\!\int_{-1}^{1} 100e^{-1 - y} \dd y \dd z = 2 \cdot 100e^{-1}\bigl[-e^{-y}\bigr]_{-1}^{1} = 200e^{-1}\bigl(e - e^{-1}\bigr) = 200\bigl(1 - e^{-2}\bigr) .
+\]
+
+*Face \(x = -1\)*, \(\vb{n} = -\vb{i}\): \(\vb{F} \cdot \vb{n} = -100e^{1 - y}\).
+
+\[
+\int_{-1}^{1}\!\int_{-1}^{1} \bigl(-100e^{1 - y}\bigr) \dd y \dd z = -2 \cdot 100e\,\bigl[-e^{-y}\bigr]_{-1}^{1} = -200e\bigl(e - e^{-1}\bigr) = -200\bigl(e^2 - 1\bigr) .
+\]
+
+*Face \(y = 1\)*, \(\vb{n} = \vb{j}\): \(\vb{F} \cdot \vb{n} = 100e^{-x - 1}\).
+
+\[
+\int_{-1}^{1}\!\int_{-1}^{1} 100e^{-x - 1} \dd x \dd z = 2 \cdot 100e^{-1}\bigl[-e^{-x}\bigr]_{-1}^{1} = 200e^{-1}\bigl(e - e^{-1}\bigr) = 200\bigl(1 - e^{-2}\bigr) .
+\]
+
+*Face \(y = -1\)*, \(\vb{n} = -\vb{j}\): \(\vb{F} \cdot \vb{n} = -100e^{1 - x}\).
+
+\[
+\int_{-1}^{1}\!\int_{-1}^{1} \bigl(-100e^{1 - x}\bigr) \dd x \dd z = -2 \cdot 100e\,\bigl[-e^{-x}\bigr]_{-1}^{1} = -200e\bigl(e - e^{-1}\bigr) = -200\bigl(e^2 - 1\bigr) .
+\]
+
+*Faces \(z = \pm 1\)*, \(\vb{n} = \pm\vb{k}\): \(\vb{F} \cdot \vb{n} = \pm 0 = 0\), flux 0.
+
+\textbf{Total.}
+
+\[
+2 \cdot 200\bigl(1 - e^{-2}\bigr) - 2 \cdot 200\bigl(e^2 - 1\bigr) = 400\bigl(2 - e^2 - e^{-2}\bigr) = -400\bigl(e - e^{-1}\bigr)^2 .
+\]
+
+(Indeed \((e - e^{-1})^2 = e^2 - 2 + e^{-2}\).) The flux is negative. The flow \(\vb{F}\) points in the directions of increasing \(x\) and \(y\): it enters the cube through the faces \(x = -1\) and \(y = -1\) and leaves through \(x = 1\) and \(y = 1\). It is \(e^2\) times stronger on the entry faces, so more heat enters the cube than leaves it.
+
+\textbf{Check with the divergence.} \(\nabla \cdot \vb{F} = -100e^{-x - y} - 100e^{-x - y} = -200e^{-x - y}\), and
+
+\[
+\int_{-1}^1\!\int_{-1}^1\!\int_{-1}^1 \bigl(-200e^{-x - y}\bigr) \dd x \dd y \dd z = -200 \cdot \bigl(e - e^{-1}\bigr) \cdot \bigl(e - e^{-1}\bigr) \cdot 2 ,
+\]
+
+the same number (a preview of the Divergence Theorem).
+
+\[
+\boxed{\text{flux} = -400\bigl(e - e^{-1}\bigr)^2 \approx -2209.8}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+For \(T(x, y, z) = 100e^{-x^2 - y^2 - z^2}\), compute the outward flux of \(\vb{F} = -\nabla T\) across the sphere \(x^2 + y^2 + z^2 = a^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} By the Chain Rule, \(T_x = 100e^{-x^2 - y^2 - z^2} \cdot (-2x)\), and in the same way \(T_y = 100e^{-x^2 - y^2 - z^2}(-2y)\), \(T_z = 100e^{-x^2 - y^2 - z^2}(-2z)\). So \(\nabla T = -200e^{-\norm{\vb{r}}^2}\, \vb{r}\).
+
+\textbf{Field.} \(\vb{F} = -\nabla T = 200e^{-\norm{\vb{r}}^2}\, \vb{r}\), pointing away from the origin (heat flows out from the hot center).
+
+\textbf{Dot product on S.} \(\vb{n} = \vb{r}/a\), \(\norm{\vb{r}} = a\):
+
+\[
+\vb{F} \cdot \vb{n} = 200e^{-a^2}\, \frac{\vb{r} \cdot \vb{r}}{a} = 200e^{-a^2} \cdot \frac{a^2}{a} = 200a\,e^{-a^2} .
+\]
+
+\textbf{Integral.} A constant times the area \(4\pi a^2\):
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = 200a\,e^{-a^2} \cdot 4\pi a^2 = 800\pi a^3 e^{-a^2} .
+\]
+
+\[
+\boxed{\text{flux} = 800\pi a^3 e^{-a^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+For \(T(x, y, z) = -\ln(x^2 + y^2 + z^2)\), compute the outward flux of \(\vb{F} = -\nabla T\) across the sphere \(x^2 + y^2 + z^2 = a^2\).
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} \(T_x = -\frac{2x}{x^2 + y^2 + z^2}\), and in the same way \(T_y = -\frac{2y}{x^2 + y^2 + z^2}\), \(T_z = -\frac{2z}{x^2 + y^2 + z^2}\). So \(\nabla T = -\frac{2\vb{r}}{\norm{\vb{r}}^2}\).
+
+\textbf{Field.} \(\vb{F} = -\nabla T = \frac{2\vb{r}}{\norm{\vb{r}}^2}\).
+
+\textbf{Dot product on S.} \(\vb{n} = \vb{r}/a\), \(\norm{\vb{r}} = a\): \(\vb{F} \cdot \vb{n} = \frac{2}{a^2} \cdot \frac{a^2}{a} = \frac{2}{a}\).
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \frac{2}{a} \cdot 4\pi a^2 = 8\pi a .
+\]
+
+(This is twice the field of Exercise 60 with \(p = 2\): \(2 \cdot 4\pi a^{3 - 2} = 8\pi a\) \(\checkmark\).)
+
+\[
+\boxed{\text{flux} = 8\pi a}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Let \(S\) be the cylinder \(x^2 + y^2 = a^2\), \(-L \le z \le L\). (a) Find the outward flux of \(\vb{F} = \ang{x, y, 0}\) across \(S\). (b) Find the outward flux of \(\vb{F} = \frac{\ang{x, y, 0}}{(x^2 + y^2)^{p/2}}\), \(p\) real. (c) For which \(p\) does the flux in (b) stay finite as \(a \to \infty\) with \(L\) fixed? (d) For which \(p\) does it stay finite as \(L \to \infty\) with \(a\) fixed?
+\end{exercise}
+\begin{solution}
+\textbf{Normal and area.} The outward unit normal on the cylinder is \(\vb{n} = \frac{\ang{x, y, 0}}{a}\) (Exercise 1: \(\vb{t}_u \times \vb{t}_v = \ang{a\cos u, a\sin u, 0}\) points away from the axis). The area of \(S\) is \(2\pi a \cdot 2L = 4\pi aL\).
+
+\textbf{(a)} \(\vb{F} \cdot \vb{n} = \frac{x^2 + y^2}{a} = \frac{a^2}{a} = a\), a constant, so
+
+\[
+\text{flux} = a \cdot 4\pi aL = 4\pi a^2 L .
+\]
+
+\textbf{(b)} On \(S\), \(x^2 + y^2 = a^2\), so \((x^2 + y^2)^{p/2} = a^p\) and \(\vb{F} = \frac{\ang{x, y, 0}}{a^p}\). Then \(\vb{F} \cdot \vb{n} = \frac{a^2}{a^p \cdot a} = a^{1 - p}\), and
+
+\[
+\text{flux} = a^{1 - p} \cdot 4\pi aL = 4\pi L\, a^{2 - p} .
+\]
+
+\textbf{(c)} \(L\) fixed, \(a \to \infty\): \(a^{2 - p} \to \infty\) if \(2 - p > 0\), equals 1 if \(p = 2\), and \(\to 0\) if \(p > 2\). The flux stays finite exactly when \(p \ge 2\) (limit \(4\pi L\) for \(p = 2\), and 0 for \(p > 2\)).
+
+\textbf{(d)} \(a\) fixed, \(L \to \infty\): \(4\pi a^{2 - p}\) is a fixed positive number, so \(4\pi L\, a^{2 - p} \to \infty\) for \textbf{every} \(p\). There is no value of \(p\) for which the flux stays finite.
+
+\[
+\boxed{\text{(a) } 4\pi a^2 L \quad \text{(b) } 4\pi L a^{2 - p} \quad \text{(c) } p \ge 2 \quad \text{(d) no value of } p}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+\(\vb{F} = \vb{r}/\norm{\vb{r}}^p\), \(\vb{r} = \ang{x, y, z}\). \(S\) consists of the spheres \(A\) and \(B\) centered at the origin with radii \(0 < a < b\). The total outward flux across \(S\) is the flux out of \(S\) across the outer sphere \(B\) minus the flux into \(S\) across the inner sphere \(A\). (a) Find the total flux with \(p = 0\) and interpret. (b) Show that for \(p = 3\) the flux across \(S\) does not depend on \(a\) and \(b\).
+\end{exercise}
+\begin{solution}
+\textbf{Flux through one sphere.} By Exercise 60, the flux of \(\vb{F}\) across a sphere of radius \(R\) centered at the origin, with the normal pointing away from the origin, is \(4\pi R^{3 - p}\).
+
+\textbf{Orientation of S.} \(S\) is the boundary of the shell \(a \le \norm{\vb{r}} \le b\). Outward from the shell means away from the origin on \(B\) and \textbf{toward} the origin on \(A\). So
+
+\[
+\text{total flux} = \underbrace{4\pi b^{3 - p}}_{\text{out across } B} - \underbrace{4\pi a^{3 - p}}_{\text{in across } A} .
+\]
+
+\textbf{(a)} \(p = 0\), \(\vb{F} = \vb{r}\):
+
+\[
+\text{total flux} = 4\pi b^3 - 4\pi a^3 = 4\pi\bigl(b^3 - a^3\bigr) .
+\]
+
+Interpretation: the shell has volume \(\frac43\pi(b^3 - a^3)\), and the flux is 3 times this volume. The field \(\vb{r}\) has divergence \(\nabla \cdot \vb{r} = 3\) everywhere, so each unit of volume is a source producing 3 units of outflow; the net outflow from the shell is 3 times its volume, and the flux is positive (more leaves through \(B\) than enters through \(A\)).
+
+\textbf{(b)} \(p = 3\):
+
+\[
+\text{total flux} = 4\pi b^0 - 4\pi a^0 = 4\pi - 4\pi = 0
+\]
+
+for all \(0 < a < b\), so it does not depend on \(a\) and \(b\). Interpretation: the inverse square field has divergence \(\frac{3 - 3}{\norm{\vb{r}}^3} = 0\) away from the origin (Theorem 17.10), so the shell contains no sources: everything that enters through \(A\) leaves through \(B\).
+
+\[
+\boxed{\text{(a) } 4\pi(b^3 - a^3) \qquad \text{(b) } 0 \text{ for all } a, b}
+\]
+\end{solution}
+
+\subsection*{Setting for Exercises 66--69}
+Each shell is the surface only (no bases unless stated). A constant density is called \(\delta\); it cancels in the center of mass. Symmetry is used for the coordinates it settles, as described in the key formulas, and the remaining moments are computed with the parametric or explicit area element.
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+Find the mass and center of mass of the constant-density hemispherical shell \(x^2 + y^2 + z^2 = a^2\), \(z \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r} = \ang{a\sin u\cos v, a\sin u\sin v, a\cos u}\), \(0 \le u \le \frac{\pi}{2}\), \(0 \le v \le 2\pi\); \(dS = a^2\sin u \dd u \dd v\).
+
+\textbf{Mass.} \(m = \delta \cdot (\text{area}) = \delta \cdot 2\pi a^2\).
+
+\textbf{Symmetry.} The hemisphere and the density are unchanged by \(x \to -x\) and by \(y \to -y\), so \(\bar x = \bar y = 0\).
+
+\textbf{Moment about the \(xy\)-plane.} \(z = a\cos u\):
+
+\[
+M_{xy} = \iint_S z\delta \dd S = \delta\int_0^{2\pi}\!\!\int_0^{\pi/2} a\cos u \cdot a^2\sin u \dd u \dd v = \delta a^3 \cdot 2\pi \cdot \Bigl[\tfrac12\sin^2 u\Bigr]_0^{\pi/2} = \pi\delta a^3 .
+\]
+
+\textbf{Center of mass.} \(\bar z = \frac{\pi\delta a^3}{2\pi\delta a^2} = \frac{a}{2}\).
+
+\[
+\boxed{m = 2\pi a^2\delta, \qquad (\bar x, \bar y, \bar z) = \Bigl(0, 0, \frac{a}{2}\Bigr)}
+\]
+
+(For comparison, the solid hemisphere has \(\bar z = \frac{3a}{8}\); the shell's mass is farther from the base.)
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+Find the mass and center of mass of the constant-density cone with radius \(a\), height \(h\), and base in the \(xy\)-plane.
+\end{exercise}
+\begin{solution}
+\textbf{Reading.} The shell is the slanted (lateral) surface of the cone, without the base disk: the base circle of radius \(a\) is in the \(xy\)-plane and the vertex is at \((0, 0, h)\).
+
+\textbf{Explicit description.} The height drops linearly from \(h\) at the axis to 0 at distance \(a\): \(z = h\Bigl(1 - \frac{\sqrt{x^2 + y^2}}{a}\Bigr) = h\Bigl(1 - \frac{r}{a}\Bigr)\), over the disk \(r \le a\).
+
+\textbf{Area factor.} \(z_x = -\frac{h}{a}\frac{x}{r}\), \(z_y = -\frac{h}{a}\frac{y}{r}\), so \(\sqrt{z_x^2 + z_y^2 + 1} = \sqrt{\frac{h^2}{a^2} + 1} = \frac{\sqrt{a^2 + h^2}}{a}\) (as in Exercise 58).
+
+\textbf{Mass.} \(m = \delta \cdot \pi a\sqrt{a^2 + h^2}\) (area from Exercise 58).
+
+\textbf{Symmetry.} Unchanged by \(x \to -x\) and \(y \to -y\): \(\bar x = \bar y = 0\).
+
+\textbf{Moment about the \(xy\)-plane.}
+
+\[
+\begin{aligned}
+M_{xy} &= \delta\,\frac{\sqrt{a^2 + h^2}}{a}\int_0^{2\pi}\!\!\int_0^a h\Bigl(1 - \frac{r}{a}\Bigr) r \dd r \dd\theta = \delta\,\frac{\sqrt{a^2 + h^2}}{a} \cdot 2\pi h\Bigl[\frac{r^2}{2} - \frac{r^3}{3a}\Bigr]_0^a \\
+&= \delta\,\frac{\sqrt{a^2 + h^2}}{a} \cdot 2\pi h \cdot \frac{a^2}{6} = \frac{\pi\delta a h\sqrt{a^2 + h^2}}{3} .
+\end{aligned}
+\]
+
+\textbf{Center of mass.} \(\bar z = \frac{\pi\delta ah\sqrt{a^2 + h^2}/3}{\pi\delta a\sqrt{a^2 + h^2}} = \frac{h}{3}\).
+
+\[
+\boxed{m = \pi a\sqrt{a^2 + h^2}\,\delta, \qquad (\bar x, \bar y, \bar z) = \Bigl(0, 0, \frac{h}{3}\Bigr)}
+\]
+
+(Most of the area of the cone is near its base, so the center of mass is low; it is one third of the way up, compared with one quarter for the solid cone.)
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+Find the mass and center of mass of the constant-density half-cylinder \(x^2 + z^2 = a^2\), \(-\frac{h}{2} \le y \le \frac{h}{2}\), \(z \ge 0\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} Axis the \(y\)-axis: \(\vb{r}(u, v) = \ang{a\cos u, v, a\sin u}\), \(0 \le u \le \pi\) (so \(z = a\sin u \ge 0\)), \(-\frac{h}{2} \le v \le \frac{h}{2}\). As in Exercise 27 (radius \(a\)), \(\norm{\vb{t}_u \times \vb{t}_v} = a\), so \(dS = a \dd u \dd v\).
+
+\textbf{Mass.} \(m = \delta\int_{-h/2}^{h/2}\int_0^{\pi} a \dd u \dd v = \pi a h\,\delta\).
+
+\textbf{Symmetry.} The half-cylinder is unchanged by \(x \to -x\) (which sends \(u\) to \(\pi - u\)) and by \(y \to -y\); so \(\bar x = 0\) and \(\bar y = 0\).
+
+\textbf{Moment about the \(xy\)-plane.}
+
+\[
+M_{xy} = \delta\int_{-h/2}^{h/2}\!\!\int_0^{\pi} a\sin u \cdot a \dd u \dd v = \delta a^2 \cdot h \cdot \bigl[-\cos u\bigr]_0^{\pi} = 2a^2 h\,\delta .
+\]
+
+\textbf{Center of mass.} \(\bar z = \frac{2a^2h\delta}{\pi a h\delta} = \frac{2a}{\pi}\).
+
+\[
+\boxed{m = \pi a h\,\delta, \qquad (\bar x, \bar y, \bar z) = \Bigl(0, 0, \frac{2a}{\pi}\Bigr) \approx (0, 0, 0.637a)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+Find the mass and center of mass of the cylinder \(x^2 + y^2 = a^2\), \(0 \le z \le 2\), with density \(\rho(x, y, z) = 1 + z\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} \(\vb{r} = \ang{a\cos u, a\sin u, v}\), \(0 \le u \le 2\pi\), \(0 \le v \le 2\), \(dS = a \dd u \dd v\); \(\rho = 1 + v\).
+
+\textbf{Mass.}
+
+\[
+m = \int_0^{2\pi}\!\!\int_0^2 (1 + v)\, a \dd v \dd u = 2\pi a\Bigl[v + \frac{v^2}{2}\Bigr]_0^2 = 2\pi a \cdot 4 = 8\pi a .
+\]
+
+\textbf{Symmetry.} The cylinder is unchanged by \(x \to -x\) and \(y \to -y\), and the density depends only on \(z\), so \(\bar x = \bar y = 0\).
+
+\textbf{Moment about the \(xy\)-plane.}
+
+\[
+M_{xy} = \int_0^{2\pi}\!\!\int_0^2 v(1 + v)\, a \dd v \dd u = 2\pi a\Bigl[\frac{v^2}{2} + \frac{v^3}{3}\Bigr]_0^2 = 2\pi a\Bigl(2 + \frac83\Bigr) = \frac{28\pi a}{3} .
+\]
+
+\textbf{Center of mass.} \(\bar z = \frac{28\pi a/3}{8\pi a} = \frac{7}{6}\). (Above the middle height 1, because the shell is heavier at the top.)
+
+\[
+\boxed{m = 8\pi a, \qquad (\bar x, \bar y, \bar z) = \Bigl(0, 0, \frac76\Bigr)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+For the sphere \(\vb{r}(u, v) = \ang{a\sin u\cos v, a\sin u\sin v, a\cos u}\), \(0 \le u \le \pi\), \(0 \le v \le 2\pi\), show that \(\norm{\vb{t}_u \times \vb{t}_v} = a^2\sin u\).
+\end{exercise}
+\begin{solution}
+\textbf{Tangent vectors.}
+
+\[
+\vb{t}_u = \ang{a\cos u\cos v,\ a\cos u\sin v,\ -a\sin u}, \qquad \vb{t}_v = \ang{-a\sin u\sin v,\ a\sin u\cos v,\ 0} .
+\]
+
+\textbf{Cross product, one component at a time.}
+
+\[
+\begin{aligned}
+\vb{i}\text{: } & (a\cos u\sin v)(0) - (-a\sin u)(a\sin u\cos v) = a^2\sin^2 u\cos v, \\
+\vb{j}\text{: } & (-a\sin u)(-a\sin u\sin v) - (a\cos u\cos v)(0) = a^2\sin^2 u\sin v, \\
+\vb{k}\text{: } & (a\cos u\cos v)(a\sin u\cos v) - (a\cos u\sin v)(-a\sin u\sin v) \\
+& \qquad = a^2\sin u\cos u\,(\cos^2 v + \sin^2 v) = a^2\sin u\cos u .
+\end{aligned}
+\]
+
+So \(\vb{t}_u \times \vb{t}_v = \ang{a^2\sin^2 u\cos v,\ a^2\sin^2 u\sin v,\ a^2\sin u\cos u} = a\sin u\, \vb{r}(u, v)\).
+
+\textbf{Length.}
+
+\[
+\norm{\vb{t}_u \times \vb{t}_v}^2 = a^4\sin^4 u\,(\cos^2 v + \sin^2 v) + a^4\sin^2 u\cos^2 u = a^4\sin^2 u\,(\sin^2 u + \cos^2 u) = a^4\sin^2 u ,
+\]
+
+so \(\norm{\vb{t}_u \times \vb{t}_v} = a^2\norm{\sin u} = a^2\sin u\), because \(\sin u \ge 0\) for \(0 \le u \le \pi\).
+
+\textbf{Direction.} \(\vb{t}_u \times \vb{t}_v = a\sin u\,\vb{r}\) with \(a\sin u \ge 0\) points away from the center: these are outward normals.
+
+\[
+\boxed{\norm{\vb{t}_u \times \vb{t}_v} = a^2\sin u}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+For a surface \(z = g(x, y)\) on a region \(R\), show that \(\vb{t}_x \times \vb{t}_y = \ang{-z_x, -z_y, 1}\) and that \(\iint_S f \dd S = \iint_R f(x, y, g(x, y))\sqrt{z_x^2 + z_y^2 + 1} \dd A\).
+\end{exercise}
+\begin{solution}
+\textbf{Parameterization.} Use \(x\) and \(y\) as the parameters: \(\vb{r}(x, y) = \ang{x, y, g(x, y)}\), \((x, y)\) in \(R\).
+
+\textbf{Tangent vectors.} \(\vb{t}_x = \pd{\vb{r}}{x} = \ang{1, 0, z_x}\), \(\vb{t}_y = \pd{\vb{r}}{y} = \ang{0, 1, z_y}\).
+
+\textbf{Cross product.}
+
+\[
+\vb{t}_x \times \vb{t}_y = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & 0 & z_x \\ 0 & 1 & z_y \end{vmatrix} = \ang{0 \cdot z_y - z_x \cdot 1,\ \ z_x \cdot 0 - 1 \cdot z_y,\ \ 1 \cdot 1 - 0 \cdot 0} = \ang{-z_x,\ -z_y,\ 1} .
+\]
+
+It is never \(\vb{0}\) (third component 1), so the surface is smooth wherever \(z_x\), \(z_y\) are continuous, and it points upward.
+
+\textbf{Surface integral.} Its length is \(\sqrt{z_x^2 + z_y^2 + 1}\). The parametric formula, with \(u = x\), \(v = y\), gives
+
+\[
+\iint_S f(x, y, z) \dd S = \iint_R f\bigl(x, y, g(x, y)\bigr)\, \norm{\vb{t}_x \times \vb{t}_y} \dd A = \iint_R f\bigl(x, y, g(x, y)\bigr)\sqrt{z_x^2 + z_y^2 + 1} \dd A ,
+\]
+
+which is Theorem 17.14.
+
+\[
+\boxed{\vb{t}_x \times \vb{t}_y = \ang{-z_x, -z_y, 1}, \qquad dS = \sqrt{z_x^2 + z_y^2 + 1} \dd A}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+\(y = f(x)\) is continuous and positive on \([a, b]\); \(S\) is the surface obtained by revolving its graph about the \(x\)-axis. (a) Show that \(S\) is described by \(\vb{r}(u, v) = \ang{u, f(u)\cos v, f(u)\sin v}\), \(a \le u \le b\), \(0 \le v \le 2\pi\). (b) Find an integral for the surface area of \(S\). (c) Apply it to \(f(x) = x^3\), \(1 \le x \le 2\). (d) Apply it to \(f(x) = (25 - x^2)^{1/2}\), \(3 \le x \le 4\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} Revolving the point \((u, f(u), 0)\) of the graph about the \(x\)-axis keeps \(x = u\) fixed and moves the point around the circle of radius \(f(u)\) (its distance from the axis) in the plane \(x = u\), centered on the \(x\)-axis. That circle is \(\ang{u, f(u)\cos v, f(u)\sin v}\), \(0 \le v \le 2\pi\). Check: \(\sqrt{y^2 + z^2} = \sqrt{f(u)^2(\cos^2 v + \sin^2 v)} = f(u)\), the radius, since \(f(u) > 0\) \(\checkmark\). Letting \(u\) run over \([a, b]\) sweeps out all of \(S\).
+
+\textbf{(b)} Assume also that \(f'\) is continuous (needed for a smooth surface). The tangent vectors are
+
+\[
+\vb{t}_u = \ang{1,\ f'(u)\cos v,\ f'(u)\sin v}, \qquad \vb{t}_v = \ang{0,\ -f(u)\sin v,\ f(u)\cos v} .
+\]
+
+The cross product, one component at a time (writing \(f\) for \(f(u)\) and \(f'\) for \(f'(u)\)):
+
+\[
+\begin{aligned}
+\vb{i}\text{: } & f'\cos v \cdot f\cos v - f'\sin v \cdot (-f\sin v) = ff'(\cos^2 v + \sin^2 v) = ff', \\
+\vb{j}\text{: } & f'\sin v \cdot 0 - 1 \cdot f\cos v = -f\cos v, \\
+\vb{k}\text{: } & 1 \cdot (-f\sin v) - f'\cos v \cdot 0 = -f\sin v .
+\end{aligned}
+\]
+
+\[
+\norm{\vb{t}_u \times \vb{t}_v} = \sqrt{f^2 f'^2 + f^2\cos^2 v + f^2\sin^2 v} = \sqrt{f^2\bigl(1 + f'^2\bigr)} = f(u)\sqrt{1 + f'(u)^2} .
+\]
+
+\[
+A = \int_0^{2\pi}\!\!\int_a^b f(u)\sqrt{1 + f'(u)^2} \dd u \dd v = 2\pi\int_a^b f(x)\sqrt{1 + f'(x)^2} \dd x .
+\]
+
+\textbf{(c)} \(f = x^3\), \(f' = 3x^2\), \(1 + f'^2 = 1 + 9x^4\):
+
+\[
+A = 2\pi\int_1^2 x^3\sqrt{1 + 9x^4} \dd x .
+\]
+
+Substitute \(w = 1 + 9x^4\), \(dw = 36x^3 \dd x\); \(x = 1 \to w = 10\), \(x = 2 \to w = 145\):
+
+\[
+A = 2\pi \cdot \frac{1}{36}\int_{10}^{145} w^{1/2} \dd w = \frac{\pi}{18} \cdot \frac23\bigl[w^{3/2}\bigr]_{10}^{145} = \frac{\pi}{27}\bigl(145\sqrt{145} - 10\sqrt{10}\bigr) .
+\]
+
+\textbf{(d)} \(f = (25 - x^2)^{1/2}\), \(f' = \frac12(25 - x^2)^{-1/2}(-2x) = -\frac{x}{\sqrt{25 - x^2}}\).
+
+\[
+1 + f'^2 = 1 + \frac{x^2}{25 - x^2} = \frac{25}{25 - x^2}, \qquad f\sqrt{1 + f'^2} = \sqrt{25 - x^2} \cdot \frac{5}{\sqrt{25 - x^2}} = 5 .
+\]
+
+\[
+A = 2\pi\int_3^4 5 \dd x = 10\pi .
+\]
+
+(This is a zone of the sphere of radius 5 of thickness 1, and \(2\pi \cdot 5 \cdot 1 = 10\pi\) agrees with Exercise 59 \(\checkmark\).)
+
+\[
+\boxed{\text{(b) } A = 2\pi\int_a^b f(x)\sqrt{1 + f'(x)^2} \dd x \quad \text{(c) } \frac{\pi}{27}\bigl(145\sqrt{145} - 10\sqrt{10}\bigr) \approx 199.5 \quad \text{(d) } 10\pi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+\(z = s(x, y)\) defines a surface over a region \(R\) of the \(xy\)-plane, with \(z \ge 0\) on \(R\). Show that the downward flux of \(\vb{F} = \ang{0, 0, -1}\) across \(S\) equals the area of \(R\), and interpret the result physically.
+\end{exercise}
+\begin{solution}
+\textbf{Orientation.} The upward normal of the graph is \(\ang{-z_x, -z_y, 1}\), so the downward one is \(\vb{N} = \ang{z_x, z_y, -1}\) (third component negative \(\checkmark\)). The flux formula for a graph with downward normals is the negative of the upward one:
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R \vb{F} \cdot \ang{z_x, z_y, -1} \dd A .
+\]
+
+\textbf{Dot product.} \(\ang{0, 0, -1} \cdot \ang{z_x, z_y, -1} = 0 + 0 + 1 = 1\).
+
+\textbf{Integral.}
+
+\[
+\iint_S \vb{F} \cdot \vb{n} \dd S = \iint_R 1 \dd A = \text{area of } R .
+\]
+
+\textbf{Interpretation.} Think of \(\vb{F}\) as rain falling straight down at a steady rate. The flux is the amount of rain hitting the roof \(S\) per unit time. The result says it equals the amount that would fall on the floor \(R\) under the roof if the roof were removed: a sloped or curved roof catches exactly the rain that would have landed on its shadow, no more and no less, however steep it is. (The condition \(z \ge 0\) just places the roof above the floor.)
+
+\[
+\boxed{\text{downward flux} = \text{area of } R}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+(a) Show that a torus with radii \(R > r\) can be described by \(\vb{r}(u, v) = \langle (R + r\cos u)\cos v,\) \((R + r\cos u)\sin v,\ r\sin u \rangle\), \(0 \le u \le 2\pi\), \(0 \le v \le 2\pi\). (b) Show that its surface area is \(4\pi^2 Rr\).
+\end{exercise}
+\begin{solution}
+\textbf{(a)} The torus is obtained by revolving a circle of radius \(r\) whose center is at distance \(R\) from the \(z\)-axis around the \(z\)-axis (\(R > r\), so the circle does not meet the axis). In the \(xz\)-plane that circle is \((R + r\cos u,\ 0,\ r\sin u)\), \(0 \le u \le 2\pi\): center \((R, 0, 0)\), radius \(r\). Revolving the point by an angle \(v\) about the \(z\)-axis keeps its height \(r\sin u\) and its distance \(R + r\cos u\) from the axis, and turns the horizontal direction from \(\ang{1, 0}\) to \(\ang{\cos v, \sin v}\). That gives exactly \(\vb{r}(u, v)\). Check: \(\sqrt{x^2 + y^2} = R + r\cos u\) (positive since \(R > r\)), so
+
+\[
+\bigl(\sqrt{x^2 + y^2} - R\bigr)^2 + z^2 = r^2\cos^2 u + r^2\sin^2 u = r^2 ,
+\]
+
+the equation of the torus \(\checkmark\).
+
+\begin{center}
+  \input{../figures/17-6-ex74}
+\end{center}
+
+\textbf{(b)} Write \(w = R + r\cos u > 0\).
+
+\[
+\vb{t}_u = \ang{-r\sin u\cos v,\ -r\sin u\sin v,\ r\cos u}, \qquad \vb{t}_v = \ang{-w\sin v,\ w\cos v,\ 0} .
+\]
+
+\[
+\begin{aligned}
+\vb{i}\text{: } & (-r\sin u\sin v)(0) - (r\cos u)(w\cos v) = -rw\cos u\cos v, \\
+\vb{j}\text{: } & (r\cos u)(-w\sin v) - (-r\sin u\cos v)(0) = -rw\cos u\sin v, \\
+\vb{k}\text{: } & (-r\sin u\cos v)(w\cos v) - (-r\sin u\sin v)(-w\sin v) = -rw\sin u\,(\cos^2 v + \sin^2 v) = -rw\sin u .
+\end{aligned}
+\]
+
+\[
+\norm{\vb{t}_u \times \vb{t}_v} = rw\sqrt{\cos^2 u\cos^2 v + \cos^2 u\sin^2 v + \sin^2 u} = rw\sqrt{\cos^2 u + \sin^2 u} = rw = r(R + r\cos u) .
+\]
+
+\[
+A = \int_0^{2\pi}\!\!\int_0^{2\pi} r(R + r\cos u) \dd u \dd v = 2\pi \cdot r\bigl[Ru + r\sin u\bigr]_0^{2\pi} = 2\pi \cdot r \cdot 2\pi R = 4\pi^2 Rr .
+\]
+
+\[
+\boxed{A = 4\pi^2 Rr}
+\]
+
+(It is the length \(2\pi r\) of the small circle times the length \(2\pi R\) of the circle traced by its center.)
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+\(f\) is differentiable and positive on \([a, b]\), and \(S\) is the surface obtained by revolving the graph of \(f\) about the \(x\)-axis. Use Theorem 17.14 (an explicit description) to show that the area of \(S\) is \(\int_a^b 2\pi f(x)\sqrt{1 + f'(x)^2} \dd x\).
+\end{exercise}
+\begin{solution}
+\textbf{Assumption.} As in Exercise 72, take \(f'\) continuous on \([a, b]\).
+
+\textbf{Explicit description of half of S.} A point \((x, y, z)\) is on \(S\) when its distance from the \(x\)-axis is \(f(x)\): \(y^2 + z^2 = f(x)^2\). The upper half (\(z \ge 0\)) is the graph
+
+\[
+z = \sqrt{f(x)^2 - y^2} \quad \text{over} \quad R = \{(x, y) : a \le x \le b,\ -f(x) \le y \le f(x)\} .
+\]
+
+By symmetry (\(z \to -z\)) the lower half has the same area, so the area of \(S\) is twice the area of this graph.
+
+\textbf{Partial derivatives} (for \(\norm{y} < f(x)\)), writing \(f = f(x)\):
+
+\[
+z_x = \frac{2ff'}{2\sqrt{f^2 - y^2}} = \frac{ff'}{\sqrt{f^2 - y^2}}, \qquad z_y = \frac{-2y}{2\sqrt{f^2 - y^2}} = \frac{-y}{\sqrt{f^2 - y^2}} .
+\]
+
+\textbf{Area factor.}
+
+\[
+z_x^2 + z_y^2 + 1 = \frac{f^2f'^2 + y^2 + (f^2 - y^2)}{f^2 - y^2} = \frac{f^2\bigl(1 + f'^2\bigr)}{f^2 - y^2}, \qquad \sqrt{z_x^2 + z_y^2 + 1} = \frac{f\sqrt{1 + f'^2}}{\sqrt{f^2 - y^2}} .
+\]
+
+\textbf{Theorem 17.14} (with \(f = 1\) as the integrand), integrating first in \(y\):
+
+\[
+\text{area of upper half} = \int_a^b f\sqrt{1 + f'^2}\left(\int_{-f}^{f} \frac{dy}{\sqrt{f^2 - y^2}}\right) dx .
+\]
+
+\textbf{Inner integral.} \(\int \frac{dy}{\sqrt{f^2 - y^2}} = \sin^{-1}\frac{y}{f}\), so
+
+\[
+\int_{-f}^{f} \frac{dy}{\sqrt{f^2 - y^2}} = \sin^{-1}(1) - \sin^{-1}(-1) = \frac{\pi}{2} + \frac{\pi}{2} = \pi .
+\]
+
+This integral is improper at both ends (the surface is vertical where \(y = \pm f\)), but it converges, with the value \(\pi\) as the limit of \(\sin^{-1}(y/f)\) at the ends.
+
+\textbf{Total area.}
+
+\[
+A = 2 \cdot \int_a^b \pi f(x)\sqrt{1 + f'(x)^2} \dd x = \int_a^b 2\pi f(x)\sqrt{1 + f'(x)^2} \dd x .
+\]
+
+\[
+\boxed{A = \int_a^b 2\pi f(x)\sqrt{1 + f'(x)^2} \dd x}
+\]
+
+(This is the formula of Section 6.6, and the same result as Exercise 72(b) obtained with a parametric description.)
+\end{solution}
+
+\end{document}
