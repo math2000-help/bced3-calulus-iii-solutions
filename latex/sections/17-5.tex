@@ -1,0 +1,2777 @@
+% Compile from inside latex/sections:  pdflatex 17-5.tex
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{17.5 Divergence and Curl}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Key formulas}
+
+\begin{formula}{The del operator}
+In three dimensions the del operator is the list of the three partial derivative operations:
+
+\[
+\nabla = \vb{i}\,\pd{}{x} + \vb{j}\,\pd{}{y} + \vb{k}\,\pd{}{z} = \ang{\pd{}{x}, \pd{}{y}, \pd{}{z}} .
+\]
+
+It is not a vector of numbers. It only means something when it acts on a function, and there are three ways to let it act:
+
+\begin{itemize}
+\item on a scalar function \(\varphi\): the \textbf{gradient} \(\nabla \varphi = \ang{\varphi_x, \varphi_y, \varphi_z}\) (a vector);
+\item ``dotted'' with a vector field \(\vb{F}\): the \textbf{divergence} \(\nabla \cdot \vb{F}\) (a scalar);
+\item ``crossed'' with a vector field \(\vb{F}\): the \textbf{curl} \(\nabla \times \vb{F}\) (a vector).
+\end{itemize}
+
+\emph{When to use:} Exercises 1, 4, 40, 41, and every time a combination of \(\nabla\) has to be read correctly.
+\end{formula}
+
+\begin{formula}{Divergence of a vector field}
+For \(\vb{F} = \ang{f, g, h}\) whose components are differentiable on a region of \(\R^3\):
+
+\[
+\operatorname{div} \vb{F} = \nabla \cdot \vb{F} = \pd{f}{x} + \pd{g}{y} + \pd{h}{z} .
+\]
+
+Each partial derivative is taken of the matching component: \(x\) with the first, \(y\) with the second, \(z\) with the third. The result is a \textbf{scalar function}.
+
+\emph{Meaning:} the divergence measures how much the field spreads out (expands) at a point. Positive divergence: the point acts like a source. Negative divergence: it acts like a sink. If \(\nabla \cdot \vb{F} = 0\) at every point of a region, \(\vb{F}\) is called \textbf{source free} there.
+
+\emph{In the plane}, for \(\vb{F} = \ang{f, g}\), the same formula without the third term, \(f_x + g_y\), is the two-dimensional divergence of Section 17.4.
+
+\emph{When to use:} Exercises 1--3, 9--22, 37, 42, 46, 47, 56--58, 64--67, 69, 73, 75.
+\end{formula}
+
+\begin{formula}{Curl of a vector field}
+For \(\vb{F} = \ang{f, g, h}\) whose components are differentiable on a region of \(\R^3\), the curl is the formal cross product of \(\nabla\) with \(\vb{F}\):
+
+\[
+\nabla \times \vb{F} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ \pd{}{x} & \pd{}{y} & \pd{}{z} \\ f & g & h \end{vmatrix} = \Bigl(\pd{h}{y} - \pd{g}{z}\Bigr)\vb{i} + \Bigl(\pd{f}{z} - \pd{h}{x}\Bigr)\vb{j} + \Bigl(\pd{g}{x} - \pd{f}{y}\Bigr)\vb{k} .
+\]
+
+The result is a \textbf{vector field}, also written \(\operatorname{curl} \vb{F}\). A way to remember the components: the \(\vb{i}\) component uses only \(y\), \(z\) and the components \(g\), \(h\); each of the other two follows by moving every letter one step along the cycle \(x \to y \to z \to x\), \(f \to g \to h \to f\).
+
+\emph{Meaning:} the curl measures rotation. Its \(\vb{k}\) component \(g_x - f_y\) is the two-dimensional curl of Section 17.4 (rotation in planes parallel to the \(xy\)-plane); the \(\vb{i}\) and \(\vb{j}\) components measure rotation in planes parallel to the \(yz\)-plane and the \(xz\)-plane. If \(\nabla \times \vb{F} = \vb{0}\) at every point of a region, \(\vb{F}\) is called \textbf{irrotational} there.
+
+\emph{When to use:} Exercises 4--8, 23--34, 39, 43--45, 48--55, 59--64, 68--72.
+\end{formula}
+
+\begin{theorem}{Divergence of radial vector fields (Theorem 17.10)}
+Let \(\vb{r} = \ang{x, y, z}\), \(\norm{\vb{r}} = \sqrt{x^2 + y^2 + z^2}\), and \(p\) a real number. At every point with \(\vb{r} \ne \vb{0}\):
+
+\[
+\nabla \cdot \frac{\vb{r}}{\norm{\vb{r}}^p} = \frac{3 - p}{\norm{\vb{r}}^p} .
+\]
+
+\emph{Special cases:} \(p = 0\) gives \(\nabla \cdot \vb{r} = 3\); \(p = 3\) (the inverse square field) gives divergence 0, so the inverse square field is source free away from the origin.
+
+\emph{Proof:} Exercise 73 (with the Product Rule below).
+
+\emph{When to use:} Exercises 17--20, 58, 73.
+\end{theorem}
+
+\begin{formula}{Two gradients that are used again and again}
+For \(\vb{r} = \ang{x, y, z}\) and \(\vb{r} \ne \vb{0}\):
+
+\[
+\nabla \norm{\vb{r}} = \frac{\vb{r}}{\norm{\vb{r}}}, \qquad \nabla \bigl(\norm{\vb{r}}^q\bigr) = q\, \norm{\vb{r}}^{q - 2}\, \vb{r} \quad (q \text{ any real number}).
+\]
+
+\emph{Reason:} \(\norm{\vb{r}}^q = (x^2 + y^2 + z^2)^{q/2}\). By the Chain Rule,
+
+\[
+\pd{}{x}(x^2 + y^2 + z^2)^{q/2} = \frac{q}{2}(x^2 + y^2 + z^2)^{q/2 - 1} \cdot 2x = q\, \norm{\vb{r}}^{q - 2}\, x ,
+\]
+
+and the \(y\) and \(z\) derivatives are the same with \(x\) replaced by \(y\) and by \(z\). With \(q = 1\) this is the first formula. Exercises 35, 36, 38 and 74 write out these computations in full.
+
+\emph{When to use:} Exercises 35--38, 56--60, 73--75.
+\end{formula}
+
+\begin{formula}{General rotation field}
+For a nonzero constant vector \(\vb{a} = \ang{a_1, a_2, a_3}\) and \(\vb{r} = \ang{x, y, z}\), the general rotation field is
+
+\[
+\vb{F} = \vb{a} \times \vb{r} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ a_1 & a_2 & a_3 \\ x & y & z \end{vmatrix} = \ang{a_2 z - a_3 y,\ a_3 x - a_1 z,\ a_1 y - a_2 x} .
+\]
+
+Its properties (proved in Exercises 42--45 and 52):
+
+\begin{itemize}
+\item \(\nabla \cdot \vb{F} = 0\) (source free);
+\item \(\nabla \times \vb{F} = 2\vb{a}\), so the curl points along the \textbf{axis of rotation} \(\vb{a}\);
+\item the field circles the axis counterclockwise when you look along \(\vb{a}\) from its head toward its tail;
+\item if \(\vb{F}\) is a velocity field, every particle turns about the axis with the same \textbf{angular speed} \(\omega = \norm{\vb{a}} = \tfrac12 \norm{\nabla \times \vb{F}}\) (radians per unit time).
+\end{itemize}
+
+\emph{When to use:} Exercises 5, 23--26, 42--45, 52, 55.
+\end{formula}
+
+\begin{formula}{Spin of a paddle wheel about an axis}
+Put a small paddle wheel at a point \(P\) of a velocity field \(\vb{v}\), with its axis along a unit vector \(\vb{n}\). The amount of rotation about \(\vb{n}\) is the scalar component of the curl in the direction \(\vb{n}\):
+
+\[
+\operatorname{scal}_{\vb{n}} (\nabla \times \vb{v}) = (\nabla \times \vb{v}) \cdot \vb{n} = \norm{\nabla \times \vb{v}} \cos \theta ,
+\]
+
+where \(\theta\) is the angle between \(\nabla \times \vb{v}\) and \(\vb{n}\). Following the rotation field above (where \(\tfrac12 \nabla \times \vb{v} = \vb{a}\) is the angular velocity vector), the wheel turns with \textbf{angular speed}
+
+\[
+\omega_{\vb{n}} = \tfrac12 \bigl\lvert (\nabla \times \vb{v}) \cdot \vb{n} \bigr\rvert ,
+\]
+
+counterclockwise (seen looking from the tip of \(\vb{n}\) back toward \(P\)) when \((\nabla \times \vb{v}) \cdot \vb{n} > 0\) and clockwise when it is negative.
+
+\begin{itemize}
+\item The wheel spins fastest when \(\vb{n}\) points along \(\nabla \times \vb{v}\) (\(\theta = 0\)); then \((\nabla \times \vb{v}) \cdot \vb{n} = \norm{\nabla \times \vb{v}}\).
+\item The wheel does not spin when \(\vb{n}\) is orthogonal to \(\nabla \times \vb{v}\) (\(\theta = \pi/2\)).
+\item One revolution is \(2\pi\) radians, so revolutions per unit time \(= \omega_{\vb{n}} / (2\pi)\).
+\end{itemize}
+
+\emph{When to use:} Exercises 48, 49, 53--55.
+\end{formula}
+
+\begin{formula}{Linearity of divergence and curl}
+For differentiable vector fields \(\vb{F}\), \(\vb{G}\) and a real number \(c\):
+
+\[
+\nabla \cdot (\vb{F} + \vb{G}) = \nabla \cdot \vb{F} + \nabla \cdot \vb{G}, \qquad \nabla \cdot (c\vb{F}) = c\, \nabla \cdot \vb{F},
+\]
+
+\[
+\nabla \times (\vb{F} + \vb{G}) = \nabla \times \vb{F} + \nabla \times \vb{G}, \qquad \nabla \times (c\vb{F}) = c\, \nabla \times \vb{F} .
+\]
+
+\emph{Proof:} Exercise 65.
+
+\emph{When to use:} Exercises 37, 56--60, 65, and whenever a constant factor such as \(-k\) or \(GMm\) can be pulled out.
+\end{formula}
+
+\begin{theorem}{Curl of a gradient is zero (Theorem 17.11)}
+\emph{Hypotheses:} \(\varphi\) has \textbf{continuous second partial derivatives} on an open region \(D\) of \(\R^3\), and \(\vb{F} = \nabla \varphi\) (so \(\vb{F}\) is conservative with potential \(\varphi\)).
+
+\emph{Conclusion:}
+
+\[
+\nabla \times \nabla \varphi = \vb{0} \quad \text{on } D .
+\]
+
+\emph{Reason:} the components of \(\nabla \times \nabla \varphi\) are \(\varphi_{zy} - \varphi_{yz}\), \(\varphi_{xz} - \varphi_{zx}\), \(\varphi_{yx} - \varphi_{xy}\), and each is 0 because mixed partial derivatives are equal when they are continuous (Clairaut's Theorem).
+
+\emph{So:} a conservative field is irrotational. (The converse, for suitable regions, comes with Stokes' Theorem in Section 17.7.)
+
+\emph{When to use:} Exercises 8, 33, 59, 60, 62(a), 64.
+\end{theorem}
+
+\begin{theorem}{Divergence of a curl is zero (Theorem 17.12)}
+\emph{Hypotheses:} \(\vb{F} = \ang{f, g, h}\), where \(f\), \(g\), \(h\) have \textbf{continuous second partial derivatives}.
+
+\emph{Conclusion:}
+
+\[
+\nabla \cdot (\nabla \times \vb{F}) = 0 .
+\]
+
+\emph{Reason:}
+
+\[
+\nabla \cdot (\nabla \times \vb{F}) = \pd{}{x}(h_y - g_z) + \pd{}{y}(f_z - h_x) + \pd{}{z}(g_x - f_y) = (h_{yx} - h_{xy}) + (g_{xz} - g_{zx}) + (f_{zy} - f_{yz}) = 0 ,
+\]
+
+again by Clairaut's Theorem.
+
+\emph{Consequence:} a vector field \(\vb{G}\) can only be the curl of something if \(\nabla \cdot \vb{G} = 0\) (used as a check in Exercises 50 and 51).
+
+\emph{When to use:} Exercises 7, 50, 51.
+\end{theorem}
+
+\begin{formula}{The Laplacian}
+For a scalar function \(u\) with second partial derivatives, the divergence of the gradient is the \textbf{Laplacian}:
+
+\[
+\nabla^2 u = \nabla \cdot \nabla u = \pd{}{x}\Bigl(\pd{u}{x}\Bigr) + \pd{}{y}\Bigl(\pd{u}{y}\Bigr) + \pd{}{z}\Bigl(\pd{u}{z}\Bigr) = u_{xx} + u_{yy} + u_{zz} .
+\]
+
+Applied to a vector field \(\vb{V} = \ang{u, v, w}\), \((\nabla \cdot \nabla)\vb{V}\) means the Laplacian of each component: \(\ang{\nabla^2 u, \nabla^2 v, \nabla^2 w}\).
+
+\emph{When to use:} Exercises 37, 41(c), 56--58, 61, 62, 64, 72, 75.
+\end{formula}
+
+\begin{theorem}{Product Rule for the divergence (Theorem 17.13)}
+\emph{Hypotheses:} \(u\) is a differentiable scalar function and \(\vb{F}\) a differentiable vector field on a region \(D\).
+
+\emph{Conclusion:}
+
+\[
+\nabla \cdot (u\vb{F}) = \nabla u \cdot \vb{F} + u\, (\nabla \cdot \vb{F}) .
+\]
+
+Both terms on the right are scalars: a gradient dotted with a field, plus a function times a divergence.
+
+\emph{Proof:} Exercise 67.
+
+\emph{When to use:} Exercises 37, 56--58, 73, 75, and in general for a field written as (scalar function) times (vector field), such as \(\vb{r}/\norm{\vb{r}}^p = \norm{\vb{r}}^{-p}\,\vb{r}\).
+\end{theorem}
+
+\begin{formula}{The operator F dot del}
+For \(\vb{F} = \ang{f, g, h}\), the expression \(\vb{F} \cdot \nabla\) is the operator
+
+\[
+\vb{F} \cdot \nabla = f\, \pd{}{x} + g\, \pd{}{y} + h\, \pd{}{z} ,
+\]
+
+which acts on a scalar function \(u\) as \((\vb{F} \cdot \nabla) u = f u_x + g u_y + h u_z = \vb{F} \cdot \nabla u\), and on a vector field component by component. For a unit vector \(\vb{F}\) it is the directional derivative in the direction \(\vb{F}\). It is \textbf{not} the same as \(\nabla \cdot \vb{F}\) (the divergence): the order matters.
+
+\emph{When to use:} Exercises 40, 61, 70, 71.
+\end{formula}
+
+\begin{theorem}{Properties of a conservative vector field}
+\emph{Hypotheses:} \(\vb{F}\) has components with continuous second partial derivatives on an open connected region \(D\) of \(\R^3\), and \(\vb{F}\) is conservative.
+
+\emph{Then} the following hold (and they are equivalent ways of describing the field):
+
+\begin{itemize}
+\item there is a potential function \(\varphi\) with \(\vb{F} = \nabla \varphi\);
+\item \(\int_C \vb{F} \cdot d\vb{r} = \varphi(B) - \varphi(A)\) for every piecewise-smooth oriented curve \(C\) in \(D\) from \(A\) to \(B\);
+\item \(\oint_C \vb{F} \cdot d\vb{r} = 0\) for every simple piecewise-smooth closed oriented curve \(C\) in \(D\);
+\item \(\nabla \times \vb{F} = \vb{0}\) at every point of \(D\).
+\end{itemize}
+
+\emph{When to use:} Exercises 6, 59, 60, 62(a).
+\end{theorem}
+
+\subsection*{Exercises 1--8: concepts}
+These questions are answered in words, with the key formula boxed. The definitions are in the key formulas above.
+
+% ---------------------------------------------------------------- 1
+\begin{exercise}{1}
+Explain how to compute the divergence of \(\vb{F} = \ang{f, g, h}\).
+\end{exercise}
+\begin{solution}
+\textbf{Rule.} Take the partial derivative of each component with respect to ``its own'' variable and add the three results:
+
+\[
+\nabla \cdot \vb{F} = \pd{f}{x} + \pd{g}{y} + \pd{h}{z} .
+\]
+
+Formally this is the dot product of \(\nabla = \ang{\partial/\partial x, \partial/\partial y, \partial/\partial z}\) with \(\ang{f, g, h}\): first entry with first entry, second with second, third with third.
+
+\textbf{Example.} For \(\vb{F} = \ang{x^2, yz, 5z}\): \(f_x = 2x\), \(g_y = z\), \(h_z = 5\), so \(\nabla \cdot \vb{F} = 2x + z + 5\).
+
+The divergence is a scalar function (a number at each point), not a vector.
+
+\[
+\boxed{\nabla \cdot \vb{F} = f_x + g_y + h_z}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 2
+\begin{exercise}{2}
+Interpret the divergence of a vector field.
+\end{exercise}
+\begin{solution}
+\textbf{Interpretation.} If \(\vb{F}\) is the velocity field of a fluid, \(\nabla \cdot \vb{F}\) at a point measures how fast the fluid spreads out (expands) near that point, per unit volume.
+
+\begin{itemize}
+\item \(\nabla \cdot \vb{F} > 0\): more fluid flows out of a small box around the point than flows in. The point behaves like a \textbf{source}.
+\item \(\nabla \cdot \vb{F} < 0\): more fluid flows in than out. The point behaves like a \textbf{sink} (the fluid is compressed).
+\item \(\nabla \cdot \vb{F} = 0\): inflow and outflow balance.
+\end{itemize}
+
+\textbf{Example.} The radial field \(\ang{x, y, z}\) has divergence \(1 + 1 + 1 = 3 > 0\) everywhere: every arrow points away from the origin and grows with the distance, so the flow expands at every point.
+
+\textbf{Looking ahead.} The flux form of Green's Theorem (Section 17.4) says that in the plane the outward flux across a closed curve is the integral of the divergence over the enclosed region. The Divergence Theorem (Section 17.8) says the same in space: outward flux across a closed surface \(=\) triple integral of \(\nabla \cdot \vb{F}\).
+
+\[
+\boxed{\nabla \cdot \vb{F} = \text{rate of expansion (outflow per unit volume) at a point}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 3
+\begin{exercise}{3}
+What does it mean if the divergence of a vector field is zero throughout a region?
+\end{exercise}
+\begin{solution}
+\textbf{Meaning.} The field is \textbf{source free} on the region: at no point does the flow expand or contract. Whatever fluid flows into a small piece of the region flows out again, so there are neither sources nor sinks.
+
+\textbf{Consequence in the plane} (flux form of Green's Theorem, Section 17.4): for a field in the plane with zero divergence on a simply connected region, the outward flux across every simple closed curve in the region is \(\iint_R 0 \dd A = 0\).
+
+\textbf{Looking ahead} (Divergence Theorem, Section 17.8): in space, the net outward flux across a closed surface that lies, together with its inside, in the region is 0.
+
+\textbf{Example.} The rotation field \(\ang{-y, x, 0}\) has divergence \(0 + 0 + 0 = 0\): fluid just circles the \(z\)-axis without piling up or thinning out.
+
+\[
+\boxed{\nabla \cdot \vb{F} = 0 \text{ on } D \iff \vb{F} \text{ is source free on } D \text{ (no net outflow from any small piece)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 4
+\begin{exercise}{4}
+Explain how to compute the curl of \(\vb{F} = \ang{f, g, h}\).
+\end{exercise}
+\begin{solution}
+\textbf{Rule.} Expand the formal \(3 \times 3\) determinant with \(\vb{i}, \vb{j}, \vb{k}\) in the first row, the derivative operations \(\partial/\partial x, \partial/\partial y, \partial/\partial z\) in the second row, and \(f, g, h\) in the third row, exactly as for a cross product. ``Multiplying'' an operation by a function means applying it:
+
+\[
+\nabla \times \vb{F} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ \pd{}{x} & \pd{}{y} & \pd{}{z} \\ f & g & h \end{vmatrix} = \Bigl(\pd{h}{y} - \pd{g}{z}\Bigr)\vb{i} - \Bigl(\pd{h}{x} - \pd{f}{z}\Bigr)\vb{j} + \Bigl(\pd{g}{x} - \pd{f}{y}\Bigr)\vb{k} .
+\]
+
+The middle term is usually written \(\bigl(\pd{f}{z} - \pd{h}{x}\bigr)\vb{j}\) (the minus sign moved inside).
+
+\textbf{Example.} For \(\vb{F} = \ang{-y, x, 0}\): \(h_y - g_z = 0 - 0 = 0\), \(f_z - h_x = 0 - 0 = 0\), \(g_x - f_y = 1 - (-1) = 2\), so \(\nabla \times \vb{F} = \ang{0, 0, 2}\).
+
+The curl is a vector field (three components).
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{h_y - g_z,\ f_z - h_x,\ g_x - f_y}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 5
+\begin{exercise}{5}
+Interpret the curl of a general rotation vector field \(\vb{F} = \vb{a} \times \vb{r}\).
+\end{exercise}
+\begin{solution}
+\textbf{The field.} \(\vb{F} = \vb{a} \times \vb{r}\), with \(\vb{a}\) a nonzero constant vector and \(\vb{r} = \ang{x, y, z}\), is a rigid rotation about the line through the origin in the direction of \(\vb{a}\) (Exercises 43, 44).
+
+\textbf{Its curl.} By Exercise 45, \(\nabla \times \vb{F} = 2\vb{a}\). So:
+
+\begin{itemize}
+\item \textbf{direction:} the curl points along the axis of rotation, in the direction from which the rotation looks counterclockwise (right-hand rule: fingers curl with the flow, thumb along the curl);
+\item \textbf{magnitude:} \(\norm{\nabla \times \vb{F}} = 2\norm{\vb{a}}\) is twice the angular speed. If \(\vb{F}\) is a velocity field, every particle turns about the axis at \(\omega = \norm{\vb{a}} = \tfrac12 \norm{\nabla \times \vb{F}}\) radians per unit time (Exercise 52).
+\end{itemize}
+
+\[
+\boxed{\nabla \times (\vb{a} \times \vb{r}) = 2\vb{a}: \text{ along the axis of rotation, with length twice the angular speed}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 6
+\begin{exercise}{6}
+What does it mean if the curl of a vector field is zero throughout a region?
+\end{exercise}
+\begin{solution}
+\textbf{Meaning.} The field is \textbf{irrotational} on the region: a small paddle wheel placed at any point, with its axis in any direction \(\vb{n}\), does not spin, because the spin \((\nabla \times \vb{F}) \cdot \vb{n} = \vb{0} \cdot \vb{n} = 0\).
+
+\textbf{Connection with conservative fields.} Every conservative field with a potential that has continuous second partial derivatives has zero curl (Theorem 17.11). Conversely (proved with Stokes' Theorem in Section 17.7), if the curl is zero on a connected and simply connected open region and the components have continuous first partial derivatives there, the field is conservative on that region. Then line integrals depend only on the endpoints and circulation on closed curves is 0.
+
+\[
+\boxed{\nabla \times \vb{F} = \vb{0} \text{ on } D: \ \vb{F} \text{ is irrotational (no spin); on a simply connected region it is conservative}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 7
+\begin{exercise}{7}
+What is the value of \(\nabla \cdot (\nabla \times \vb{F})\)?
+\end{exercise}
+\begin{solution}
+\textbf{Theorem used.} Theorem 17.12 (divergence of a curl). \emph{Hypothesis:} the components \(f, g, h\) of \(\vb{F}\) have continuous second partial derivatives.
+
+\textbf{Computation.} With \(\nabla \times \vb{F} = \ang{h_y - g_z, f_z - h_x, g_x - f_y}\),
+
+\[
+\nabla \cdot (\nabla \times \vb{F}) = (h_y - g_z)_x + (f_z - h_x)_y + (g_x - f_y)_z = h_{yx} - g_{zx} + f_{zy} - h_{xy} + g_{xz} - f_{yz} .
+\]
+
+Grouping equal mixed partials, \((h_{yx} - h_{xy}) + (g_{xz} - g_{zx}) + (f_{zy} - f_{yz}) = 0 + 0 + 0\) by Clairaut's Theorem.
+
+\[
+\boxed{\nabla \cdot (\nabla \times \vb{F}) = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 8
+\begin{exercise}{8}
+What is the value of \(\nabla \times \nabla u\)?
+\end{exercise}
+\begin{solution}
+\textbf{Theorem used.} Theorem 17.11 (curl of a gradient). \emph{Hypothesis:} \(u\) has continuous second partial derivatives.
+
+\textbf{Computation.} With \(\nabla u = \ang{u_x, u_y, u_z}\) as \(\ang{f, g, h}\):
+
+\[
+\nabla \times \nabla u = \ang{(u_z)_y - (u_y)_z,\ (u_x)_z - (u_z)_x,\ (u_y)_x - (u_x)_y} = \ang{u_{zy} - u_{yz},\ u_{xz} - u_{zx},\ u_{yx} - u_{xy}} .
+\]
+
+Each entry is 0 because the mixed partial derivatives are equal (Clairaut's Theorem).
+
+\[
+\boxed{\nabla \times \nabla u = \vb{0} \ \text{(the zero vector)}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 9--16}
+For \(\vb{F} = \ang{f, g, h}\), compute the three partial derivatives \(f_x\), \(g_y\), \(h_z\) (each component with respect to its own variable) and add them: \(\nabla \cdot \vb{F} = f_x + g_y + h_z\). While differentiating with respect to one variable, the other two are constants.
+
+% ---------------------------------------------------------------- 9
+\begin{exercise}{9}
+Find the divergence of \(\vb{F} = \ang{2x, 4y, -3z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = 2x\), \(g = 4y\), \(h = -3z\).
+
+\textbf{Partial derivatives.}
+
+\[
+\pd{f}{x} = 2, \qquad \pd{g}{y} = 4, \qquad \pd{h}{z} = -3 .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 2 + 4 + (-3) = 3 .
+\]
+
+\[
+\boxed{\nabla \cdot \vb{F} = 3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 10
+\begin{exercise}{10}
+Find the divergence of \(\vb{F} = \ang{-2y, 3x, z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = -2y\), \(g = 3x\), \(h = z\).
+
+\textbf{Partial derivatives.} \(f = -2y\) does not contain \(x\), and \(g = 3x\) does not contain \(y\), so
+
+\[
+\pd{f}{x} = 0, \qquad \pd{g}{y} = 0, \qquad \pd{h}{z} = 1 .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 0 + 0 + 1 = 1 .
+\]
+
+The rotation part \(\ang{-2y, 3x}\) contributes nothing; only the vertical component \(z\) spreads the flow.
+
+\[
+\boxed{\nabla \cdot \vb{F} = 1}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 11
+\begin{exercise}{11}
+Find the divergence of \(\vb{F} = \ang{12x, -6y, -6z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = 12x\), \(g = -6y\), \(h = -6z\).
+
+\textbf{Partial derivatives.}
+
+\[
+\pd{f}{x} = 12, \qquad \pd{g}{y} = -6, \qquad \pd{h}{z} = -6 .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 12 - 6 - 6 = 0 .
+\]
+
+So \(\vb{F}\) is source free: the stretching in the \(x\)-direction is exactly balanced by the compression in the \(y\)- and \(z\)-directions.
+
+\[
+\boxed{\nabla \cdot \vb{F} = 0 \ \text{(source free)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 12
+\begin{exercise}{12}
+Find the divergence of \(\vb{F} = \ang{x^2 yz, -xy^2 z, -xyz^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x^2 yz\), \(g = -xy^2 z\), \(h = -xyz^2\).
+
+\textbf{Partial derivatives.} In each case the two other variables are constants:
+
+\[
+\pd{f}{x} = 2x \cdot yz = 2xyz, \qquad \pd{g}{y} = -x \cdot 2y \cdot z = -2xyz, \qquad \pd{h}{z} = -xy \cdot 2z = -2xyz .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 2xyz - 2xyz - 2xyz = -2xyz .
+\]
+
+\[
+\boxed{\nabla \cdot \vb{F} = -2xyz}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 13
+\begin{exercise}{13}
+Find the divergence of \(\vb{F} = \ang{x^2 - y^2, y^2 - z^2, z^2 - x^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x^2 - y^2\), \(g = y^2 - z^2\), \(h = z^2 - x^2\).
+
+\textbf{Partial derivatives.} The terms \(-y^2\), \(-z^2\), \(-x^2\) do not contain the variable of differentiation, so their derivatives are 0:
+
+\[
+\pd{f}{x} = 2x, \qquad \pd{g}{y} = 2y, \qquad \pd{h}{z} = 2z .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 2x + 2y + 2z = 2(x + y + z) .
+\]
+
+\[
+\boxed{\nabla \cdot \vb{F} = 2(x + y + z)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 14
+\begin{exercise}{14}
+Find the divergence of \(\vb{F} = \ang{e^{-x + y}, e^{-y + z}, e^{-z + x}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = e^{-x + y}\), \(g = e^{-y + z}\), \(h = e^{-z + x}\).
+
+\textbf{Partial derivatives.} Chain Rule: the derivative of \(e^{u}\) is \(e^{u}\) times the derivative of the exponent \(u\).
+
+\[
+\pd{f}{x} = e^{-x + y} \cdot (-1), \qquad \pd{g}{y} = e^{-y + z} \cdot (-1), \qquad \pd{h}{z} = e^{-z + x} \cdot (-1) .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = -e^{-x + y} - e^{-y + z} - e^{-z + x} .
+\]
+
+Every term is negative, so the divergence is negative at every point (every point is a sink).
+
+\[
+\boxed{\nabla \cdot \vb{F} = -\bigl(e^{-x + y} + e^{-y + z} + e^{-z + x}\bigr)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 15
+\begin{exercise}{15}
+Find the divergence of \(\vb{F} = \dfrac{\ang{x, y, z}}{1 + x^2 + y^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} Write \(D = 1 + x^2 + y^2\) (always at least 1, so \(\vb{F}\) is defined everywhere). Then \(f = \dfrac{x}{D}\), \(g = \dfrac{y}{D}\), \(h = \dfrac{z}{D}\). Note \(D_x = 2x\), \(D_y = 2y\), \(D_z = 0\).
+
+\textbf{\(f_x\) by the Quotient Rule.}
+
+\[
+\pd{f}{x} = \frac{1 \cdot D - x \cdot D_x}{D^2} = \frac{(1 + x^2 + y^2) - 2x^2}{D^2} = \frac{1 - x^2 + y^2}{D^2} .
+\]
+
+\textbf{\(g_y\) by the Quotient Rule.}
+
+\[
+\pd{g}{y} = \frac{1 \cdot D - y \cdot D_y}{D^2} = \frac{(1 + x^2 + y^2) - 2y^2}{D^2} = \frac{1 + x^2 - y^2}{D^2} .
+\]
+
+\textbf{\(h_z\).} \(D\) does not contain \(z\), so \(h = z \cdot \frac{1}{D}\) has
+
+\[
+\pd{h}{z} = \frac{1}{D} = \frac{D}{D^2} = \frac{1 + x^2 + y^2}{D^2} .
+\]
+
+\textbf{Divergence.} Add the three numerators over the common denominator \(D^2\):
+
+\[
+\nabla \cdot \vb{F} = \frac{(1 - x^2 + y^2) + (1 + x^2 - y^2) + (1 + x^2 + y^2)}{D^2} = \frac{3 + x^2 + y^2}{(1 + x^2 + y^2)^2} .
+\]
+
+\[
+\boxed{\nabla \cdot \vb{F} = \frac{3 + x^2 + y^2}{(1 + x^2 + y^2)^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 16
+\begin{exercise}{16}
+Find the divergence of \(\vb{F} = \ang{yz \sin x, xz \cos y, xy \cos z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = yz \sin x\), \(g = xz \cos y\), \(h = xy \cos z\).
+
+\textbf{Partial derivatives.} In \(f\) the factor \(yz\) is a constant for \(\partial/\partial x\); in \(g\) the factor \(xz\) is a constant for \(\partial/\partial y\); in \(h\) the factor \(xy\) is a constant for \(\partial/\partial z\):
+
+\[
+\pd{f}{x} = yz \cos x, \qquad \pd{g}{y} = xz \cdot (-\sin y) = -xz \sin y, \qquad \pd{h}{z} = xy \cdot (-\sin z) = -xy \sin z .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = yz \cos x - xz \sin y - xy \sin z .
+\]
+
+\[
+\boxed{\nabla \cdot \vb{F} = yz \cos x - xz \sin y - xy \sin z}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 17--20}
+Write \(\rho = \norm{\vb{r}} = \sqrt{x^2 + y^2 + z^2}\), so \(\rho^2 = x^2 + y^2 + z^2\). Each field has the form \(\vb{F} = \rho^{-p}\ang{x, y, z}\), so \(f = x \rho^{-p}\), \(g = y\rho^{-p}\), \(h = z\rho^{-p}\).
+
+\textbf{One derivative does all the work.} By the Chain Rule,
+
+\[
+\pd{}{x} \rho^{-p} = \pd{}{x} (\rho^2)^{-p/2} = -\frac{p}{2} (\rho^2)^{-p/2 - 1} \cdot 2x = -p\, x\, \rho^{-p - 2} .
+\]
+
+In each exercise below the derivative is done with the specific \(p\); the \(y\)- and \(z\)-derivatives come out of the same computation with \(x\) replaced by \(y\) or by \(z\), because \(\rho\) treats the three variables the same way. The fields are defined where \(\vb{r} \ne \vb{0}\) (in Exercise 20 everywhere). Finally, compare with Theorem 17.10: \(\nabla \cdot (\vb{r}/\norm{\vb{r}}^p) = (3 - p)/\norm{\vb{r}}^p\).
+
+% ---------------------------------------------------------------- 17
+\begin{exercise}{17}
+Divergence of \(\vb{F} = \dfrac{\ang{x, y, z}}{x^2 + y^2 + z^2} = \dfrac{\vb{r}}{\norm{\vb{r}}^2}\), in terms of \(\vb{r}\) and \(\norm{\vb{r}}\); compare with Theorem 17.10.
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = \dfrac{x}{\rho^2}\), \(g = \dfrac{y}{\rho^2}\), \(h = \dfrac{z}{\rho^2}\), with \(\rho^2 = x^2 + y^2 + z^2\), \(\vb{r} \ne \vb{0}\).
+
+\textbf{\(f_x\) by the Quotient Rule} (\(\partial(\rho^2)/\partial x = 2x\)):
+
+\[
+\pd{f}{x} = \frac{1 \cdot \rho^2 - x \cdot 2x}{\rho^4} = \frac{\rho^2 - 2x^2}{\rho^4} .
+\]
+
+\textbf{\(g_y\) and \(h_z\).} The same computation with \(y\) (using \(\partial(\rho^2)/\partial y = 2y\)) and with \(z\) (using \(\partial(\rho^2)/\partial z = 2z\)) gives
+
+\[
+\pd{g}{y} = \frac{\rho^2 - 2y^2}{\rho^4}, \qquad \pd{h}{z} = \frac{\rho^2 - 2z^2}{\rho^4} .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = \frac{3\rho^2 - 2(x^2 + y^2 + z^2)}{\rho^4} = \frac{3\rho^2 - 2\rho^2}{\rho^4} = \frac{\rho^2}{\rho^4} = \frac{1}{\rho^2} .
+\]
+
+\textbf{Check with Theorem 17.10.} Here \(p = 2\): \(\dfrac{3 - 2}{\norm{\vb{r}}^2} = \dfrac{1}{\norm{\vb{r}}^2}\). They agree.
+
+\[
+\boxed{\nabla \cdot \vb{F} = \frac{1}{\norm{\vb{r}}^2} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 18
+\begin{exercise}{18}
+Divergence of \(\vb{F} = \dfrac{\ang{x, y, z}}{(x^2 + y^2 + z^2)^{3/2}} = \dfrac{\vb{r}}{\norm{\vb{r}}^3}\), in terms of \(\vb{r}\) and \(\norm{\vb{r}}\); compare with Theorem 17.10.
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x \rho^{-3} = x(\rho^2)^{-3/2}\), and \(g\), \(h\) with \(y\), \(z\) in place of \(x\); \(\vb{r} \ne \vb{0}\).
+
+\textbf{\(f_x\) by the Product Rule and the Chain Rule.}
+
+\[
+\pd{f}{x} = 1 \cdot (\rho^2)^{-3/2} + x \cdot \Bigl(-\frac32\Bigr)(\rho^2)^{-5/2} \cdot 2x = \rho^{-3} - 3x^2 \rho^{-5} .
+\]
+
+\textbf{\(g_y\) and \(h_z\).} The same steps with \(y\) and with \(z\):
+
+\[
+\pd{g}{y} = \rho^{-3} - 3y^2 \rho^{-5}, \qquad \pd{h}{z} = \rho^{-3} - 3z^2 \rho^{-5} .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 3\rho^{-3} - 3(x^2 + y^2 + z^2)\rho^{-5} = 3\rho^{-3} - 3\rho^2 \rho^{-5} = 3\rho^{-3} - 3\rho^{-3} = 0 .
+\]
+
+\textbf{Check with Theorem 17.10.} \(p = 3\): \(\dfrac{3 - 3}{\norm{\vb{r}}^3} = 0\). They agree: the inverse square field is source free away from the origin.
+
+\[
+\boxed{\nabla \cdot \vb{F} = 0 \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 19
+\begin{exercise}{19}
+Divergence of \(\vb{F} = \dfrac{\ang{x, y, z}}{(x^2 + y^2 + z^2)^{2}} = \dfrac{\vb{r}}{\norm{\vb{r}}^4}\), in terms of \(\vb{r}\) and \(\norm{\vb{r}}\); compare with Theorem 17.10.
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x(\rho^2)^{-2}\), and \(g\), \(h\) with \(y\), \(z\) in place of \(x\); \(\vb{r} \ne \vb{0}\).
+
+\textbf{\(f_x\) by the Product Rule and the Chain Rule.}
+
+\[
+\pd{f}{x} = 1 \cdot (\rho^2)^{-2} + x \cdot (-2)(\rho^2)^{-3} \cdot 2x = \rho^{-4} - 4x^2 \rho^{-6} .
+\]
+
+\textbf{\(g_y\) and \(h_z\).} The same steps with \(y\) and with \(z\):
+
+\[
+\pd{g}{y} = \rho^{-4} - 4y^2 \rho^{-6}, \qquad \pd{h}{z} = \rho^{-4} - 4z^2 \rho^{-6} .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 3\rho^{-4} - 4(x^2 + y^2 + z^2)\rho^{-6} = 3\rho^{-4} - 4\rho^{-4} = -\rho^{-4} .
+\]
+
+\textbf{Check with Theorem 17.10.} \(p = 4\): \(\dfrac{3 - 4}{\norm{\vb{r}}^4} = -\dfrac{1}{\norm{\vb{r}}^4}\). They agree.
+
+\[
+\boxed{\nabla \cdot \vb{F} = -\frac{1}{\norm{\vb{r}}^4} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 20
+\begin{exercise}{20}
+Divergence of \(\vb{F} = \ang{x, y, z}(x^2 + y^2 + z^2) = \vb{r}\norm{\vb{r}}^2\), in terms of \(\vb{r}\) and \(\norm{\vb{r}}\); compare with Theorem 17.10.
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x(x^2 + y^2 + z^2) = x\rho^2\), and \(g = y\rho^2\), \(h = z\rho^2\). These are polynomials, defined everywhere.
+
+\textbf{\(f_x\) by the Product Rule.}
+
+\[
+\pd{f}{x} = 1 \cdot \rho^2 + x \cdot 2x = \rho^2 + 2x^2 .
+\]
+
+\textbf{\(g_y\) and \(h_z\).} The same steps with \(y\) and with \(z\):
+
+\[
+\pd{g}{y} = \rho^2 + 2y^2, \qquad \pd{h}{z} = \rho^2 + 2z^2 .
+\]
+
+\textbf{Divergence.}
+
+\[
+\nabla \cdot \vb{F} = 3\rho^2 + 2(x^2 + y^2 + z^2) = 3\rho^2 + 2\rho^2 = 5\rho^2 .
+\]
+
+\textbf{Check with Theorem 17.10.} \(\vb{r}\norm{\vb{r}}^2 = \vb{r}/\norm{\vb{r}}^{-2}\), so \(p = -2\): \(\dfrac{3 - (-2)}{\norm{\vb{r}}^{-2}} = 5\norm{\vb{r}}^2\). They agree.
+
+\[
+\boxed{\nabla \cdot \vb{F} = 5\norm{\vb{r}}^2}
+\]
+\end{solution}
+
+\subsection*{Setting for Exercises 21--22}
+\(C\) is the circle \(x^2 + y^2 = 4\) (radius 2, center the origin), oriented counterclockwise. On \(C\) the outward unit normal is \(\vb{n} = \ang{x, y}/2\), so the field points \textbf{outward} where \(\vb{F} \cdot \vb{n} > 0\) and \textbf{inward} where \(\vb{F} \cdot \vb{n} < 0\). With \(x = 2\cos t\), \(y = 2\sin t\), \(0 \le t \le 2\pi\), the arc length element is \(ds = 2 \dd t\).
+
+The figures are my own drawings of the given fields (arrows computed from the formulas), with the circle and the points \(P\) and \(Q\).
+
+% ---------------------------------------------------------------- 21
+\begin{exercise}{21}
+\(\vb{F} = \ang{x, x + y}\), \(C\): \(x^2 + y^2 = 4\), \(P(-1, 1)\), \(Q(1, 1)\). (a) From the graph, is the divergence positive or negative at \(P\) and \(Q\)? (b) Compute it. (c) Where on \(C\) is the flux outward, inward? (d) Is the net outward flux positive or negative?
+\end{exercise}
+\begin{solution}
+\begin{center}
+  \input{../figures/17-5-ex21}
+\end{center}
+
+\textbf{(a) Reading the graph.} The divergence is \(f_x + g_y\). Near both \(P\) and \(Q\):
+
+\begin{itemize}
+\item moving to the right, the horizontal parts of the arrows change from more negative to more positive (the arrows lean more to the right), so \(f_x > 0\);
+\item moving up, the vertical parts of the arrows increase (the arrows lean more upward), so \(g_y > 0\).
+\end{itemize}
+
+Both effects point the same way, so the graph suggests a \textbf{positive} divergence at \(P\) and at \(Q\).
+
+\textbf{(b) Divergence.} \(f = x\), \(g = x + y\):
+
+\[
+\nabla \cdot \vb{F} = \pd{}{x}(x) + \pd{}{y}(x + y) = 1 + 1 = 2 .
+\]
+
+The divergence is 2 at every point, in particular at \(P\) and at \(Q\). This confirms (a).
+
+\textbf{(c) Outward or inward on \(C\).} With \(\vb{n} = \ang{x, y}/2\),
+
+\[
+\vb{F} \cdot \vb{n} = \frac{x \cdot x + (x + y) \cdot y}{2} = \frac{x^2 + xy + y^2}{2} .
+\]
+
+On \(C\), \(x = 2\cos t\), \(y = 2\sin t\):
+
+\[
+x^2 + xy + y^2 = 4\cos^2 t + 4\sin t \cos t + 4\sin^2 t = 4 + 4 \sin t \cos t = 4 + 2\sin 2t .
+\]
+
+Since \(\sin 2t \ge -1\), this is at least \(4 - 2 = 2 > 0\). So \(\vb{F} \cdot \vb{n} \ge 1 > 0\) at every point of \(C\): the flux is \textbf{outward on all of \(C\)} and \textbf{inward nowhere}.
+
+\textbf{(d) Net outward flux.} By the flux form of Green's Theorem (hypotheses: \(C\) is a simple closed smooth curve, counterclockwise, enclosing the disk \(R\) of radius 2; \(f\) and \(g\) are polynomials, so their partials are continuous on \(R\)):
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \iint_R \nabla \cdot \vb{F} \dd A = \iint_R 2 \dd A = 2 \cdot \pi (2)^2 = 8\pi .
+\]
+
+\textbf{Check with the line integral.} Using (c) and \(ds = 2 \dd t\):
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \int_0^{2\pi} \frac{4 + 2\sin 2t}{2} \cdot 2 \dd t = \int_0^{2\pi} (4 + 2\sin 2t) \dd t = \Bigl[4t - \cos 2t\Bigr]_0^{2\pi} = (8\pi - 1) - (0 - 1) = 8\pi .
+\]
+
+\[
+\boxed{\begin{gathered}\text{(a), (b) positive at } P \text{ and } Q: \ \nabla \cdot \vb{F} = 2; \\ \text{(c) outward on all of } C; \quad \text{(d) net outward flux } 8\pi > 0\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 22
+\begin{exercise}{22}
+\(\vb{F} = \ang{x, y^2}\), \(C\): \(x^2 + y^2 = 4\), \(P(-1, 1)\), \(Q(-1, -1)\). (a) From the graph, is the divergence positive or negative at \(P\) and \(Q\)? (b) Compute it. (c) Where on \(C\) is the flux outward, inward? (d) Is the net outward flux positive or negative?
+\end{exercise}
+\begin{solution}
+\begin{center}
+  \input{../figures/17-5-ex22}
+\end{center}
+
+\textbf{(a) Reading the graph.} The divergence is \(f_x + g_y\), with \(f = x\), \(g = y^2\).
+
+\begin{itemize}
+\item *At \(P(-1, 1)\):* moving right, the horizontal parts grow (from pointing left to pointing right), so \(f_x > 0\); moving up (\(y > 0\)), the upward arrows get longer, so \(g_y > 0\). The graph suggests a \textbf{positive} divergence at \(P\).
+\item *At \(Q(-1, -1)\):* moving right, again \(f_x > 0\). Moving up from \(y = -1\) toward \(y = 0\), the upward arrows get \textbf{shorter} quickly (they have length about \(y^2\)), so \(g_y < 0\). In the figure the shrinking of the vertical parts is stronger than the slow growth of the horizontal parts, which suggests a \textbf{negative} divergence at \(Q\).
+\end{itemize}
+
+\textbf{(b) Divergence.}
+
+\[
+\nabla \cdot \vb{F} = \pd{}{x}(x) + \pd{}{y}(y^2) = 1 + 2y .
+\]
+
+At \(P(-1, 1)\): \(1 + 2(1) = 3 > 0\). At \(Q(-1, -1)\): \(1 + 2(-1) = -1 < 0\). This confirms (a). (In general the divergence is positive above the line \(y = -\tfrac12\) and negative below it.)
+
+\textbf{(c) Outward or inward on \(C\).} With \(\vb{n} = \ang{x, y}/2\),
+
+\[
+\vb{F} \cdot \vb{n} = \frac{x \cdot x + y^2 \cdot y}{2} = \frac{x^2 + y^3}{2} .
+\]
+
+On \(C\), \(x^2 = 4 - y^2\), so \(\vb{F} \cdot \vb{n} = \tfrac12 h(y)\) with
+
+\[
+h(y) = y^3 - y^2 + 4, \qquad -2 \le y \le 2 .
+\]
+
+*Where is \(h\) zero?* \(h'(y) = 3y^2 - 2y = y(3y - 2)\), so \(h\) increases on \([-2, 0]\), decreases on \([0, \tfrac23]\) and increases on \([\tfrac23, 2]\). Its smallest value on \([0, 2]\) is \(h(\tfrac23) = \tfrac{8}{27} - \tfrac{4}{9} + 4 = \tfrac{104}{27} > 0\). On \([-2, 0]\) it increases from \(h(-2) = -8 - 4 + 4 = -8\) to \(h(0) = 4\), so it has exactly one zero \(y_0\) there; \(h(-1) = -1 - 1 + 4 = 2 > 0\) puts it in \((-2, -1)\). The cubic has no rational root (the candidates \(\pm1, \pm2, \pm4\) all fail), and Cardano's formula gives
+
+\[
+y_0 = \frac13 - \frac13\Bigl(\sqrt[3]{53 + 6\sqrt{78}} + \sqrt[3]{53 - 6\sqrt{78}}\Bigr) \approx -1.314 .
+\]
+
+The matching points of \(C\) have \(x = \pm\sqrt{4 - y_0^2} \approx \pm 1.507\).
+
+\emph{Conclusion:} \(h(y) < 0\) for \(-2 \le y < y_0\) and \(h(y) > 0\) for \(y_0 < y \le 2\). So the flux is \textbf{inward on the bottom arc} of \(C\) below \(y = y_0 \approx -1.314\) (between about \((-1.507, -1.314)\) and \((1.507, -1.314)\), passing through \((0, -2)\)), and \textbf{outward on the rest} of \(C\).
+
+\textbf{(d) Net outward flux.} By the flux form of Green's Theorem (same hypotheses as in Exercise 21: \(C\) simple, closed, smooth, counterclockwise; \(f = x\), \(g = y^2\) have continuous partials on the disk \(R\)):
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \iint_R (1 + 2y) \dd A = \iint_R 1 \dd A + 2\iint_R y \dd A .
+\]
+
+The first integral is the area \(\pi (2)^2 = 4\pi\). The second is 0: in polar coordinates \(\iint_R y \dd A = \int_0^{2\pi} \int_0^2 (r \sin\theta)\, r \dd r \dd \theta = \Bigl(\int_0^{2\pi} \sin\theta \dd\theta\Bigr)\Bigl(\int_0^2 r^2 \dd r\Bigr) = 0 \cdot \tfrac83 = 0\). So the net outward flux is \(4\pi\).
+
+\textbf{Check with the line integral.} On \(C\), \(\vb{F} \cdot \vb{n} = \tfrac12(4\cos^2 t + 8 \sin^3 t) = 2\cos^2 t + 4\sin^3 t\) and \(ds = 2 \dd t\):
+
+\[
+\oint_C \vb{F} \cdot \vb{n} \dd s = \int_0^{2\pi} (4\cos^2 t + 8\sin^3 t) \dd t = 4 \cdot \pi + 8 \cdot 0 = 4\pi ,
+\]
+
+using \(\int_0^{2\pi} \cos^2 t \dd t = \int_0^{2\pi} \frac{1 + \cos 2t}{2} \dd t = \pi\) and \(\int_0^{2\pi} \sin^3 t \dd t = \int_0^{2\pi} (1 - \cos^2 t)\sin t \dd t = \Bigl[-\cos t + \tfrac13\cos^3 t\Bigr]_0^{2\pi} = 0\).
+
+\[
+\boxed{\begin{gathered}\text{(b) } \nabla \cdot \vb{F} = 1 + 2y: \ 3 \text{ at } P, \ -1 \text{ at } Q; \\ \text{(c) inward for } y < y_0 \approx -1.314, \text{ outward elsewhere}; \quad \text{(d) } 4\pi > 0\end{gathered}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 23--26}
+Each field is \(\vb{F} = \vb{a} \times \vb{r}\) with a constant vector \(\vb{a}\) (the axis of rotation) and \(\vb{r} = \ang{x, y, z}\).
+
+1. \textbf{Field.} Expand the cross product as a determinant with rows \(\vb{i}, \vb{j}, \vb{k}\); \(a_1, a_2, a_3\); \(x, y, z\).
+2. \textbf{(a) Curl.} Compute \(\ang{h_y - g_z,\ f_z - h_x,\ g_x - f_y}\) and compare with \(\vb{a}\). The key formula predicts \(\nabla \times \vb{F} = 2\vb{a}\): same direction as the axis.
+3. \textbf{(b) Magnitude.} \(\norm{\nabla \times \vb{F}} = 2\norm{\vb{a}}\), twice the angular speed of the rotation.
+
+% ---------------------------------------------------------------- 23
+\begin{exercise}{23}
+\(\vb{F} = \ang{1, 0, 0} \times \vb{r}\), \(\vb{r} = \ang{x, y, z}\). (a) Compute the curl and verify it has the direction of the axis of rotation. (b) Compute its magnitude.
+\end{exercise}
+\begin{solution}
+\textbf{Field.} With \(\vb{a} = \ang{1, 0, 0}\):
+
+\[
+\begin{aligned}
+\vb{F} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & 0 & 0 \\ x & y & z \end{vmatrix} = \begin{vmatrix} 0 & 0 \\ y & z \end{vmatrix}\vb{i} - \begin{vmatrix} 1 & 0 \\ x & z \end{vmatrix}\vb{j} + \begin{vmatrix} 1 & 0 \\ x & y \end{vmatrix}\vb{k} \\
+&= (0 - 0)\vb{i} - (z - 0)\vb{j} + (y - 0)\vb{k} = \ang{0, -z, y} .
+\end{aligned}
+\]
+
+So \(f = 0\), \(g = -z\), \(h = y\).
+
+\textbf{(a) Curl.}
+
+\[
+\begin{aligned}
+\pd{h}{y} - \pd{g}{z} &= 1 - (-1) = 2, \\
+\pd{f}{z} - \pd{h}{x} &= 0 - 0 = 0, \\
+\pd{g}{x} - \pd{f}{y} &= 0 - 0 = 0 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{F} = \ang{2, 0, 0} = 2\ang{1, 0, 0} = 2\vb{a}\). It is a positive multiple of \(\vb{a}\), so it has the direction of the axis of rotation (the \(x\)-axis).
+
+\textbf{(b) Magnitude.}
+
+\[
+\norm{\nabla \times \vb{F}} = \sqrt{2^2 + 0^2 + 0^2} = 2 .
+\]
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{2, 0, 0} = 2\vb{a}, \qquad \norm{\nabla \times \vb{F}} = 2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 24
+\begin{exercise}{24}
+\(\vb{F} = \ang{1, -1, 0} \times \vb{r}\), \(\vb{r} = \ang{x, y, z}\). (a) Compute the curl and verify it has the direction of the axis of rotation. (b) Compute its magnitude.
+\end{exercise}
+\begin{solution}
+\textbf{Field.} With \(\vb{a} = \ang{1, -1, 0}\):
+
+\[
+\begin{aligned}
+\vb{F} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & -1 & 0 \\ x & y & z \end{vmatrix} = \begin{vmatrix} -1 & 0 \\ y & z \end{vmatrix}\vb{i} - \begin{vmatrix} 1 & 0 \\ x & z \end{vmatrix}\vb{j} + \begin{vmatrix} 1 & -1 \\ x & y \end{vmatrix}\vb{k} \\
+&= (-z - 0)\vb{i} - (z - 0)\vb{j} + (y + x)\vb{k} = \ang{-z, -z, x + y} .
+\end{aligned}
+\]
+
+So \(f = -z\), \(g = -z\), \(h = x + y\).
+
+\textbf{(a) Curl.}
+
+\[
+\begin{aligned}
+\pd{h}{y} - \pd{g}{z} &= 1 - (-1) = 2, \\
+\pd{f}{z} - \pd{h}{x} &= -1 - 1 = -2, \\
+\pd{g}{x} - \pd{f}{y} &= 0 - 0 = 0 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{F} = \ang{2, -2, 0} = 2\ang{1, -1, 0} = 2\vb{a}\), a positive multiple of the axis \(\vb{a}\).
+
+\textbf{(b) Magnitude.}
+
+\[
+\norm{\nabla \times \vb{F}} = \sqrt{2^2 + (-2)^2 + 0^2} = \sqrt{8} = 2\sqrt2 .
+\]
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{2, -2, 0} = 2\vb{a}, \qquad \norm{\nabla \times \vb{F}} = 2\sqrt2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 25
+\begin{exercise}{25}
+\(\vb{F} = \ang{1, -1, 1} \times \vb{r}\), \(\vb{r} = \ang{x, y, z}\). (a) Compute the curl and verify it has the direction of the axis of rotation. (b) Compute its magnitude.
+\end{exercise}
+\begin{solution}
+\textbf{Field.} With \(\vb{a} = \ang{1, -1, 1}\):
+
+\[
+\begin{aligned}
+\vb{F} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & -1 & 1 \\ x & y & z \end{vmatrix} = \begin{vmatrix} -1 & 1 \\ y & z \end{vmatrix}\vb{i} - \begin{vmatrix} 1 & 1 \\ x & z \end{vmatrix}\vb{j} + \begin{vmatrix} 1 & -1 \\ x & y \end{vmatrix}\vb{k} \\
+&= (-z - y)\vb{i} - (z - x)\vb{j} + (y + x)\vb{k} = \ang{-y - z,\ x - z,\ x + y} .
+\end{aligned}
+\]
+
+So \(f = -y - z\), \(g = x - z\), \(h = x + y\).
+
+\textbf{(a) Curl.}
+
+\[
+\begin{aligned}
+\pd{h}{y} - \pd{g}{z} &= 1 - (-1) = 2, \\
+\pd{f}{z} - \pd{h}{x} &= -1 - 1 = -2, \\
+\pd{g}{x} - \pd{f}{y} &= 1 - (-1) = 2 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{F} = \ang{2, -2, 2} = 2\ang{1, -1, 1} = 2\vb{a}\), a positive multiple of the axis \(\vb{a}\).
+
+\textbf{(b) Magnitude.}
+
+\[
+\norm{\nabla \times \vb{F}} = \sqrt{2^2 + (-2)^2 + 2^2} = \sqrt{12} = 2\sqrt3 .
+\]
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{2, -2, 2} = 2\vb{a}, \qquad \norm{\nabla \times \vb{F}} = 2\sqrt3}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 26
+\begin{exercise}{26}
+\(\vb{F} = \ang{1, -2, -3} \times \vb{r}\), \(\vb{r} = \ang{x, y, z}\). (a) Compute the curl and verify it has the direction of the axis of rotation. (b) Compute its magnitude.
+\end{exercise}
+\begin{solution}
+\textbf{Field.} With \(\vb{a} = \ang{1, -2, -3}\):
+
+\[
+\begin{aligned}
+\vb{F} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ 1 & -2 & -3 \\ x & y & z \end{vmatrix} = \begin{vmatrix} -2 & -3 \\ y & z \end{vmatrix}\vb{i} - \begin{vmatrix} 1 & -3 \\ x & z \end{vmatrix}\vb{j} + \begin{vmatrix} 1 & -2 \\ x & y \end{vmatrix}\vb{k} \\
+&= (-2z + 3y)\vb{i} - (z + 3x)\vb{j} + (y + 2x)\vb{k} .
+\end{aligned}
+\]
+
+So \(\vb{F} = \ang{3y - 2z,\ -3x - z,\ 2x + y}\): \(f = 3y - 2z\), \(g = -3x - z\), \(h = 2x + y\).
+
+\textbf{(a) Curl.}
+
+\[
+\begin{aligned}
+\pd{h}{y} - \pd{g}{z} &= 1 - (-1) = 2, \\
+\pd{f}{z} - \pd{h}{x} &= -2 - 2 = -4, \\
+\pd{g}{x} - \pd{f}{y} &= -3 - 3 = -6 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{F} = \ang{2, -4, -6} = 2\ang{1, -2, -3} = 2\vb{a}\), a positive multiple of the axis \(\vb{a}\).
+
+\textbf{(b) Magnitude.}
+
+\[
+\norm{\nabla \times \vb{F}} = \sqrt{2^2 + (-4)^2 + (-6)^2} = \sqrt{4 + 16 + 36} = \sqrt{56} = 2\sqrt{14} .
+\]
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{2, -4, -6} = 2\vb{a}, \qquad \norm{\nabla \times \vb{F}} = 2\sqrt{14} \approx 7.48}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 27--34}
+For \(\vb{F} = \ang{f, g, h}\) list the six partial derivatives that appear in the curl, then form
+
+\[
+\nabla \times \vb{F} = \ang{\pd{h}{y} - \pd{g}{z},\ \pd{f}{z} - \pd{h}{x},\ \pd{g}{x} - \pd{f}{y}} .
+\]
+
+The derivatives \(f_x\), \(g_y\), \(h_z\) (the ones in the divergence) are never needed for the curl.
+
+% ---------------------------------------------------------------- 27
+\begin{exercise}{27}
+Compute the curl of \(\vb{F} = \ang{x^2 - y^2, xy, z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x^2 - y^2\), \(g = xy\), \(h = z\).
+
+\textbf{Partial derivatives needed.}
+
+\[
+h_y = 0, \quad g_z = 0, \quad f_z = 0, \quad h_x = 0, \quad g_x = y, \quad f_y = -2y .
+\]
+
+\textbf{Curl.}
+
+\[
+\begin{aligned}
+h_y - g_z &= 0 - 0 = 0, \\
+f_z - h_x &= 0 - 0 = 0, \\
+g_x - f_y &= y - (-2y) = 3y .
+\end{aligned}
+\]
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{0, 0, 3y}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 28
+\begin{exercise}{28}
+Compute the curl of \(\vb{F} = \ang{0, z^2 - y^2, -yz}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = 0\), \(g = z^2 - y^2\), \(h = -yz\).
+
+\textbf{Partial derivatives needed.}
+
+\[
+h_y = -z, \quad g_z = 2z, \quad f_z = 0, \quad h_x = 0, \quad g_x = 0, \quad f_y = 0 .
+\]
+
+\textbf{Curl.}
+
+\[
+\begin{aligned}
+h_y - g_z &= -z - 2z = -3z, \\
+f_z - h_x &= 0 - 0 = 0, \\
+g_x - f_y &= 0 - 0 = 0 .
+\end{aligned}
+\]
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{-3z, 0, 0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 29
+\begin{exercise}{29}
+Compute the curl of \(\vb{F} = \ang{x^2 - z^2, 1, 2xz}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x^2 - z^2\), \(g = 1\), \(h = 2xz\).
+
+\textbf{Partial derivatives needed.}
+
+\[
+h_y = 0, \quad g_z = 0, \quad f_z = -2z, \quad h_x = 2z, \quad g_x = 0, \quad f_y = 0 .
+\]
+
+\textbf{Curl.}
+
+\[
+\begin{aligned}
+h_y - g_z &= 0 - 0 = 0, \\
+f_z - h_x &= -2z - 2z = -4z, \\
+g_x - f_y &= 0 - 0 = 0 .
+\end{aligned}
+\]
+
+\[
+\boxed{\nabla \times \vb{F} = \ang{0, -4z, 0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 30
+\begin{exercise}{30}
+Compute the curl of \(\vb{F} = \vb{r} = \ang{x, y, z}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = x\), \(g = y\), \(h = z\).
+
+\textbf{Partial derivatives needed.} Each component depends only on its own variable, so every ``cross'' derivative is 0:
+
+\[
+h_y = 0, \quad g_z = 0, \quad f_z = 0, \quad h_x = 0, \quad g_x = 0, \quad f_y = 0 .
+\]
+
+\textbf{Curl.}
+
+\[
+\nabla \times \vb{F} = \ang{0 - 0,\ 0 - 0,\ 0 - 0} = \ang{0, 0, 0} .
+\]
+
+The radial field is irrotational. (It is also a gradient: \(\vb{r} = \nabla\bigl(\tfrac12(x^2 + y^2 + z^2)\bigr)\), so Theorem 17.11 predicts this.)
+
+\[
+\boxed{\nabla \times \vb{r} = \vb{0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 31
+\begin{exercise}{31}
+Compute the curl of \(\vb{F} = \dfrac{\ang{x, y, z}}{(x^2 + y^2 + z^2)^{3/2}} = \dfrac{\vb{r}}{\norm{\vb{r}}^3}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} With \(\rho^2 = x^2 + y^2 + z^2\) and \(\vb{r} \ne \vb{0}\): \(f = x\rho^{-3}\), \(g = y\rho^{-3}\), \(h = z\rho^{-3}\).
+
+\textbf{One derivative.} By the Chain Rule, \(\pd{}{y}\rho^{-3} = \pd{}{y}(\rho^2)^{-3/2} = -\tfrac32(\rho^2)^{-5/2} \cdot 2y = -3y\rho^{-5}\), and in the same way \(\pd{}{x}\rho^{-3} = -3x\rho^{-5}\), \(\pd{}{z}\rho^{-3} = -3z\rho^{-5}\).
+
+\textbf{Partial derivatives needed.} In \(h = z\rho^{-3}\) the factor \(z\) is a constant for \(\partial/\partial y\), and so on:
+
+\[
+\begin{aligned}
+h_y &= z \cdot (-3y\rho^{-5}) = -3yz\rho^{-5}, & g_z &= y \cdot (-3z\rho^{-5}) = -3yz\rho^{-5}, \\
+f_z &= x \cdot (-3z\rho^{-5}) = -3xz\rho^{-5}, & h_x &= z \cdot (-3x\rho^{-5}) = -3xz\rho^{-5}, \\
+g_x &= y \cdot (-3x\rho^{-5}) = -3xy\rho^{-5}, & f_y &= x \cdot (-3y\rho^{-5}) = -3xy\rho^{-5} .
+\end{aligned}
+\]
+
+\textbf{Curl.} Each pair is equal, so each difference is 0:
+
+\[
+\nabla \times \vb{F} = \ang{-3yz\rho^{-5} + 3yz\rho^{-5},\ -3xz\rho^{-5} + 3xz\rho^{-5},\ -3xy\rho^{-5} + 3xy\rho^{-5}} = \ang{0, 0, 0} .
+\]
+
+The inverse square field is irrotational wherever it is defined. (It is the gradient of \(-1/\norm{\vb{r}}\); compare Exercise 59.)
+
+\[
+\boxed{\nabla \times \vb{F} = \vb{0} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 32
+\begin{exercise}{32}
+Compute the curl of \(\vb{F} = \dfrac{\ang{x, y, z}}{(x^2 + y^2 + z^2)^{1/2}} = \dfrac{\vb{r}}{\norm{\vb{r}}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} With \(\rho^2 = x^2 + y^2 + z^2\) and \(\vb{r} \ne \vb{0}\): \(f = x\rho^{-1}\), \(g = y\rho^{-1}\), \(h = z\rho^{-1}\).
+
+\textbf{One derivative.} \(\pd{}{y}\rho^{-1} = \pd{}{y}(\rho^2)^{-1/2} = -\tfrac12(\rho^2)^{-3/2} \cdot 2y = -y\rho^{-3}\), and in the same way \(\pd{}{x}\rho^{-1} = -x\rho^{-3}\), \(\pd{}{z}\rho^{-1} = -z\rho^{-3}\).
+
+\textbf{Partial derivatives needed.}
+
+\[
+\begin{aligned}
+h_y &= z \cdot (-y\rho^{-3}) = -yz\rho^{-3}, & g_z &= y \cdot (-z\rho^{-3}) = -yz\rho^{-3}, \\
+f_z &= x \cdot (-z\rho^{-3}) = -xz\rho^{-3}, & h_x &= z \cdot (-x\rho^{-3}) = -xz\rho^{-3}, \\
+g_x &= y \cdot (-x\rho^{-3}) = -xy\rho^{-3}, & f_y &= x \cdot (-y\rho^{-3}) = -xy\rho^{-3} .
+\end{aligned}
+\]
+
+\textbf{Curl.} Each pair is equal:
+
+\[
+\nabla \times \vb{F} = \ang{-yz\rho^{-3} + yz\rho^{-3},\ -xz\rho^{-3} + xz\rho^{-3},\ -xy\rho^{-3} + xy\rho^{-3}} = \ang{0, 0, 0} .
+\]
+
+(The field is the gradient of \(\norm{\vb{r}}\), so Theorem 17.11 predicts this.)
+
+\[
+\boxed{\nabla \times \vb{F} = \vb{0} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 33
+\begin{exercise}{33}
+Compute the curl of \(\vb{F} = \ang{z^2 \sin y, xz^2 \cos y, 2xz \sin y}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} \(f = z^2 \sin y\), \(g = xz^2 \cos y\), \(h = 2xz \sin y\).
+
+\textbf{Partial derivatives needed.}
+
+\[
+\begin{aligned}
+h_y &= 2xz \cos y, & g_z &= 2xz \cos y, \\
+f_z &= 2z \sin y, & h_x &= 2z \sin y, \\
+g_x &= z^2 \cos y, & f_y &= z^2 \cos y .
+\end{aligned}
+\]
+
+\textbf{Curl.}
+
+\[
+\nabla \times \vb{F} = \ang{2xz\cos y - 2xz\cos y,\ 2z\sin y - 2z \sin y,\ z^2\cos y - z^2 \cos y} = \ang{0, 0, 0} .
+\]
+
+\textbf{Why.} \(\vb{F}\) is a gradient: for \(\varphi = xz^2 \sin y\), \(\varphi_x = z^2 \sin y\), \(\varphi_y = xz^2 \cos y\), \(\varphi_z = 2xz \sin y\). Theorem 17.11 (\(\varphi\) has continuous second partials) predicts zero curl.
+
+\[
+\boxed{\nabla \times \vb{F} = \vb{0}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 34
+\begin{exercise}{34}
+Compute the curl of \(\vb{F} = \ang{3xz^3 e^{y^2}, 2xz^3 e^{y^2}, 3xz^2 e^{y^2}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components} (as printed). \(f = 3xz^3 e^{y^2}\), \(g = 2xz^3 e^{y^2}\), \(h = 3xz^2 e^{y^2}\). Note \(\pd{}{y} e^{y^2} = 2y e^{y^2}\) (Chain Rule).
+
+\textbf{Partial derivatives needed.}
+
+\[
+\begin{aligned}
+h_y &= 3xz^2 \cdot 2y e^{y^2} = 6xyz^2 e^{y^2}, & g_z &= 2x \cdot 3z^2 e^{y^2} = 6xz^2 e^{y^2}, \\
+f_z &= 3x \cdot 3z^2 e^{y^2} = 9xz^2 e^{y^2}, & h_x &= 3z^2 e^{y^2}, \\
+g_x &= 2z^3 e^{y^2}, & f_y &= 3xz^3 \cdot 2y e^{y^2} = 6xyz^3 e^{y^2} .
+\end{aligned}
+\]
+
+\textbf{Curl.}
+
+\[
+\begin{aligned}
+h_y - g_z &= 6xyz^2 e^{y^2} - 6xz^2 e^{y^2} = 6xz^2(y - 1)e^{y^2}, \\
+f_z - h_x &= 9xz^2 e^{y^2} - 3z^2 e^{y^2} = 3z^2(3x - 1)e^{y^2}, \\
+g_x - f_y &= 2z^3 e^{y^2} - 6xyz^3 e^{y^2} = 2z^3(1 - 3xy)e^{y^2} .
+\end{aligned}
+\]
+
+\textbf{Remark.} The field as printed is not irrotational (for example at \((0, 0, 1)\) the curl is \(\ang{0, -3, 2}\)). The similar-looking field \(\nabla(xz^3 e^{y^2}) = \ang{z^3 e^{y^2}, 2xyz^3 e^{y^2}, 3xz^2 e^{y^2}}\) would have zero curl; the printed field is used here.
+
+\[
+\boxed{\nabla \times \vb{F} = e^{y^2}\ang{6xz^2(y - 1),\ 3z^2(3x - 1),\ 2z^3(1 - 3xy)}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 35--38}
+Write \(\rho = \norm{\vb{r}} = (x^2 + y^2 + z^2)^{1/2}\). A gradient has three components; compute the \(x\)-component with the Chain Rule, using \(\partial(\rho^2)/\partial x = 2x\). Because \(\rho^2\) is symmetric in \(x\), \(y\), \(z\), the same computation with \(y\) (using \(\partial(\rho^2)/\partial y = 2y\)) and with \(z\) gives the other two components; they are written out each time. The formulas hold for \(\vb{r} \ne \vb{0}\). In Exercise 37 the Product Rule for the divergence (Theorem 17.13) is used, as the exercise asks.
+
+% ---------------------------------------------------------------- 35
+\begin{exercise}{35}
+Prove \(\nabla\Bigl(\dfrac{1}{\norm{\vb{r}}^3}\Bigr) = -\dfrac{3\vb{r}}{\norm{\vb{r}}^5}\).
+\end{exercise}
+\begin{solution}
+\textbf{Function.} \(\dfrac{1}{\norm{\vb{r}}^3} = (x^2 + y^2 + z^2)^{-3/2}\), defined for \(\vb{r} \ne \vb{0}\).
+
+\textbf{Components of the gradient} (Chain Rule):
+
+\[
+\begin{aligned}
+\pd{}{x}(x^2 + y^2 + z^2)^{-3/2} &= -\frac32 (x^2 + y^2 + z^2)^{-5/2} \cdot 2x = -\frac{3x}{\norm{\vb{r}}^5}, \\
+\pd{}{y}(x^2 + y^2 + z^2)^{-3/2} &= -\frac32 (x^2 + y^2 + z^2)^{-5/2} \cdot 2y = -\frac{3y}{\norm{\vb{r}}^5}, \\
+\pd{}{z}(x^2 + y^2 + z^2)^{-3/2} &= -\frac32 (x^2 + y^2 + z^2)^{-5/2} \cdot 2z = -\frac{3z}{\norm{\vb{r}}^5} .
+\end{aligned}
+\]
+
+\textbf{Gradient.}
+
+\[
+\nabla\Bigl(\frac{1}{\norm{\vb{r}}^3}\Bigr) = -\frac{3}{\norm{\vb{r}}^5}\ang{x, y, z} = -\frac{3\vb{r}}{\norm{\vb{r}}^5} .
+\]
+
+\[
+\boxed{\nabla\Bigl(\frac{1}{\norm{\vb{r}}^3}\Bigr) = -\frac{3\vb{r}}{\norm{\vb{r}}^5}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 36
+\begin{exercise}{36}
+Prove \(\nabla\Bigl(\dfrac{1}{\norm{\vb{r}}^2}\Bigr) = -\dfrac{2\vb{r}}{\norm{\vb{r}}^4}\).
+\end{exercise}
+\begin{solution}
+\textbf{Function.} \(\dfrac{1}{\norm{\vb{r}}^2} = (x^2 + y^2 + z^2)^{-1}\), defined for \(\vb{r} \ne \vb{0}\).
+
+\textbf{Components of the gradient} (Chain Rule):
+
+\[
+\begin{aligned}
+\pd{}{x}(x^2 + y^2 + z^2)^{-1} &= -(x^2 + y^2 + z^2)^{-2} \cdot 2x = -\frac{2x}{\norm{\vb{r}}^4}, \\
+\pd{}{y}(x^2 + y^2 + z^2)^{-1} &= -(x^2 + y^2 + z^2)^{-2} \cdot 2y = -\frac{2y}{\norm{\vb{r}}^4}, \\
+\pd{}{z}(x^2 + y^2 + z^2)^{-1} &= -(x^2 + y^2 + z^2)^{-2} \cdot 2z = -\frac{2z}{\norm{\vb{r}}^4} .
+\end{aligned}
+\]
+
+\textbf{Gradient.}
+
+\[
+\nabla\Bigl(\frac{1}{\norm{\vb{r}}^2}\Bigr) = -\frac{2}{\norm{\vb{r}}^4}\ang{x, y, z} = -\frac{2\vb{r}}{\norm{\vb{r}}^4} .
+\]
+
+\[
+\boxed{\nabla\Bigl(\frac{1}{\norm{\vb{r}}^2}\Bigr) = -\frac{2\vb{r}}{\norm{\vb{r}}^4}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 37
+\begin{exercise}{37}
+Prove \(\nabla \cdot \nabla\Bigl(\dfrac{1}{\norm{\vb{r}}^2}\Bigr) = \dfrac{2}{\norm{\vb{r}}^4}\) (use Exercise 36).
+\end{exercise}
+\begin{solution}
+\textbf{Step 1: the gradient.} By Exercise 36, \(\nabla\bigl(1/\norm{\vb{r}}^2\bigr) = -2\,\norm{\vb{r}}^{-4}\,\vb{r}\). By linearity of the divergence (constant factor \(-2\)),
+
+\[
+\nabla \cdot \nabla\Bigl(\frac{1}{\norm{\vb{r}}^2}\Bigr) = -2\, \nabla \cdot \bigl(\norm{\vb{r}}^{-4}\, \vb{r}\bigr) .
+\]
+
+\textbf{Step 2: Product Rule} (Theorem 17.13) with the scalar \(u = \norm{\vb{r}}^{-4}\) and the field \(\vb{r}\); both are differentiable for \(\vb{r} \ne \vb{0}\):
+
+\[
+\nabla \cdot (u\vb{r}) = \nabla u \cdot \vb{r} + u\, (\nabla \cdot \vb{r}) .
+\]
+
+\textbf{Step 3: the pieces.}
+
+\begin{itemize}
+\item \(\nabla \cdot \vb{r} = \pd{x}{x} + \pd{y}{y} + \pd{z}{z} = 1 + 1 + 1 = 3\).
+\item \(u = (x^2 + y^2 + z^2)^{-2}\), so \(u_x = -2(x^2 + y^2 + z^2)^{-3} \cdot 2x = -4x\norm{\vb{r}}^{-6}\); with \(y\) and \(z\) in place of \(x\), \(u_y = -4y\norm{\vb{r}}^{-6}\), \(u_z = -4z\norm{\vb{r}}^{-6}\). So \(\nabla u = -4\norm{\vb{r}}^{-6}\,\vb{r}\).
+\item \(\nabla u \cdot \vb{r} = -4\norm{\vb{r}}^{-6}(\vb{r} \cdot \vb{r}) = -4\norm{\vb{r}}^{-6}\norm{\vb{r}}^2 = -4\norm{\vb{r}}^{-4}\).
+\end{itemize}
+
+\textbf{Step 4: combine.}
+
+\[
+\nabla \cdot (u\vb{r}) = -4\norm{\vb{r}}^{-4} + \norm{\vb{r}}^{-4} \cdot 3 = -\norm{\vb{r}}^{-4},
+\qquad
+\nabla \cdot \nabla\Bigl(\frac{1}{\norm{\vb{r}}^2}\Bigr) = -2 \cdot \bigl(-\norm{\vb{r}}^{-4}\bigr) = \frac{2}{\norm{\vb{r}}^4} .
+\]
+
+(Step 4 also agrees with Theorem 17.10 for \(p = 4\): \(\nabla \cdot (\vb{r}/\norm{\vb{r}}^4) = (3 - 4)/\norm{\vb{r}}^4\).)
+
+\[
+\boxed{\nabla \cdot \nabla\Bigl(\frac{1}{\norm{\vb{r}}^2}\Bigr) = \frac{2}{\norm{\vb{r}}^4}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 38
+\begin{exercise}{38}
+Prove \(\nabla(\ln \norm{\vb{r}}) = \dfrac{\vb{r}}{\norm{\vb{r}}^2}\).
+\end{exercise}
+\begin{solution}
+\textbf{Function.} For \(\vb{r} \ne \vb{0}\), \(\ln \norm{\vb{r}} = \ln (x^2 + y^2 + z^2)^{1/2} = \tfrac12 \ln(x^2 + y^2 + z^2)\) (property \(\ln a^k = k \ln a\)).
+
+\textbf{Components of the gradient} (Chain Rule, \(\tfrac{d}{du}\ln u = \tfrac1u\)):
+
+\[
+\begin{aligned}
+\pd{}{x}\, \tfrac12 \ln(x^2 + y^2 + z^2) &= \frac12 \cdot \frac{2x}{x^2 + y^2 + z^2} = \frac{x}{\norm{\vb{r}}^2}, \\
+\pd{}{y}\, \tfrac12 \ln(x^2 + y^2 + z^2) &= \frac12 \cdot \frac{2y}{x^2 + y^2 + z^2} = \frac{y}{\norm{\vb{r}}^2}, \\
+\pd{}{z}\, \tfrac12 \ln(x^2 + y^2 + z^2) &= \frac12 \cdot \frac{2z}{x^2 + y^2 + z^2} = \frac{z}{\norm{\vb{r}}^2} .
+\end{aligned}
+\]
+
+\textbf{Gradient.}
+
+\[
+\nabla(\ln \norm{\vb{r}}) = \frac{\ang{x, y, z}}{\norm{\vb{r}}^2} = \frac{\vb{r}}{\norm{\vb{r}}^2} .
+\]
+
+\[
+\boxed{\nabla(\ln \norm{\vb{r}}) = \frac{\vb{r}}{\norm{\vb{r}}^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 39
+\begin{exercise}{39}
+True or false? (a) If \(\nabla \cdot \vb{F} = 0\) at all points of the domain, then \(\vb{F}\) is constant (by analogy with \(f' = 0\)). (b) If \(\nabla \times \vb{F} = \vb{0}\), then \(\vb{F}\) is constant. (c) A field of parallel vectors has zero curl. (d) A field of parallel vectors has zero divergence. (e) \(\operatorname{curl} \vb{F}\) is orthogonal to \(\vb{F}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) False.} Zero divergence is only \textbf{one} equation \(f_x + g_y + h_z = 0\) for three unknown functions, while ``constant'' needs all nine partial derivatives to be 0. \emph{Counterexample:} \(\vb{F} = \ang{-y, x, 0}\): \(\nabla \cdot \vb{F} = 0 + 0 + 0 = 0\) everywhere, but \(\vb{F}(1, 0, 0) = \ang{0, 1, 0} \ne \ang{-1, 0, 0} = \vb{F}(0, 1, 0)\), so \(\vb{F}\) is not constant.
+
+\textbf{(b) False.} \emph{Counterexample:} \(\vb{F} = \vb{r} = \ang{x, y, z}\). By Exercise 30, \(\nabla \times \vb{r} = \vb{0}\), but \(\vb{r}\) is not constant (\(\vb{F}(1, 0, 0) \ne \vb{F}(2, 0, 0)\)).
+
+\textbf{(c) False.} \emph{Counterexample:} \(\vb{F} = \ang{z, 0, 0}\): every vector is parallel to \(\vb{i}\). With \(f = z\), \(g = h = 0\), the curl components \(h_y - g_z\), \(f_z - h_x\), \(g_x - f_y\) are \(0 - 0\), \(1 - 0\), \(0 - 0\), so the curl is \(\ang{0, 1, 0}\), which is not \(\vb{0}\). The arrows above the \(xy\)-plane are longer than those below, which produces a shear that turns a paddle wheel (see Exercise 53). (A constant field does have zero curl, but parallel fields need not be constant.)
+
+\textbf{(d) False.} \emph{Counterexample:} \(\vb{F} = \ang{x, 0, 0}\): all vectors are parallel to \(\vb{i}\), but \(\nabla \cdot \vb{F} = 1 + 0 + 0 = 1 \ne 0\).
+
+\textbf{(e) False.} \emph{Counterexample:} \(\vb{F} = \ang{z, x, y}\). Its curl is
+
+\[
+\ang{h_y - g_z,\ f_z - h_x,\ g_x - f_y} = \ang{1 - 0,\ 1 - 0,\ 1 - 0} = \ang{1, 1, 1} ,
+\]
+
+and \(\vb{F} \cdot (\nabla \times \vb{F}) = z + x + y\), which is \(3 \ne 0\) at \((1, 1, 1)\). (For rotation fields \(\vb{a} \times \vb{r}\) the curl \(2\vb{a}\) is orthogonal to the field, but that is a special case.)
+
+\[
+\boxed{\text{(a) False} \quad \text{(b) False} \quad \text{(c) False} \quad \text{(d) False} \quad \text{(e) False}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 40
+\begin{exercise}{40}
+\(\vb{F} = \ang{f, g, h}\), \(u\) a differentiable scalar function. (a) Show that \((\vb{F} \cdot \nabla)u\) equals \(f u_x + g u_y + h u_z\). (b) Evaluate \((\vb{F} \cdot \nabla)(xy^2 z^3)\) at \((1, 1, 1)\) for \(\vb{F} = \ang{1, 1, 1}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) The operator.} Take the ``dot product'' of \(\vb{F} = \ang{f, g, h}\) with the del operator \(\nabla = \ang{\partial/\partial x, \partial/\partial y, \partial/\partial z}\). Multiply matching entries and add, keeping \(\vb{F}\) on the left:
+
+\[
+\vb{F} \cdot \nabla = f\, \pd{}{x} + g\, \pd{}{y} + h\, \pd{}{z} .
+\]
+
+This is an operator (it waits for a function). Applying it to \(u\) means applying each \(\partial\) to \(u\) and multiplying by the coefficient in front:
+
+\[
+(\vb{F} \cdot \nabla) u = f\, \pd{u}{x} + g\, \pd{u}{y} + h\, \pd{u}{z} .
+\]
+
+This is the same as \(\vb{F} \cdot \nabla u\), the dot product of \(\vb{F}\) with the gradient of \(u\).
+
+\textbf{(b) Evaluation.} \(u = xy^2 z^3\), \(f = g = h = 1\).
+
+\[
+u_x = y^2 z^3, \qquad u_y = 2xyz^3, \qquad u_z = 3xy^2 z^2 .
+\]
+
+At \((1, 1, 1)\): \(u_x = 1\), \(u_y = 2\), \(u_z = 3\). So
+
+\[
+(\vb{F} \cdot \nabla)u\,\big|_{(1,1,1)} = 1 \cdot 1 + 1 \cdot 2 + 1 \cdot 3 = 6 .
+\]
+
+\[
+\boxed{\text{(a) } (\vb{F} \cdot \nabla)u = f u_x + g u_y + h u_z; \qquad \text{(b) } 6}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 41
+\begin{exercise}{41}
+Which expressions are defined, and is each defined one a scalar or a vector? (a) \(\nabla \cdot \varphi\) (b) \(\nabla \vb{F}\) (c) \(\nabla \cdot \nabla \varphi\) (d) \(\nabla(\nabla \cdot \varphi)\) (e) \(\nabla(\nabla \times \varphi)\) (f) \(\nabla \cdot (\nabla \cdot \vb{F})\) (g) \(\nabla \times \nabla \varphi\) (h) \(\nabla \times (\nabla \cdot \vb{F})\) (i) \(\nabla \times (\nabla \times \vb{F})\). Here \(\varphi\) is a scalar function and \(\vb{F}\) a vector field.
+\end{exercise}
+\begin{solution}
+\textbf{Rules.} The gradient \(\nabla\) acts on a \textbf{scalar} and gives a vector. The divergence \(\nabla \cdot\) acts on a \textbf{vector field} and gives a scalar. The curl \(\nabla \times\) acts on a \textbf{vector field} and gives a vector. Each expression is read from the inside out.
+
+\textbf{(a)} \(\nabla \cdot \varphi\): divergence of a scalar. \textbf{Not defined.}
+
+\textbf{(b)} \(\nabla \vb{F}\): gradient of a vector field. \textbf{Not defined} (in this course the gradient is only defined for scalar functions).
+
+\textbf{(c)} \(\nabla \cdot \nabla \varphi\): \(\nabla \varphi\) is a vector field, and its divergence is a \textbf{scalar} (the Laplacian \(\varphi_{xx} + \varphi_{yy} + \varphi_{zz}\)). \textbf{Defined, scalar.}
+
+\textbf{(d)} \(\nabla(\nabla \cdot \varphi)\): the inside \(\nabla \cdot \varphi\) is already undefined. \textbf{Not defined.}
+
+\textbf{(e)} \(\nabla(\nabla \times \varphi)\): the curl of a scalar is undefined. \textbf{Not defined.}
+
+\textbf{(f)} \(\nabla \cdot (\nabla \cdot \vb{F})\): \(\nabla \cdot \vb{F}\) is a scalar, and the divergence of a scalar is undefined. \textbf{Not defined.}
+
+\textbf{(g)} \(\nabla \times \nabla \varphi\): curl of the vector field \(\nabla \varphi\). \textbf{Defined, vector} (in fact \(\vb{0}\), by Theorem 17.11).
+
+\textbf{(h)} \(\nabla \times (\nabla \cdot \vb{F})\): curl of the scalar \(\nabla \cdot \vb{F}\). \textbf{Not defined.}
+
+\textbf{(i)} \(\nabla \times (\nabla \times \vb{F})\): \(\nabla \times \vb{F}\) is a vector field, and its curl is a vector. \textbf{Defined, vector} (see Exercise 72).
+
+\[
+\boxed{\text{defined: (c) scalar, (g) vector, (i) vector; \ not defined: (a), (b), (d), (e), (f), (h)}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 42
+\begin{exercise}{42}
+Show that the general rotation field \(\vb{F} = \vb{a} \times \vb{r}\) (\(\vb{a}\) a nonzero constant vector, \(\vb{r} = \ang{x, y, z}\)) has zero divergence.
+\end{exercise}
+\begin{solution}
+\textbf{Field.} With \(\vb{a} = \ang{a_1, a_2, a_3}\):
+
+\[
+\begin{aligned}
+\vb{a} \times \vb{r} &= \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ a_1 & a_2 & a_3 \\ x & y & z \end{vmatrix} = \begin{vmatrix} a_2 & a_3 \\ y & z \end{vmatrix}\vb{i} - \begin{vmatrix} a_1 & a_3 \\ x & z \end{vmatrix}\vb{j} + \begin{vmatrix} a_1 & a_2 \\ x & y \end{vmatrix}\vb{k} \\
+&= \ang{a_2 z - a_3 y,\ a_3 x - a_1 z,\ a_1 y - a_2 x} .
+\end{aligned}
+\]
+
+So \(f = a_2 z - a_3 y\), \(g = a_3 x - a_1 z\), \(h = a_1 y - a_2 x\).
+
+\textbf{Divergence.} \(f\) contains no \(x\), \(g\) no \(y\), \(h\) no \(z\) (the \(a_i\) are constants):
+
+\[
+\nabla \cdot \vb{F} = \pd{}{x}(a_2 z - a_3 y) + \pd{}{y}(a_3 x - a_1 z) + \pd{}{z}(a_1 y - a_2 x) = 0 + 0 + 0 = 0 .
+\]
+
+\[
+\boxed{\nabla \cdot (\vb{a} \times \vb{r}) = 0}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 43
+\begin{exercise}{43}
+\(\vb{a} = \ang{0, 1, 0}\), \(\vb{F} = \vb{a} \times \vb{r}\). (a) Use the right-hand rule to find the direction of \(\vb{F}\) at \((0, 1, 1)\), \((1, 1, 0)\), \((0, 1, -1)\), \((-1, 1, 0)\). (b) Explain why \(\vb{F}\) circles the \(y\)-axis counterclockwise looking along \(\vb{a}\) from head to tail (in the negative \(y\)-direction).
+\end{exercise}
+\begin{solution}
+\textbf{The field.} \(\vb{a} = \vb{j}\), so \(\vb{F} = \vb{j} \times (x\vb{i} + y\vb{j} + z\vb{k}) = x(\vb{j} \times \vb{i}) + y(\vb{j} \times \vb{j}) + z(\vb{j} \times \vb{k}) = -x\vb{k} + \vb{0} + z\vb{i} = \ang{z, 0, -x}\).
+
+\textbf{(a) Right-hand rule at each point.} Point the fingers of the right hand along \(\vb{a} = \vb{j}\), curl them toward \(\vb{r}\); the thumb gives \(\vb{a} \times \vb{r}\). With \(\vb{j} \times \vb{i} = -\vb{k}\), \(\vb{j} \times \vb{j} = \vb{0}\), \(\vb{j} \times \vb{k} = \vb{i}\):
+
+\begin{itemize}
+\item \((0, 1, 1)\): \(\vb{r} = \vb{j} + \vb{k}\), \(\vb{F} = \vb{j} \times \vb{j} + \vb{j} \times \vb{k} = \vb{i}\), so \(\ang{1, 0, 0}\) (toward positive \(x\)).
+\item \((1, 1, 0)\): \(\vb{r} = \vb{i} + \vb{j}\), \(\vb{F} = \vb{j} \times \vb{i} + \vb{0} = -\vb{k}\), so \(\ang{0, 0, -1}\) (down).
+\item \((0, 1, -1)\): \(\vb{r} = \vb{j} - \vb{k}\), \(\vb{F} = \vb{0} - \vb{j} \times \vb{k} = -\vb{i}\), so \(\ang{-1, 0, 0}\).
+\item \((-1, 1, 0)\): \(\vb{r} = -\vb{i} + \vb{j}\), \(\vb{F} = -\vb{j} \times \vb{i} + \vb{0} = \vb{k}\), so \(\ang{0, 0, 1}\) (up).
+\end{itemize}
+
+Each agrees with the formula \(\ang{z, 0, -x}\).
+
+\begin{center}
+  \input{../figures/17-5-ex43}
+\end{center}
+
+\textbf{(b) Why the motion circles the \(y\)-axis counterclockwise.}
+
+\begin{itemize}
+\item *Stays in planes \(y = \text{constant}\):* \(\vb{F}\) has no \(\vb{j}\) component, so \(\vb{F} \perp \vb{a}\).
+\item *Tangent to circles about the \(y\)-axis:* the vector from the \(y\)-axis to the point \((x, y, z)\) is \(\ang{x, 0, z}\), and \(\vb{F} \cdot \ang{x, 0, z} = zx + 0 - xz = 0\). So \(\vb{F}\) is perpendicular to the radius of the circle centered on the \(y\)-axis through the point, which means it is tangent to that circle. Its length \(\sqrt{z^2 + x^2}\) is the radius, so the field turns every circle at the same angular speed 1.
+\item *Counterclockwise as seen from the head of \(\vb{a}\):* an observer at a point far out on the positive \(y\)-axis looks in the direction \(-\vb{j}\). For such an observer ``up'' is \(\vb{k}\) and ``right'' is \((-\vb{j}) \times \vb{k} = -\vb{i}\), so the observer's screen coordinates are \(u = -x\) (right) and \(v = z\) (up). The field in these coordinates is \(u' = -x' = -z = -v\) and \(v' = z' = -x = u\), that is \(\ang{u', v'} = \ang{-v, u}\), the standard \textbf{counterclockwise} rotation field. Checking with (a): at the top \((0, 1, 1)\) the arrow \(\vb{i}\) points to the observer's left; at \((1, 1, 0)\), which the observer sees on the left, the arrow points down. Top moving left and left side moving down is counterclockwise.
+\end{itemize}
+
+\[
+\boxed{\text{(a) } \ang{1, 0, 0},\ \ang{0, 0, -1},\ \ang{-1, 0, 0},\ \ang{0, 0, 1}; \quad \text{(b) in the observer's coordinates } \vb{F} = \ang{-v, u}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 44
+\begin{exercise}{44}
+Generalize Exercise 43: show that \(\vb{F} = \vb{a} \times \vb{r}\) circles the vector \(\vb{a}\) counterclockwise looking along \(\vb{a}\) from head to tail.
+\end{exercise}
+\begin{solution}
+\textbf{Set up coordinates adapted to \(\vb{a}\).} Let \(\vb{e}_3 = \vb{a}/\norm{\vb{a}}\), and choose unit vectors \(\vb{e}_1\), \(\vb{e}_2\) so that \(\vb{e}_1, \vb{e}_2, \vb{e}_3\) are mutually orthogonal and \textbf{right-handed}: \(\vb{e}_1 \times \vb{e}_2 = \vb{e}_3\), \(\vb{e}_2 \times \vb{e}_3 = \vb{e}_1\), \(\vb{e}_3 \times \vb{e}_1 = \vb{e}_2\). (Such vectors exist: take any unit \(\vb{e}_1 \perp \vb{a}\) and \(\vb{e}_2 = \vb{e}_3 \times \vb{e}_1\).) Every position vector can be written \(\vb{r} = X\vb{e}_1 + Y\vb{e}_2 + Z\vb{e}_3\).
+
+\textbf{Compute the field in these coordinates.} Since \(\vb{a} = \norm{\vb{a}}\,\vb{e}_3\),
+
+\[
+\vb{a} \times \vb{r} = \norm{\vb{a}}\bigl(X\, \vb{e}_3 \times \vb{e}_1 + Y\, \vb{e}_3 \times \vb{e}_2 + Z\, \vb{e}_3 \times \vb{e}_3\bigr) = \norm{\vb{a}}\bigl(X \vb{e}_2 - Y \vb{e}_1 + \vb{0}\bigr) = \norm{\vb{a}}\bigl(-Y\vb{e}_1 + X\vb{e}_2\bigr) ,
+\]
+
+using \(\vb{e}_3 \times \vb{e}_2 = -\vb{e}_1\).
+
+\textbf{Read off the motion.}
+
+\begin{itemize}
+\item The field has no \(\vb{e}_3\) component, so particles stay in planes perpendicular to \(\vb{a}\).
+\item In such a plane the field is \(\norm{\vb{a}}\ang{-Y, X}\): the rotation field \(\ang{-Y, X}\) of the \(XY\)-plane, multiplied by \(\norm{\vb{a}} > 0\). It is tangent to the circles \(X^2 + Y^2 = \text{const}\) centered on the axis (the line through the origin along \(\vb{a}\)), and it turns them from the \(\vb{e}_1\) direction toward the \(\vb{e}_2\) direction.
+\end{itemize}
+
+\textbf{Which way is that for the observer?} Looking along \(\vb{a}\) from head to tail means standing on the tip side and looking in the direction \(-\vb{e}_3\). With ``up'' \(= \vb{e}_2\), the observer's ``right'' is (line of sight) \(\times\) (up) \(= (-\vb{e}_3) \times \vb{e}_2 = \vb{e}_2 \times \vb{e}_3 = \vb{e}_1\). So the observer sees \(\vb{e}_1\) pointing right and \(\vb{e}_2\) pointing up: the usual \(XY\)-picture, in which \(\ang{-Y, X}\) turns \textbf{counterclockwise}.
+
+\textbf{Special case.} In Exercise 43, \(\vb{a} = \vb{j}\); with \(\vb{e}_1 = \vb{k}\), \(\vb{e}_2 = \vb{i}\), \(\vb{e}_3 = \vb{j}\) (right-handed, since \(\vb{k} \times \vb{i} = \vb{j}\)), the coordinates of \(\vb{r} = \ang{x, y, z}\) are \(X = \vb{r} \cdot \vb{e}_1 = z\) and \(Y = \vb{r} \cdot \vb{e}_2 = x\), and \(\norm{\vb{a}} = 1\). The formula gives \(-Y\vb{e}_1 + X\vb{e}_2 = -x\vb{k} + z\vb{i}\), the same field \(\ang{z, 0, -x}\) as in Exercise 43.
+
+\[
+\boxed{\vb{a} \times \vb{r} = \norm{\vb{a}}(-Y\vb{e}_1 + X\vb{e}_2): \text{ counterclockwise rotation about } \vb{a} \text{ seen from the head of } \vb{a}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 45
+\begin{exercise}{45}
+For \(\vb{F} = \vb{a} \times \vb{r}\) (\(\vb{a}\) a nonzero constant vector, \(\vb{r} = \ang{x, y, z}\)), show that \(\operatorname{curl} \vb{F} = 2\vb{a}\).
+\end{exercise}
+\begin{solution}
+\textbf{Field} (from Exercise 42). \(f = a_2 z - a_3 y\), \(g = a_3 x - a_1 z\), \(h = a_1 y - a_2 x\), where \(a_1, a_2, a_3\) are constants.
+
+\textbf{Partial derivatives needed.}
+
+\[
+h_y = a_1, \quad g_z = -a_1, \quad f_z = a_2, \quad h_x = -a_2, \quad g_x = a_3, \quad f_y = -a_3 .
+\]
+
+\textbf{Curl.}
+
+\[
+\begin{aligned}
+h_y - g_z &= a_1 - (-a_1) = 2a_1, \\
+f_z - h_x &= a_2 - (-a_2) = 2a_2, \\
+g_x - f_y &= a_3 - (-a_3) = 2a_3 .
+\end{aligned}
+\]
+
+So \(\nabla \times \vb{F} = \ang{2a_1, 2a_2, 2a_3} = 2\vb{a}\).
+
+\[
+\boxed{\nabla \times (\vb{a} \times \vb{r}) = 2\vb{a}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 46
+\begin{exercise}{46}
+Find the exact points on the circle \(x^2 + y^2 = 2\) at which \(\vb{F} = \ang{x^2, y}\) switches from pointing inward to pointing outward on the circle, or the other way.
+\end{exercise}
+\begin{solution}
+\textbf{Outward or inward.} The circle \(x^2 + y^2 = 2\) has radius \(\sqrt2\) and outward unit normal \(\vb{n} = \ang{x, y}/\sqrt2\). The field points outward where \(\vb{F} \cdot \vb{n} > 0\) and inward where \(\vb{F} \cdot \vb{n} < 0\); it can only switch at a point where \(\vb{F} \cdot \vb{n} = 0\) (and changes sign there).
+
+\[
+\vb{F} \cdot \vb{n} = \frac{x^2 \cdot x + y \cdot y}{\sqrt2} = \frac{x^3 + y^2}{\sqrt2} .
+\]
+
+\textbf{Use the circle.} On the circle \(y^2 = 2 - x^2\), so
+
+\[
+\vb{F} \cdot \vb{n} = \frac{x^3 - x^2 + 2}{\sqrt2}, \qquad -\sqrt2 \le x \le \sqrt2 .
+\]
+
+\textbf{Factor the cubic.} \(x = -1\) is a root: \((-1)^3 - (-1)^2 + 2 = -1 - 1 + 2 = 0\). Dividing by \(x + 1\):
+
+\[
+x^3 - x^2 + 2 = (x + 1)(x^2 - 2x + 2) .
+\]
+
+The quadratic \(x^2 - 2x + 2 = (x - 1)^2 + 1\) is always at least 1, so it has no real zeros and is positive. Hence the sign of \(\vb{F} \cdot \vb{n}\) is the sign of \(x + 1\):
+
+\begin{itemize}
+\item \(x < -1\): \(\vb{F} \cdot \vb{n} < 0\), the field points \textbf{inward};
+\item \(x > -1\): \(\vb{F} \cdot \vb{n} > 0\), the field points \textbf{outward}.
+\end{itemize}
+
+\textbf{The switching points.} \(x = -1\) and \(y^2 = 2 - 1 = 1\), so \(y = \pm 1\). At both points the sign really changes (the factor \(x + 1\) changes sign).
+
+\begin{center}
+  \input{../figures/17-5-ex46}
+\end{center}
+
+(This is the exact version of the estimate "\(x \approx -1\)" for the field \(\ang{x^2, y}\) discussed in the section, now on the circle of radius \(\sqrt2\).)
+
+\[
+\boxed{(-1, 1) \text{ and } (-1, -1)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 47
+\begin{exercise}{47}
+Within the cube \(\{(x, y, z) : \norm{x} \le 1, \norm{y} \le 1, \norm{z} \le 1\}\), where does \(\operatorname{div} \vb{F}\) have the greatest magnitude, for \(\vb{F} = \ang{x^2 - y^2, xy^2 z, 2xz}\)?
+\end{exercise}
+\begin{solution}
+\textbf{Divergence.} \(f = x^2 - y^2\), \(g = xy^2 z\), \(h = 2xz\):
+
+\[
+\nabla \cdot \vb{F} = \pd{}{x}(x^2 - y^2) + \pd{}{y}(xy^2 z) + \pd{}{z}(2xz) = 2x + 2xyz + 2x = 4x + 2xyz = 2x(2 + yz) .
+\]
+
+\textbf{Bound the magnitude on the cube.} \(\norm{\nabla \cdot \vb{F}} = 2\norm{x}\,\norm{2 + yz}\).
+
+\begin{itemize}
+\item \(\norm{x} \le 1\).
+\item \(\norm{y} \le 1\) and \(\norm{z} \le 1\) give \(-1 \le yz \le 1\), so \(1 \le 2 + yz \le 3\); in particular \(2 + yz > 0\) and \(\norm{2 + yz} \le 3\).
+\end{itemize}
+
+Therefore \(\norm{\nabla \cdot \vb{F}} \le 2 \cdot 1 \cdot 3 = 6\) on the cube.
+
+\textbf{When is the bound reached?} Equality needs \(\norm{x} = 1\) \textbf{and} \(yz = 1\). With \(\norm{y}, \norm{z} \le 1\), \(yz = 1\) happens only for \(y = z = 1\) or \(y = z = -1\). That gives four points:
+
+\[
+(1, 1, 1), \quad (1, -1, -1) \quad (\text{where } \nabla \cdot \vb{F} = 6), \qquad (-1, 1, 1), \quad (-1, -1, -1) \quad (\text{where } \nabla \cdot \vb{F} = -6) .
+\]
+
+Check one: at \((1, -1, -1)\), \(2x(2 + yz) = 2 \cdot 1 \cdot (2 + 1) = 6\).
+
+\[
+\boxed{\norm{\nabla \cdot \vb{F}} \text{ is largest, equal to } 6, \text{ at the corners } (\pm 1, 1, 1) \text{ and } (\pm 1, -1, -1)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 48
+\begin{exercise}{48}
+\(\vb{F} = \ang{z, 0, -y}\). (a) Scalar component of \(\operatorname{curl} \vb{F}\) in the direction \(\vb{n} = \ang{1, 0, 0}\). (b) In the direction \(\vb{n} = \ang{1/\sqrt3, -1/\sqrt3, 1/\sqrt3}\). (c) Find the unit vector \(\vb{n}\) that maximizes \(\operatorname{scal}_{\vb{n}} \ang{-1, 1, 0}\) and give the maximum value.
+\end{exercise}
+\begin{solution}
+\textbf{Curl.} \(f = z\), \(g = 0\), \(h = -y\):
+
+\[
+\begin{aligned}
+h_y - g_z &= -1 - 0 = -1, \\
+f_z - h_x &= 1 - 0 = 1, \\
+g_x - f_y &= 0 - 0 = 0 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{F} = \ang{-1, 1, 0}\) (constant).
+
+\textbf{Formula.} For a unit vector \(\vb{n}\), \(\operatorname{scal}_{\vb{n}}(\nabla \times \vb{F}) = (\nabla \times \vb{F}) \cdot \vb{n}\).
+
+\textbf{(a)} \(\vb{n} = \ang{1, 0, 0}\) (unit length 1):
+
+\[
+\ang{-1, 1, 0} \cdot \ang{1, 0, 0} = -1 .
+\]
+
+\textbf{(b)} \(\vb{n} = \tfrac{1}{\sqrt3}\ang{1, -1, 1}\) (length \(\tfrac{1}{\sqrt3}\sqrt{1 + 1 + 1} = 1\)):
+
+\[
+\ang{-1, 1, 0} \cdot \frac{\ang{1, -1, 1}}{\sqrt3} = \frac{-1 - 1 + 0}{\sqrt3} = -\frac{2}{\sqrt3} .
+\]
+
+\textbf{(c)} For a unit vector \(\vb{n}\), \(\ang{-1, 1, 0} \cdot \vb{n} = \norm{\ang{-1, 1, 0}} \cos\theta = \sqrt2 \cos\theta\), where \(\theta\) is the angle between them. This is largest when \(\cos\theta = 1\), that is when \(\vb{n}\) points in the same direction as \(\ang{-1, 1, 0}\):
+
+\[
+\vb{n} = \frac{\ang{-1, 1, 0}}{\norm{\ang{-1, 1, 0}}} = \frac{\ang{-1, 1, 0}}{\sqrt2} = \ang{-\tfrac{1}{\sqrt2}, \tfrac{1}{\sqrt2}, 0}, \qquad \text{maximum value } \sqrt2 .
+\]
+
+\[
+\boxed{\text{(a) } -1 \quad \text{(b) } -\tfrac{2}{\sqrt3} \approx -1.155 \quad \text{(c) } \vb{n} = \ang{-\tfrac{1}{\sqrt2}, \tfrac{1}{\sqrt2}, 0}, \ \text{value } \sqrt2}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 49
+\begin{exercise}{49}
+For what vectors \(\vb{n}\) is \((\operatorname{curl} \vb{F}) \cdot \vb{n} = 0\) when \(\vb{F} = \ang{y, -2z, -x}\)?
+\end{exercise}
+\begin{solution}
+\textbf{Curl.} \(f = y\), \(g = -2z\), \(h = -x\):
+
+\[
+\begin{aligned}
+h_y - g_z &= 0 - (-2) = 2, \\
+f_z - h_x &= 0 - (-1) = 1, \\
+g_x - f_y &= 0 - 1 = -1 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{F} = \ang{2, 1, -1}\) (constant).
+
+\textbf{Condition.} For \(\vb{n} = \ang{n_1, n_2, n_3}\),
+
+\[
+(\nabla \times \vb{F}) \cdot \vb{n} = 2n_1 + n_2 - n_3 = 0 \iff n_3 = 2n_1 + n_2 .
+\]
+
+These are exactly the vectors orthogonal to \(\ang{2, 1, -1}\): the plane through the origin with normal \(\ang{2, 1, -1}\). A paddle wheel with its axis along any such \(\vb{n}\) does not spin. Examples: \(\ang{1, 0, 2}\), \(\ang{0, 1, 1}\), \(\ang{1, -2, 0}\).
+
+\[
+\boxed{\vb{n} = \ang{n_1, n_2, 2n_1 + n_2} \ (n_1, n_2 \text{ any real numbers}): \ \text{all vectors orthogonal to } \ang{2, 1, -1}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 50--51}
+Guess a field with only one nonzero component, compute its curl, and match. To decide whether the answer is unique, use Theorem 17.11: adding any gradient \(\nabla \varphi\) does not change the curl, because \(\nabla \times (\vb{F} + \nabla \varphi) = \nabla \times \vb{F} + \vb{0}\). A field can only be a curl if its divergence is 0 (Theorem 17.12); both given curls pass this test.
+
+% ---------------------------------------------------------------- 50
+\begin{exercise}{50}
+Find a vector field \(\vb{F}\) with \(\operatorname{curl} \vb{F} = \ang{0, 1, 0}\). Is it unique?
+\end{exercise}
+\begin{solution}
+\textbf{Necessary condition.} \(\nabla \cdot \ang{0, 1, 0} = 0 + 0 + 0 = 0\), so a field with this curl may exist.
+
+\textbf{Try} \(\vb{F} = \ang{f, 0, 0}\) with \(f\) depending on \(z\) only. Then
+
+\[
+\nabla \times \vb{F} = \ang{0 - 0,\ f_z - 0,\ 0 - f_y} = \ang{0, f_z, 0} .
+\]
+
+We need \(f_z = 1\): take \(f = z\).
+
+\textbf{Check.} \(\vb{F} = \ang{z, 0, 0}\): \(h_y - g_z = 0 - 0 = 0\), \(f_z - h_x = 1 - 0 = 1\), \(g_x - f_y = 0 - 0 = 0\). So \(\nabla \times \vb{F} = \ang{0, 1, 0}\). \(\checkmark\)
+
+\textbf{Not unique.} For any \(\varphi\) with continuous second partials, \(\vb{F} + \nabla\varphi\) has the same curl. For example \(\ang{z + 1, 0, 0}\) (\(\varphi = x\)), or \(\ang{0, 0, -x}\) (\(= \ang{z, 0, 0} + \nabla(-xz)\); check: \(f_z - h_x = 0 - (-1) = 1\)), or \(\tfrac12\ang{z, 0, -x} = \tfrac12 \vb{j} \times \vb{r}\).
+
+\[
+\boxed{\vb{F} = \ang{z, 0, 0} \ \text{(one choice)}; \ \text{not unique: } \vb{F} + \nabla\varphi \text{ works for every } \varphi}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 51
+\begin{exercise}{51}
+Find a vector field \(\vb{F}\) with \(\operatorname{curl} \vb{F} = \ang{0, z, -y}\). Is it unique?
+\end{exercise}
+\begin{solution}
+\textbf{Necessary condition.} \(\nabla \cdot \ang{0, z, -y} = 0 + \pd{z}{y} + \pd{(-y)}{z} = 0 + 0 + 0 = 0\), so a field with this curl may exist.
+
+\textbf{Try} \(\vb{F} = \ang{f(y, z), 0, 0}\). Then
+
+\[
+\nabla \times \vb{F} = \ang{0 - 0,\ f_z - 0,\ 0 - f_y} = \ang{0, f_z, -f_y} .
+\]
+
+We need \(f_z = z\) and \(-f_y = -y\), that is \(f_y = y\).
+
+\begin{itemize}
+\item From \(f_z = z\): \(f = \tfrac12 z^2 + c(y)\).
+\item Then \(f_y = c'(y) = y\), so \(c(y) = \tfrac12 y^2\) (any constant can be dropped).
+\end{itemize}
+
+So \(f = \tfrac12(y^2 + z^2)\).
+
+\textbf{Check.} \(\vb{F} = \ang{\tfrac12(y^2 + z^2), 0, 0}\): \(h_y - g_z = 0\), \(f_z - h_x = z - 0 = z\), \(g_x - f_y = 0 - y = -y\). So \(\nabla \times \vb{F} = \ang{0, z, -y}\). \(\checkmark\)
+
+\textbf{Not unique.} \(\vb{F} + \nabla\varphi\) has the same curl for every \(\varphi\) with continuous second partials, for example \(\ang{\tfrac12(y^2 + z^2) + 1, 0, 0}\) (adding \(\nabla x\)) or \(\ang{\tfrac12(y^2 + z^2) + y, x, 0}\) (adding \(\nabla(xy) = \ang{y, x, 0}\)).
+
+\[
+\boxed{\vb{F} = \ang{\tfrac12(y^2 + z^2), 0, 0} \ \text{(one choice)}; \ \text{not unique}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 52
+\begin{exercise}{52}
+\(\vb{v} = \vb{a} \times \vb{r}\) (\(\vb{a}\) a nonzero constant vector, \(\vb{r} = \ang{x, y, z}\)); an object moving on a circle of radius \(R\) with speed \(\norm{\vb{v}}\) has angular speed \(\omega = \norm{\vb{v}}/R\). (a) Sketch \(\vb{a}\) and \(\vb{r}\) for a point \(P\), with angle \(\theta\) between them; show that the distance from \(P\) to the axis is \(R = \norm{\vb{r}} \sin\theta\). (b) Show that the speed is \(\norm{\vb{a} \times \vb{r}}\) and the angular speed is \(\norm{\vb{a}}\). (c) Conclude \(\omega = \tfrac12 \norm{\nabla \times \vb{v}}\).
+\end{exercise}
+\begin{solution}
+\begin{center}
+  \input{../figures/17-5-ex52}
+\end{center}
+
+\textbf{(a) Distance to the axis.} The axis is the line through the origin \(O\) in the direction of \(\vb{a}\). Drop the perpendicular from \(P\) to this line; call its foot \(Q\). Then \(OQP\) is a right triangle with the right angle at \(Q\) and hypotenuse \(OP\) of length \(\norm{\vb{r}}\).
+
+\begin{itemize}
+\item If \(0 < \theta \le \pi/2\), the angle of the triangle at \(O\) is \(\theta\), and the side opposite to it is \(PQ\): \(R = \norm{PQ} = \norm{\vb{r}}\sin\theta\).
+\item If \(\pi/2 < \theta < \pi\), \(Q\) lies on the other side of \(O\), the angle at \(O\) is \(\pi - \theta\), and \(R = \norm{\vb{r}}\sin(\pi - \theta) = \norm{\vb{r}}\sin\theta\).
+\item If \(\theta = 0\) or \(\pi\), \(P\) is on the axis: \(R = 0 = \norm{\vb{r}}\sin\theta\).
+\end{itemize}
+
+In every case \(R = \norm{\vb{r}}\sin\theta\).
+
+\textbf{(b) Speed and angular speed.} The speed of a particle is the length of its velocity: \(\norm{\vb{v}} = \norm{\vb{a} \times \vb{r}}\). By the magnitude formula for a cross product and part (a),
+
+\[
+\norm{\vb{v}} = \norm{\vb{a} \times \vb{r}} = \norm{\vb{a}}\,\norm{\vb{r}} \sin\theta = \norm{\vb{a}}\, R .
+\]
+
+By Exercise 44 the particle moves on a circle of radius \(R\) around the axis. So its angular speed is
+
+\[
+\omega = \frac{\norm{\vb{v}}}{R} = \frac{\norm{\vb{a}} R}{R} = \norm{\vb{a}} \qquad (R > 0) ,
+\]
+
+the same for every particle off the axis.
+
+\textbf{(c) Link with the curl.} By Exercise 45, \(\nabla \times \vb{v} = 2\vb{a}\), so \(\norm{\nabla \times \vb{v}} = 2\norm{\vb{a}}\). With (b):
+
+\[
+\omega = \norm{\vb{a}} = \tfrac12 \norm{\nabla \times \vb{v}} .
+\]
+
+\[
+\boxed{R = \norm{\vb{r}}\sin\theta, \quad \norm{\vb{v}} = \norm{\vb{a} \times \vb{r}} = \norm{\vb{a}} R, \quad \omega = \norm{\vb{a}} = \tfrac12\norm{\nabla \times \vb{v}}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 53
+\begin{exercise}{53}
+\(\vb{F} = \ang{z, 0, 0}\); a paddle wheel on the \(x\)-axis has its axis along the unit vector \(\vb{n}\). In what direction (if any) does it spin for (a) \(\vb{n} = \ang{1, 0, 0}\), (b) \(\vb{n} = \ang{0, 1, 0}\), (c) \(\vb{n} = \ang{0, 0, 1}\)?
+\end{exercise}
+\begin{solution}
+\textbf{Curl.} \(f = z\), \(g = h = 0\): \(h_y - g_z = 0\), \(f_z - h_x = 1 - 0 = 1\), \(g_x - f_y = 0\). So \(\nabla \times \vb{F} = \ang{0, 1, 0}\) at every point.
+
+\textbf{Rule} (key formula ``Spin of a paddle wheel''): the spin about \(\vb{n}\) is \((\nabla \times \vb{F}) \cdot \vb{n}\); positive means counterclockwise seen from the tip of \(\vb{n}\), and the angular speed is half its absolute value.
+
+\textbf{(a)} \(\ang{0, 1, 0} \cdot \ang{1, 0, 0} = 0\): the wheel \textbf{does not spin}. (Every arrow is parallel to the axis \(\vb{i}\), so it pushes the paddles along the axis, not around it.)
+
+\textbf{(b)} \(\ang{0, 1, 0} \cdot \ang{0, 1, 0} = 1 > 0\): the wheel spins \textbf{counterclockwise as seen from the positive \(y\)-axis} (looking toward the origin), with angular speed \(\tfrac12\). By the right-hand rule its spin vector points in the \(+\vb{j}\) direction.
+
+\emph{Picture check.} Seen from the positive \(y\)-axis, \(z\) points up and \(x\) points to the \textbf{left} (as in Exercise 43). Above the \(x\)-axis (\(z > 0\)) the arrows point in the \(+x\) direction, that is to the left; below (\(z < 0\)) they point to the right. The top of the wheel is pushed left and the bottom right: counterclockwise.
+
+\begin{center}
+  \input{../figures/17-5-ex53}
+\end{center}
+
+\textbf{(c)} \(\ang{0, 1, 0} \cdot \ang{0, 0, 1} = 0\): the wheel \textbf{does not spin}. (In the horizontal plane through the \(x\)-axis, \(z = 0\), the field is \(\vb{0}\); nearby horizontal planes carry a uniform push \(\ang{z, 0, 0}\), which has no rotation.)
+
+\[
+\boxed{\begin{gathered}\text{(a) no spin} \qquad \text{(c) no spin} \\ \text{(b) counterclockwise seen from the positive } y\text{-axis (spin vector } +\vb{j}\text{), angular speed } \tfrac12\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 54
+\begin{exercise}{54}
+\(\vb{v} = \ang{-2y, 2z, 0}\). Angular speed of a paddle wheel placed (a) in the \(xy\)-plane, (b) in the \(xz\)-plane, (c) in the \(yz\)-plane, each time with its axis normal to the plane.
+\end{exercise}
+\begin{solution}
+\textbf{Curl.} \(f = -2y\), \(g = 2z\), \(h = 0\):
+
+\[
+\begin{aligned}
+h_y - g_z &= 0 - 2 = -2, \\
+f_z - h_x &= 0 - 0 = 0, \\
+g_x - f_y &= 0 - (-2) = 2 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{v} = \ang{-2, 0, 2}\) at every point.
+
+\textbf{Rule.} A paddle wheel with axis along the unit vector \(\vb{n}\) turns with angular speed \(\omega = \tfrac12 \norm{(\nabla \times \vb{v}) \cdot \vb{n}}\).
+
+\textbf{(a)} \(xy\)-plane, \(\vb{n} = \vb{k} = \ang{0, 0, 1}\): \((\nabla \times \vb{v}) \cdot \vb{n} = 2\), so \(\omega = \tfrac12 \cdot 2 = 1\) (counterclockwise seen from above).
+
+\textbf{(b)} \(xz\)-plane, \(\vb{n} = \vb{j} = \ang{0, 1, 0}\): \((\nabla \times \vb{v}) \cdot \vb{n} = 0\), so \(\omega = 0\) (no spin).
+
+\textbf{(c)} \(yz\)-plane, \(\vb{n} = \vb{i} = \ang{1, 0, 0}\): \((\nabla \times \vb{v}) \cdot \vb{n} = -2\), so \(\omega = \tfrac12 \cdot 2 = 1\) (clockwise seen from the positive \(x\)-axis).
+
+\[
+\boxed{\text{(a) } 1 \quad \text{(b) } 0 \quad \text{(c) } 1 \quad (\text{radians per unit time})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 55
+\begin{exercise}{55}
+\(\vb{v} = \ang{0, 10z, -10y}\). A paddle wheel is placed in the plane \(x + y + z = 1\) with its axis normal to the plane. How fast does it spin, in revolutions per unit time?
+\end{exercise}
+\begin{solution}
+\textbf{Curl.} \(f = 0\), \(g = 10z\), \(h = -10y\):
+
+\[
+\begin{aligned}
+h_y - g_z &= -10 - 10 = -20, \\
+f_z - h_x &= 0 - 0 = 0, \\
+g_x - f_y &= 0 - 0 = 0 ,
+\end{aligned}
+\]
+
+so \(\nabla \times \vb{v} = \ang{-20, 0, 0}\). (The field is \(\vb{a} \times \vb{r}\) with \(\vb{a} = \ang{-10, 0, 0}\): a rotation about the \(x\)-axis with angular speed 10.)
+
+\textbf{Axis of the wheel.} A normal to \(x + y + z = 1\) is \(\ang{1, 1, 1}\); the unit normal is \(\vb{n} = \ang{1, 1, 1}/\sqrt3\).
+
+\textbf{Spin about \(\vb{n}\).}
+
+\[
+(\nabla \times \vb{v}) \cdot \vb{n} = \frac{-20 + 0 + 0}{\sqrt3} = -\frac{20}{\sqrt3} .
+\]
+
+\textbf{Angular speed.}
+
+\[
+\omega = \tfrac12 \Bigl\lvert -\frac{20}{\sqrt3} \Bigr\rvert = \frac{10}{\sqrt3} \ \text{radians per unit time} .
+\]
+
+\textbf{Revolutions.} One revolution is \(2\pi\) radians:
+
+\[
+\frac{\omega}{2\pi} = \frac{10}{2\pi\sqrt3} = \frac{5}{\pi\sqrt3} = \frac{5\sqrt3}{3\pi} \approx 0.919 \ \text{revolutions per unit time} .
+\]
+
+(The wheel turns slower than the fluid itself, which turns at \(10/(2\pi) \approx 1.59\) revolutions per unit time, because its axis makes the angle \(\arccos(1/\sqrt3)\) with the axis of rotation.)
+
+\[
+\boxed{\frac{5\sqrt3}{3\pi} \approx 0.919 \ \text{revolutions per unit time}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 56--58}
+The heat flow is \(\vb{F} = -k\nabla T\) and its divergence is \(\nabla \cdot \vb{F} = -k\,\nabla \cdot \nabla T = -k\nabla^2 T\) (linearity: the constant \(-k\) comes out). Write \(\rho = \norm{\vb{r}} = \sqrt{x^2 + y^2 + z^2}\) and use the key formulas
+
+\[
+\nabla \rho = \frac{\vb{r}}{\rho}, \qquad \nabla \cdot \vb{r} = 3, \qquad \nabla \cdot (u\vb{F}) = \nabla u \cdot \vb{F} + u\,\nabla \cdot \vb{F} .
+\]
+
+For a function of \(\rho\) only, \(T = \Phi(\rho)\), the Chain Rule gives \(\nabla T = \Phi'(\rho)\,\nabla\rho = \Phi'(\rho)\,\vb{r}/\rho\).
+
+% ---------------------------------------------------------------- 56
+\begin{exercise}{56}
+\(T(x, y, z) = 100 e^{-\sqrt{x^2 + y^2 + z^2}}\). Find the heat flow \(\vb{F} = -k\nabla T\) and its divergence.
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} \(T = 100 e^{-\rho}\), \(\Phi(\rho) = 100 e^{-\rho}\), \(\Phi'(\rho) = -100 e^{-\rho}\). For \(\vb{r} \ne \vb{0}\):
+
+\[
+\nabla T = -100 e^{-\rho}\, \frac{\vb{r}}{\rho} .
+\]
+
+\textbf{Heat flow.}
+
+\[
+\vb{F} = -k\nabla T = 100k\, \frac{e^{-\rho}}{\rho}\, \vb{r} = \frac{100k\, e^{-\norm{\vb{r}}}}{\norm{\vb{r}}}\, \vb{r} .
+\]
+
+It points away from the origin: heat flows outward, from the hot center to the cold surroundings.
+
+\textbf{Divergence by the Product Rule} with \(u = e^{-\rho}\rho^{-1}\) and the field \(\vb{r}\):
+
+\[
+\nabla \cdot \vb{F} = 100k\,\bigl(\nabla u \cdot \vb{r} + u\, \nabla \cdot \vb{r}\bigr) .
+\]
+
+*The gradient of \(u\):* as a function of \(\rho\), \(u = e^{-\rho}\rho^{-1}\) has derivative (Product Rule) \(-e^{-\rho}\rho^{-1} - e^{-\rho}\rho^{-2}\), so
+
+\[
+\nabla u = \bigl(-e^{-\rho}\rho^{-1} - e^{-\rho}\rho^{-2}\bigr)\frac{\vb{r}}{\rho}, \qquad \nabla u \cdot \vb{r} = \bigl(-e^{-\rho}\rho^{-1} - e^{-\rho}\rho^{-2}\bigr)\frac{\rho^2}{\rho} = -e^{-\rho} - \frac{e^{-\rho}}{\rho} ,
+\]
+
+using \(\vb{r} \cdot \vb{r} = \rho^2\).
+
+\emph{The other term:} \(u\,\nabla \cdot \vb{r} = \dfrac{3e^{-\rho}}{\rho}\).
+
+\emph{Combine:}
+
+\[
+\nabla \cdot \vb{F} = 100k\Bigl(-e^{-\rho} - \frac{e^{-\rho}}{\rho} + \frac{3e^{-\rho}}{\rho}\Bigr) = 100k\, e^{-\rho}\Bigl(\frac{2}{\rho} - 1\Bigr) = \frac{100k\, e^{-\rho}(2 - \rho)}{\rho} .
+\]
+
+(Positive for \(\rho < 2\), negative for \(\rho > 2\).)
+
+\[
+\boxed{\vb{F} = \frac{100k\, e^{-\norm{\vb{r}}}}{\norm{\vb{r}}}\,\vb{r}, \qquad \nabla \cdot \vb{F} = \frac{100k\, e^{-\norm{\vb{r}}}\,(2 - \norm{\vb{r}})}{\norm{\vb{r}}} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 57
+\begin{exercise}{57}
+\(T(x, y, z) = 100 e^{-x^2 + y^2 + z^2}\) (as printed). Find the heat flow \(\vb{F} = -k\nabla T\) and its divergence.
+\end{exercise}
+\begin{solution}
+\textbf{Note on the exponent.} The exponent is taken exactly as printed, \(-x^2 + y^2 + z^2\). (If \(-(x^2 + y^2 + z^2)\) was meant, see the remark at the end.) Write \(E = e^{-x^2 + y^2 + z^2}\), so \(T = 100E\).
+
+\textbf{Gradient} (Chain Rule: derivative of the exponent times \(E\)):
+
+\[
+T_x = 100E \cdot (-2x) = -200xE, \qquad T_y = 100E \cdot 2y = 200yE, \qquad T_z = 100E \cdot 2z = 200zE .
+\]
+
+\textbf{Heat flow.}
+
+\[
+\vb{F} = -k\nabla T = -k\ang{-200xE, 200yE, 200zE} = 200k\, E\, \ang{x, -y, -z} .
+\]
+
+\textbf{Divergence.} \(\nabla \cdot \vb{F} = 200k\bigl[\pd{}{x}(xE) - \pd{}{y}(yE) - \pd{}{z}(zE)\bigr]\), with the Product Rule in each term:
+
+\[
+\begin{aligned}
+\pd{}{x}(xE) &= E + x(-2xE) = (1 - 2x^2)E, \\
+\pd{}{y}(yE) &= E + y(2yE) = (1 + 2y^2)E, \\
+\pd{}{z}(zE) &= E + z(2zE) = (1 + 2z^2)E .
+\end{aligned}
+\]
+
+\[
+\nabla \cdot \vb{F} = 200kE\bigl[(1 - 2x^2) - (1 + 2y^2) - (1 + 2z^2)\bigr] = -200k\,(1 + 2x^2 + 2y^2 + 2z^2)\, e^{-x^2 + y^2 + z^2} .
+\]
+
+\textbf{Remark (other reading).} For \(T = 100 e^{-(x^2 + y^2 + z^2)} = 100e^{-\rho^2}\): \(\nabla T = 100e^{-\rho^2} \cdot (-2\vb{r}) = -200e^{-\rho^2}\vb{r}\), so \(\vb{F} = 200k\,e^{-\rho^2}\vb{r}\). By the Product Rule with \(u = e^{-\rho^2}\), \(\nabla u = -2e^{-\rho^2}\vb{r}\): \(\nabla \cdot \vb{F} = 200k\bigl(-2e^{-\rho^2}\rho^2 + 3e^{-\rho^2}\bigr) = 200k(3 - 2\rho^2)e^{-\rho^2}\).
+
+\[
+\boxed{\vb{F} = 200k\, e^{-x^2 + y^2 + z^2}\ang{x, -y, -z}, \qquad \nabla \cdot \vb{F} = -200k\,(1 + 2x^2 + 2y^2 + 2z^2)\, e^{-x^2 + y^2 + z^2}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 58
+\begin{exercise}{58}
+\(T(x, y, z) = 100\bigl(1 + \sqrt{x^2 + y^2 + z^2}\bigr)\). Find the heat flow \(\vb{F} = -k\nabla T\) and its divergence.
+\end{exercise}
+\begin{solution}
+\textbf{Gradient.} \(T = 100(1 + \rho)\), \(\Phi'(\rho) = 100\). For \(\vb{r} \ne \vb{0}\):
+
+\[
+\nabla T = 100\, \frac{\vb{r}}{\rho} .
+\]
+
+\textbf{Heat flow.}
+
+\[
+\vb{F} = -k\nabla T = -100k\, \frac{\vb{r}}{\norm{\vb{r}}} .
+\]
+
+It points toward the origin: the temperature grows with the distance, so heat flows inward.
+
+\textbf{Divergence.} By Theorem 17.10 with \(p = 1\) (hypothesis \(\vb{r} \ne \vb{0}\)), \(\nabla \cdot (\vb{r}/\norm{\vb{r}}) = (3 - 1)/\norm{\vb{r}} = 2/\norm{\vb{r}}\). So
+
+\[
+\nabla \cdot \vb{F} = -100k \cdot \frac{2}{\norm{\vb{r}}} = -\frac{200k}{\norm{\vb{r}}} .
+\]
+
+\emph{Check by the Product Rule:} \(u = \rho^{-1}\), \(\nabla u = -\rho^{-2}\,\vb{r}/\rho\), \(\nabla u \cdot \vb{r} = -\rho^{-3}\rho^2 = -\rho^{-1}\), and \(u\,\nabla \cdot \vb{r} = 3\rho^{-1}\); the sum is \(2\rho^{-1}\). \(\checkmark\)
+
+\[
+\boxed{\vb{F} = -\frac{100k\,\vb{r}}{\norm{\vb{r}}}, \qquad \nabla \cdot \vb{F} = -\frac{200k}{\norm{\vb{r}}} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 59
+\begin{exercise}{59}
+Gravitational potential \(\varphi = GMm/\norm{\vb{r}}\), \(\vb{r} = \ang{x, y, z}\). (a) Compute \(\vb{F} = -\nabla\varphi\). (b) Show that \(\nabla \times \vb{F} = \vb{0}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Force field.} \(GMm\) is a constant, and by the key formula with \(q = -1\), \(\nabla \norm{\vb{r}}^{-1} = -\norm{\vb{r}}^{-3}\,\vb{r}\). Written out: \(\pd{}{x}(x^2 + y^2 + z^2)^{-1/2} = -\tfrac12(x^2 + y^2 + z^2)^{-3/2} \cdot 2x = -x/\norm{\vb{r}}^3\), and the same with \(y\) and \(z\). So
+
+\[
+\nabla\varphi = GMm \Bigl(-\frac{\vb{r}}{\norm{\vb{r}}^3}\Bigr), \qquad \vb{F} = -\nabla\varphi = \frac{GMm\,\vb{r}}{\norm{\vb{r}}^3} \quad (\vb{r} \ne \vb{0}) .
+\]
+
+\textbf{Sign note.} With \(\varphi\) as printed (positive) and \(\vb{F} = -\nabla\varphi\), the field points \textbf{away} from the mass \(M\). Physical gravity attracts; that corresponds to \(\varphi = -GMm/\norm{\vb{r}}\) (as in 17.1 Exercise 56 and 17.3 Exercise 67). The curl in (b) is \(\vb{0}\) for either sign.
+
+\textbf{(b) Irrotational.} \emph{Way 1 (Theorem 17.11).} On the open region \(\vb{r} \ne \vb{0}\), \(\varphi\) has continuous second partial derivatives, and \(\vb{F} = \nabla(-\varphi)\) is a gradient, so \(\nabla \times \vb{F} = \vb{0}\).
+
+\emph{Way 2 (direct).} \(\vb{F} = GMm\, \vb{r}/\norm{\vb{r}}^3\), and Exercise 31 computed \(\nabla \times (\vb{r}/\norm{\vb{r}}^3) = \vb{0}\) term by term (each pair \(h_y, g_z\), etc. equal \(-3yz\rho^{-5}\), and so on). By linearity \(\nabla \times \vb{F} = GMm \cdot \vb{0} = \vb{0}\).
+
+\[
+\boxed{\text{(a) } \vb{F} = \frac{GMm\,\vb{r}}{\norm{\vb{r}}^3}; \qquad \text{(b) } \nabla \times \vb{F} = \vb{0} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 60
+\begin{exercise}{60}
+Electric potential \(\varphi = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{\norm{\vb{r}}}\), \(\vb{r} = \ang{x, y, z}\). (a) Compute \(\vb{F} = -\nabla\varphi\). (b) Show that \(\nabla \times \vb{F} = \vb{0}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Force field.} \(\dfrac{q}{4\pi\varepsilon_0}\) is a constant and \(\nabla \norm{\vb{r}}^{-1} = -\vb{r}/\norm{\vb{r}}^3\) (as in Exercise 59: \(\pd{}{x}(x^2 + y^2 + z^2)^{-1/2} = -x(x^2 + y^2 + z^2)^{-3/2}\), and the same with \(y\), \(z\)). So
+
+\[
+\vb{F} = -\nabla\varphi = -\frac{q}{4\pi\varepsilon_0}\Bigl(-\frac{\vb{r}}{\norm{\vb{r}}^3}\Bigr) = \frac{q}{4\pi\varepsilon_0}\,\frac{\vb{r}}{\norm{\vb{r}}^3} \quad (\vb{r} \ne \vb{0}) .
+\]
+
+For \(q > 0\) the field points away from the charge (a positive test charge is repelled).
+
+\textbf{(b) Irrotational.} \(\vb{F}\) is the gradient of \(-\varphi\), which has continuous second partial derivatives on the open region \(\vb{r} \ne \vb{0}\); by Theorem 17.11, \(\nabla \times \vb{F} = \vb{0}\). Directly: \(\vb{F}\) is a constant times \(\vb{r}/\norm{\vb{r}}^3\), whose curl is \(\vb{0}\) by Exercise 31.
+
+\[
+\boxed{\text{(a) } \vb{F} = \frac{q\,\vb{r}}{4\pi\varepsilon_0 \norm{\vb{r}}^3}; \qquad \text{(b) } \nabla \times \vb{F} = \vb{0} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 61
+\begin{exercise}{61}
+Write out the three component equations of the Navier--Stokes equation \(\rho\Bigl(\pd{\vb{V}}{t} + (\vb{V} \cdot \nabla)\vb{V}\Bigr) = -\nabla p + \mu(\nabla \cdot \nabla)\vb{V}\), where \(\vb{V} = \ang{u, v, w}\) is the velocity, \(p\) the pressure, \(\rho\) the constant density and \(\mu\) the constant viscosity.
+\end{exercise}
+\begin{solution}
+\textbf{The operators} (Exercise 40 and the key formulas).
+
+\begin{itemize}
+\item \(\vb{V} \cdot \nabla = u\,\pd{}{x} + v\,\pd{}{y} + w\,\pd{}{z}\), applied to each component of \(\vb{V}\): the components of \((\vb{V} \cdot \nabla)\vb{V}\) are \((\vb{V} \cdot \nabla)u\), \((\vb{V} \cdot \nabla)v\) and \((\vb{V} \cdot \nabla)w\).
+\item \(\nabla \cdot \nabla = \pd{^2}{x^2} + \pd{^2}{y^2} + \pd{^2}{z^2}\) (the Laplacian), applied to each component.
+\item \(\nabla p = \ang{p_x, p_y, p_z}\), and \(\pd{\vb{V}}{t} = \ang{u_t, v_t, w_t}\).
+\end{itemize}
+
+\textbf{Component equations.} Matching the first, second and third components of both sides:
+
+\[
+\begin{aligned}
+\rho\bigl(u_t + u\,u_x + v\,u_y + w\,u_z\bigr) &= -p_x + \mu\bigl(u_{xx} + u_{yy} + u_{zz}\bigr), \\
+\rho\bigl(v_t + u\,v_x + v\,v_y + w\,v_z\bigr) &= -p_y + \mu\bigl(v_{xx} + v_{yy} + v_{zz}\bigr), \\
+\rho\bigl(w_t + u\,w_x + v\,w_y + w\,w_z\bigr) &= -p_z + \mu\bigl(w_{xx} + w_{yy} + w_{zz}\bigr) .
+\end{aligned}
+\]
+
+(Here \(\rho\) is the density, not \(\norm{\vb{r}}\).)
+
+\[
+\boxed{\rho\bigl(u_t + u u_x + v u_y + w u_z\bigr) = -p_x + \mu \nabla^2 u, \text{ and the same pattern for } v \text{ (with } p_y) \text{ and } w \text{ (with } p_z)}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 62
+\begin{exercise}{62}
+Vorticity \(\omega = \nabla \times \vb{V}\). (a) Which of \(\vb{V} = \ang{2, -3y, 5z}\), \(\vb{V} = \ang{y, x - z, -y}\) is irrotational? (b) For a two-dimensional source-free flow \(\vb{V} = \ang{u, v, 0}\) with stream function \(\psi(x, y)\), \(u = \psi_y\), \(v = -\psi_x\), and \(\zeta = \vb{k} \cdot (\nabla \times \vb{V})\), show \(\nabla^2\psi = \nabla \cdot \nabla \psi = -\zeta\). (c) For \(\psi = \sin x \sin y\) on \(R = \{0 \le x \le \pi, 0 \le y \le \pi\}\), find \(u\), \(v\) and sketch the velocity field. (d) Find \(\zeta\) for this \(\psi\), plot level curves, and find where on \(R\) it is a maximum and a minimum.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} \emph{First field} \(\vb{V} = \ang{2, -3y, 5z}\): \(f = 2\), \(g = -3y\), \(h = 5z\).
+
+\[
+\nabla \times \vb{V} = \ang{h_y - g_z,\ f_z - h_x,\ g_x - f_y} = \ang{0 - 0,\ 0 - 0,\ 0 - 0} = \vb{0} .
+\]
+
+\emph{Second field} \(\vb{V} = \ang{y, x - z, -y}\): \(f = y\), \(g = x - z\), \(h = -y\).
+
+\[
+\nabla \times \vb{V} = \ang{-1 - (-1),\ 0 - 0,\ 1 - 1} = \vb{0} .
+\]
+
+\textbf{Both fields are irrotational.} (Each is a gradient: \(\ang{2, -3y, 5z} = \nabla\bigl(2x - \tfrac32 y^2 + \tfrac52 z^2\bigr)\) and \(\ang{y, x - z, -y} = \nabla(xy - yz)\).)
+
+\textbf{(b)} \(\vb{V} = \ang{\psi_y, -\psi_x, 0}\), with \(\psi\) depending on \(x, y\) only (assume \(\psi\) has continuous second partial derivatives). The \(\vb{k}\) component of the curl is \(g_x - f_y\) with \(f = \psi_y\), \(g = -\psi_x\):
+
+\[
+\zeta = \pd{}{x}(-\psi_x) - \pd{}{y}(\psi_y) = -\psi_{xx} - \psi_{yy} .
+\]
+
+Since \(\psi\) does not depend on \(z\), \(\nabla\psi = \ang{\psi_x, \psi_y, 0}\) and \(\nabla \cdot \nabla\psi = \psi_{xx} + \psi_{yy} + 0\). Therefore
+
+\[
+\nabla^2 \psi = \nabla \cdot \nabla\psi = \psi_{xx} + \psi_{yy} = -\zeta .
+\]
+
+\textbf{(c)} \(\psi = \sin x \sin y\):
+
+\[
+u = \psi_y = \sin x \cos y, \qquad v = -\psi_x = -\cos x \sin y .
+\]
+
+\begin{center}
+  \input{../figures/17-5-ex62c}
+\end{center}
+
+\emph{Description of the sketch.} The streamlines are the level curves \(\sin x \sin y = c\) of \(\psi\) (the velocity is tangent to them, 17.4 Exercise 70). They are closed curves around the center \((\tfrac{\pi}{2}, \tfrac{\pi}{2})\), where \(\vb{V} = \ang{1 \cdot 0, -0 \cdot 1} = \vb{0}\). On the bottom edge (\(y = 0\)) \(\vb{V} = \ang{\sin x, 0}\) points right; on the right edge (\(x = \pi\)) \(\vb{V} = \ang{0, \sin y}\) points up; on the top edge \(\vb{V} = \ang{-\sin x, 0}\) points left; on the left edge \(\vb{V} = \ang{0, -\sin y}\) points down. So the fluid circulates \textbf{counterclockwise}, and it never crosses the boundary of the square (on each edge the velocity is along the edge). The corners are stagnation points (\(\vb{V} = \vb{0}\)).
+
+\textbf{(d)} By (b), \(\zeta = -\nabla^2\psi\). Here \(\psi_{xx} = -\sin x \sin y\) and \(\psi_{yy} = -\sin x \sin y\), so
+
+\[
+\zeta = -(\psi_{xx} + \psi_{yy}) = -(-2\sin x \sin y) = 2\sin x \sin y .
+\]
+
+\emph{Check from the definition:} \(\zeta = v_x - u_y = \sin x \sin y - (-\sin x \sin y) = 2\sin x \sin y\). \(\checkmark\)
+
+\begin{center}
+  \input{../figures/17-5-ex62d}
+\end{center}
+
+*Maximum and minimum on \(R\).* For \(0 \le x, y \le \pi\), \(0 \le \sin x \le 1\) and \(0 \le \sin y \le 1\), so \(0 \le \zeta \le 2\).
+
+\begin{itemize}
+\item \(\zeta = 2\) needs \(\sin x = \sin y = 1\): only at \((\tfrac{\pi}{2}, \tfrac{\pi}{2})\). \textbf{Maximum} 2 at the center.
+\item \(\zeta = 0\) needs \(\sin x = 0\) or \(\sin y = 0\): exactly on the four edges \(x = 0\), \(x = \pi\), \(y = 0\), \(y = \pi\). \textbf{Minimum} 0 on the whole boundary of \(R\).
+\end{itemize}
+
+The level curves \(\sin x \sin y = c/2\) are closed curves around the center, the same family as the streamlines (since \(\zeta = 2\psi\) here).
+
+\[
+\boxed{\begin{gathered}\text{(a) both are irrotational}; \quad \text{(c) } u = \sin x\cos y,\ v = -\cos x \sin y; \\ \text{(d) } \zeta = 2\sin x \sin y, \ \max 2 \text{ at } (\tfrac{\pi}{2}, \tfrac{\pi}{2}), \ \min 0 \text{ on the boundary}\end{gathered}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 63
+\begin{exercise}{63}
+Ampère's Law \(\nabla \times \vb{B} = C\,\pd{\vb{E}}{t}\) (\(C\) constant). (a) Show that \(\vb{E}(z, t) = A\sin(kz - \omega t)\,\vb{i}\) and \(\vb{B}(z, t) = A\sin(kz - \omega t)\,\vb{j}\) satisfy it, provided \(\omega = k/C\). (b) Sketch the directions of \(\vb{E}\) and \(\vb{B}\).
+\end{exercise}
+\begin{solution}
+\textbf{(a) Left side.} \(\vb{B} = \ang{0,\ A\sin(kz - \omega t),\ 0}\): \(f = 0\), \(g = A\sin(kz - \omega t)\), \(h = 0\). The curl uses derivatives in \(x\), \(y\), \(z\) (\(t\) is a constant here):
+
+\[
+\begin{aligned}
+h_y - g_z &= 0 - A\cos(kz - \omega t) \cdot k = -Ak\cos(kz - \omega t), \\
+f_z - h_x &= 0 - 0 = 0, \\
+g_x - f_y &= 0 - 0 = 0 ,
+\end{aligned}
+\]
+
+because \(g\) depends on \(z\) (and \(t\)) but not on \(x\). So \(\nabla \times \vb{B} = \ang{-Ak\cos(kz - \omega t), 0, 0}\).
+
+\textbf{Right side.} By the Chain Rule, \(\pd{}{t}\sin(kz - \omega t) = \cos(kz - \omega t) \cdot (-\omega)\), so
+
+\[
+C\,\pd{\vb{E}}{t} = C\ang{-A\omega\cos(kz - \omega t), 0, 0} = \ang{-AC\omega\cos(kz - \omega t), 0, 0} .
+\]
+
+\textbf{Compare.} The second and third components are 0 on both sides. The first components are equal when \(Ak = AC\omega\). If \(\omega = k/C\), then \(AC\omega = AC \cdot k/C = Ak\), so the equation holds for all \(z\) and \(t\). (Conversely, if \(A \ne 0\) and the equation holds at a point where \(\cos(kz - \omega t) \ne 0\), then \(k = C\omega\).)
+
+\textbf{(b) Directions.} At every point, \(\vb{E}\) is parallel to the \(x\)-axis and \(\vb{B}\) is parallel to the \(y\)-axis; they are perpendicular to each other and to the \(z\)-axis, the direction in which the wave travels (the pattern \(\sin(kz - \omega t)\) moves in the \(+z\) direction with speed \(\omega/k = 1/C\)). Both have the same factor \(A\sin(kz - \omega t)\), so they change sign together: where \(\vb{E}\) points in \(+\vb{i}\), \(\vb{B}\) points in \(+\vb{j}\).
+
+\begin{center}
+  \input{../figures/17-5-ex63}
+\end{center}
+
+\[
+\boxed{\nabla \times \vb{B} = \ang{-Ak\cos(kz - \omega t), 0, 0} = C\,\pd{\vb{E}}{t} \text{ when } \omega = k/C}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 64
+\begin{exercise}{64}
+Write \(\vb{F} = \ang{xy, 0, 0}\) as \(\vb{V} + \vb{W}\) with \(\nabla \cdot \vb{V} = 0\) and \(\nabla \times \vb{W} = \vb{0}\).
+\end{exercise}
+\begin{solution}
+\textbf{Plan.} Make \(\vb{W}\) a gradient, \(\vb{W} = \nabla\varphi\); then \(\nabla \times \vb{W} = \vb{0}\) automatically (Theorem 17.11, if \(\varphi\) has continuous second partials). Then \(\vb{V} = \vb{F} - \nabla\varphi\) has divergence
+
+\[
+\nabla \cdot \vb{V} = \nabla \cdot \vb{F} - \nabla \cdot \nabla\varphi = \nabla \cdot \vb{F} - \nabla^2 \varphi ,
+\]
+
+so we need \(\nabla^2\varphi = \nabla \cdot \vb{F}\).
+
+\textbf{The divergence of F.} \(\nabla \cdot \ang{xy, 0, 0} = \pd{}{x}(xy) = y\).
+
+\textbf{Find \(\varphi\) with \(\varphi_{xx} + \varphi_{yy} + \varphi_{zz} = y\).} Try \(\varphi = \tfrac12 x^2 y\): \(\varphi_{xx} = y\), \(\varphi_{yy} = 0\), \(\varphi_{zz} = 0\). \(\checkmark\)
+
+\textbf{The two fields.}
+
+\[
+\vb{W} = \nabla\varphi = \ang{xy,\ \tfrac12 x^2,\ 0}, \qquad \vb{V} = \vb{F} - \vb{W} = \ang{xy - xy,\ 0 - \tfrac12 x^2,\ 0} = \ang{0, -\tfrac12 x^2, 0} .
+\]
+
+\textbf{Checks.}
+
+\begin{itemize}
+\item \(\vb{V} + \vb{W} = \ang{xy, 0, 0} = \vb{F}\).
+\item \(\nabla \cdot \vb{V} = 0 + \pd{}{y}\bigl(-\tfrac12 x^2\bigr) + 0 = 0\).
+\item \(\nabla \times \vb{W}\): \(f = xy\), \(g = \tfrac12 x^2\), \(h = 0\); \(h_y - g_z = 0\), \(f_z - h_x = 0\), \(g_x - f_y = x - x = 0\). So \(\nabla \times \vb{W} = \vb{0}\).
+\end{itemize}
+
+The splitting is not unique: \(\varphi = \tfrac16 y^3\) also has \(\nabla^2\varphi = y\) and gives \(\vb{W} = \ang{0, \tfrac12 y^2, 0}\), \(\vb{V} = \ang{xy, -\tfrac12 y^2, 0}\).
+
+\[
+\boxed{\vb{V} = \ang{0, -\tfrac12 x^2, 0}, \qquad \vb{W} = \ang{xy, \tfrac12 x^2, 0}}
+\]
+\end{solution}
+
+\subsection*{Notation for Exercises 65--72}
+Write \(\vb{F} = \ang{F_1, F_2, F_3}\) and \(\vb{G} = \ang{G_1, G_2, G_3}\), and write a partial derivative of a component with a comma: \(F_{1,x} = \partial F_1/\partial x\), \(G_{3,y} = \partial G_3/\partial y\), and so on (two letters after the comma mean a second derivative: \(F_{2,xy} = \partial^2 F_2/\partial y\, \partial x\)). For a scalar function, \(\varphi_x = \partial\varphi/\partial x\). Then
+
+\[
+\nabla \cdot \vb{F} = F_{1,x} + F_{2,y} + F_{3,z}, \qquad \nabla \times \vb{F} = \ang{F_{3,y} - F_{2,z},\ F_{1,z} - F_{3,x},\ F_{2,x} - F_{1,y}} .
+\]
+
+Each identity is proved by writing both sides in components, expanding with the ordinary Sum and Product Rules, and comparing term by term. For vector identities all three components are written out.
+
+% ---------------------------------------------------------------- 65
+\begin{exercise}{65}
+Prove (a) \(\nabla \cdot (\vb{F} + \vb{G}) = \nabla \cdot \vb{F} + \nabla \cdot \vb{G}\), (b) \(\nabla \times (\vb{F} + \vb{G}) = \nabla \times \vb{F} + \nabla \times \vb{G}\), (c) \(\nabla \cdot (c\vb{F}) = c\,\nabla \cdot \vb{F}\), (d) \(\nabla \times (c\vb{F}) = c\,\nabla \times \vb{F}\), for differentiable \(\vb{F}\), \(\vb{G}\) and a real number \(c\).
+\end{exercise}
+\begin{solution}
+\textbf{Tools.} The Sum Rule \(\partial(a + b) = \partial a + \partial b\) and the Constant Multiple Rule \(\partial(ca) = c\,\partial a\) for partial derivatives.
+
+\textbf{(a)} \(\vb{F} + \vb{G} = \ang{F_1 + G_1, F_2 + G_2, F_3 + G_3}\), so
+
+\[
+\begin{aligned}
+\nabla \cdot (\vb{F} + \vb{G}) &= (F_1 + G_1)_x + (F_2 + G_2)_y + (F_3 + G_3)_z \\
+&= (F_{1,x} + F_{2,y} + F_{3,z}) + (G_{1,x} + G_{2,y} + G_{3,z}) = \nabla \cdot \vb{F} + \nabla \cdot \vb{G} .
+\end{aligned}
+\]
+
+\textbf{(b)} The three components of \(\nabla \times (\vb{F} + \vb{G})\):
+
+\[
+\begin{aligned}
+\vb{i}:&\quad (F_3 + G_3)_y - (F_2 + G_2)_z = (F_{3,y} - F_{2,z}) + (G_{3,y} - G_{2,z}), \\
+\vb{j}:&\quad (F_1 + G_1)_z - (F_3 + G_3)_x = (F_{1,z} - F_{3,x}) + (G_{1,z} - G_{3,x}), \\
+\vb{k}:&\quad (F_2 + G_2)_x - (F_1 + G_1)_y = (F_{2,x} - F_{1,y}) + (G_{2,x} - G_{1,y}) .
+\end{aligned}
+\]
+
+In each line the first bracket is the component of \(\nabla \times \vb{F}\) and the second the component of \(\nabla \times \vb{G}\). So \(\nabla \times (\vb{F} + \vb{G}) = \nabla \times \vb{F} + \nabla \times \vb{G}\).
+
+\textbf{(c)} \(c\vb{F} = \ang{cF_1, cF_2, cF_3}\), so
+
+\[
+\nabla \cdot (c\vb{F}) = (cF_1)_x + (cF_2)_y + (cF_3)_z = cF_{1,x} + cF_{2,y} + cF_{3,z} = c\,(\nabla \cdot \vb{F}) .
+\]
+
+\textbf{(d)}
+
+\[
+\begin{aligned}
+\nabla \times (c\vb{F}) &= \ang{(cF_3)_y - (cF_2)_z,\ (cF_1)_z - (cF_3)_x,\ (cF_2)_x - (cF_1)_y} \\
+&= \ang{c(F_{3,y} - F_{2,z}),\ c(F_{1,z} - F_{3,x}),\ c(F_{2,x} - F_{1,y})} = c\,(\nabla \times \vb{F}) .
+\end{aligned}
+\]
+
+\[
+\boxed{\text{divergence and curl are linear: (a)–(d) hold}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 66
+\begin{exercise}{66}
+Prove or disprove: if \(\vb{F}\) and \(\vb{G}\) are nonconstant vector fields in \(\R^2\) with \(\operatorname{curl} \vb{F} = \operatorname{curl} \vb{G}\) and \(\operatorname{div} \vb{F} = \operatorname{div} \vb{G}\) at all points of \(\R^2\), then \(\vb{F}\) and \(\vb{G}\) differ by a constant vector.
+\end{exercise}
+\begin{solution}
+\textbf{The statement is false.}
+
+\textbf{Idea.} By linearity (Exercise 65), \(\vb{H} = \vb{F} - \vb{G}\) has curl 0 and divergence 0. So we need a \textbf{nonconstant} field \(\vb{H}\) in the plane with zero curl and zero divergence. Then \(\vb{F} = \vb{G} + \vb{H}\) is a counterexample.
+
+\textbf{Counterexample.} Take \(\vb{F} = \ang{x, -y}\) and \(\vb{G} = \ang{y, x}\). Both are nonconstant.
+
+\begin{itemize}
+\item \(\vb{F} = \ang{f, g} = \ang{x, -y}\): curl \(g_x - f_y = 0 - 0 = 0\); divergence \(f_x + g_y = 1 + (-1) = 0\).
+\item \(\vb{G} = \ang{y, x}\): curl \(g_x - f_y = 1 - 1 = 0\); divergence \(f_x + g_y = 0 + 0 = 0\).
+\end{itemize}
+
+So \(\operatorname{curl}\vb{F} = \operatorname{curl}\vb{G} = 0\) and \(\operatorname{div}\vb{F} = \operatorname{div}\vb{G} = 0\) at every point. But
+
+\[
+\vb{F} - \vb{G} = \ang{x - y,\ -x - y} ,
+\]
+
+which equals \(\ang{0, 0}\) at the origin and \(\ang{1, -1}\) at \((1, 0)\): it is not constant.
+
+\textbf{Why the one-variable fact does not carry over.} \(f' = g'\) is one condition for one unknown function. Here the two conditions (curl and divergence) leave room for many fields \(\ang{f, g}\) with \(f_x + g_y = 0\) and \(g_x - f_y = 0\) (for example any \(\ang{f, g} = \ang{\varphi_x, \varphi_y}\) with \(\varphi_{xx} + \varphi_{yy} = 0\), like \(\varphi = \tfrac12(x^2 - y^2)\), which gives \(\vb{F}\) above).
+
+\[
+\boxed{\text{False: } \vb{F} = \ang{x, -y},\ \vb{G} = \ang{y, x} \text{ have equal curl and divergence, but } \vb{F} - \vb{G} \text{ is not constant}}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 67
+\begin{exercise}{67}
+Prove the Product Rule \(\nabla \cdot (\varphi\vb{F}) = \nabla\varphi \cdot \vb{F} + \varphi\,\nabla \cdot \vb{F}\) (\(\varphi\) and \(\vb{F}\) differentiable on a region of \(\R^3\)).
+\end{exercise}
+\begin{solution}
+\textbf{Left side.} \(\varphi\vb{F} = \ang{\varphi F_1, \varphi F_2, \varphi F_3}\). By the Product Rule for partial derivatives,
+
+\[
+\nabla \cdot (\varphi\vb{F}) = (\varphi F_1)_x + (\varphi F_2)_y + (\varphi F_3)_z = (\varphi_x F_1 + \varphi F_{1,x}) + (\varphi_y F_2 + \varphi F_{2,y}) + (\varphi_z F_3 + \varphi F_{3,z}) .
+\]
+
+\textbf{Regroup.} Collect the terms where \(\varphi\) is differentiated and the terms where \(\vb{F}\) is differentiated:
+
+\[
+\nabla \cdot (\varphi\vb{F}) = (\varphi_x F_1 + \varphi_y F_2 + \varphi_z F_3) + \varphi\,(F_{1,x} + F_{2,y} + F_{3,z}) .
+\]
+
+\textbf{Recognize.} The first group is \(\ang{\varphi_x, \varphi_y, \varphi_z} \cdot \ang{F_1, F_2, F_3} = \nabla\varphi \cdot \vb{F}\); the bracket in the second is \(\nabla \cdot \vb{F}\).
+
+\[
+\boxed{\nabla \cdot (\varphi\vb{F}) = \nabla\varphi \cdot \vb{F} + \varphi\,(\nabla \cdot \vb{F})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 68
+\begin{exercise}{68}
+Prove the Product Rule \(\nabla \times (\varphi\vb{F}) = (\nabla\varphi \times \vb{F}) + (\varphi\,\nabla \times \vb{F})\).
+\end{exercise}
+\begin{solution}
+\textbf{The cross product on the right.}
+
+\[
+\nabla\varphi \times \vb{F} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ \varphi_x & \varphi_y & \varphi_z \\ F_1 & F_2 & F_3 \end{vmatrix} = \ang{\varphi_y F_3 - \varphi_z F_2,\ \varphi_z F_1 - \varphi_x F_3,\ \varphi_x F_2 - \varphi_y F_1} .
+\]
+
+\textbf{Left side, component by component.} \(\varphi\vb{F} = \ang{\varphi F_1, \varphi F_2, \varphi F_3}\); use the Product Rule in each derivative.
+
+*\(\vb{i}\) component:*
+
+\[
+(\varphi F_3)_y - (\varphi F_2)_z = \varphi_y F_3 + \varphi F_{3,y} - \varphi_z F_2 - \varphi F_{2,z} = (\varphi_y F_3 - \varphi_z F_2) + \varphi\,(F_{3,y} - F_{2,z}) .
+\]
+
+*\(\vb{j}\) component:*
+
+\[
+(\varphi F_1)_z - (\varphi F_3)_x = \varphi_z F_1 + \varphi F_{1,z} - \varphi_x F_3 - \varphi F_{3,x} = (\varphi_z F_1 - \varphi_x F_3) + \varphi\,(F_{1,z} - F_{3,x}) .
+\]
+
+*\(\vb{k}\) component:*
+
+\[
+(\varphi F_2)_x - (\varphi F_1)_y = \varphi_x F_2 + \varphi F_{2,x} - \varphi_y F_1 - \varphi F_{1,y} = (\varphi_x F_2 - \varphi_y F_1) + \varphi\,(F_{2,x} - F_{1,y}) .
+\]
+
+\textbf{Compare.} In each component the first bracket is the matching component of \(\nabla\varphi \times \vb{F}\), and the second is \(\varphi\) times the matching component of \(\nabla \times \vb{F}\).
+
+\[
+\boxed{\nabla \times (\varphi\vb{F}) = \nabla\varphi \times \vb{F} + \varphi\,(\nabla \times \vb{F})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 69
+\begin{exercise}{69}
+Prove \(\nabla \cdot (\vb{F} \times \vb{G}) = \vb{G} \cdot (\nabla \times \vb{F}) - \vb{F} \cdot (\nabla \times \vb{G})\).
+\end{exercise}
+\begin{solution}
+\textbf{The cross product.}
+
+\[
+\vb{F} \times \vb{G} = \begin{vmatrix} \vb{i} & \vb{j} & \vb{k} \\ F_1 & F_2 & F_3 \\ G_1 & G_2 & G_3 \end{vmatrix} = \ang{F_2 G_3 - F_3 G_2,\ F_3 G_1 - F_1 G_3,\ F_1 G_2 - F_2 G_1} .
+\]
+
+\textbf{Left side.} Differentiate the first component in \(x\), the second in \(y\), the third in \(z\), each with the Product Rule:
+
+\[
+\begin{aligned}
+\nabla \cdot (\vb{F} \times \vb{G}) &= (F_{2,x} G_3 + F_2 G_{3,x} - F_{3,x} G_2 - F_3 G_{2,x}) \\
+&\quad + (F_{3,y} G_1 + F_3 G_{1,y} - F_{1,y} G_3 - F_1 G_{3,y}) \\
+&\quad + (F_{1,z} G_2 + F_1 G_{2,z} - F_{2,z} G_1 - F_2 G_{1,z}) .
+\end{aligned}
+\]
+
+\textbf{Group the six terms with derivatives of \(\vb{F}\)} by the component of \(\vb{G}\) they multiply:
+
+\[
+G_1(F_{3,y} - F_{2,z}) + G_2(F_{1,z} - F_{3,x}) + G_3(F_{2,x} - F_{1,y}) = \vb{G} \cdot (\nabla \times \vb{F}) .
+\]
+
+\textbf{Group the six terms with derivatives of \(\vb{G}\)} by the component of \(\vb{F}\) they multiply:
+
+\[
+\begin{aligned}
+&F_1(G_{2,z} - G_{3,y}) + F_2(G_{3,x} - G_{1,z}) + F_3(G_{1,y} - G_{2,x}) \\
+&= -\bigl[F_1(G_{3,y} - G_{2,z}) + F_2(G_{1,z} - G_{3,x}) + F_3(G_{2,x} - G_{1,y})\bigr] = -\vb{F} \cdot (\nabla \times \vb{G}) .
+\end{aligned}
+\]
+
+Every one of the twelve terms of the left side is used exactly once.
+
+\[
+\boxed{\nabla \cdot (\vb{F} \times \vb{G}) = \vb{G} \cdot (\nabla \times \vb{F}) - \vb{F} \cdot (\nabla \times \vb{G})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 70
+\begin{exercise}{70}
+Prove \(\nabla \times (\vb{F} \times \vb{G}) = (\vb{G} \cdot \nabla)\vb{F} - \vb{G}(\nabla \cdot \vb{F}) - (\vb{F} \cdot \nabla)\vb{G} + \vb{F}(\nabla \cdot \vb{G})\).
+\end{exercise}
+\begin{solution}
+\textbf{Ingredients.} \(\vb{F} \times \vb{G} = \ang{P, Q, S}\) with
+
+\[
+P = F_2 G_3 - F_3 G_2, \qquad Q = F_3 G_1 - F_1 G_3, \qquad S = F_1 G_2 - F_2 G_1 ,
+\]
+
+and \(\vb{G} \cdot \nabla = G_1\partial_x + G_2\partial_y + G_3\partial_z\), \(\vb{F} \cdot \nabla = F_1\partial_x + F_2\partial_y + F_3\partial_z\), applied to each component (key formula ``The operator F dot del'').
+
+\textbf{\(\vb{i}\) component.} \emph{Left:} \(S_y - Q_z\), with the Product Rule:
+
+\[
+S_y - Q_z = F_{1,y}G_2 + F_1 G_{2,y} - F_{2,y}G_1 - F_2 G_{1,y} - F_{3,z}G_1 - F_3 G_{1,z} + F_{1,z}G_3 + F_1 G_{3,z} .
+\]
+
+\emph{Right:}
+
+\[
+\begin{aligned}
+&\phantom{=}\ (G_1 F_{1,x} + G_2 F_{1,y} + G_3 F_{1,z}) - G_1(F_{1,x} + F_{2,y} + F_{3,z}) \\
+&\phantom{=}\ - (F_1 G_{1,x} + F_2 G_{1,y} + F_3 G_{1,z}) + F_1(G_{1,x} + G_{2,y} + G_{3,z}) \\
+&= G_2 F_{1,y} + G_3 F_{1,z} - G_1 F_{2,y} - G_1 F_{3,z} \\
+&\phantom{=}\ - F_2 G_{1,y} - F_3 G_{1,z} + F_1 G_{2,y} + F_1 G_{3,z} ,
+\end{aligned}
+\]
+
+where \(G_1F_{1,x}\) and \(F_1G_{1,x}\) each appear once with \(+\) and once with \(-\) and cancel. The eight remaining terms are exactly the eight terms of the left side.
+
+\textbf{\(\vb{j}\) component.} \emph{Left:} \(P_z - S_x\):
+
+\[
+P_z - S_x = F_{2,z}G_3 + F_2 G_{3,z} - F_{3,z}G_2 - F_3 G_{2,z} - F_{1,x}G_2 - F_1 G_{2,x} + F_{2,x}G_1 + F_2 G_{1,x} .
+\]
+
+\emph{Right:}
+
+\[
+\begin{aligned}
+&\phantom{=}\ (G_1 F_{2,x} + G_2 F_{2,y} + G_3 F_{2,z}) - G_2(F_{1,x} + F_{2,y} + F_{3,z}) \\
+&\phantom{=}\ - (F_1 G_{2,x} + F_2 G_{2,y} + F_3 G_{2,z}) + F_2(G_{1,x} + G_{2,y} + G_{3,z}) \\
+&= G_1 F_{2,x} + G_3 F_{2,z} - G_2 F_{1,x} - G_2 F_{3,z} \\
+&\phantom{=}\ - F_1 G_{2,x} - F_3 G_{2,z} + F_2 G_{1,x} + F_2 G_{3,z} ,
+\end{aligned}
+\]
+
+after \(G_2F_{2,y}\) and \(F_2G_{2,y}\) cancel. Again the same eight terms as on the left.
+
+\textbf{\(\vb{k}\) component.} \emph{Left:} \(Q_x - P_y\):
+
+\[
+Q_x - P_y = F_{3,x}G_1 + F_3 G_{1,x} - F_{1,x}G_3 - F_1 G_{3,x} - F_{2,y}G_3 - F_2 G_{3,y} + F_{3,y}G_2 + F_3 G_{2,y} .
+\]
+
+\emph{Right:}
+
+\[
+\begin{aligned}
+&\phantom{=}\ (G_1 F_{3,x} + G_2 F_{3,y} + G_3 F_{3,z}) - G_3(F_{1,x} + F_{2,y} + F_{3,z}) \\
+&\phantom{=}\ - (F_1 G_{3,x} + F_2 G_{3,y} + F_3 G_{3,z}) + F_3(G_{1,x} + G_{2,y} + G_{3,z}) \\
+&= G_1 F_{3,x} + G_2 F_{3,y} - G_3 F_{1,x} - G_3 F_{2,y} \\
+&\phantom{=}\ - F_1 G_{3,x} - F_2 G_{3,y} + F_3 G_{1,x} + F_3 G_{2,y} ,
+\end{aligned}
+\]
+
+after \(G_3F_{3,z}\) and \(F_3G_{3,z}\) cancel. The same eight terms as on the left.
+
+\[
+\boxed{\nabla \times (\vb{F} \times \vb{G}) = (\vb{G} \cdot \nabla)\vb{F} - \vb{G}(\nabla \cdot \vb{F}) - (\vb{F} \cdot \nabla)\vb{G} + \vb{F}(\nabla \cdot \vb{G})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 71
+\begin{exercise}{71}
+Prove \(\nabla(\vb{F} \cdot \vb{G}) = (\vb{G} \cdot \nabla)\vb{F} + (\vb{F} \cdot \nabla)\vb{G} + \vb{G} \times (\nabla \times \vb{F}) + \vb{F} \times (\nabla \times \vb{G})\).
+\end{exercise}
+\begin{solution}
+\textbf{Ingredients.} \(\nabla \times \vb{F} = \ang{a_1, a_2, a_3}\) with \(a_1 = F_{3,y} - F_{2,z}\), \(a_2 = F_{1,z} - F_{3,x}\), \(a_3 = F_{2,x} - F_{1,y}\), and \(\nabla \times \vb{G} = \ang{b_1, b_2, b_3}\) with \(b_1 = G_{3,y} - G_{2,z}\), \(b_2 = G_{1,z} - G_{3,x}\), \(b_3 = G_{2,x} - G_{1,y}\). Then
+
+\[
+\begin{aligned}
+\vb{G} \times (\nabla \times \vb{F}) &= \ang{G_2 a_3 - G_3 a_2,\ G_3 a_1 - G_1 a_3,\ G_1 a_2 - G_2 a_1}, \\
+\vb{F} \times (\nabla \times \vb{G}) &= \ang{F_2 b_3 - F_3 b_2,\ F_3 b_1 - F_1 b_3,\ F_1 b_2 - F_2 b_1} .
+\end{aligned}
+\]
+
+\textbf{\(x\) component.} \emph{Left:} \(\pd{}{x}(F_1G_1 + F_2G_2 + F_3G_3) = F_{1,x}G_1 + F_1G_{1,x} + F_{2,x}G_2 + F_2G_{2,x} + F_{3,x}G_3 + F_3G_{3,x}\).
+
+\emph{Right:} the four pieces are
+
+\[
+\begin{aligned}
+(\vb{G} \cdot \nabla)F_1 &= G_1F_{1,x} + G_2F_{1,y} + G_3F_{1,z}, \\
+(\vb{F} \cdot \nabla)G_1 &= F_1G_{1,x} + F_2G_{1,y} + F_3G_{1,z}, \\
+G_2a_3 - G_3a_2 &= G_2F_{2,x} - G_2F_{1,y} - G_3F_{1,z} + G_3F_{3,x}, \\
+F_2b_3 - F_3b_2 &= F_2G_{2,x} - F_2G_{1,y} - F_3G_{1,z} + F_3G_{3,x} .
+\end{aligned}
+\]
+
+Adding: \(G_2F_{1,y}\), \(G_3F_{1,z}\), \(F_2G_{1,y}\), \(F_3G_{1,z}\) cancel in pairs, leaving \(G_1F_{1,x} + F_1G_{1,x} + G_2F_{2,x} + G_3F_{3,x} + F_2G_{2,x} + F_3G_{3,x}\), the left side.
+
+\textbf{\(y\) component.} \emph{Left:} \(F_{1,y}G_1 + F_1G_{1,y} + F_{2,y}G_2 + F_2G_{2,y} + F_{3,y}G_3 + F_3G_{3,y}\).
+
+\emph{Right:}
+
+\[
+\begin{aligned}
+(\vb{G} \cdot \nabla)F_2 &= G_1F_{2,x} + G_2F_{2,y} + G_3F_{2,z}, \\
+(\vb{F} \cdot \nabla)G_2 &= F_1G_{2,x} + F_2G_{2,y} + F_3G_{2,z}, \\
+G_3a_1 - G_1a_3 &= G_3F_{3,y} - G_3F_{2,z} - G_1F_{2,x} + G_1F_{1,y}, \\
+F_3b_1 - F_1b_3 &= F_3G_{3,y} - F_3G_{2,z} - F_1G_{2,x} + F_1G_{1,y} .
+\end{aligned}
+\]
+
+Adding: \(G_1F_{2,x}\), \(G_3F_{2,z}\), \(F_1G_{2,x}\), \(F_3G_{2,z}\) cancel in pairs, leaving \(G_2F_{2,y} + F_2G_{2,y} + G_3F_{3,y} + G_1F_{1,y} + F_3G_{3,y} + F_1G_{1,y}\), the left side.
+
+\textbf{\(z\) component.} \emph{Left:} \(F_{1,z}G_1 + F_1G_{1,z} + F_{2,z}G_2 + F_2G_{2,z} + F_{3,z}G_3 + F_3G_{3,z}\).
+
+\emph{Right:}
+
+\[
+\begin{aligned}
+(\vb{G} \cdot \nabla)F_3 &= G_1F_{3,x} + G_2F_{3,y} + G_3F_{3,z}, \\
+(\vb{F} \cdot \nabla)G_3 &= F_1G_{3,x} + F_2G_{3,y} + F_3G_{3,z}, \\
+G_1a_2 - G_2a_1 &= G_1F_{1,z} - G_1F_{3,x} - G_2F_{3,y} + G_2F_{2,z}, \\
+F_1b_2 - F_2b_1 &= F_1G_{1,z} - F_1G_{3,x} - F_2G_{3,y} + F_2G_{2,z} .
+\end{aligned}
+\]
+
+Adding: \(G_1F_{3,x}\), \(G_2F_{3,y}\), \(F_1G_{3,x}\), \(F_2G_{3,y}\) cancel in pairs, leaving \(G_3F_{3,z} + F_3G_{3,z} + G_1F_{1,z} + G_2F_{2,z} + F_1G_{1,z} + F_2G_{2,z}\), the left side.
+
+\[
+\boxed{\nabla(\vb{F} \cdot \vb{G}) = (\vb{G} \cdot \nabla)\vb{F} + (\vb{F} \cdot \nabla)\vb{G} + \vb{G} \times (\nabla \times \vb{F}) + \vb{F} \times (\nabla \times \vb{G})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 72
+\begin{exercise}{72}
+Prove \(\nabla \times (\nabla \times \vb{F}) = \nabla(\nabla \cdot \vb{F}) - (\nabla \cdot \nabla)\vb{F}\).
+\end{exercise}
+\begin{solution}
+\textbf{Hypothesis needed.} The identity involves second derivatives, and the proof uses equality of mixed partials, so assume the components of \(\vb{F}\) have \textbf{continuous second partial derivatives} (Clairaut's Theorem). (The exercise only says ``differentiable''; this extra assumption is stated here.)
+
+\textbf{Ingredients.} \(\nabla \times \vb{F} = \ang{c_1, c_2, c_3}\) with \(c_1 = F_{3,y} - F_{2,z}\), \(c_2 = F_{1,z} - F_{3,x}\), \(c_3 = F_{2,x} - F_{1,y}\). Also \((\nabla \cdot \nabla)\vb{F} = \ang{\nabla^2 F_1, \nabla^2 F_2, \nabla^2 F_3}\).
+
+\textbf{\(x\) component.} \emph{Left:} \(c_{3,y} - c_{2,z} = F_{2,xy} - F_{1,yy} - F_{1,zz} + F_{3,xz}\).
+
+\emph{Right:} \(\pd{}{x}(F_{1,x} + F_{2,y} + F_{3,z}) - (F_{1,xx} + F_{1,yy} + F_{1,zz}) = F_{1,xx} + F_{2,yx} + F_{3,zx} - F_{1,xx} - F_{1,yy} - F_{1,zz} = F_{2,yx} + F_{3,zx} - F_{1,yy} - F_{1,zz}\).
+
+Equal, because \(F_{2,xy} = F_{2,yx}\) and \(F_{3,xz} = F_{3,zx}\).
+
+\textbf{\(y\) component.} \emph{Left:} \(c_{1,z} - c_{3,x} = F_{3,yz} - F_{2,zz} - F_{2,xx} + F_{1,yx}\).
+
+\emph{Right:} \(\pd{}{y}(F_{1,x} + F_{2,y} + F_{3,z}) - (F_{2,xx} + F_{2,yy} + F_{2,zz}) = F_{1,xy} + F_{2,yy} + F_{3,zy} - F_{2,xx} - F_{2,yy} - F_{2,zz} = F_{1,xy} + F_{3,zy} - F_{2,xx} - F_{2,zz}\).
+
+Equal, because \(F_{1,yx} = F_{1,xy}\) and \(F_{3,yz} = F_{3,zy}\).
+
+\textbf{\(z\) component.} \emph{Left:} \(c_{2,x} - c_{1,y} = F_{1,zx} - F_{3,xx} - F_{3,yy} + F_{2,zy}\).
+
+\emph{Right:} \(\pd{}{z}(F_{1,x} + F_{2,y} + F_{3,z}) - (F_{3,xx} + F_{3,yy} + F_{3,zz}) = F_{1,xz} + F_{2,yz} + F_{3,zz} - F_{3,xx} - F_{3,yy} - F_{3,zz} = F_{1,xz} + F_{2,yz} - F_{3,xx} - F_{3,yy}\).
+
+Equal, because \(F_{1,zx} = F_{1,xz}\) and \(F_{2,zy} = F_{2,yz}\).
+
+\[
+\boxed{\nabla \times (\nabla \times \vb{F}) = \nabla(\nabla \cdot \vb{F}) - (\nabla \cdot \nabla)\vb{F}}
+\]
+\end{solution}
+
+\subsection*{Method for Exercises 73--75}
+Write \(\rho = \norm{\vb{r}} = (x^2 + y^2 + z^2)^{1/2}\) and work at points with \(\vb{r} \ne \vb{0}\). The basic fact is the Chain Rule computation
+
+\[
+\pd{}{x}\rho^{-p} = \pd{}{x}(x^2 + y^2 + z^2)^{-p/2} = -\frac{p}{2}(x^2 + y^2 + z^2)^{-p/2 - 1} \cdot 2x = -p\,x\,\rho^{-p - 2} ,
+\]
+
+with \(y\) or \(z\) in place of \(x\) for the other two derivatives (using \(\partial(\rho^2)/\partial y = 2y\), \(\partial(\rho^2)/\partial z = 2z\)).
+
+% ---------------------------------------------------------------- 73
+\begin{exercise}{73}
+Prove that for a real number \(p\), \(\nabla \cdot \dfrac{\ang{x, y, z}}{\norm{\vb{r}}^p} = \dfrac{3 - p}{\norm{\vb{r}}^p}\) (Theorem 17.10).
+\end{exercise}
+\begin{solution}
+\textbf{Product Rule} (Theorem 17.13) with the scalar \(u = \rho^{-p}\) and the field \(\vb{r}\), both differentiable for \(\vb{r} \ne \vb{0}\):
+
+\[
+\nabla \cdot \bigl(\rho^{-p}\,\vb{r}\bigr) = \nabla(\rho^{-p}) \cdot \vb{r} + \rho^{-p}\,(\nabla \cdot \vb{r}) .
+\]
+
+\textbf{First term.} By the method box, the three partial derivatives of \(\rho^{-p}\) are \(-p\,x\,\rho^{-p-2}\), \(-p\,y\,\rho^{-p-2}\), \(-p\,z\,\rho^{-p-2}\), so \(\nabla(\rho^{-p}) = -p\,\rho^{-p-2}\,\vb{r}\) (this is Exercise 74), and \(\vb{r} \cdot \vb{r} = \rho^2\):
+
+\[
+\nabla(\rho^{-p}) \cdot \vb{r} = -p\,\rho^{-p-2}\,\rho^2 = -p\,\rho^{-p} .
+\]
+
+\textbf{Second term.} \(\nabla \cdot \vb{r} = 1 + 1 + 1 = 3\), so \(\rho^{-p}(\nabla \cdot \vb{r}) = 3\rho^{-p}\).
+
+\textbf{Add.}
+
+\[
+\nabla \cdot \frac{\vb{r}}{\norm{\vb{r}}^p} = -p\,\rho^{-p} + 3\rho^{-p} = \frac{3 - p}{\norm{\vb{r}}^p} .
+\]
+
+\[
+\boxed{\nabla \cdot \frac{\vb{r}}{\norm{\vb{r}}^p} = \frac{3 - p}{\norm{\vb{r}}^p} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 74
+\begin{exercise}{74}
+Prove that for a real number \(p\), \(\nabla\Bigl(\dfrac{1}{\norm{\vb{r}}^p}\Bigr) = \dfrac{-p\,\vb{r}}{\norm{\vb{r}}^{p + 2}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Components.} From the method box,
+
+\[
+\pd{}{x}\rho^{-p} = -p\,x\,\rho^{-p-2}, \qquad \pd{}{y}\rho^{-p} = -p\,y\,\rho^{-p-2}, \qquad \pd{}{z}\rho^{-p} = -p\,z\,\rho^{-p-2} .
+\]
+
+\textbf{Gradient.}
+
+\[
+\nabla\Bigl(\frac{1}{\norm{\vb{r}}^p}\Bigr) = -p\,\rho^{-p-2}\ang{x, y, z} = \frac{-p\,\vb{r}}{\norm{\vb{r}}^{p+2}} .
+\]
+
+(Exercises 35 and 36 are the cases \(p = 3\) and \(p = 2\); the same computation was used inside Exercise 73.)
+
+\[
+\boxed{\nabla\Bigl(\frac{1}{\norm{\vb{r}}^p}\Bigr) = \frac{-p\,\vb{r}}{\norm{\vb{r}}^{p+2}} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+% ---------------------------------------------------------------- 75
+\begin{exercise}{75}
+Prove that for a real number \(p\), \(\nabla \cdot \nabla\Bigl(\dfrac{1}{\norm{\vb{r}}^p}\Bigr) = \dfrac{p(p - 1)}{\norm{\vb{r}}^{p + 2}}\).
+\end{exercise}
+\begin{solution}
+\textbf{Step 1: the gradient} (Exercise 74): \(\nabla\bigl(\norm{\vb{r}}^{-p}\bigr) = -p\,\dfrac{\vb{r}}{\norm{\vb{r}}^{p+2}}\).
+
+\textbf{Step 2: its divergence.} By linearity (the constant \(-p\) comes out) and Theorem 17.10 (Exercise 73) with the exponent \(p + 2\) in place of \(p\):
+
+\[
+\nabla \cdot \nabla\Bigl(\frac{1}{\norm{\vb{r}}^p}\Bigr) = -p\; \nabla \cdot \frac{\vb{r}}{\norm{\vb{r}}^{p+2}} = -p \cdot \frac{3 - (p + 2)}{\norm{\vb{r}}^{p+2}} = -p \cdot \frac{1 - p}{\norm{\vb{r}}^{p+2}} = \frac{p(p - 1)}{\norm{\vb{r}}^{p+2}} .
+\]
+
+\textbf{Checks.} \(p = 2\): \(\dfrac{2 \cdot 1}{\norm{\vb{r}}^4}\), as in Exercise 37. \(p = 1\): 0, so \(1/\norm{\vb{r}}\) satisfies Laplace's equation away from the origin (the potential of Exercises 59 and 60).
+
+\[
+\boxed{\nabla \cdot \nabla\Bigl(\frac{1}{\norm{\vb{r}}^p}\Bigr) = \frac{p(p - 1)}{\norm{\vb{r}}^{p+2}} \quad (\vb{r} \ne \vb{0})}
+\]
+\end{solution}
+
+\end{document}
