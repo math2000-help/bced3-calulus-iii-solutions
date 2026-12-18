@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.241cm,-0.1971cm)}, y={(0.4381cm,0cm)}, z={(0cm,0.4381cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2, xmax=7, ymin=-2, ymax=7.5, zmin=-2, zmax=8.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:7,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,7.5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,8.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=36, samples y=5, domain=0:6.2832, y domain=0:1] ({2+y*(2.8284*cos(x)+1.633*sin(x))}, {3+y*(-2.8284*cos(x)+1.633*sin(x))}, {3+y*(0*cos(x)+-3.266*sin(x))});
+  \addplot3[red!80!black, very thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({2+2.8284*cos(\t)+1.633*sin(\t)}, {3+-2.8284*cos(\t)+1.633*sin(\t)}, {3+0*cos(\t)+-3.266*sin(\t)});
+  \addplot3[red!80!black, very thick, -{Stealth[length=6pt]}, variable=\t, domain=2.5:3.3, samples=20, samples y=0, smooth] ({2+2.8284*cos(\t)+1.633*sin(\t)}, {3+-2.8284*cos(\t)+1.633*sin(\t)}, {3+0*cos(\t)+-3.266*sin(\t)});
+  \draw[red!80!black, very thick, -{Stealth[length=4pt]}] (axis cs:2,3,3) -- (axis cs:3.7321,4.7321,4.7321);
+  \draw[green!50!black, very thick, -{Stealth[length=4pt]}] (axis cs:2,3,3) -- (axis cs:5,3,3);
+  \node[font=\scriptsize, text=black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:3.7321,4.7321,4.7321) {$\vb{n}$};
+  \node[font=\scriptsize, text=green!50!black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:5.2,3,3) {$\nabla\times\vb{F}$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(2,3,3)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:2,3,3) {$(2,3,3)$};
+\end{axis}
+\end{tikzpicture}

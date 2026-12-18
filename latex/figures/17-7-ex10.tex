@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.1925cm,-0.1575cm)}, y={(0.35cm,0cm)}, z={(0cm,0.35cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-5, xmax=5, ymin=-5, ymax=5, zmin=0, zmax=12, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:5,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,12)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.2, draw=black!25, line width=0.1pt, samples=36, samples y=4, domain=0:6.2832, y domain=0:11] ({4*cos(x)}, {4*sin(x)}, {y});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=36, samples y=6, domain=0:6.2832, y domain=0:4] ({y*cos(x)}, {y*sin(x)}, {6-y*sin(x)});
+  \addplot3[red!80!black, very thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({4*cos(\t)}, {4*sin(\t)}, {6-4*sin(\t)});
+  \addplot3[red!80!black, very thick, -{Stealth[length=6pt]}, variable=\t, domain=-0.3:0.5, samples=20, samples y=0, smooth] ({4*cos(\t)}, {4*sin(\t)}, {6-4*sin(\t)});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,4,2)};
+  \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,4,2) {$(0,4,2)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,-4,10)};
+  \node[font=\scriptsize, anchor=south east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,-4,10) {$(0,-4,10)$};
+\end{axis}
+\end{tikzpicture}

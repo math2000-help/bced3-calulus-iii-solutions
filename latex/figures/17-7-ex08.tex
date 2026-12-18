@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.0722cm,-0.0591cm)}, y={(0.1313cm,0cm)}, z={(0cm,0.1313cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-16, xmax=16, ymin=-16, ymax=16, zmin=-15, zmax=17, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:16,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,16,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,17)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.2, draw=black!25, line width=0.1pt, samples=18, samples y=36, domain=0.3948:3.1416, y domain=0:6.2832] ({13*sin(x)*cos(y)}, {13*sin(x)*sin(y)}, {13*cos(x)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=6, samples y=36, domain=0:0.3948, y domain=0:6.2832] ({13*sin(x)*cos(y)}, {13*sin(x)*sin(y)}, {13*cos(x)});
+  \addplot3[red!80!black, very thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({5*cos(\t)}, {5*sin(\t)}, {12});
+  \addplot3[red!80!black, very thick, -{Stealth[length=6pt]}, variable=\t, domain=-0.3:0.6, samples=20, samples y=0, smooth] ({5*cos(\t)}, {5*sin(\t)}, {12});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,13)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,13) {$(0,0,13)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(5,0,12)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:5,0,12) {$(5,0,12)$};
+\end{axis}
+\end{tikzpicture}
