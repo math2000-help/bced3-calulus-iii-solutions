@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.4745cm,-0.3882cm)}, y={(0.8627cm,0cm)}, z={(0cm,0.8627cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.5, xmax=2.6, ymin=-2.5, ymax=2.6, zmin=0, zmax=2.6, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.6,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.6,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.6)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.2, draw=black!25, line width=0.1pt, samples=12, samples y=36, domain=0:1.5708, y domain=0:6.2832] ({2*sin(x)*cos(y)}, {2*sin(x)*sin(y)}, {2*cos(x)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=48, samples y=6, domain=0:6.2832, y domain=0:1] ({1+cos(x)}, {sin(x)}, {y*2*sin(x/2)});
+  \addplot3[red!80!black, thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({1+cos(\t)}, {sin(\t)}, {2*sin(\t/2)});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(2,0,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:2,0,0) {$(2,0,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,2)};
+  \node[font=\scriptsize, anchor=south west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,2) {$(0,0,2)$};
+\end{axis}
+\end{tikzpicture}
