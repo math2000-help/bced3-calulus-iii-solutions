@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.9cm, y=0.9cm, xmin=0, xmax=6.2, ymin=-1, ymax=4.8, xtick={1,2,3,4,5}, ytick={1,2,3,4}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \draw[blue!80!black, line width=2pt, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,0) -- (axis cs:3,0);
+  \draw[black, thick, dashed, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,0) -- (axis cs:3,0);
+  \draw[black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2,2) -- (axis cs:4,2);
+  \node[font=\scriptsize, text=black, anchor=west, inner sep=1.5pt] at (axis cs:4,2) {$\mathbf{a}$};
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2,2) -- (axis cs:3,3);
+  \node[font=\scriptsize, text=green!50!black, anchor=south east, inner sep=1.5pt] at (axis cs:3,3) {$a_T\mathbf{T}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2,2) -- (axis cs:3,1);
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1.5pt] at (axis cs:3,1) {$a_N\mathbf{N}$};
+  \draw[black!40, dashed] (axis cs:3,3) -- (axis cs:4,2) -- (axis cs:3,1);
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2.1, samples=100] ({\t^2+1}, {2*\t});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:3.25,3) -- (axis cs:3.27527,3.01680);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(1,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,0)};
+  \node[font=\scriptsize, anchor=north, inner sep=1.5pt] at (axis cs:1,0) {$(1,0)$};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(2,2)};
+  \node[font=\scriptsize, anchor=east, inner sep=1.5pt] at (axis cs:2,2) {$(2,2)$};
+\end{axis}
+\end{tikzpicture}

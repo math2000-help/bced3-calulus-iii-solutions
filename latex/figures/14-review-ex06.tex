@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.481cm,-0.394cm)}, y={(0.875cm,0cm)}, z={(0cm,0.875cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=0, xmax=4, ymin=0, ymax=8, zmin=0, zmax=2.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:4,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.5)}, anchor=south}]
+  \draw[black!40, dashed] (axis cs:1,2,0) -- (axis cs:1,2,1);
+  \draw[black!40, dashed] (axis cs:2,4,0) -- (axis cs:2,4,1);
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2.5, samples=10] ({1+\t}, {2+2*\t}, {1});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2.6,5.2,1) -- (axis cs:2.61000,5.22000,1.00000);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(1,2,1)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(1,2,1)};
+  \node[font=\scriptsize, anchor=north west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:1,2,1) {$(1,2,1)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(2,4,1)};
+\end{axis}
+\end{tikzpicture}

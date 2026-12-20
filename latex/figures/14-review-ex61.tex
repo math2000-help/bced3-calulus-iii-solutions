@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.559cm,-0.457cm)}, y={(0.765cm,0cm)}, z={(0cm,0.224cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-4, xmax=4, ymin=-4, ymax=4.5, zmin=-2, zmax=27, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:4,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,4.5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,27)}, anchor=south}]
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,3,0) -- (axis cs:1.2,3,1.6);
+  \node[font=\scriptsize, text=green!50!black, anchor=south west, inner sep=1.5pt] at (axis cs:1.2,3,1.6) {$\mathbf{T}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,3,0) -- (axis cs:0,1,0);
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1.5pt] at (axis cs:0,1,0) {$\mathbf{N}$};
+  \draw[black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,3,0) -- (axis cs:1.6,3,-1.2);
+  \node[font=\scriptsize, text=black, anchor=south, inner sep=1.5pt] at (axis cs:1.6,3,-1.2) {$\mathbf{B}$};
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:3,0,6.283) -- (axis cs:3,-1.2,7.883);
+  \node[font=\scriptsize, text=green!50!black, anchor=south west, inner sep=1.5pt] at (axis cs:3,-1.2,7.883) {$\mathbf{T}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:3,0,6.283) -- (axis cs:1,0,6.283);
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1.5pt] at (axis cs:1,0,6.283) {$\mathbf{N}$};
+  \draw[black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:3,0,6.283) -- (axis cs:3,-1.6,5.083);
+  \node[font=\scriptsize, text=black, anchor=south, inner sep=1.5pt] at (axis cs:3,-1.6,5.083) {$\mathbf{B}$};
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=200] ({3*sin(\t)}, {3*cos(\t)}, {4*\t});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2.524,1.621,4) -- (axis cs:2.56435,1.55696,4.10053);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:-2.933,-0.632,18) -- (axis cs:-2.94756,-0.55849,18.10053);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,3,0)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,3,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,3,0) {$(0,3,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(3,0,6.283)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:3,0,6.283) {$(3,0,2\pi)$};
+\end{axis}
+\end{tikzpicture}

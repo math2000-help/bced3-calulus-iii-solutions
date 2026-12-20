@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.688cm,-0.258cm)}, y={(0.688cm,-0.215cm)}, z={(0cm,0.859cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-0.5, xmax=7.5, ymin=-3, ymax=3, zmin=-3, zmax=3, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:7.5,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,3,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,3)}, anchor=south}]
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,2,0) -- (axis cs:0.447,2,0.894);
+  \node[font=\scriptsize, text=green!50!black, anchor=south, inner sep=1.5pt] at (axis cs:0.447,2,0.894) {$\mathbf{T}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,2,0) -- (axis cs:0,1,0);
+  \node[font=\scriptsize, text=blue!80!black, anchor=south, inner sep=1.5pt] at (axis cs:0,1,0) {$\mathbf{N}$};
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:3.142,-2,0) -- (axis cs:3.589,-2,-0.894);
+  \node[font=\scriptsize, text=green!50!black, anchor=north, inner sep=1.5pt] at (axis cs:3.589,-2,-0.894) {$\mathbf{T}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:3.142,-2,0) -- (axis cs:3.142,-1,0);
+  \node[font=\scriptsize, text=blue!80!black, anchor=south, inner sep=1.5pt] at (axis cs:3.142,-1,0) {$\mathbf{N}$};
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=200] ({\t}, {2*cos(\t)}, {2*sin(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:2,-0.832,1.819) -- (axis cs:2.02513,-0.87773,1.79710);
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:5,0.567,-1.918) -- (axis cs:5.02513,0.61534,-1.90299);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,2,0)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,2,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,2,0) {$(0,2,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(3.142,-2,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:3.142,-2,0) {$(\pi,-2,0)$};
+\end{axis}
+\end{tikzpicture}

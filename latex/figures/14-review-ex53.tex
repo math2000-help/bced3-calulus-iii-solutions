@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.474cm,-0.388cm)}, y={(0.862cm,0cm)}, z={(0cm,0.862cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-2.5, xmax=2.5, ymin=-2.8, ymax=2.8, zmin=-2.8, zmax=3, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.5,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,3)}, anchor=south}]
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,2,0) -- (axis cs:1,2,1);
+  \node[font=\scriptsize, text=green!50!black, anchor=west, inner sep=1.5pt] at (axis cs:1,2,1) {$\mathbf{T}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:1,2,0) -- (axis cs:0.553,1.106,0);
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1.5pt] at (axis cs:0.553,1.106,0) {$\mathbf{N}$};
+  \draw[green!50!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0,2.236) -- (axis cs:-0.447,-0.894,2.236);
+  \node[font=\scriptsize, text=green!50!black, anchor=south, inner sep=1.5pt] at (axis cs:-0.447,-0.894,2.236) {$\mathbf{T}$};
+  \draw[blue!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0,0,2.236) -- (axis cs:0,0,1.236);
+  \node[font=\scriptsize, text=blue!80!black, anchor=west, inner sep=1.5pt] at (axis cs:0,0,1.236) {$\mathbf{N}$};
+  \addplot3[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:6.283, samples=120] ({cos(\t)}, {2*cos(\t)}, {sqrt(5)*sin(\t)});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:0.697,1.393,1.604) -- (axis cs:0.67846,1.35692,1.64270);
+  \addplot3[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(1,2,0)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(1,2,0)};
+  \node[font=\scriptsize, anchor=north west, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:1,2,0) {$(1,2,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,2.236)};
+  \node[font=\scriptsize, anchor=south east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,2.236) {$(0,0,\sqrt5)$};
+\end{axis}
+\end{tikzpicture}

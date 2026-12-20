@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, x=0.05cm, y=0.05cm, xmin=0, xmax=140, ymin=0, ymax=46, xtick={25,50,75,100,125}, ytick={10,20,30,40}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}]
+  \fill[black!15] (axis cs:50,0) -- (axis cs:50,30) -- (axis cs:135,30) -- (axis cs:135,0) -- cycle;
+  \draw[black!60, thick] (axis cs:50,0) -- (axis cs:50,30) -- (axis cs:135,30);
+  \addplot[red!80!black, thick, smooth, samples y=1, variable=\t, domain=0:2.315, samples=120] ({50*\t}, {50*\t-16*\t^2});
+  \draw[red!80!black, thick, -{Stealth[length=6pt, width=5pt]}] (axis cs:30,24.24) -- (axis cs:30.46302,24.52385);
+  \addplot[only marks, mark=*, mark size=1.4pt, red!80!black] coordinates {(0,0)};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(50,34)};
+  \node[font=\scriptsize, anchor=south east, inner sep=1.5pt] at (axis cs:50,34) {$(50,34)$};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(78.125,39.062)};
+  \node[font=\scriptsize, anchor=south, inner sep=1.5pt] at (axis cs:78.125,39.062) {$(78.1,39.1)$};
+  \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(115.755,30)};
+  \node[font=\scriptsize, anchor=south west, inner sep=1.5pt] at (axis cs:115.755,30) {$(115.8,30)$};
+\end{axis}
+\end{tikzpicture}
