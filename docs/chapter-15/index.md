@@ -10,3 +10,4 @@ Worked solutions, one page per section.
 - [15.6 Tangent Planes and Linear Approximation](15-6.md)
 - [15.7 Maximum/Minimum Problems](15-7.md)
 - [15.8 Lagrange Multipliers](15-8.md)
+- [Chapter 15 Review Exercises](15-review.md)
