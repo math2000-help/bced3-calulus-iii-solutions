@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-4cm,-3.273cm)}, y={(3.2cm,0cm)}, z={(0cm,1.455cm)}, axis lines=center, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-0.3, xmax=0.8, ymin=-1.2, ymax=0.8, zmin=-0.6, zmax=3.8, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:0.8,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,0.8,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,3.8)}, anchor=south}]
+  \addplot3[fill=blue!25, fill opacity=0.8, draw=blue!70!black, thick] coordinates {(0.3333,0,0) (0,-0.6667,0) (0,0,3) (0.3333,0,0)};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0.333,0,0)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0.333,0,0) {$(\frac13,0,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,-0.667,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0,-0.667,0) {$(0,-\frac23,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,3)};
+  \node[font=\scriptsize, anchor=west, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0,0,3) {$(0,0,3)$};
+\end{axis}
+\end{tikzpicture}

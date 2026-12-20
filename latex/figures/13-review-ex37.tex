@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth, scale=0.85]
+  \fill[green!12] (-3.5,2.021) -- (3.5,-2.021) -- (3.5,-3.3) -- (-3.5,-3.3) -- cycle;
+  \draw[thick, green!40!black] (-3.5,2.021) -- (3.5,-2.021);
+  \draw[dashed, gray] (0,0) -- (3,0);
+  \draw (2.2,0) arc (0:-30:2.2) node[pos=0.4, right, font=\scriptsize] {$30^\circ$};
+  \draw[dashed, gray] (1.299,-0.75) -- (0,-3) -- (-1.299,-2.25);
+  \draw[->, very thick] (0,0) -- (0,-3) node[below] {$\vb{W}=\ang{0,-180}$};
+  \draw[->, very thick, red] (0,0) -- (1.299,-0.75);
+  \node[red, anchor=south west] at (0.5,0.25) {parallel, 90 lb};
+  \draw[->, very thick, blue] (0,0) -- (-1.299,-2.25) node[left] {perpendicular, $90\sqrt3$ lb};
+  \fill (0,0) circle (1.5pt);
+\end{tikzpicture}

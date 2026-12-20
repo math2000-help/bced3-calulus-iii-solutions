@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.414cm,-0.339cm)}, y={(0.753cm,0cm)}, z={(0cm,0.753cm)}, axis lines=center, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-7, xmax=2, ymin=-1, ymax=7.5, zmin=-1, zmax=4, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,7.5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,4)}, anchor=south}]
+  \draw[-{Stealth[length=5pt]}, thick, black!45] (axis cs:0,0,0) -- (axis cs:-1,0,2) node[anchor=south, font=\scriptsize] {$\vb{F}_1$};
+  \draw[-{Stealth[length=5pt]}, thick, black!45] (axis cs:0,0,0) -- (axis cs:0,4,1) node[anchor=west, font=\scriptsize] {$\vb{F}_2$};
+  \draw[-{Stealth[length=5pt]}, thick, black!45] (axis cs:0,0,0) -- (axis cs:-5,2,0) node[anchor=north, font=\scriptsize] {$\vb{F}_3$};
+  \draw[dashed, gray] (axis cs:0,0,0) -- (axis cs:-6,0,0) -- (axis cs:-6,6,0) -- (axis cs:0,6,0);
+  \draw[dashed, gray] (axis cs:-6,6,0) -- (axis cs:-6,6,3);
+  \draw[-{Stealth[length=5pt]}, very thick, red] (axis cs:0,0,0) -- (axis cs:-6,6,3) node[anchor=south, font=\scriptsize] {$\vb{F}=\ang{-60,60,30}$};
+\end{axis}
+\end{tikzpicture}

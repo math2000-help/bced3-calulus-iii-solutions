@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.062cm,-0.05cm)}, y={(0.112cm,0cm)}, z={(0cm,0.112cm)}, axis lines=center, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, xmin=-14.064, xmax=14.076, ymin=-17.594, ymax=17.594, zmin=-28.543, zmax=28.543, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:14.076,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,17.594,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,28.543)}, anchor=south}]
+  \addplot3[surf, shader=faceted, z buffer=sort, colormap={c}{color=(blue!22) color=(blue!60)}, point meta=z, opacity=0.8, draw=black!45, line width=0.15pt, samples=25, samples y=9, domain=0:360, y domain=0:1.1] ({8*y*cos(x)}, {10*y*sin(x)}, {12*sqrt(1+y*y)});
+  \addplot3[surf, shader=faceted, z buffer=sort, colormap={c}{color=(blue!22) color=(blue!60)}, point meta=z, opacity=0.8, draw=black!45, line width=0.15pt, samples=25, samples y=9, domain=0:360, y domain=0:1.1] ({8*y*cos(x)}, {10*y*sin(x)}, {-12*sqrt(1+y*y)});
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,12)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0,0,12) {$(0,0,12)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,-12)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0,0,-12) {$(0,0,-12)$};
+\end{axis}
+\end{tikzpicture}
