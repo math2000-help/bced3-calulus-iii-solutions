@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, axis equal image, width=8cm, xmin=-1, xmax=11.5, ymin=-2.8, ymax=2.8, xtick=\empty, ytick=\empty, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={}, ylabel={}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \fill[blue!15, even odd rule] (axis cs:8.6603,0) circle[radius=1] (axis cs:8.6603,0) circle[radius=2];
+  \draw[blue!80!black, very thick] (axis cs:8.6603,0) circle[radius=2];
+  \draw[red!80!black, very thick] (axis cs:8.6603,0) circle[radius=1];
+  \draw[black, fill=white] (axis cs:0,0) circle[radius=0.15];
+  \addplot[black!50, dashed] coordinates {(0,0) (8.6603,0)};
+  \node[font=\scriptsize, text=black, anchor=south, inner sep=1pt] at (axis cs:4.3301,0.15) {$5\sqrt3$};
+  \node[font=\scriptsize, text=black, anchor=north, inner sep=1pt] at (axis cs:0,-0.3) {origin};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(8.6603,0)};
+  \node[font=\scriptsize, text=black, anchor=north west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:8.6603,0) {$(5,5,5)$};
+\end{axis}
+\end{tikzpicture}

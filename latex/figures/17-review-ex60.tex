@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.3397cm,-0.2779cm)}, y={(0.6176cm,0cm)}, z={(0cm,0.6176cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.8, xmax=3, ymin=-2.6, ymax=4.2, zmin=-2.8, zmax=3, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:3,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,4.2,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,3)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=12, samples y=36, domain=0:1.5708, y domain=0:6.2832, z buffer=sort] ({2*sin(x)*cos(y)}, {2*cos(x)}, {2*sin(x)*sin(y)});
+  \addplot3[red!80!black, very thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({2*sin(\t)}, {0}, {2*cos(\t)});
+  \draw[red!80!black, -{Stealth[length=6pt,width=5pt]}] (axis cs:0,0,2) -- (axis cs:0.001,0,2);
+  \draw[red!80!black, -{Stealth[length=6pt,width=5pt]}] (axis cs:0,0,-2) -- (axis cs:-0.001,0,-2);
+  \draw[red!80!black, very thick, -{Stealth[length=4pt]}] (axis cs:0,2,0) -- (axis cs:0,3.3,0);
+  \node[font=\scriptsize, text=black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] at (axis cs:0,3.5,0.25) {$\vb{j}$};
+\end{axis}
+\end{tikzpicture}

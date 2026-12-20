@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.308cm,-0.252cm)}, y={(0.56cm,0cm)}, z={(0cm,0.56cm)}, axis lines=center, trig format plots=rad, xtick=\empty, ytick=\empty, ztick=\empty, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=0, xmax=4, ymin=0, ymax=7.5, zmin=0, zmax=7.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:4,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,7.5,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,7.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.8, draw=black!25, line width=0.1pt, samples=12, samples y=12, domain=0:1, y domain=0:1, z buffer=sort] ({(1-x)*(3)+x*((1-y)*(0)+y*(0))}, {(1-x)*(0)+x*((1-y)*(6)+y*(0))}, {(1-x)*(0)+x*((1-y)*(0)+y*(6))});
+  \draw[red!80!black, very thick] (axis cs:3,0,0) -- (axis cs:0,6,0);
+  \draw[red!80!black, very thick] (axis cs:0,6,0) -- (axis cs:0,0,6);
+  \draw[red!80!black, very thick] (axis cs:0,0,6) -- (axis cs:3,0,0);
+  \draw[red!80!black, -{Stealth[length=6pt,width=5pt]}] (axis cs:1.5,3,0) -- (axis cs:1.4996,3.0009,0);
+  \draw[red!80!black, -{Stealth[length=6pt,width=5pt]}] (axis cs:0,3,3) -- (axis cs:0,2.9993,3.0007);
+  \draw[red!80!black, -{Stealth[length=6pt,width=5pt]}] (axis cs:1.5,0,3) -- (axis cs:1.5004,0,2.9991);
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(3,0,0)};
+  \node[font=\scriptsize, anchor=north east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:3,0,0) {$(3,0,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,6,0)};
+  \node[font=\scriptsize, anchor=north, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,6,0) {$(0,6,0)$};
+  \addplot3[only marks, mark=*, mark size=1.3pt] coordinates {(0,0,6)};
+  \node[font=\scriptsize, anchor=east, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (axis cs:0,0,6) {$(0,0,6)$};
+\end{axis}
+\end{tikzpicture}
