@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, x=1.3cm, y=1.3cm, xmin=-0.6, xmax=3.6, ymin=-1.7, ymax=1.7, xtick={1,3}, ytick={-1,1}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({1*cosh(\t)}, {0.7071*sinh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({-1*cosh(\t)}, {0.7071*sinh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({2*cosh(\t)}, {1.4142*sinh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({-2*cosh(\t)}, {1.4142*sinh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({2.8284*cosh(\t)}, {2*sinh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({-2.8284*cosh(\t)}, {2*sinh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({1.4142*sinh(\t)}, {1*cosh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({1.4142*sinh(\t)}, {-1*cosh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({2.4495*sinh(\t)}, {1.7321*cosh(\t)});
+  \addplot[black!40, thin, variable=\t, domain=-2:2, samples=60, smooth] ({2.4495*sinh(\t)}, {-1.7321*cosh(\t)});
+  \addplot[black!40, thin] coordinates {(-3.5,-2.4749) (3.5,2.4749)};
+  \addplot[black!40, thin] coordinates {(-3.5,2.4749) (3.5,-2.4749)};
+  \draw[green!50!black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:3,0);
+  \draw[red!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:2.7071,0.7071);
+  \draw[blue!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:1.2929,0.7071);
+  \draw[blue!80!black, very thick, -{Stealth[length=5pt]}] (axis cs:2,0) -- (axis cs:1.2929,-0.7071);
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(2,0)};
+  \node[font=\scriptsize, text=green!50!black, anchor=south west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:3.05,0.05) {$\nabla f$};
+  \node[font=\scriptsize, text=red!80!black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:2.7071,0.7571) {$\mathbf{u}$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=south, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.2929,0.7571) {$\mathbf{v}$};
+  \node[font=\scriptsize, text=blue!80!black, anchor=north, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.2929,-0.7571) {$\mathbf{w}$};
+  \node[font=\scriptsize, text=black, anchor=north, inner sep=1pt] at (axis cs:2,-0.1) {$(2,0)$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=true, width=6.5cm, height=3.6cm, scale only axis, xmin=0, xmax=6.9, ymin=-5, ymax=9.2, xtick={1.5708,3.1416,4.7124,6.2832}, ytick={-4,4,8}, xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$t$}, ylabel={$z$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \addplot[blue!80!black, very thick, variable=\t, domain=0:1.5708, samples=60, smooth] ({\t}, {4*cos(\t)^2-8*sin(\t)^2+4});
+  \addplot[red!80!black, very thick, variable=\t, domain=1.5708:3.1416, samples=60, smooth] ({\t}, {4*cos(\t)^2-8*sin(\t)^2+4});
+  \addplot[blue!80!black, very thick, variable=\t, domain=3.1416:4.7124, samples=60, smooth] ({\t}, {4*cos(\t)^2-8*sin(\t)^2+4});
+  \addplot[red!80!black, very thick, variable=\t, domain=4.7124:6.2832, samples=60, smooth] ({\t}, {4*cos(\t)^2-8*sin(\t)^2+4});
+\end{axis}
+\end{tikzpicture}

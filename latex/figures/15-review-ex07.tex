@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-0.5729cm,-0.4688cm)}, y={(1.0417cm,0cm)}, z={(0cm,1.0417cm)}, axis lines=center, trig format plots=rad, xtick={2}, ytick={2}, ztick={-1}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.4, xmax=2.4, ymin=-2.4, ymax=2.4, zmin=-2.2, zmax=0.8, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.4,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.4,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,0.8)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=14, samples y=36, domain=1:2, y domain=0:6.2832] ({x*cos(y)}, {x*sin(y)}, {-sqrt(x^2-1)});
+  \addplot3[black, thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({cos(\t)}, {sin(\t)}, {0});
+\end{axis}
+\end{tikzpicture}

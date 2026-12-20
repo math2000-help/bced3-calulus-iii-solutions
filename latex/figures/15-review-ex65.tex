@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1.6, line join=round]
+  \fill[blue!15] (-1.4142,-0.5) arc[start angle=-160.53, end angle=-19.47, radius=1.5] -- cycle;
+  \draw[very thick] (-1.5,0) arc[start angle=180, end angle=360, radius=1.5];
+  \draw[black!50] (-1.6,0) -- (1.6,0);
+  \draw[blue!70!black, thick] (-1.4142,-0.5) -- (1.4142,-0.5);
+  \fill (0,0) circle (0.03) node[above] {\small center};
+  \draw[red!80!black, thick] (0,0) -- (1.4142,-0.5) node[midway, above right] {$r$};
+  \draw[red!80!black, thick] (0,0) -- (0,-0.5) node[midway, left] {$r-h$};
+  \draw[red!80!black, thick] (0,-0.5) -- (1.4142,-0.5) node[midway, below] {$\rho$};
+  \draw[|<->|, black!70] (1.75,-1.5) -- (1.75,-0.5) node[midway, right] {$h$};
+  \draw[black!40, dashed] (0,-1.5) -- (1.75,-1.5);
+  \draw[black!40, dashed] (1.4142,-0.5) -- (1.75,-0.5);
+  \node[blue!70!black, font=\small] at (-0.6,-1.0) {water};
+\end{tikzpicture}
