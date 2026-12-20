@@ -9,3 +9,4 @@ Worked solutions, one page per section.
 - [16.5 Triple Integrals in Cylindrical and Spherical Coordinates](16-5.md)
 - [16.6 Integrals for Mass Calculations](16-6.md)
 - [16.7 Change of Variables in Multiple Integrals](16-7.md)
+- [Chapter 16 Review Exercises](16-review.md)
