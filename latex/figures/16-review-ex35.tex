@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-1.1458cm,-0.4297cm)}, y={(1.1458cm,-0.3581cm)}, z={(0cm,1.4323cm)}, axis lines=center, trig format plots=rad, xtick={2}, ytick={2}, ztick={2}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-2.4, xmax=2.4, ymin=-0.4, ymax=2.6, zmin=-0.1, zmax=2.5, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:2.4,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,2.6,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.5)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=12, samples y=24, domain=0:2, y domain=0:3.1416, z buffer=sort] ({x*cos(y)}, {x*sin(y)}, {0});
+  \addplot3[surf, shader=flat, colormap={c}{color=(black!6) color=(black!25)}, point meta=z, opacity=0.6, draw=black!25, line width=0.1pt, samples=30, samples y=6, domain=0:3.1416, y domain=0:1, z buffer=sort] ({2*cos(x)}, {2*sin(x)}, {y*2*sin(x)});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=12, samples y=30, domain=0:2, y domain=0:3.1416, z buffer=sort] ({x*cos(y)}, {x*sin(y)}, {x*sin(y)});
+\end{axis}
+\end{tikzpicture}

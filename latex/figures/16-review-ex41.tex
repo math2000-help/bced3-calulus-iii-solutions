@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, trig format plots=rad, clip=false, axis equal image, width=5cm, xmin=-0.2, xmax=1.5, ymin=-0.2, ymax=1.5, xtick={1}, ytick={1}, tick label style={font=\scriptsize}, /pgf/number format/1000 sep={}, scaled x ticks=false, scaled y ticks=false, axis line style={black!70, -{Stealth[length=4pt]}}, xlabel={$x$}, ylabel={$y$}, every axis x label/.style={at={(ticklabel* cs:1)}, anchor=west, font=\small}, every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south, font=\small}, axis on top]
+  \fill[blue!15] (axis cs:0,0) -- (axis cs:1,0) -- (axis cs:1,1) -- cycle;
+  \addplot[red!80!black, thick] coordinates {(1,0) (1,1)};
+  \addplot[black!50, thick, dashed] coordinates {(0,0) (1.0253,1.0253)};
+  \addplot[black!50, thick, dashed] coordinates {(0,0) (1.45,0)};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(1,1)};
+  \node[font=\scriptsize, text=black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1,1) {$(1,1)$};
+  \node[font=\scriptsize, text=red!80!black, anchor=west, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.02,0.4) {$r=\sec\theta$};
+  \node[font=\scriptsize, text=black, anchor=south east, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:0.55,0.85) {$\theta=\frac{\pi}{4}$};
+\end{axis}
+\end{tikzpicture}

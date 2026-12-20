@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[x={(-1.0804cm,-0.8839cm)}, y={(1.9643cm,0cm)}, z={(0cm,1.9643cm)}, axis lines=center, trig format plots=rad, xtick={1}, ytick={1}, ztick={1,2}, tick label style={font=\tiny}, /pgf/number format/1000 sep={}, clip=false, axis line style={black!70, -{Stealth[length=4pt]}}, axis on top=false, xmin=-1.4, xmax=1.4, ymin=-1.4, ymax=1.4, zmin=-0.1, zmax=2.4, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, every axis x label/.style={at={(axis cs:1.4,0,0)}, anchor=north east}, every axis y label/.style={at={(axis cs:0,1.4,0)}, anchor=west}, every axis z label/.style={at={(axis cs:0,0,2.4)}, anchor=south}]
+  \addplot3[surf, shader=flat, colormap={c}{color=(red!12) color=(red!50)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=10, samples y=40, domain=0:1, y domain=0:6.2832, z buffer=sort] ({x*cos(y)}, {x*sin(y)}, {1+(x*sin(y))^2});
+  \addplot3[surf, shader=flat, colormap={c}{color=(blue!18) color=(blue!55)}, point meta=z, opacity=0.85, draw=black!25, line width=0.1pt, samples=10, samples y=40, domain=0:1, y domain=0:6.2832, z buffer=sort] ({x*cos(y)}, {x*sin(y)}, {2-(x*cos(y))^2});
+  \addplot3[black, thick, variable=\t, domain=0:6.2832, samples=120, samples y=0, smooth] ({cos(\t)}, {sin(\t)}, {2-cos(\t)^2});
+\end{axis}
+\end{tikzpicture}
