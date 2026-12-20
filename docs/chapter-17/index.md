@@ -10,3 +10,4 @@ Worked solutions, one page per section.
 - [17.6 Surface Integrals](17-6.md)
 - [17.7 Stokes' Theorem](17-7.md)
 - [17.8 Divergence Theorem](17-8.md)
+- [Chapter 17 Review Exercises](17-review.md)
